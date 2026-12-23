@@ -4,18 +4,11 @@ from __future__ import annotations
 
 import json
 import logging
-import struct
+import time
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
-from realm_oracle.core.chunker import (
-    ExtractedBlock,
-    ExtractedPage,
-    chunk_page_blocks,
-    format_contextual_embedding_text,
-)
 from realm_oracle.core.config import (
     EDITIONS,
     EXTRACTOR_VERSION,
@@ -27,13 +20,21 @@ from realm_oracle.core.config import (
     oracle_cache_root,
     validate_edition_system,
 )
-from realm_oracle.core.errata import extract_errata_links
-from realm_oracle.core.models import embed_texts
+from realm_oracle.core.models import release_gpu_models
 from realm_oracle.core.schema import init_schema, open_edition_db
+from realm_oracle.ingest.db_writer import prune_deleted_books, upsert_book_into_db
 from realm_oracle.ingest.extractor import (
     compute_sha256,
     extract_book_docling,
     extract_book_pymupdf,
+    release_docling_converters,
+)
+from realm_oracle.ingest.pdf_meta import (
+    GpuProfile,
+    OcrMode,
+    apply_vram_limit,
+    detect_gpu_profile,
+    flush_cuda_cache,
 )
 
 logger = logging.getLogger(__name__)
@@ -52,27 +53,6 @@ class IngestSummary:
     pruned_books: int = 0
     embedded_chunks: int = 0
     errors: list[str] = field(default_factory=list)
-
-
-def _pack_f32(vector: list[float]) -> bytes:
-    """Pack a float vector into little-endian float32 bytes for sqlite-vec."""
-    return struct.pack(f"{len(vector)}f", *vector)
-
-
-def _resolve_active_section(
-    pdf_page: int,
-    sections: list[tuple[int, int, str]],
-) -> tuple[int | None, str]:
-    """Return ``(section_id, breadcrumb)`` active at ``pdf_page``."""
-    active_id: int | None = None
-    active_bc = ""
-    for sec_id, start_page, bc in sections:
-        if start_page <= pdf_page:
-            active_id = sec_id
-            active_bc = bc
-        else:
-            break
-    return active_id, active_bc
 
 
 def _write_cache_json(path: Path, payload: dict[str, Any]) -> None:
@@ -98,259 +78,15 @@ def _cache_is_fresh(cache_path: Path, sha256: str, engine: ExtractorEngine) -> b
     )
 
 
-def _upsert_book_into_db(
-    conn: Any,
-    payload: dict[str, Any],
-    *,
-    vec_enabled: bool,
-    skip_embed: bool,
-) -> int:
-    """Replace a book's rows inside the edition DB and optionally embed its chunks."""
-    rel_path = str(payload["relative_path"])
-    system = str(payload["system"])
-    now_iso = datetime.now(UTC).isoformat()
-
-    existing = conn.execute("SELECT id FROM books WHERE relative_path = ?", (rel_path,)).fetchone()
-    if existing is not None:
-        old_book_id = int(existing["id"])
-        if vec_enabled:
-            conn.execute(
-                "DELETE FROM chunks_vec WHERE chunk_id IN "
-                "(SELECT id FROM chunks WHERE book_id = ?)",
-                (old_book_id,),
-            )
-        conn.execute("DELETE FROM books WHERE id = ?", (old_book_id,))
-
-    cur = conn.execute(
-        """
-        INSERT INTO books (
-            relative_path, filename, sha256, edition, system, book_role, title,
-            page_count, page_offset, extractor_engine, extractor_version,
-            mtime, file_size, indexed_at
-        )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """,
-        (
-            rel_path,
-            payload["filename"],
-            payload["sha256"],
-            payload["edition"],
-            system,
-            payload["book_role"],
-            payload["title"],
-            int(payload["page_count"]),
-            int(payload["page_offset"]),
-            payload["extractor_engine"],
-            payload["extractor_version"],
-            float(payload["mtime"]),
-            int(payload["file_size"]),
-            now_iso,
-        ),
-    )
-    book_id = int(cur.lastrowid)
-
-    # Insert hierarchical sections preserving parent_id foreign keys.
-    section_ids: list[int] = []
-    sec_lookup: list[tuple[int, int, str]] = []
-    for sec in payload.get("sections", []):
-        parent_idx = sec.get("parent_idx")
-        parent_id = (
-            section_ids[parent_idx]
-            if isinstance(parent_idx, int) and 0 <= parent_idx < len(section_ids)
-            else None
-        )
-        scur = conn.execute(
-            """
-            INSERT INTO sections (
-                book_id, system, parent_id, title, breadcrumb, level,
-                pdf_start_page, pdf_end_page, printed_start_page, printed_end_page, source
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                book_id,
-                system,
-                parent_id,
-                sec["title"],
-                sec["breadcrumb"],
-                int(sec["level"]),
-                int(sec["pdf_start_page"]),
-                int(sec["pdf_end_page"]),
-                sec.get("printed_start_page"),
-                sec.get("printed_end_page"),
-                sec["source"],
-            ),
-        )
-        sid = int(scur.lastrowid)
-        section_ids.append(sid)
-        sec_lookup.append((sid, int(sec["pdf_start_page"]), str(sec["breadcrumb"])))
-    sec_lookup.sort(key=lambda item: item[1])
-
-    errata_pages_input: list[tuple[int, int | None, str, str]] = []
-    chunks_to_embed: list[tuple[int, str]] = []
-
-    for raw_page in payload.get("pages", []):
-        pdf_page = int(raw_page["pdf_page"])
-        printed_page = raw_page.get("printed_page")
-        printed_label = str(raw_page.get("printed_label") or "")
-        sec_id, sec_bc = _resolve_active_section(pdf_page, sec_lookup)
-
-        blocks = [
-            ExtractedBlock(
-                kind=blk["kind"],
-                text=str(blk["text"]),
-                level=int(blk.get("level", 2)),
-                caption=str(blk.get("caption", "")),
-                headers=str(blk.get("headers", "")),
-            )
-            for blk in raw_page.get("blocks", [])
-        ]
-        page_obj = ExtractedPage(
-            pdf_page=pdf_page,
-            printed_page=printed_page,
-            printed_label=printed_label,
-            blocks=blocks,
-            ocr_used=bool(raw_page.get("ocr_used", False)),
-        )
-        page_md, chunks, tables = chunk_page_blocks(page_obj, sec_bc)
-        if not page_md:
-            continue
-
-        conn.execute(
-            """
-            INSERT INTO pages (
-                book_id, system, pdf_page, printed_page, printed_label,
-                section_id, section_breadcrumb, content_md
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (book_id, system, pdf_page, printed_page, printed_label, sec_id, sec_bc, page_md),
-        )
-        errata_pages_input.append((pdf_page, printed_page, sec_bc, page_md))
-
-        for tbl in tables:
-            conn.execute(
-                """
-                INSERT INTO tables (
-                    book_id, system, section_id, pdf_page, printed_page,
-                    section_breadcrumb, caption, headers, markdown
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    book_id,
-                    system,
-                    sec_id,
-                    tbl.pdf_page,
-                    tbl.printed_page,
-                    tbl.section_breadcrumb,
-                    tbl.caption,
-                    tbl.headers,
-                    tbl.markdown,
-                ),
-            )
-
-        for chk in chunks:
-            ccur = conn.execute(
-                """
-                INSERT INTO chunks (
-                    book_id, system, section_id, pdf_page, printed_page,
-                    section_breadcrumb, chunk_index, content, has_table
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    book_id,
-                    system,
-                    sec_id,
-                    chk.pdf_page,
-                    chk.printed_page,
-                    chk.section_breadcrumb,
-                    chk.chunk_index,
-                    chk.content,
-                    1 if chk.has_table else 0,
-                ),
-            )
-            cid = int(ccur.lastrowid)
-            if vec_enabled and not skip_embed:
-                ctx_text = format_contextual_embedding_text(
-                    str(payload["edition"]),
-                    system,
-                    str(payload["title"]),
-                    chk.section_breadcrumb,
-                    chk.printed_page,
-                    chk.content,
-                )
-                chunks_to_embed.append((cid, ctx_text))
-
-    # Populate system-scoped errata links for errata books and rules-update chapters.
-    links = extract_errata_links(system, str(payload["book_role"]), errata_pages_input)
-    for link in links:
-        conn.execute(
-            """
-            INSERT INTO errata_links (
-                system, errata_book_id, errata_pdf_page, errata_printed_page,
-                target_book_role, target_printed_page, target_topic, excerpt
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                link.system,
-                book_id,
-                link.errata_pdf_page,
-                link.errata_printed_page,
-                link.target_book_role,
-                link.target_printed_page,
-                link.target_topic,
-                link.excerpt,
-            ),
-        )
-
-    embedded = 0
-    if vec_enabled and chunks_to_embed:
-        texts = [txt for _, txt in chunks_to_embed]
-        vectors = embed_texts(texts, batch_size=32)
-        conn.executemany(
-            "INSERT INTO chunks_vec(chunk_id, system, embedding) VALUES (?, ?, ?)",
-            [
-                (cid, system, _pack_f32(vec))
-                for (cid, _), vec in zip(chunks_to_embed, vectors, strict=True)
-            ],
-        )
-        embedded = len(vectors)
-
-    return embedded
-
-
-def _prune_deleted_books(
-    conn: Any,
-    valid_rel_paths: set[str],
-    *,
-    vec_enabled: bool,
-) -> int:
-    """Delete DB rows for PDFs no longer present on disk."""
-    rows = conn.execute("SELECT id, relative_path FROM books").fetchall()
-    pruned = 0
-    for row in rows:
-        if str(row["relative_path"]) not in valid_rel_paths:
-            bid = int(row["id"])
-            if vec_enabled:
-                conn.execute(
-                    "DELETE FROM chunks_vec WHERE chunk_id IN "
-                    "(SELECT id FROM chunks WHERE book_id = ?)",
-                    (bid,),
-                )
-            conn.execute("DELETE FROM books WHERE id = ?", (bid,))
-            pruned += 1
-    return pruned
-
-
 def ingest_books(
     *,
     edition: Edition | None = None,
     system: str | None = None,
     book_filter: str | None = None,
     engine: ExtractorEngine = "docling",
+    ocr_mode: OcrMode = "auto",
+    batch_pages: int | None = None,
+    vram_fraction: float = 0.85,
     force: bool = False,
     include_sheets: bool = False,
     skip_embed: bool = False,
@@ -363,6 +99,9 @@ def ingest_books(
         system: Optional game line filter (requires ``edition`` or infers it).
         book_filter: Optional filename/path substring filter.
         engine: Extraction backend (``"docling"`` GPU default or ``"pymupdf"`` fallback).
+        ocr_mode: Selective OCR policy (``"auto"``, ``"always"``, or ``"never"``).
+        batch_pages: Optional override for Docling pages per checkpointed slice.
+        vram_fraction: Max fraction of GPU VRAM allowed (``0.25..0.95``, default ``0.85``).
         force: Re-extract PDFs even if a fresh SHA-256 JSON cache exists.
         include_sheets: Include blank fillable character sheets when ``True``.
         skip_embed: Skip generating dense embeddings (FTS5-only quick pass).
@@ -373,6 +112,20 @@ def ingest_books(
     """
     if edition and system:
         validate_edition_system(edition, system)
+
+    gpu_profile: GpuProfile = detect_gpu_profile(vram_fraction=vram_fraction)
+    if gpu_profile.cuda_available:
+        apply_vram_limit(gpu_profile.vram_fraction)
+    logger.info(
+        "Hardware profile: %s (%.1f GB VRAM, cap=%d%%) | layout=%d table=%d slice=%d embed=%d",
+        gpu_profile.device_name,
+        gpu_profile.vram_gb,
+        round(gpu_profile.vram_fraction * 100),
+        gpu_profile.layout_batch_size,
+        gpu_profile.table_batch_size,
+        batch_pages or gpu_profile.page_slice,
+        gpu_profile.embed_batch_size,
+    )
 
     root = books_root(workspace_root)
     cache_root = oracle_cache_root(workspace_root)
@@ -404,67 +157,90 @@ def ingest_books(
             continue
         discovered_by_edition.setdefault(meta.edition, []).append((pdf_path, rel_str, meta))
 
-    for ed, items in discovered_by_edition.items():
-        db_path = db_path_for_edition(ed, workspace_root)
-        conn, vec_loaded = open_edition_db(db_path, load_vec=not skip_embed, read_only=False)
-        vec_enabled = init_schema(conn, enable_vec=vec_loaded and not skip_embed)
-        try:
-            # Prune deleted books only when running a full edition sweep.
-            if not system and not book_filter:
-                summary.pruned_books += _prune_deleted_books(
-                    conn,
-                    all_rel_paths_by_edition.get(ed, set()),
-                    vec_enabled=vec_enabled,
-                )
-                conn.commit()
+    try:
+        for ed, items in discovered_by_edition.items():
+            db_path = db_path_for_edition(ed, workspace_root)
+            conn, vec_loaded = open_edition_db(db_path, load_vec=not skip_embed, read_only=False)
+            vec_enabled = init_schema(conn, enable_vec=vec_loaded and not skip_embed)
+            try:
+                if not system and not book_filter:
+                    summary.pruned_books += prune_deleted_books(
+                        conn,
+                        all_rel_paths_by_edition.get(ed, set()),
+                        vec_enabled=vec_enabled,
+                    )
+                    conn.commit()
 
-            for pdf_path, rel_str, meta in items:
-                cache_path = extracted_cache_path(
-                    meta.edition, meta.system, meta.slug, workspace_root
-                )
-                sha256 = compute_sha256(pdf_path)
+                for pdf_path, rel_str, meta in items:
+                    cache_path = extracted_cache_path(
+                        meta.edition, meta.system, meta.slug, workspace_root
+                    )
+                    sha256 = compute_sha256(pdf_path)
 
-                if not force and _cache_is_fresh(cache_path, sha256, engine):
-                    summary.skipped_cached += 1
-                    payload = json.loads(cache_path.read_text(encoding="utf-8"))
-                else:
-                    logger.info("Extracting [%s/%s] %s (%s)", ed, meta.system, rel_str, engine)
-                    try:
-                        if engine == "docling":
-                            payload = extract_book_docling(
-                                pdf_path, rel_str, meta, checkpoint_dir=ckpt_dir
-                            )
-                        else:
-                            payload = extract_book_pymupdf(pdf_path, rel_str, meta)
-                    except Exception as exc:
-                        msg = f"{rel_str}: {exc}"
-                        logger.exception("Extraction failed for %s", msg)
-                        summary.errors.append(msg)
+                    if not force and _cache_is_fresh(cache_path, sha256, engine):
+                        summary.skipped_cached += 1
+                        payload = json.loads(cache_path.read_text(encoding="utf-8"))
+                    else:
+                        t_ext = time.perf_counter()
+                        logger.info("Extracting [%s/%s] %s (%s)", ed, meta.system, rel_str, engine)
+                        try:
+                            if engine == "docling":
+                                payload = extract_book_docling(
+                                    pdf_path,
+                                    rel_str,
+                                    meta,
+                                    batch_size=batch_pages,
+                                    ocr_mode=ocr_mode,
+                                    checkpoint_dir=ckpt_dir,
+                                    profile=gpu_profile,
+                                )
+                            else:
+                                payload = extract_book_pymupdf(pdf_path, rel_str, meta)
+                        except Exception as exc:
+                            msg = f"{rel_str}: {exc}"
+                            logger.exception("Extraction failed for %s", msg)
+                            summary.errors.append(msg)
+                            continue
+                        ext_sec = max(0.001, time.perf_counter() - t_ext)
+                        pcount = int(payload.get("page_count", 0))
+                        logger.info(
+                            "Extracted %d pages of %s in %.2fs (%.2f pages/s)",
+                            pcount,
+                            rel_str,
+                            ext_sec,
+                            pcount / ext_sec,
+                        )
+                        _write_cache_json(cache_path, payload)
+                        summary.extracted += 1
+
+                    db_row = conn.execute(
+                        "SELECT sha256, extractor_version FROM books WHERE relative_path = ?",
+                        (rel_str,),
+                    ).fetchone()
+                    if (
+                        not force
+                        and db_row is not None
+                        and db_row["sha256"] == payload["sha256"]
+                        and db_row["extractor_version"] == payload["extractor_version"]
+                    ):
                         continue
-                    _write_cache_json(cache_path, payload)
-                    summary.extracted += 1
 
-                # Skip DB upsert if the exact same SHA-256 & extractor version is already indexed.
-                db_row = conn.execute(
-                    "SELECT sha256, extractor_version FROM books WHERE relative_path = ?",
-                    (rel_str,),
-                ).fetchone()
-                if (
-                    not force
-                    and db_row is not None
-                    and db_row["sha256"] == payload["sha256"]
-                    and db_row["extractor_version"] == payload["extractor_version"]
-                ):
-                    continue
-
-                embedded = _upsert_book_into_db(
-                    conn, payload, vec_enabled=vec_enabled, skip_embed=skip_embed
-                )
-                conn.commit()
-                summary.indexed_books += 1
-                summary.embedded_chunks += embedded
-        finally:
-            conn.close()
+                    embedded = upsert_book_into_db(
+                        conn,
+                        payload,
+                        vec_enabled=vec_enabled,
+                        skip_embed=skip_embed,
+                        embed_batch_size=gpu_profile.embed_batch_size,
+                    )
+                    conn.commit()
+                    flush_cuda_cache()
+                    summary.indexed_books += 1
+                    summary.embedded_chunks += embedded
+            finally:
+                conn.close()
+    finally:
+        release_docling_converters()
+        release_gpu_models()
 
     return summary
 
@@ -490,34 +266,42 @@ def reindex_from_cache(
         ``IngestSummary`` with indexed, pruned, and embedded counts.
     """
     summary = IngestSummary()
+    gpu_profile = detect_gpu_profile()
     extracted_root = oracle_cache_root(workspace_root) / "extracted"
     targets: tuple[Edition, ...] = (edition,) if edition else EDITIONS
 
-    for ed in targets:
-        ed_dir = extracted_root / ed
-        if not ed_dir.exists():
-            continue
-        db_path = db_path_for_edition(ed, workspace_root)
-        conn, vec_loaded = open_edition_db(db_path, load_vec=not skip_embed, read_only=False)
-        vec_enabled = init_schema(conn, enable_vec=vec_loaded and not skip_embed)
-        valid_paths: set[str] = set()
-        try:
-            for json_file in sorted(ed_dir.rglob("*.json")):
-                payload = json.loads(json_file.read_text(encoding="utf-8"))
-                if system and str(payload.get("system")) != system.lower():
-                    continue
-                valid_paths.add(str(payload["relative_path"]))
-                embedded = _upsert_book_into_db(
-                    conn, payload, vec_enabled=vec_enabled, skip_embed=skip_embed
-                )
-                summary.indexed_books += 1
-                summary.embedded_chunks += embedded
-            if not system:
-                summary.pruned_books += _prune_deleted_books(
-                    conn, valid_paths, vec_enabled=vec_enabled
-                )
-            conn.commit()
-        finally:
-            conn.close()
+    try:
+        for ed in targets:
+            ed_dir = extracted_root / ed
+            if not ed_dir.exists():
+                continue
+            db_path = db_path_for_edition(ed, workspace_root)
+            conn, vec_loaded = open_edition_db(db_path, load_vec=not skip_embed, read_only=False)
+            vec_enabled = init_schema(conn, enable_vec=vec_loaded and not skip_embed)
+            valid_paths: set[str] = set()
+            try:
+                for json_file in sorted(ed_dir.rglob("*.json")):
+                    payload = json.loads(json_file.read_text(encoding="utf-8"))
+                    if system and str(payload.get("system")) != system.lower():
+                        continue
+                    valid_paths.add(str(payload["relative_path"]))
+                    embedded = upsert_book_into_db(
+                        conn,
+                        payload,
+                        vec_enabled=vec_enabled,
+                        skip_embed=skip_embed,
+                        embed_batch_size=gpu_profile.embed_batch_size,
+                    )
+                    summary.indexed_books += 1
+                    summary.embedded_chunks += embedded
+                if not system:
+                    summary.pruned_books += prune_deleted_books(
+                        conn, valid_paths, vec_enabled=vec_enabled
+                    )
+                conn.commit()
+            finally:
+                conn.close()
+    finally:
+        release_gpu_models()
 
     return summary

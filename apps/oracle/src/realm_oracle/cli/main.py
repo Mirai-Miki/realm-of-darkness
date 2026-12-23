@@ -233,6 +233,9 @@ def _cmd_ingest(args: argparse.Namespace) -> None:
         system=args.system,
         book_filter=args.book,
         engine=args.engine,
+        ocr_mode=args.ocr,
+        batch_pages=args.batch_pages,
+        vram_fraction=args.vram_fraction,
         force=args.force,
         include_sheets=args.include_sheets,
         skip_embed=args.skip_embed,
@@ -344,6 +347,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_in.add_argument("--system", default=None)
     p_in.add_argument("--book", default=None)
     p_in.add_argument("--engine", choices=("docling", "pymupdf"), default="docling")
+    p_in.add_argument("--ocr", choices=("auto", "always", "never"), default="auto")
+    p_in.add_argument("--batch-pages", type=int, default=None)
+    p_in.add_argument(
+        "--vram-fraction",
+        type=float,
+        default=0.85,
+        help="Max fraction of GPU VRAM to use (0.25-0.95, default 0.85)",
+    )
     p_in.add_argument("--force", action="store_true")
     p_in.add_argument("--include-sheets", action="store_true")
     p_in.add_argument("--skip-embed", action="store_true")

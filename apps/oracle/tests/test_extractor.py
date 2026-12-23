@@ -13,6 +13,7 @@ from realm_oracle.ingest.extractor import (
     detect_printed_page_offset,
     extract_book_pymupdf,
 )
+from realm_oracle.ingest.pdf_meta import detect_gpu_profile, should_run_ocr
 
 
 def test_detect_printed_page_offset_from_margins(tmp_path: Path) -> None:
@@ -85,3 +86,63 @@ def test_extract_book_pymupdf_synthetic_pdf(tmp_path: Path) -> None:
     assert len(payload["sections"]) == 2
     assert payload["sections"][0]["pdf_end_page"] == 4
     assert any("Rage Check" in b["text"] for b in payload["pages"][2]["blocks"])
+
+
+def test_detect_gpu_profile_scales_with_vram() -> None:
+    """Batch sizes and slice windows scale monotonically with available GPU VRAM."""
+    cpu = detect_gpu_profile(vram_gb_override=0.0)
+    gb6 = detect_gpu_profile(vram_gb_override=6.0)
+    gb8 = detect_gpu_profile(vram_gb_override=8.0)
+    gb16 = detect_gpu_profile(vram_gb_override=16.0)
+    gb24 = detect_gpu_profile(vram_gb_override=24.0)
+
+    assert not cpu.cuda_available
+    assert cpu.layout_batch_size < gb6.layout_batch_size
+    assert gb6.layout_batch_size < gb8.layout_batch_size
+    assert gb8.layout_batch_size < gb16.layout_batch_size
+    assert gb16.layout_batch_size < gb24.layout_batch_size
+    assert gb16.layout_batch_size == 72
+    assert gb16.table_batch_size == 36
+    assert gb16.embed_batch_size == 192
+    assert gb16.vram_fraction == 0.85
+
+
+def test_should_run_ocr_gating_policy() -> None:
+    """Auto OCR skips decorative art dividers in born-digital rulebooks."""
+    assert not should_run_ocr("never", "core", sparse_image_pages=100, total_pages=100)
+    assert should_run_ocr("always", "core", sparse_image_pages=1, total_pages=400)
+    assert not should_run_ocr("auto", "core", sparse_image_pages=30, total_pages=431)
+    assert should_run_ocr("auto", "screen", sparse_image_pages=2, total_pages=6)
+    assert should_run_ocr("auto", "supplement", sparse_image_pages=80, total_pages=100)
+
+
+def test_torch_cuda_embeddings_match_fastembed_onnx() -> None:
+    """PyTorch CUDA FP16 BGE embeddings must match fastembed ONNX (cosine > 0.999)."""
+    import math
+
+    import pytest
+    import torch
+
+    from realm_oracle.core.models import embed_texts, release_gpu_models
+
+    if not torch.cuda.is_available():
+        pytest.skip("CUDA unavailable on host")
+
+    samples = [
+        "Rouse Check rolls 1d10 against Difficulty 6.",
+        "A Garou in Crinos form gains bonus dice to Physical pools.",
+        "Blood Potency determines Blood Surge and mending speed.",
+    ]
+    try:
+        gpu_vecs = embed_texts(samples, batch_size=3, prefer_gpu=True)
+        cpu_vecs = embed_texts(samples, batch_size=3, prefer_gpu=False)
+    finally:
+        release_gpu_models()
+
+    assert len(gpu_vecs) == len(cpu_vecs) == len(samples)
+    for gv, cv in zip(gpu_vecs, cpu_vecs, strict=True):
+        dot = sum(a * b for a, b in zip(gv, cv, strict=True))
+        gn = math.sqrt(sum(a * a for a in gv))
+        cn = math.sqrt(sum(b * b for b in cv))
+        cos_sim = dot / (gn * cn)
+        assert cos_sim > 0.999, f"Expected cosine > 0.999, got {cos_sim:.6f}"
