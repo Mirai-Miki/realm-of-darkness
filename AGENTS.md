@@ -34,6 +34,7 @@ Code must be isolated within the correct workspace boundary according to intent,
 - `apps/api`: NestJS backend. Code unique to the API that is not shared with the bot or frontend must live here.
 - `apps/discord`: Discord.js v14+ client layer.
 - `apps/codex`: Astro web documentation layer.
+- `apps/oracle`: Python/`uv` edition-isolated Sourcebook Oracle MCP server, CLI, and Docling GPU PDF ingestion pipeline.
 
 ### Packages (`packages/`)
 

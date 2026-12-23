@@ -1,0 +1,209 @@
+"""Unit tests for edition-isolated retrieval, hybrid RRF, reranking, and errata alerts."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from unittest.mock import patch
+
+from realm_oracle.core.catalog import (
+    check_errata,
+    get_catalog,
+    get_stats,
+    get_toc,
+    search_tables,
+)
+from realm_oracle.core.config import db_path_for_edition
+from realm_oracle.core.reader import (
+    read_pages,
+    read_section,
+    search_sections,
+)
+from realm_oracle.core.search import search_chunks
+
+
+def test_physical_edition_isolation_and_shared_intra_edition_lore(temp_workspace: Path) -> None:
+    """Querying 5th searches V5 + W5 together while NEVER returning V20 results."""
+    db5 = db_path_for_edition("5th", temp_workspace)
+    res = search_chunks(
+        "5th",
+        "Second Inquisition",
+        mode="fts",
+        rerank=False,
+        limit=10,
+        db_path_override=db5,
+    )
+    systems = {r["system"] for r in res["results"]}
+    assert "v5" in systems
+    assert "w5" in systems
+    assert "v20" not in systems
+    assert all(r["edition"] == "5th" for r in res["results"])
+
+    # Verify 20th DB is completely separate.
+    db20 = db_path_for_edition("20th", temp_workspace)
+    res20 = search_chunks(
+        "20th",
+        "Willpower",
+        mode="fts",
+        rerank=False,
+        db_path_override=db20,
+    )
+    assert len(res20["results"]) == 1
+    assert res20["results"][0]["system"] == "v20"
+
+
+def test_system_filter_and_prefer_system_boost(temp_workspace: Path) -> None:
+    """``system`` hard-filters; ``prefer_system`` boosts while retaining shared lore."""
+    db5 = db_path_for_edition("5th", temp_workspace)
+    strict = search_chunks(
+        "5th",
+        "Second Inquisition",
+        system="v5",
+        mode="fts",
+        rerank=False,
+        limit=10,
+        db_path_override=db5,
+    )
+    assert {r["system"] for r in strict["results"]} == {"v5"}
+
+    preferred = search_chunks(
+        "5th",
+        "Second Inquisition",
+        prefer_system="w5",
+        mechanics_only=True,
+        mode="fts",
+        rerank=False,
+        limit=10,
+        db_path_override=db5,
+    )
+    assert preferred["results"][0]["system"] == "w5"
+    assert any(r["system"] == "v5" for r in preferred["results"])
+    assert all(r["book_role"] != "story" for r in preferred["results"])
+
+
+def test_porter_stemming_and_crash_proof_queries(temp_workspace: Path) -> None:
+    """Porter stemming matches 'frenzies' -> 'frenzy', and malformed queries never crash."""
+    db5 = db_path_for_edition("5th", temp_workspace)
+    res = search_chunks(
+        "5th",
+        "frenzies",
+        system="v5",
+        mode="fts",
+        rerank=False,
+        db_path_override=db5,
+    )
+    assert len(res["results"]) >= 1
+
+    for bad_q in ("blood-potency", "non-lethal", "AND OR NOT", '"unclosed'):
+        out = search_chunks(
+            "5th",
+            bad_q,
+            mode="fts",
+            rerank=False,
+            db_path_override=db5,
+        )
+        assert isinstance(out["results"], list)
+
+
+def test_reranker_and_errata_alert_injection(temp_workspace: Path) -> None:
+    """Cross-encoder reranking reorders candidates and V5 Core p.213 raises errata alert."""
+    db5 = db_path_for_edition("5th", temp_workspace)
+
+    def _fake_rerank(_query: str, docs: list[str]) -> list[float]:
+        # Reward whichever candidate mentions Bite Attack.
+        return [5.0 if "Bite Attack" in d else 0.5 for d in docs]
+
+    with patch("realm_oracle.core.search.rerank_documents", side_effect=_fake_rerank):
+        res = search_chunks(
+            "5th",
+            "vampire bite attack",
+            system="v5",
+            mode="fts",
+            rerank=True,
+            db_path_override=db5,
+        )
+
+    assert "rerank" in res["mode_used"]
+    # Errata has higher authority weight (1.35x) than Core (1.25x), so errata ranks first.
+    assert res["results"][0]["book_role"] == "errata"
+    assert any(r["printed_page"] == 213 for r in res["results"])
+    assert any("ERRATA ALERT" in a["message"] for a in res["errata_alerts"])
+
+
+def test_per_book_sweep_limits_results_per_sourcebook(temp_workspace: Path) -> None:
+    """``per_book=1`` returns at most one chunk from each matching sourcebook."""
+    db5 = db_path_for_edition("5th", temp_workspace)
+    res = search_chunks(
+        "5th",
+        "Second Inquisition",
+        per_book=1,
+        mode="fts",
+        rerank=False,
+        limit=10,
+        db_path_override=db5,
+    )
+    books = [r["book"] for r in res["results"]]
+    assert len(books) == len(set(books))
+
+
+def test_read_section_pagination_and_system_scoped_errata(temp_workspace: Path) -> None:
+    """``read_section`` paginates multi-page chapters and attaches V5 errata alerts."""
+    db5 = db_path_for_edition("5th", temp_workspace)
+    sec = read_section(
+        "5th",
+        "Core Book",
+        "The Blood",
+        system="v5",
+        max_pages=1,
+        page_offset=0,
+        db_path_override=db5,
+    )
+    assert sec is not None
+    assert sec["truncated"] is True
+    assert sec["continuation_hint"] is not None
+    assert len(sec["other_matches"]) >= 0
+
+    sec_p2 = read_section(
+        "5th",
+        "Core Book",
+        "The Blood",
+        system="v5",
+        max_pages=1,
+        page_offset=1,
+        db_path_override=db5,
+    )
+    assert sec_p2 is not None
+    assert sec_p2["truncated"] is False
+    assert any("ERRATA ALERT" in a["message"] for a in sec_p2["errata_alerts"])
+
+    # W5 Core p.213 must NOT receive V5 errata alerts.
+    w5_pg = read_pages("5th", "Corebook", 213, system="w5", db_path_override=db5)
+    assert w5_pg is not None
+    assert w5_pg["errata_alerts"] == []
+
+
+def test_tables_sections_errata_toc_catalog_stats(temp_workspace: Path) -> None:
+    """All companion reader utilities return clean structured data."""
+    db5 = db_path_for_edition("5th", temp_workspace)
+
+    tbls = search_tables("5th", "Blood Potency", system="v5", db_path_override=db5)
+    assert len(tbls["tables"]) == 1
+    assert "| 1 | Add 1 die | 1 Superficial |" in tbls["tables"][0]["markdown"]
+
+    secs = search_sections("5th", "Rage", system="w5", db_path_override=db5)
+    assert len(secs) == 1
+    assert secs[0]["start_page"] == 133
+
+    err = check_errata("5th", system="v5", printed_page=213, db_path_override=db5)
+    assert len(err) == 1
+    assert "Bite Attacks" in err[0]["topic"]
+
+    toc = get_toc("5th", "Core Book", system="v5", db_path_override=db5)
+    assert toc is not None
+    assert len(toc["sections"]) == 2
+
+    cat = get_catalog("5th", system="v5", db_path_override=db5)
+    assert len(cat) == 3
+
+    stats = get_stats("5th", db_path_override=db5)
+    assert stats[0]["exists"] is True
+    assert stats[0]["books"] == 4

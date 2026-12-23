@@ -1,0 +1,284 @@
+"""Rule-aware parent-child chunking and contextual embedding formatting."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Literal
+
+from realm_oracle.core.text_clean import clean_heading, clean_page_text
+
+BlockKind = Literal["heading", "text", "list", "table"]
+
+DEFAULT_TARGET_WORDS = 320
+DEFAULT_MAX_WORDS = 450
+
+
+@dataclass(frozen=True, slots=True)
+class ExtractedBlock:
+    """Single layout block emitted by Docling or PyMuPDF for a page.
+
+    Attributes:
+        kind: Structural block type (``heading``, ``text``, ``list``, or ``table``).
+        text: Markdown or plain text body for the block.
+        level: Heading depth when ``kind == "heading"`` (1-indexed).
+        caption: Optional caption/title associated with a table block.
+        headers: Space- or comma-joined column headers for table FTS5 indexing.
+    """
+
+    kind: BlockKind
+    text: str
+    level: int = 2
+    caption: str = ""
+    headers: str = ""
+
+
+@dataclass(frozen=True, slots=True)
+class ExtractedPage:
+    """Structured extraction output for one physical PDF page.
+
+    Attributes:
+        pdf_page: 1-indexed PDF page number.
+        printed_page: Detected printed book page number, if available.
+        printed_label: Native PDF page label string, if available.
+        blocks: Ordered layout blocks representing column-correct reading flow.
+        ocr_used: ``True`` if selective per-page OCR ran on this page.
+    """
+
+    pdf_page: int
+    printed_page: int | None
+    printed_label: str
+    blocks: list[ExtractedBlock] = field(default_factory=list)
+    ocr_used: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class ChunkRecord:
+    """Searchable atomic chunk ready for SQLite insertion and embedding.
+
+    Attributes:
+        pdf_page: 1-indexed PDF page number.
+        printed_page: Printed book page number when known.
+        section_breadcrumb: Hierarchical section path for this chunk.
+        chunk_index: 0-indexed position within the page.
+        content: Cleaned chunk Markdown text.
+        has_table: ``True`` if this chunk contains an atomic Markdown table.
+    """
+
+    pdf_page: int
+    printed_page: int | None
+    section_breadcrumb: str
+    chunk_index: int
+    content: str
+    has_table: bool
+
+
+@dataclass(frozen=True, slots=True)
+class TableRecord:
+    """Dedicated structured table row for exact tabular lookup.
+
+    Attributes:
+        pdf_page: 1-indexed PDF page number.
+        printed_page: Printed book page number when known.
+        section_breadcrumb: Hierarchical section path.
+        caption: Nearest heading or table caption.
+        headers: Extracted column header text for weighted search.
+        markdown: Intact GitHub-Flavored Markdown table.
+    """
+
+    pdf_page: int
+    printed_page: int | None
+    section_breadcrumb: str
+    caption: str
+    headers: str
+    markdown: str
+
+
+def _word_count(text: str) -> int:
+    """Count whitespace-delimited tokens in a text snippet."""
+    return len(text.split())
+
+
+def _extract_markdown_headers(markdown_table: str) -> str:
+    """Parse the first header row of a GFM Markdown table into plain text."""
+    for line in markdown_table.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("|") and stripped.endswith("|"):
+            cells = [clean_heading(c) for c in stripped.strip("|").split("|")]
+            non_empty = [c for c in cells if c and not re.fullmatch(r"[:\- ]+", c)]
+            if non_empty:
+                return " | ".join(non_empty)
+    return ""
+
+
+def _split_oversized_text(text: str, max_words: int) -> list[str]:
+    """Split a single unusually long prose block along paragraph or sentence boundaries."""
+    words = text.split()
+    if len(words) <= max_words:
+        return [text]
+
+    paragraphs = [p.strip() for p in re.split(r"\n{2,}", text) if p.strip()]
+    if len(paragraphs) > 1:
+        parts: list[str] = []
+        current: list[str] = []
+        current_words = 0
+        for para in paragraphs:
+            wc = _word_count(para)
+            if current and current_words + wc > max_words:
+                parts.append("\n\n".join(current))
+                current = [para]
+                current_words = wc
+            else:
+                current.append(para)
+                current_words += wc
+        if current:
+            parts.append("\n\n".join(current))
+        return parts
+
+    # Hard word-window fallback for a single giant unparagraphed block.
+    return [" ".join(words[i : i + max_words]) for i in range(0, len(words), max_words)]
+
+
+def chunk_page_blocks(
+    page: ExtractedPage,
+    section_breadcrumb: str,
+    *,
+    target_words: int = DEFAULT_TARGET_WORDS,
+    max_words: int = DEFAULT_MAX_WORDS,
+) -> tuple[str, list[ChunkRecord], list[TableRecord]]:
+    """Convert structured blocks for one page into Markdown, chunks, and table records.
+
+    Tables are always emitted intact as standalone atomic chunks so stat blocks,
+    Blood Potency matrices, and weapon ratings are never split mid-row.
+
+    Args:
+        page: Extracted page containing ordered layout blocks.
+        section_breadcrumb: Active section breadcrumb string.
+        target_words: Preferred chunk size before flushing on heading boundaries.
+        max_words: Soft upper bound for prose chunks.
+
+    Returns:
+        Tuple of ``(page_markdown, chunks, tables)``.
+    """
+    rendered_parts: list[str] = []
+    chunks: list[ChunkRecord] = []
+    tables: list[TableRecord] = []
+
+    buffer: list[str] = []
+    buffer_words = 0
+    chunk_idx = 0
+    last_heading = clean_heading(section_breadcrumb.split(" > ")[-1]) if section_breadcrumb else ""
+
+    def _flush_buffer() -> None:
+        nonlocal buffer, buffer_words, chunk_idx
+        if not buffer:
+            return
+        content = "\n\n".join(buffer).strip()
+        if content:
+            chunks.append(
+                ChunkRecord(
+                    pdf_page=page.pdf_page,
+                    printed_page=page.printed_page,
+                    section_breadcrumb=section_breadcrumb,
+                    chunk_index=chunk_idx,
+                    content=content,
+                    has_table=False,
+                )
+            )
+            chunk_idx += 1
+        buffer = []
+        buffer_words = 0
+
+    for block in page.blocks:
+        if block.kind == "table":
+            table_md = block.text.strip()
+            if not table_md:
+                continue
+            _flush_buffer()
+            caption = clean_heading(block.caption) or last_heading
+            headers = clean_heading(block.headers) or _extract_markdown_headers(table_md)
+            rendered_parts.append(table_md)
+            tables.append(
+                TableRecord(
+                    pdf_page=page.pdf_page,
+                    printed_page=page.printed_page,
+                    section_breadcrumb=section_breadcrumb,
+                    caption=caption,
+                    headers=headers,
+                    markdown=table_md,
+                )
+            )
+            chunk_content = f"**{caption}**\n\n{table_md}" if caption else table_md
+            chunks.append(
+                ChunkRecord(
+                    pdf_page=page.pdf_page,
+                    printed_page=page.printed_page,
+                    section_breadcrumb=section_breadcrumb,
+                    chunk_index=chunk_idx,
+                    content=chunk_content,
+                    has_table=True,
+                )
+            )
+            chunk_idx += 1
+            continue
+
+        cleaned = clean_page_text(block.text)
+        if not cleaned:
+            continue
+
+        if block.kind == "heading":
+            heading_text = clean_heading(cleaned.lstrip("#").strip())
+            if not heading_text:
+                continue
+            hashes = "#" * min(max(block.level, 1), 6)
+            md_line = f"{hashes} {heading_text}"
+            rendered_parts.append(md_line)
+            last_heading = heading_text
+            # Flush before starting a new sub-rule heading once the chunk has enough context.
+            if buffer_words >= max(60, target_words // 3):
+                _flush_buffer()
+            buffer.append(md_line)
+            buffer_words += _word_count(heading_text)
+            continue
+
+        rendered_parts.append(cleaned)
+        for piece in _split_oversized_text(cleaned, max_words):
+            wc = _word_count(piece)
+            if buffer and buffer_words + wc > max_words:
+                _flush_buffer()
+            buffer.append(piece)
+            buffer_words += wc
+
+    _flush_buffer()
+    page_md = "\n\n".join(rendered_parts).strip()
+    return page_md, chunks, tables
+
+
+def format_contextual_embedding_text(
+    edition: str,
+    system: str,
+    book_title: str,
+    breadcrumb: str,
+    printed_page: int | None,
+    content: str,
+) -> str:
+    """Prepend a deterministic provenance header to a chunk before dense embedding.
+
+    Follows Anthropic's Contextual Retrieval pattern without incurring LLM calls
+    during ingestion so embeddings distinguish identically named mechanics across books.
+
+    Args:
+        edition: Rules edition (``5th``, ``20th``, ``cod``).
+        system: Game line ID (e.g., ``v5``, ``w5``).
+        book_title: Clean sourcebook title.
+        breadcrumb: Hierarchical section path.
+        printed_page: Printed book page number, if detected.
+        content: Cleaned chunk text.
+
+    Returns:
+        Contextualized text ready for embedding.
+    """
+    page_label = f"p. {printed_page}" if printed_page is not None else "p. ?"
+    sec_label = breadcrumb or "General"
+    header = f"[{edition}/{system}] {book_title} | {sec_label} | {page_label}"
+    return f"{header}\n{content}"

@@ -22,7 +22,11 @@
     "clean-build": "pnpm clean && pnpm install && pnpm build",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,mdx,yml,yaml,css,scss}\"",
     "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,json,md,mdx,yml,yaml,css,scss}\"",
-    "oracle": "python .agents/skills/sourcebook-oracle/scripts/oracle.py"
+    "oracle": "uv run --project apps/oracle oracle",
+    "oracle:ingest": "uv run --project apps/oracle oracle ingest",
+    "oracle:reindex": "uv run --project apps/oracle oracle reindex",
+    "oracle:stats": "uv run --project apps/oracle oracle stats",
+    "oracle:mcp": "uv run --project apps/oracle oracle-mcp"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

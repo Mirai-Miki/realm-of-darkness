@@ -1,106 +1,97 @@
 ---
 name: sourcebook-oracle
-description: Search and retrieve official TTRPG rules, lore, and mechanics from sourcebook PDFs in notes/books/. Use this whenever implementing or verifying game systems, dice mechanics, traits, gifts, disciplines, clans, or auspices, ensuring strict edition isolation between 5th Edition (V5, W5, H5) and 20th Anniversary (V20, W20, M20, C20, Wr20).
+description: Search and retrieve official TTRPG rules, lore, and mechanics from sourcebook PDFs in notes/books/. Use this whenever implementing or verifying game systems, dice mechanics, traits, gifts, disciplines, clans, or auspices, ensuring strict edition isolation between 5th Edition (V5, W5, H5), 20th Anniversary (V20, W20, M20, C20, Wr20, DtF), and Chronicles of Darkness (CoD, VtR, WtF, MtA, CtL, HtV).
 ---
 
-# Sourcebook Oracle (Dev AI Reference & Cross-Referencing Engine)
+# Sourcebook Oracle (`@realm/oracle`)
 
-The `sourcebook-oracle` skill provides instant, full-text FTS5 search, hierarchical section discovery, and continuous chapter reading across all official TTRPG sourcebook PDFs located in `notes/books/`.
-
-It is optimized for **autonomous Dev AI cross-referencing** to ensure that rules, traits, and lore implemented across `@realm/core`, `apps/discord`, and game packages match official sourcebooks with 100% fidelity.
+The Sourcebook Oracle lives in `apps/oracle/` as a first-class, edition-isolated monorepo app backed by **IBM Docling (`TableFormerMode.ACCURATE`)**, **external-content SQLite FTS5 (Porter stemming)**, **`sqlite-vec` (`BAAI/bge-base-en-v1.5`)**, **`BAAI/bge-reranker-base`**, and automatic **system-scoped `[ERRATA ALERT]`** injection.
 
 ---
 
-## Critical Anti-Cross-Contamination Policy
+## Critical Edition Isolation Policy
 
-World of Darkness rule systems differ radically between editions:
-- **5th Edition (`5th`: V5, W5, H5)**: Uses d10 success pools (6–10 = success), critical pairs of 10s (+2 bonus successes), Hunger/Rage/Desperation dice, Bestial failures, Messy criticals, Brutal outcomes, and Rouse/Rage checks.
-- **20th Anniversary (`20th`: V20, W20, M20, C20, Wr20, DtF)**: Uses variable target number difficulties (e.g. Diff 6, 7, 8), 1s cancel successes, botches on zero successes with 1s, and Willpower points spent for guaranteed successes.
-- **Chronicles of Darkness (`cod`)**: Uses 8-again/9-again/10-again rules, exceptional success at 5+ successes.
+Every query **must** specify `edition` (`"5th"`, `"20th"`, or `"cod"`). Each edition is physically stored in its own SQLite database (`.cache/oracle/db/<edition>.db`), making cross-edition contamination impossible while keeping shared lore across games **within the same edition** intact:
+
+- **`5th` (`.cache/oracle/db/5th.db`)**: `v5`, `w5`, `h5` — d10 success pools (6–10), critical pairs of 10s (+2), Hunger/Rage/Desperation dice, Bestial failures, Messy criticals, Brutal outcomes, Rouse/Rage checks.
+- **`20th` (`.cache/oracle/db/20th.db`)**: `v20`, `w20`, `m20`, `c20`, `wr20`, `dtf` — variable Target Number difficulty, 1s cancel successes, botches, Willpower for guaranteed successes.
+- **`cod` (`.cache/oracle/db/cod.db`)**: `cod`, `vtr`, `wtf`, `mta`, `ctl`, `htv` — 8/9/10-again rolls, exceptional success at 5+.
+
+Use:
+- `system="v5"` when strictly isolating **game-specific mechanics** (e.g., Blood Potency, Rouse Checks).
+- `prefer_system="v5"` when researching **shared intra-edition lore** (e.g., Second Inquisition across V5/W5/H5) so V5 ranks first without hiding W5/H5 context.
 
 > [!CAUTION]
-> **NEVER cross-contaminate rules across editions.**
-> When researching or implementing mechanics in `@realm/core`, `@realm/common`, or `apps/discord`, **always specify the `--system` parameter** (e.g., `--system w5` or `--system v5`). Never apply a 20th Anniversary rule to a 5th Edition system, or vice versa.
+> **ALWAYS respect `[ERRATA ALERT]` banners.**
+> Whenever a tool response includes an `[ERRATA ALERT]`, immediately call `oracle_check_errata` or `oracle_read_pages` on the cited errata/Companion page before implementing the rule. Never code pre-errata 2018 mechanics when an official update supersedes them.
 
 ---
 
-## Dev AI Cross-Referencing Workflows
+## Preferred Workflow: MCP Server Tools
 
-All queries are executed via the CLI script at:
-`.agents/skills/sourcebook-oracle/scripts/oracle.py`
+When the `sourcebook-oracle` MCP server is connected (auto-loaded by `.agents/plugins/sourcebook-oracle/`), prefer these typed tools:
 
-### 1. Section Discovery across Supplements (`sections`)
-When researching a topic across an entire game line (e.g. Merits, Flaws, Loresheets, Rituals, Gifts), use `sections` to locate every chapter in every book that covers it:
+| Tool | Purpose |
+| :--- | :--- |
+| `oracle_search` | Hybrid FTS5 + vector + cross-encoder reranked search with `edition` required, optional `system` / `prefer_system` / `mechanics_only` / `per_book`. |
+| `oracle_sections` | Discover chapters and sections across books with true hierarchical printed page spans (`pp. start–end`). |
+| `oracle_read_section` | Read a full contiguous section across page boundaries with pagination (`max_pages`, `page_offset`), `other_matches` disambiguation, and `[ERRATA ALERT]`. |
+| `oracle_read_pages` | Read a specific printed page or page range (defaults to **printed** book numbering so `(see p. 301)` resolves directly). |
+| `oracle_lookup_tables` | Retrieve intact TableFormer GitHub-Flavored Markdown tables (Blood Potency, Weapon Ratings, XP Costs, Forms). |
+| `oracle_check_errata` | Query official errata & rules-update links by `edition`, `system`, `query`, or `printed_page`. |
+| `oracle_render_page` | Render any page to PNG inside `.cache/oracle/rendered/` for visual inspection via `read_file` when verifying charts, dot ratings, or diagrams. |
+| `oracle_toc` | Inspect a book's hierarchical table of contents. |
+| `oracle_catalog` | List indexed books, roles, page offsets, and table counts in an edition. |
 
-```bash
-# Find all chapters discussing Advantages, Merits, or Flaws in V5
-python .agents/skills/sourcebook-oracle/scripts/oracle.py sections "Advantage" --system v5
-python .agents/skills/sourcebook-oracle/scripts/oracle.py sections "Flaw" --system v5
-python .agents/skills/sourcebook-oracle/scripts/oracle.py sections "Loresheet" --system v5
+---
 
-# Find all Gift chapters across W5 books
-python .agents/skills/sourcebook-oracle/scripts/oracle.py sections "Gift" --system w5
+## CLI Fallback & Book Ingestion Commands
 
-# Find combat and damage sections across V20 books
-python .agents/skills/sourcebook-oracle/scripts/oracle.py sections "Combat" --system v20
-```
+Run from the monorepo root via `pnpm`:
 
-### 2. Reading Full Continuous Sections (`read-section`)
-Once you identify a relevant section, read the **entire contiguous section** (across page boundaries, sidebars, and tables) in one go:
+```powershell
+# Hybrid search (shared 5th-edition lore, preferring V5)
+pnpm oracle search "Second Inquisition" --edition 5th --prefer-system v5
 
-```bash
-# Read ancilla advantages from In Memoriam (pp. 20–25)
-python .agents/skills/sourcebook-oracle/scripts/oracle.py read-section --book "In Memoriam" --section "Ancilla Characters: Summary"
+# Strict mechanics lookup (V5 only, skip story modules)
+pnpm oracle search "Rouse Check" --edition 5th --system v5 --mechanics-only
 
-# Read mortal-facing traits from Live from the Succubus Club (pp. 26–28)
-python .agents/skills/sourcebook-oracle/scripts/oracle.py read-section --book "Succubus Club" --section "Traits for a Mortal-Facing"
+# Lookup intact Markdown tables
+pnpm oracle tables "Blood Potency" --edition 5th --system v5
 
-# Read discipline flaws from Tattered Facade (pp. 110–111)
-python .agents/skills/sourcebook-oracle/scripts/oracle.py read-section --book "Tattered Facade" --section "Discipline Flaws"
+# Read full contiguous section
+pnpm oracle read-section --edition 5th --system w5 --book "Corebook" --section "Rage Checks"
 
-# Read Gehenna War advantages and flaws (pp. 46–47)
-python .agents/skills/sourcebook-oracle/scripts/oracle.py read-section --book "Gehenna War" --section "Advantages & Flaws"
-```
+# Read by PRINTED page number
+pnpm oracle page --edition 5th --system w5 --book "Corebook" --page 133
 
-### 3. Multi-Book Sweep Search (`search --per-book N`)
-To prevent large core books (like the 450-page Players Guide) from dominating search results, use `--per-book N` to guarantee top matches from **every matching book** across the system:
+# Check official errata
+pnpm oracle errata --edition 5th --system v5 --page 213
 
-```bash
-# Sweep all V5 books for Haven mechanics
-python .agents/skills/sourcebook-oracle/scripts/oracle.py search "Haven" --system v5 --per-book 1
+# Render PNG for visual ground-truth check via read_file
+pnpm oracle render-page --edition 5th --system v5 --book "Core Book" --page 216
 
-# Sweep all W5 books for Frenzy mechanics
-python .agents/skills/sourcebook-oracle/scripts/oracle.py search "Frenzy" --system w5 --per-book 1
-```
+# Add newly dropped PDFs incrementally (Docling GPU extracts ONLY new/changed PDFs)
+pnpm oracle:ingest --edition 5th
 
-### 4. Edition & System Map (`map`)
-To get an immediate birds-eye overview of how books in a system are structured:
+# Fast rebuild from cached Stage-1 JSON without re-running Docling
+pnpm oracle:reindex --edition 5th
 
-```bash
-python .agents/skills/sourcebook-oracle/scripts/oracle.py map --system w5
-python .agents/skills/sourcebook-oracle/scripts/oracle.py map --system v5
-```
-
-### 5. Targeted Page & Book Outlines (`page`, `toc`)
-```bash
-# View exact single page
-python .agents/skills/sourcebook-oracle/scripts/oracle.py page --book "w5/Corebook" --page 135
-
-# View entire table of contents outline
-python .agents/skills/sourcebook-oracle/scripts/oracle.py toc --book "w5/Corebook"
+# View DB health & coverage metrics
+pnpm oracle:stats
 ```
 
 ---
 
-## Standard Citation Format
+## Standard Citation Format (Printed Page Numbers)
 
-Whenever you write domain logic, tests, or documentation based on rules retrieved from this tool, include the citation tag in the JSDoc header:
+Always cite **printed book page numbers** (never raw PDF indices) in JSDoc headers, tests, and docs:
 
 ```typescript
 /**
  * Resolves a W5 Rage Check.
  *
- * Citation: [W5 Corebook, Chapter 5 "Rules", p. 135]
+ * Citation: [W5 Corebook, Chapter Five: Rules, p. 133]
  * - 1d10 rolled vs Difficulty 6.
  * - Failure (1-5) reduces Rage by 1.
  */

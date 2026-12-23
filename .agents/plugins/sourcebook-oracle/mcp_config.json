@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "sourcebook-oracle": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--project",
+        "f:/Documents/programming/realm-of-darkness/apps/oracle",
+        "oracle-mcp"
+      ],
+      "env": {
+        "ORACLE_WORKSPACE_ROOT": "f:/Documents/programming/realm-of-darkness"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@realm/oracle",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Edition-isolated TTRPG Sourcebook Oracle (MCP Server, CLI, and GPU PDF Ingest)",
+  "scripts": {
+    "dev": "uv run oracle-mcp",
+    "build": "uv run mypy src",
+    "lint": "uv run ruff check src tests && uv run mypy src",
+    "format": "uv run ruff format src tests",
+    "format:check": "uv run ruff format --check src tests",
+    "test": "uv run pytest tests -m \"not eval\" -v",
+    "test:eval": "uv run pytest tests -m eval -v",
+    "ingest": "uv run oracle ingest",
+    "reindex": "uv run oracle reindex",
+    "stats": "uv run oracle stats",
+    "clean": "python -c \"import shutil, pathlib; [shutil.rmtree(p, ignore_errors=True) for p in pathlib.Path('.').rglob('__pycache__')]\""
+  }
+}

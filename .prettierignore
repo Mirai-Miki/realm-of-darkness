@@ -18,4 +18,8 @@ package.json
 .env
 legacy/**
 .agents
+.venv
+.cache
+apps/oracle/.venv
+apps/oracle/uv.lock
 packages/database/drizzle

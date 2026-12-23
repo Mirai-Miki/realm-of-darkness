@@ -1,0 +1,230 @@
+"""TTRPG text normalization, line-wrap de-hyphenation, and safe FTS5 query parsing."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+# Prefixes that commonly form genuine hyphenated compounds across line breaks
+# (e.g., "Thin-\nBlood" or "non-\nlethal") and should keep their hyphen when joined.
+_PRESERVED_COMPOUND_PREFIXES: frozenset[str] = frozenset(
+    {
+        "non",
+        "self",
+        "anti",
+        "multi",
+        "semi",
+        "quasi",
+        "thin",
+        "half",
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten",
+        "cross",
+        "all",
+        "well",
+        "co",
+        "ex",
+    }
+)
+
+_FTS_RESERVED_OPERATORS: frozenset[str] = frozenset({"AND", "OR", "NOT", "NEAR"})
+
+_LIGATURES: dict[str, str] = {
+    "\ufb00": "ff",
+    "\ufb01": "fi",
+    "\ufb02": "fl",
+    "\ufb03": "ffi",
+    "\ufb04": "ffl",
+    "\u2002": " ",
+    "\u2003": " ",
+    "\u2009": " ",
+    "\u00a0": " ",
+    "\u200b": "",
+    "\u00ad": "",
+}
+
+_DEHYPHEN_RE = re.compile(r"([A-Za-z]{2,})([ \t]*)-\s*\r?\n[ \t]*([a-z]{2,})")
+_BROKEN_BULLET_RE = re.compile(r"(?m)^[ \t]*[ƒ■▪●\uf0b7][ \t]+")
+_QUOTED_PHRASE_RE = re.compile(r'"([^"]+)"')
+_TOKEN_RE = re.compile(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*")
+
+
+@dataclass(frozen=True, slots=True)
+class FtsQueryPlan:
+    """Sanitized SQLite FTS5 query variants with zero syntax-error risk.
+
+    Attributes:
+        strict_query: Exact AND-joined terms and phrases for highest precision.
+        prefix_query: Prefix-expanded query used when strict matching under-recalls.
+        terms: Normalized searchable tokens extracted from the raw input.
+    """
+
+    strict_query: str
+    prefix_query: str
+    terms: tuple[str, ...]
+
+
+def dehyphenate(text: str) -> str:
+    """Repair soft line-wrap hyphens introduced by narrow TTRPG PDF columns.
+
+    Preserves genuine compound prefixes (e.g., ``non-lethal``, ``self-control``)
+    unless there was whitespace before the hyphen (e.g., ``re -\\nalize`` -> ``realize``),
+    which indicates PDF kerning broke a single word.
+
+    Args:
+        text: Raw extracted text possibly containing line-break hyphens.
+
+    Returns:
+        Text with soft word wraps rejoined.
+    """
+
+    def _replace(match: re.Match[str]) -> str:
+        left, pre_space, right = match.group(1), match.group(2), match.group(3)
+        # Whitespace before the hyphen (like "re -\nalize" in V20/W5) is always a wrap break.
+        if pre_space:
+            return f"{left}{right}"
+        if left.lower() in _PRESERVED_COMPOUND_PREFIXES:
+            return f"{left}-{right}"
+        return f"{left}{right}"
+
+    return _DEHYPHEN_RE.sub(_replace, text)
+
+
+def normalize_glyphs(text: str) -> str:
+    """Normalize PDF typography artifacts while preserving TTRPG dot ratings.
+
+    Converts ligatures, non-breaking/en spaces, and broken private-use bullet glyphs
+    (``ƒ``, ``■``) into clean Markdown while keeping dot ratings (``•``, ``●`` inline).
+
+    Args:
+        text: Raw extracted text.
+
+    Returns:
+        Normalized Unicode text.
+    """
+    out = text
+    for bad, good in _LIGATURES.items():
+        if bad in out:
+            out = out.replace(bad, good)
+    # Normalize bullet glyphs only at line starts so inline dot ratings (e.g. ●●●) stay intact.
+    out = _BROKEN_BULLET_RE.sub("- ", out)
+    out = re.sub(r"[ \t]+", " ", out)
+    out = re.sub(r"\n{3,}", "\n\n", out)
+    return out.strip()
+
+
+def clean_heading(title: str) -> str:
+    """Collapse embedded newlines and redundant whitespace in PDF outline headings.
+
+    Args:
+        title: Raw section or bookmark title.
+
+    Returns:
+        Single-line cleaned heading text.
+    """
+    cleaned = title
+    for bad, good in _LIGATURES.items():
+        if bad in cleaned:
+            cleaned = cleaned.replace(bad, good)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def clean_page_text(text: str) -> str:
+    """Run full TTRPG normalization and de-hyphenation on extracted page content.
+
+    Args:
+        text: Raw page or block text.
+
+    Returns:
+        Cleaned, search-ready text.
+    """
+    return normalize_glyphs(dehyphenate(text))
+
+
+def _quote_fts_token(token: str) -> str:
+    """Wrap a token in double quotes so FTS5 treats it strictly as a literal."""
+    escaped = token.replace('"', "")
+    return f'"{escaped}"'
+
+
+def build_fts_queries(raw_query: str) -> FtsQueryPlan:
+    """Parse arbitrary user/AI queries into crash-proof SQLite FTS5 MATCH strings.
+
+    Handles hyphenated words (``blood-potency`` -> ``"blood potency"``), unbalanced
+    quotes, punctuation, and reserved FTS5 keywords (``AND``, ``OR``, ``NOT``, ``NEAR``).
+
+    Args:
+        raw_query: Free-form query string.
+
+    Returns:
+        ``FtsQueryPlan`` containing strict AND query, relaxed prefix query, and terms.
+    """
+    if not raw_query or not raw_query.strip():
+        return FtsQueryPlan(strict_query="", prefix_query="", terms=())
+
+    strict_parts: list[str] = []
+    prefix_parts: list[str] = []
+    terms: list[str] = []
+
+    # Step 1: Extract balanced quoted phrases verbatim before stripping loose quotes.
+    remaining = raw_query
+    for match in _QUOTED_PHRASE_RE.finditer(raw_query):
+        phrase_tokens = _TOKEN_RE.findall(match.group(1).replace("-", " "))
+        if phrase_tokens:
+            phrase = " ".join(phrase_tokens)
+            strict_parts.append(_quote_fts_token(phrase))
+            prefix_parts.append(_quote_fts_token(phrase))
+            terms.extend(t.lower() for t in phrase_tokens)
+    remaining = _QUOTED_PHRASE_RE.sub(" ", remaining)
+    # Remove any stray/unmatched quotation marks so FTS5 never throws unterminated string.
+    remaining = remaining.replace('"', " ")
+
+    # Step 2: Tokenize remaining text, splitting hyphenated compounds into phrase literals.
+    for raw_tok in _TOKEN_RE.findall(remaining):
+        if "-" in raw_tok:
+            sub_tokens = [p for p in raw_tok.split("-") if p]
+            if sub_tokens:
+                phrase = " ".join(sub_tokens)
+                strict_parts.append(_quote_fts_token(phrase))
+                last = sub_tokens[-1]
+                if len(last) >= 3:
+                    prefix_parts.append(_quote_fts_token(phrase))
+                else:
+                    prefix_parts.append(_quote_fts_token(phrase))
+                terms.extend(p.lower() for p in sub_tokens)
+            continue
+
+        upper = raw_tok.upper()
+        if upper in _FTS_RESERVED_OPERATORS:
+            # Drop bare boolean keywords only if they're meaningless; quote them as literals
+            # so queries like "AND OR NOT" never crash FTS5.
+            quoted = _quote_fts_token(raw_tok.lower())
+            strict_parts.append(quoted)
+            prefix_parts.append(quoted)
+            terms.append(raw_tok.lower())
+            continue
+
+        lower = raw_tok.lower()
+        strict_parts.append(_quote_fts_token(lower))
+        if len(lower) >= 3 and lower.isalnum():
+            prefix_parts.append(f"{lower}*")
+        else:
+            prefix_parts.append(_quote_fts_token(lower))
+        terms.append(lower)
+
+    if not strict_parts:
+        return FtsQueryPlan(strict_query="", prefix_query="", terms=())
+
+    return FtsQueryPlan(
+        strict_query=" ".join(strict_parts),
+        prefix_query=" OR ".join(prefix_parts),
+        terms=tuple(dict.fromkeys(terms)),
+    )
