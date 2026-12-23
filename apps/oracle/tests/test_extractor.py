@@ -34,6 +34,55 @@ def test_detect_printed_page_offset_from_margins(tmp_path: Path) -> None:
     assert labels[19][0] == 18
 
 
+def test_detect_printed_page_offset_spaced_digits_and_watermarks(tmp_path: Path) -> None:
+    """Space-kerned Paradox footers ('2 1 6', '1 0') and watermarks resolve cleanly."""
+    pdf_path = tmp_path / "spaced.pdf"
+    doc = fitz.open()
+    for pdf_num in range(1, 25):
+        page = doc.new_page(width=612, height=792)
+        printed = pdf_num - 2
+        if printed >= 1:
+            spaced_num = " ".join(str(printed))
+            # Embed a store watermark line in the same footer block and prose digits above.
+            footer = f"{spaced_num}\nV5-Sabbat.pdf-renegadegames.com-#a11397-103"
+            page.insert_text((280, 760), footer, fontsize=10)
+        page.insert_text((72, 745), "See chapter 10 for 20 rules details.", fontsize=9)
+    doc.save(str(pdf_path))
+    doc.close()
+
+    reopened = fitz.open(str(pdf_path))
+    try:
+        offset, labels = detect_printed_page_offset(reopened)
+    finally:
+        reopened.close()
+
+    assert offset == 2
+    assert labels[2][0] == 1
+    assert labels[11][0] == 10
+    assert labels[23][0] == 22
+
+
+def test_detect_printed_page_offset_spaced_ten_zero_offset(tmp_path: Path) -> None:
+    """Space-kerned '1 0' on PDF p. 10 must yield offset 0, not bogus +10."""
+    pdf_path = tmp_path / "zero_offset.pdf"
+    doc = fitz.open()
+    for pdf_num in range(1, 21):
+        page = doc.new_page(width=612, height=792)
+        page.insert_text((280, 760), " ".join(str(pdf_num)), fontsize=10)
+    doc.save(str(pdf_path))
+    doc.close()
+
+    reopened = fitz.open(str(pdf_path))
+    try:
+        offset, labels = detect_printed_page_offset(reopened)
+    finally:
+        reopened.close()
+
+    assert offset == 0
+    assert labels[9][0] == 10
+    assert labels[19][0] == 20
+
+
 def test_build_hierarchical_sections_fixes_end_pages() -> None:
     """Chapters must span all nested children and the final section must reach page_count."""
     raw = [

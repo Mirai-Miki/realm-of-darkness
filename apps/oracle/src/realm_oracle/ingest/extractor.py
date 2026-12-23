@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from collections import Counter
 from pathlib import Path
 from typing import Any, cast
+
+# Avoid noisy Windows symlink fallback warnings from huggingface_hub.
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
 from realm_oracle.core.config import EXTRACTOR_VERSION, BookMetadata
 from realm_oracle.core.text_clean import clean_heading, clean_page_text
@@ -322,6 +326,36 @@ def extract_book_docling(
             len(ocr_needed),
             rel_path,
         )
+
+    # Recover pages where Docling emitted zero blocks despite >= 40 native text chars
+    # (e.g., decorative white-on-dark-art chapter-opener epigraphs).
+    empty_pages = [p for p in range(1, page_count + 1) if not blocks_by_page.get(p)]
+    if empty_pages:
+        recovered = 0
+        fallback_doc: Any = pdf_mod.open(str(pdf_path))
+        try:
+            for pnum in empty_pages:
+                page = fallback_doc[pnum - 1]
+                if len(page.get_text("text").strip()) < _MIN_NATIVE_CHARS_FOR_TEXT_PAGE:
+                    continue
+                fb_blocks: list[dict[str, Any]] = []
+                for raw_blk in page.get_text("blocks"):
+                    if int(raw_blk[6]) != 0:
+                        continue
+                    cleaned = clean_page_text(str(raw_blk[4]))
+                    if cleaned:
+                        fb_blocks.append({"kind": "text", "text": cleaned, "level": 0})
+                if fb_blocks:
+                    blocks_by_page[pnum] = fb_blocks
+                    recovered += 1
+        finally:
+            fallback_doc.close()
+        if recovered:
+            logger.info(
+                "Recovered %d native-text page(s) via PyMuPDF fallback in %s",
+                recovered,
+                rel_path,
+            )
 
     pages_payload: list[dict[str, Any]] = []
     for pdf_page in range(1, page_count + 1):

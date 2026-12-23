@@ -72,3 +72,16 @@ def test_cli_requires_edition_on_query_commands() -> None:
     parser = build_parser()
     with pytest.raises(SystemExit):
         parser.parse_args(["search", "Rouse Check"])
+
+
+def test_cli_reindex_serializes_slotted_summary_json(
+    temp_workspace: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """CLI ``reindex`` outputs valid JSON for ``@dataclass(slots=True)`` IngestSummary."""
+    monkeypatch.setenv("ORACLE_WORKSPACE_ROOT", str(temp_workspace))
+    main(["reindex", "--edition", "5th", "--skip-embed", "--no-refresh-offsets"])
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["indexed_books"] == 4
+    assert summary["errors"] == []

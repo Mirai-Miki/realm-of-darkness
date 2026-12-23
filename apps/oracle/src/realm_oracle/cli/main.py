@@ -6,6 +6,7 @@ import argparse
 import json
 import logging
 import sys
+from dataclasses import asdict
 from typing import Any
 
 from realm_oracle.core.catalog import check_errata, get_catalog, get_stats, get_toc, search_tables
@@ -240,7 +241,7 @@ def _cmd_ingest(args: argparse.Namespace) -> None:
         include_sheets=args.include_sheets,
         skip_embed=args.skip_embed,
     )
-    print(json.dumps(summary.__dict__, indent=2))
+    print(json.dumps(asdict(summary), indent=2))
 
 
 def _cmd_reindex(args: argparse.Namespace) -> None:
@@ -248,9 +249,12 @@ def _cmd_reindex(args: argparse.Namespace) -> None:
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
     summary = reindex_from_cache(
-        edition=args.edition, system=args.system, skip_embed=args.skip_embed
+        edition=args.edition,
+        system=args.system,
+        skip_embed=args.skip_embed,
+        refresh_offsets=not args.no_refresh_offsets,
     )
-    print(json.dumps(summary.__dict__, indent=2))
+    print(json.dumps(asdict(summary), indent=2))
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -363,6 +367,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_ri.add_argument("--edition", choices=EDITIONS, default=None)
     p_ri.add_argument("--system", default=None)
     p_ri.add_argument("--skip-embed", action="store_true")
+    p_ri.add_argument(
+        "--no-refresh-offsets",
+        action="store_true",
+        help="Skip recomputing printed-page offsets from source PDFs",
+    )
 
     return parser
 

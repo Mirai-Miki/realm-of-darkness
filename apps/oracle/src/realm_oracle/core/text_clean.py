@@ -32,6 +32,15 @@ _PRESERVED_COMPOUND_PREFIXES: frozenset[str] = frozenset(
         "well",
         "co",
         "ex",
+        "single",
+        "double",
+        "triple",
+        "long",
+        "short",
+        "close",
+        "mid",
+        "high",
+        "low",
     }
 )
 
@@ -52,6 +61,7 @@ _LIGATURES: dict[str, str] = {
 }
 
 _DEHYPHEN_RE = re.compile(r"([A-Za-z]{2,})([ \t]*)-\s*\r?\n[ \t]*([a-z]{2,})")
+_INLINE_DEHYPHEN_RE = re.compile(r"([A-Za-z]{2,})-[ \t]+([a-z]{2,})")
 _BROKEN_BULLET_RE = re.compile(r"(?m)^[ \t]*[ƒ■▪●\uf0b7][ \t]+")
 _QUOTED_PHRASE_RE = re.compile(r'"([^"]+)"')
 _TOKEN_RE = re.compile(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*")
@@ -96,6 +106,43 @@ def dehyphenate(text: str) -> str:
         return f"{left}{right}"
 
     return _DEHYPHEN_RE.sub(_replace, text)
+
+
+def dehyphenate_inline(text: str) -> str:
+    """Repair inline space-hyphens flattened inside Docling table cells.
+
+    Docling strips newlines when wrapping narrow table cells, yielding tokens such
+    as ``"Super- ficial"`` or ``"hu- man"``. Preserves genuine compound prefixes
+    (e.g., ``"single- shot"`` -> ``"single-shot"``).
+
+    Args:
+        text: Text possibly containing flattened inline wrap hyphens.
+
+    Returns:
+        Text with soft inline hyphens rejoined cleanly.
+    """
+
+    def _replace(match: re.Match[str]) -> str:
+        left, right = match.group(1), match.group(2)
+        if left.lower() in _PRESERVED_COMPOUND_PREFIXES:
+            return f"{left}-{right}"
+        return f"{left}{right}"
+
+    return _INLINE_DEHYPHEN_RE.sub(_replace, text)
+
+
+def clean_table_markdown(table_md: str) -> str:
+    """Normalize glyphs and inline soft-hyphens inside a GFM Markdown table.
+
+    Preserves pipe delimiters and single-newline row boundaries intact.
+
+    Args:
+        table_md: Raw Markdown table emitted by Docling or PyMuPDF.
+
+    Returns:
+        Cleaned GFM Markdown table.
+    """
+    return dehyphenate_inline(normalize_glyphs(table_md))
 
 
 def normalize_glyphs(text: str) -> str:

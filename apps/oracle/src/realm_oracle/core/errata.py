@@ -10,9 +10,10 @@ from typing import Any
 
 from realm_oracle.core.text_clean import clean_heading
 
-# Matches errata refs like "Bite Attacks (p. 213):" or "Humanity Table (pp. 241-242)".
+# Matches refs like "Bite Attacks (p. 213):", "# Mawla (p. 192):", or "Humanity (pp. 241-242)".
 _ERRATA_REF_RE = re.compile(
-    r"(?m)^(?P<topic>[A-Z][A-Za-z0-9'\u2019:/&\- ]{2,70}?)\s*\(\s*pp?\.\s*(?P<start>\d{1,4})"
+    r"(?m)^(?:#+\s*)?(?P<topic>[A-Z][A-Za-z0-9'\u2019:/&\- ]{2,70}?)"
+    r"\s*\(\s*pp?\.\s*(?P<start>\d{1,4})"
     r"(?:\s*[\u2013\-]\s*(?P<end>\d{1,4}))?\s*\)\s*:?"
 )
 
@@ -27,6 +28,8 @@ _ERRATA_HEADER_KEYWORDS: tuple[str, ...] = (
 _KNOWN_UPDATED_TOPICS: tuple[tuple[str, str, int | None], ...] = (
     ("v5", "blood potency", 216),
     ("v5", "blood surge", 216),
+    ("v5", "messy critical", 207),
+    ("v5", "compulsion", 208),
     ("v5", "bite attack", 213),
     ("v5", "diablerie", 235),
     ("v5", "humanity table", 239),
@@ -60,11 +63,11 @@ def _is_errata_page(book_role: str, section_breadcrumb: str, content_md: str) ->
     """Determine whether a page contains errata or official rules updates."""
     if book_role == "errata":
         return True
-    sec_lower = section_breadcrumb.lower()
+    sec_lower = re.sub(r"\s+", " ", section_breadcrumb.lower())
     if any(kw in sec_lower for kw in _ERRATA_HEADER_KEYWORDS):
         return True
-    # Catch bookmark-less errata chapters such as V5 Companion Part IV.
-    head_lower = content_md[:400].lower()
+    # Collapse Docling line breaks so split titles like "errata and\n\nrules update" match.
+    head_lower = re.sub(r"\s+", " ", content_md[:400].lower())
     return any(kw in head_lower for kw in ("errata and rules update", "official errata"))
 
 
@@ -137,7 +140,8 @@ def extract_errata_links(
                 )
 
         # 2. Known updated rules tables inside errata chapters lacking inline "(p. NNN)".
-        content_lower = content_md.lower()
+        content_flat = re.sub(r"\s+", " ", content_md)
+        content_lower = content_flat.lower()
         for known_sys, known_topic, known_page in _KNOWN_UPDATED_TOPICS:
             if known_sys != system:
                 continue
@@ -157,7 +161,7 @@ def extract_errata_links(
                     continue
                 seen.add(key)
                 pos = content_lower.find(known_topic)
-                excerpt = re.sub(r"\s+", " ", content_md[max(0, pos - 40) : pos + 180]).strip()
+                excerpt = content_flat[max(0, pos - 40) : pos + 180].strip()
                 records.append(
                     ErrataLinkRecord(
                         system=system,

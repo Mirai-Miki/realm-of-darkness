@@ -10,31 +10,41 @@ from realm_oracle.core.schema import open_edition_db
 
 
 def test_extract_errata_links_parses_page_refs_and_companion_updates() -> None:
-    """Extracts both inline '(p. NNN)' refs and known Companion rules updates."""
+    """Extracts inline/Markdown-prefixed '(p. NNN)' refs and multi-line Companion updates."""
     errata_pages = [
         (
             2,
             2,
             "",
-            "Bite Attacks (p. 213):\nUpdated section: Deals exactly 2 Aggravated damage.",
+            "# Bite Attacks (p. 213):\nUpdated section: Deals exactly 2 Aggravated damage.\n"
+            "## Mawla (p. 192):\nUpdated retainer wording.",
         )
     ]
     links = extract_errata_links("v5", "errata", errata_pages)
     assert any(
-        lnk.target_printed_page == 213 and "Bite Attacks" in lnk.target_topic for lnk in links
+        lnk.target_printed_page == 213 and lnk.target_topic == "Bite Attacks" for lnk in links
     )
+    assert any(lnk.target_printed_page == 192 and lnk.target_topic == "Mawla" for lnk in links)
 
     companion_pages = [
         (
             61,
             61,
             "",
-            "Part IV: Errata and Rules Update\nUpdated Blood Potency table with new Blood Surge.",
+            "# Part IV:\n\nerrata and\n\nrules update\n\n"
+            "Updated blood\n\npotency table and messy\n\ncritical guidance plus compulsion.",
         )
     ]
     comp_links = extract_errata_links("v5", "players_guide", companion_pages)
     assert any(
         lnk.target_topic == "Blood Potency" and lnk.target_printed_page == 216 for lnk in comp_links
+    )
+    assert any(
+        lnk.target_topic == "Messy Critical" and lnk.target_printed_page == 207
+        for lnk in comp_links
+    )
+    assert any(
+        lnk.target_topic == "Compulsion" and lnk.target_printed_page == 208 for lnk in comp_links
     )
 
 

@@ -55,7 +55,7 @@ BOOK_ROLE_WEIGHTS: dict[BookRole, float] = {
 EXTRACTOR_VERSION = "2.0.0"
 EMBEDDING_MODEL = "BAAI/bge-base-en-v1.5"
 EMBEDDING_DIM = 768
-RERANKER_MODEL = "BAAI/bge-reranker-base"
+RERANKER_MODEL = "Xenova/ms-marco-MiniLM-L-6-v2"
 PREFER_SYSTEM_BOOST = 1.15
 
 # Folder-name substrings mapping Chronicles of Darkness directories to canonical IDs.

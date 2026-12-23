@@ -8,7 +8,9 @@ from realm_oracle.core.text_clean import (
     build_fts_queries,
     clean_heading,
     clean_page_text,
+    clean_table_markdown,
     dehyphenate,
+    dehyphenate_inline,
     normalize_glyphs,
 )
 
@@ -42,6 +44,25 @@ def test_clean_page_text_pipeline() -> None:
     """Combined page cleaner handles glyphs and soft hyphens together."""
     raw = "ƒ Disci-\npline bonus: \ufb01ve dice"
     assert clean_page_text(raw) == "- Discipline bonus: five dice"
+
+
+def test_dehyphenate_inline_and_clean_table_markdown() -> None:
+    """Inline space-hyphens in Docling table cells repair while preserving compounds."""
+    raw = "1 point of Super- ficial damage to hu- man targets; effec- tive single- shot weapon."
+    cleaned = dehyphenate_inline(raw)
+    assert "Superficial" in cleaned
+    assert "human" in cleaned
+    assert "effective" in cleaned
+    assert "single-shot" in cleaned
+
+    table_md = (
+        "| Level | Effect |\n"
+        "| --- | --- |\n"
+        "| 0 | 1 point of Super- ficial damage, \ufb01ve- dot limit |"
+    )
+    table_clean = clean_table_markdown(table_md)
+    assert "| 0 | 1 point of Superficial damage, five-dot limit |" in table_clean
+    assert table_clean.count("\n") == 2
 
 
 @pytest.mark.parametrize(

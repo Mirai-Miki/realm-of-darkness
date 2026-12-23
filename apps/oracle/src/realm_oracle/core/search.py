@@ -29,6 +29,7 @@ SearchMode = Literal["hybrid", "fts", "semantic"]
 # Standard Reciprocal Rank Fusion smoothing constant.
 _RRF_K = 60
 _CANDIDATE_POOL = 25
+_RERANK_TOP_K = 12
 
 
 def _pack_f32(vector: list[float]) -> bytes:
@@ -222,9 +223,9 @@ def search_chunks(
     """Search sourcebook chunks within a single physically isolated edition database.
 
     Stage 1 merges Porter-stemmed FTS5 BM25 hits and ``sqlite-vec`` cosine KNN hits
-    via Reciprocal Rank Fusion (``k=60``). Stage 2 optionally reranks the top 25
-    candidates with ``BAAI/bge-reranker-base`` and multiplies by ``book_role``
-    authority weights and optional ``prefer_system`` boost.
+    via Reciprocal Rank Fusion (``k=60``). Stage 2 optionally reranks the top 12
+    candidates with the local cross-encoder (``RERANKER_MODEL``) and multiplies by
+    ``book_role`` authority weights and optional ``prefer_system`` boost.
 
     Args:
         edition: Target rules edition (physically selects ``<edition>.db``).
@@ -330,45 +331,53 @@ def search_chunks(
         row_by_id = {int(r["id"]): r for r in rows}
         candidates = [row_by_id[cid] for cid in top_ids if cid in row_by_id]
 
-        reranked = False
-        raw_scores: list[float]
-        if rerank and len(candidates) > 1:
-            try:
-                docs = [f"{r['section_breadcrumb']}\n{r['content']}" for r in candidates]
-                raw_scores = rerank_documents(query, docs)
-                reranked = True
-            except Exception as exc:
-                logger.warning("Cross-encoder reranker unavailable; using RRF order: %s", exc)
-                raw_scores = [rrf_scores[int(r["id"])] for r in candidates]
-        else:
-            raw_scores = [rrf_scores[int(r["id"])] for r in candidates]
-
-        scored_items: list[dict[str, Any]] = []
-        for row, base_score in zip(candidates, raw_scores, strict=True):
+        def _to_result(row: Any, base_score: float) -> dict[str, Any]:
             mult = _authority_multiplier(str(row["book_role"]), str(row["system"]), norm_prefer)
             # Cross-encoder logits can be negative; scale positively around relevance ordering.
             final_score = base_score * mult if base_score >= 0 else base_score / mult
             cite_page = row["printed_page"] if row["printed_page"] is not None else row["pdf_page"]
-            scored_items.append(
-                {
-                    "chunk_id": int(row["id"]),
-                    "edition": str(row["edition"]),
-                    "system": str(row["system"]),
-                    "book": str(row["filename"]),
-                    "path": str(row["relative_path"]),
-                    "title": str(row["title"]),
-                    "book_role": str(row["book_role"]),
-                    "pdf_page": int(row["pdf_page"]),
-                    "printed_page": row["printed_page"],
-                    "section": str(row["section_breadcrumb"]) or "N/A",
-                    "has_table": bool(row["has_table"]),
-                    "citation": f"[{row['title']}, p. {cite_page}]",
-                    "score": round(final_score, 4),
-                    "content": str(row["content"]),
-                }
-            )
+            return {
+                "chunk_id": int(row["id"]),
+                "edition": str(row["edition"]),
+                "system": str(row["system"]),
+                "book": str(row["filename"]),
+                "path": str(row["relative_path"]),
+                "title": str(row["title"]),
+                "book_role": str(row["book_role"]),
+                "pdf_page": int(row["pdf_page"]),
+                "printed_page": row["printed_page"],
+                "section": str(row["section_breadcrumb"]) or "N/A",
+                "has_table": bool(row["has_table"]),
+                "citation": f"[{row['title']}, p. {cite_page}]",
+                "score": round(final_score, 4),
+                "content": str(row["content"]),
+            }
 
-        scored_items.sort(key=lambda item: float(item["score"]), reverse=True)
+        reranked = False
+        scored_items: list[dict[str, Any]]
+        if rerank and len(candidates) > 1:
+            rerank_head = candidates[:_RERANK_TOP_K]
+            rerank_tail = candidates[_RERANK_TOP_K:]
+            try:
+                docs = [f"{r['section_breadcrumb']}\n{r['content']}" for r in rerank_head]
+                head_scores = rerank_documents(query, docs)
+                reranked = True
+                scored_head = [
+                    _to_result(row, base_score)
+                    for row, base_score in zip(rerank_head, head_scores, strict=True)
+                ]
+                scored_head.sort(key=lambda item: float(item["score"]), reverse=True)
+                # Keep un-reranked tail below the reranked head in authority-adjusted RRF order.
+                scored_tail = [_to_result(row, rrf_scores[int(row["id"])]) for row in rerank_tail]
+                scored_tail.sort(key=lambda item: float(item["score"]), reverse=True)
+                scored_items = scored_head + scored_tail
+            except Exception as exc:
+                logger.warning("Cross-encoder reranker unavailable; using RRF order: %s", exc)
+                scored_items = [_to_result(row, rrf_scores[int(row["id"])]) for row in candidates]
+                scored_items.sort(key=lambda item: float(item["score"]), reverse=True)
+        else:
+            scored_items = [_to_result(row, rrf_scores[int(row["id"])]) for row in candidates]
+            scored_items.sort(key=lambda item: float(item["score"]), reverse=True)
         if per_book and per_book > 0:
             results = _apply_per_book_limit(scored_items, per_book=per_book, limit=limit)
         else:

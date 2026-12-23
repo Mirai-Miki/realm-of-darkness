@@ -14,6 +14,15 @@ from realm_oracle.core.text_clean import clean_heading
 OcrMode = Literal["auto", "always", "never"]
 
 _MARGIN_INT_RE = re.compile(r"\b(\d{1,4})\b")
+_SPACED_DIGITS_RE = re.compile(r"(?<=\d)[ \t]+(?=\d)")
+_PURE_DIGITS_RE = re.compile(r"\d{1,4}")
+_WATERMARK_SUBSTRINGS: tuple[str, ...] = (
+    "renegadegames.com",
+    ".pdf",
+    "http://",
+    "https://",
+    "#a",
+)
 _AUTO_OCR_SPARSE_RATIO = 0.40
 
 
@@ -278,18 +287,41 @@ def detect_printed_page_offset(doc: Any) -> tuple[int, list[tuple[int | None, st
         bot_cut = height * 0.89
         pdf_num = idx + 1
 
-        candidates: set[int] = set()
+        pure_digit_diffs: set[int] = set()
+        fallback_diffs: set[int] = set()
         for block in page.get_text("blocks"):
             _x0, y0, _x1, y1, text = block[:5]
-            if y1 <= top_cut or y0 >= bot_cut:
-                if len(str(text)) > 80:
+            if not (y1 <= top_cut or y0 >= bot_cut):
+                continue
+            raw_text = str(text).strip()
+            if not raw_text or len(raw_text) > 120:
+                continue
+            # Check line-by-line so watermarks sharing a footer block don't hide page numbers.
+            for raw_line in raw_text.splitlines():
+                line_clean = raw_line.strip()
+                if not line_clean:
                     continue
-                for m in _MARGIN_INT_RE.finditer(str(text)):
-                    val = int(m.group(1))
+                lower_line = line_clean.lower()
+                if any(wm in lower_line for wm in _WATERMARK_SUBSTRINGS):
+                    continue
+                # Collapse space-kerned digits in Paradox/Renegade footers ("2 1 6" -> "216").
+                collapsed = _SPACED_DIGITS_RE.sub("", line_clean)
+                if _PURE_DIGITS_RE.fullmatch(collapsed):
+                    val = int(collapsed)
                     if 1 <= val <= page_count + 10:
                         diff = pdf_num - val
                         if -5 <= diff <= 30:
-                            candidates.add(diff)
+                            pure_digit_diffs.add(diff)
+                elif len(collapsed) <= 40:
+                    for m in _MARGIN_INT_RE.finditer(collapsed):
+                        val = int(m.group(1))
+                        if 1 <= val <= page_count + 10:
+                            diff = pdf_num - val
+                            if -5 <= diff <= 30:
+                                fallback_diffs.add(diff)
+
+        # Prefer standalone pure-digit footer/header blocks over numbers embedded in prose.
+        candidates = pure_digit_diffs if pure_digit_diffs else fallback_diffs
         for diff in candidates:
             offset_votes[diff] += 1
 

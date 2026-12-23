@@ -8,11 +8,15 @@ with PyTorch CUDA FP16 on the GPU without conflicting with CPU ``onnxruntime``.
 from __future__ import annotations
 
 import logging
+import os
 import threading
 from collections.abc import Sequence
 from typing import Any, cast
 
 from realm_oracle.core.config import EMBEDDING_MODEL, RERANKER_MODEL
+
+# Avoid noisy Windows symlink fallback warnings from huggingface_hub.
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
 logger = logging.getLogger(__name__)
 
@@ -74,7 +78,7 @@ def _get_torch_embedder() -> tuple[Any, Any]:
 
             logger.info("Loading PyTorch CUDA embedding model: %s", EMBEDDING_MODEL)
             tokenizer = AutoTokenizer.from_pretrained(EMBEDDING_MODEL)
-            model = AutoModel.from_pretrained(EMBEDDING_MODEL, torch_dtype=torch.float16)
+            model = AutoModel.from_pretrained(EMBEDDING_MODEL, dtype=torch.float16)
             model.to("cuda").eval()
             _TORCH_TOKENIZER = tokenizer
             _TORCH_MODEL = model

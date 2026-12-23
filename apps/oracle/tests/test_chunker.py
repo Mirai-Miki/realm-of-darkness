@@ -66,3 +66,36 @@ def test_contextual_embedding_header_format() -> None:
     )
     assert text.startswith("[5th/v5] Core Book | The Blood > Blood Potency | p. 216\n")
     assert text.endswith("Add 1 die.")
+
+
+def test_chunk_page_captures_pre_table_banner_headers_and_cleans_cells() -> None:
+    """Short dark-banner text blocks above a table become searchable headers and chunk context."""
+    table_md = (
+        "| 0 | None | 1 point of Super- ficial damage |\n"
+        "| --- | --- | --- |\n"
+        "| 1 | 1 die | 1 point of Super- ficial damage |"
+    )
+    page = ExtractedPage(
+        pdf_page=218,
+        printed_page=216,
+        printed_label="216",
+        blocks=[
+            ExtractedBlock(kind="text", text="This introductory sentence ends with a period."),
+            ExtractedBlock(kind="text", text="blood"),
+            ExtractedBlock(kind="text", text="potency blood surge damage"),
+            ExtractedBlock(kind="text", text="mended (per rouse)"),
+            ExtractedBlock(kind="table", text=table_md, caption=""),
+        ],
+    )
+    _, chunks, tables = chunk_page_blocks(page, "The Blood")
+
+    assert len(tables) == 1
+    assert "blood potency blood surge damage mended (per rouse)" in tables[0].headers
+    assert "introductory sentence" not in tables[0].headers
+    assert "Superficial" in tables[0].markdown
+    assert "Super- ficial" not in tables[0].markdown
+
+    table_chunks = [c for c in chunks if c.has_table]
+    assert len(table_chunks) == 1
+    assert "blood potency blood surge damage mended (per rouse)" in table_chunks[0].content
+    assert "Superficial" in table_chunks[0].content

@@ -6,12 +6,14 @@ import re
 from dataclasses import dataclass, field
 from typing import Literal
 
-from realm_oracle.core.text_clean import clean_heading, clean_page_text
+from realm_oracle.core.text_clean import clean_heading, clean_page_text, clean_table_markdown
 
 BlockKind = Literal["heading", "text", "list", "table"]
 
 DEFAULT_TARGET_WORDS = 320
 DEFAULT_MAX_WORDS = 450
+_MAX_BANNER_BLOCK_CHARS = 80
+_MAX_BANNER_BLOCKS = 10
 
 
 @dataclass(frozen=True, slots=True)
@@ -166,6 +168,7 @@ def chunk_page_blocks(
 
     buffer: list[str] = []
     buffer_words = 0
+    recent_banner_blocks: list[str] = []
     chunk_idx = 0
     last_heading = clean_heading(section_breadcrumb.split(" > ")[-1]) if section_breadcrumb else ""
 
@@ -191,12 +194,30 @@ def chunk_page_blocks(
 
     for block in page.blocks:
         if block.kind == "table":
-            table_md = block.text.strip()
+            table_md = clean_table_markdown(block.text.strip())
             if not table_md:
                 continue
             _flush_buffer()
-            caption = clean_heading(block.caption) or last_heading
-            headers = clean_heading(block.headers) or _extract_markdown_headers(table_md)
+            banner_text = clean_heading(" ".join(recent_banner_blocks))
+            recent_banner_blocks.clear()
+
+            raw_caption = clean_heading(block.caption)
+            # Paradox renders table headers as dark banner text outside the grid; preserve
+            # them in headers/chunks and fall back to them if caption is empty or bare digits.
+            caption = (
+                raw_caption
+                if (raw_caption and not raw_caption.isdigit())
+                else (last_heading or banner_text)
+            )
+            md_headers = _extract_markdown_headers(table_md)
+            explicit_headers = clean_heading(block.headers)
+            if explicit_headers:
+                headers = explicit_headers
+            elif banner_text and md_headers and banner_text.lower() not in md_headers.lower():
+                headers = f"{banner_text} | {md_headers}"
+            else:
+                headers = banner_text or md_headers
+
             rendered_parts.append(table_md)
             tables.append(
                 TableRecord(
@@ -208,7 +229,12 @@ def chunk_page_blocks(
                     markdown=table_md,
                 )
             )
-            chunk_content = f"**{caption}**\n\n{table_md}" if caption else table_md
+            header_lines: list[str] = []
+            if caption:
+                header_lines.append(f"**{caption}**")
+            if banner_text and banner_text.lower() != caption.lower():
+                header_lines.append(f"Columns: {banner_text}")
+            chunk_content = "\n\n".join([*header_lines, table_md])
             chunks.append(
                 ChunkRecord(
                     pdf_page=page.pdf_page,
@@ -227,6 +253,7 @@ def chunk_page_blocks(
             continue
 
         if block.kind == "heading":
+            recent_banner_blocks.clear()
             heading_text = clean_heading(cleaned.lstrip("#").strip())
             if not heading_text:
                 continue
@@ -240,6 +267,14 @@ def chunk_page_blocks(
             buffer.append(md_line)
             buffer_words += _word_count(heading_text)
             continue
+
+        # Capture short non-sentence blocks immediately preceding a table (banner headers).
+        if len(cleaned) <= _MAX_BANNER_BLOCK_CHARS and not cleaned.endswith((".", "!", "?", ":")):
+            recent_banner_blocks.append(cleaned)
+            if len(recent_banner_blocks) > _MAX_BANNER_BLOCKS:
+                recent_banner_blocks = recent_banner_blocks[-_MAX_BANNER_BLOCKS:]
+        else:
+            recent_banner_blocks.clear()
 
         rendered_parts.append(cleaned)
         for piece in _split_oversized_text(cleaned, max_words):

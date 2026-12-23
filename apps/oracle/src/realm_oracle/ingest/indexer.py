@@ -34,6 +34,7 @@ from realm_oracle.ingest.pdf_meta import (
     OcrMode,
     apply_vram_limit,
     detect_gpu_profile,
+    detect_printed_page_offset,
     flush_cuda_cache,
 )
 
@@ -245,21 +246,81 @@ def ingest_books(
     return summary
 
 
+def _refresh_payload_offsets(payload: dict[str, Any], root: Path) -> bool:
+    """Recompute printed-page offset and section printed spans from the source PDF.
+
+    Returns:
+        ``True`` if any offset, page label, or section span changed in ``payload``.
+    """
+    from typing import cast
+
+    import pymupdf as fitz
+
+    rel_path = str(payload.get("relative_path", ""))
+    pdf_path = root / rel_path
+    if not rel_path or not pdf_path.exists():
+        return False
+
+    pdf_mod: Any = cast(Any, fitz)
+    doc: Any = pdf_mod.open(str(pdf_path))
+    try:
+        new_offset, page_labels = detect_printed_page_offset(doc)
+    finally:
+        doc.close()
+
+    changed = payload.get("page_offset") != new_offset
+    if changed:
+        payload["page_offset"] = new_offset
+
+    for raw_page in payload.get("pages", []):
+        pdf_page = int(raw_page["pdf_page"])
+        if 1 <= pdf_page <= len(page_labels):
+            printed_page, printed_label = page_labels[pdf_page - 1]
+            if (
+                raw_page.get("printed_page") != printed_page
+                or raw_page.get("printed_label") != printed_label
+            ):
+                raw_page["printed_page"] = printed_page
+                raw_page["printed_label"] = printed_label
+                changed = True
+
+    for sec in payload.get("sections", []):
+        pdf_start = int(sec["pdf_start_page"])
+        pdf_end = int(sec["pdf_end_page"])
+        p_start = (pdf_start - new_offset) if (pdf_start - new_offset) >= 1 else None
+        p_end_raw = (pdf_end - new_offset) if (pdf_end - new_offset) >= 1 else None
+        p_end = (
+            max(p_start, p_end_raw)
+            if (p_start is not None and p_end_raw is not None)
+            else p_end_raw
+        )
+        if sec.get("printed_start_page") != p_start or sec.get("printed_end_page") != p_end:
+            sec["printed_start_page"] = p_start
+            sec["printed_end_page"] = p_end
+            changed = True
+
+    return changed
+
+
 def reindex_from_cache(
     *,
     edition: Edition | None = None,
     system: str | None = None,
     skip_embed: bool = False,
+    refresh_offsets: bool = True,
     workspace_root: Path | None = None,
 ) -> IngestSummary:
     """Rebuild per-edition SQLite databases directly from cached Stage-1 JSON artifacts.
 
     Never imports Docling or PyTorch — ideal for fast chunking/schema/embedding upgrades.
+    When ``refresh_offsets`` is ``True``, re-runs lightweight PyMuPDF margin inspection
+    against source PDFs and atomically updates cached JSONs if offsets changed.
 
     Args:
         edition: Optional edition filter (``5th``, ``20th``, or ``cod``).
         system: Optional game line filter.
         skip_embed: Skip generating dense embeddings.
+        refresh_offsets: Recompute printed-page offsets from source PDFs when present.
         workspace_root: Optional workspace root override for tests.
 
     Returns:
@@ -267,6 +328,7 @@ def reindex_from_cache(
     """
     summary = IngestSummary()
     gpu_profile = detect_gpu_profile()
+    root = books_root(workspace_root)
     extracted_root = oracle_cache_root(workspace_root) / "extracted"
     targets: tuple[Edition, ...] = (edition,) if edition else EDITIONS
 
@@ -284,6 +346,13 @@ def reindex_from_cache(
                     payload = json.loads(json_file.read_text(encoding="utf-8"))
                     if system and str(payload.get("system")) != system.lower():
                         continue
+                    if refresh_offsets and _refresh_payload_offsets(payload, root):
+                        logger.info(
+                            "Updated printed-page offset for %s -> %s",
+                            payload.get("relative_path"),
+                            payload.get("page_offset"),
+                        )
+                        _write_cache_json(json_file, payload)
                     valid_paths.add(str(payload["relative_path"]))
                     embedded = upsert_book_into_db(
                         conn,
