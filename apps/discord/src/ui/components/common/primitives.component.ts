@@ -1,7 +1,9 @@
 import {
+  SectionBuilder,
   SeparatorBuilder,
   SeparatorSpacingSize,
   TextDisplayBuilder,
+  ThumbnailBuilder,
 } from "discord.js";
 import type { UIComponent, UIFragment } from "../../engine";
 
@@ -107,3 +109,64 @@ export const ErrorAlertComponent: UIComponent<ErrorAlertProps> = ({
   isUserError,
 }) =>
   new TextDisplayBuilder().setContent(isUserError ? `⚠️ ${message}` : message);
+
+/**
+ * Props for `SectionComponent`.
+ */
+export interface SectionProps {
+  /** Markdown text content to display inside the section */
+  content: string;
+  /** Optional thumbnail image URL accessory displayed on the right edge */
+  thumbnailUrl?: string;
+}
+
+/**
+ * Checks whether a given string is a valid URL with http:, https:, or attachment: protocol.
+ */
+function isValidMediaUrl(url?: string | null): boolean {
+  if (!url || typeof url !== "string") return false;
+  try {
+    const parsed = new URL(url);
+    return (
+      parsed.protocol === "http:" ||
+      parsed.protocol === "https:" ||
+      parsed.protocol === "attachment:"
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Renders a Discord Components V2 `SectionBuilder` with text and a thumbnail accessory,
+ * or falls back to `TextDisplayBuilder` if no valid thumbnail URL is provided.
+ *
+ * @remarks
+ * Discord Components V2 strictly enforces that every `SectionBuilder` MUST have an
+ * accessory (Button or Thumbnail). If no accessory is provided, serializing a `SectionBuilder`
+ * throws a validation error. Hence, when `thumbnailUrl` is absent or not a valid media URL,
+ * this component automatically returns a standalone `TextDisplayBuilder`.
+ *
+ * @param props - Section properties
+ * @returns Configured `SectionBuilder` or `TextDisplayBuilder`
+ *
+ * @example
+ * ```typescript
+ * SectionComponent({
+ *   content: "### Pool 7 | Hunger 2\nLucian Cross • Rolled by @Miki",
+ *   thumbnailUrl: character.avatarUrl,
+ * })
+ * ```
+ */
+export const SectionComponent: UIComponent<SectionProps> = ({
+  content,
+  thumbnailUrl,
+}) => {
+  if (thumbnailUrl && isValidMediaUrl(thumbnailUrl)) {
+    return new SectionBuilder()
+      .addTextDisplayComponents(new TextDisplayBuilder().setContent(content))
+      .setThumbnailAccessory(new ThumbnailBuilder().setURL(thumbnailUrl));
+  }
+
+  return new TextDisplayBuilder().setContent(content);
+};

@@ -33,7 +33,7 @@ export const DEFAULT_SESSION_TTL_MS = 60 * 24 * 60 * 60 * 1000;
  */
 export function parseSessionRow<TState>(
   row: InteractionSessionDb,
-  stateSchema: z.ZodType<TState>
+  stateSchema: z.ZodType<TState, unknown>
 ): TypedInteractionSession<TState> {
   const parsedState = stateSchema.safeParse(row.state);
 
@@ -83,10 +83,10 @@ export class InteractionSessionRepository {
    * );
    * ```
    */
-  public async create<TState>(
-    input: CreateInteractionSessionInput<TState>,
-    stateSchema: z.ZodType<TState>
-  ): Promise<TypedInteractionSession<TState>> {
+  public async create<TOutput, TInput = TOutput>(
+    input: CreateInteractionSessionInput<TOutput, TInput>,
+    stateSchema: z.ZodType<TOutput, TInput>
+  ): Promise<TypedInteractionSession<TOutput>> {
     // Validate state payload prior to persisting
     const validatedState = stateSchema.parse(input.state);
     const id = generateSnowflake();
@@ -138,7 +138,7 @@ export class InteractionSessionRepository {
    */
   public async getActive<TState>(
     id: Snowflake,
-    stateSchema: z.ZodType<TState>,
+    stateSchema: z.ZodType<TState, unknown>,
     expectedUserId?: Snowflake
   ): Promise<TypedInteractionSession<TState>> {
     const [row] = await db

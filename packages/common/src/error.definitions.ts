@@ -50,8 +50,18 @@ export class RealmError extends Error {
     if (options.cause) {
       if (options.cause instanceof Error) {
         this.cause = options.cause;
+      } else if (typeof options.cause === "string") {
+        this.cause = new Error(options.cause);
+      } else if (typeof options.cause === "object" && options.cause !== null) {
+        this.cause = new Error(Object.prototype.toString.call(options.cause));
       } else {
-        this.cause = new Error(String(options.cause as any));
+        this.cause = new Error(
+          typeof options.cause === "number" ||
+            typeof options.cause === "boolean" ||
+            typeof options.cause === "bigint"
+            ? options.cause.toString()
+            : "[Unknown Cause]"
+        );
       }
     }
 

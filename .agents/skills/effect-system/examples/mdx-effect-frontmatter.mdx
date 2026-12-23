@@ -1,0 +1,126 @@
+---
+title: Example Effect Frontmatter Patterns
+description: Parser-verified reference demonstrating all common MDX effect patterns.
+effects:
+  # 1. Passive Merit effect (pair with binding: "bound" on the owning Merit)
+  - slug: example:merit:grappler
+    name: Iron Grip
+    description: Grants +1 Strength and an Unarmed Grappling specialty.
+    category: merit
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - merit
+      - physical
+    modifiers:
+      - kind: sheet
+        slug: iron-grip-str
+        label: Iron Grip
+        target: attribute.strength
+        op: add
+        value: 1
+      - kind: grant
+        grantType: specialty
+        target: skill.brawl
+        value: Unarmed Grappling
+
+  # 2. Optional situational Bane (quote values starting with @ or -@ in YAML!)
+  - slug: example:bane:drab-surroundings
+    name: Drab Surroundings
+    description: Optional Bane Severity penalty to Discipline pools.
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+    modifiers:
+      - kind: roll
+        slug: drab-surroundings-penalty
+        label: Drab Surroundings
+        selectors:
+          - action:discipline
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: optional
+        priority: 20
+
+  # 3. Single-use Buff (auto-consumed after one matching standard roll)
+  - slug: example:buff:focused-surge
+    name: Focused Surge
+    description: Adds Blood Surge dice to the next standard roll.
+    category: buff
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: uses
+      uses: 1
+      consumeOnSelectors:
+        - roll:standard
+    stacking: refresh
+    stackKey: example:buff:focused-surge
+    modifiers:
+      - kind: roll
+        selectors:
+          - roll:standard
+        target: pool
+        op: add
+        value: "@derived.bloodSurgeDice"
+        applicationMode: auto
+        priority: 15
+
+  # 4. Combat-tracked Debuff with formula duration and stackGroup
+  - slug: example:debuff:blood-shackle
+    name: Blood Shackle
+    description: Penalizes Physical pools for rounds equal to the activating roll margin.
+    category: debuff
+    defaultDuration:
+      kind: rounds
+      rounds: "@trigger.margin"
+      tickTiming: end_of_turn
+    stacking: refresh
+    modifiers:
+      - kind: roll
+        selectors:
+          - category:physical
+        target: pool
+        op: add
+        value: -2
+        stackGroup: condition
+        applicationMode: auto
+        priority: 25
+        predicate:
+          - not: "self:form:crinos"
+
+  # 5. Suppressor + Tracker Max Buff with explicit overflowPolicy
+  - slug: example:power:numbing-vitality
+    name: Numbing Vitality
+    description: Adds +2 Health max (keeping overflow on expiry) and suppresses wound penalties.
+    category: power
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: ignore_if_present
+    modifiers:
+      - kind: sheet
+        target: tracker.health.max
+        op: add
+        value: 2
+        overflowPolicy: keep
+      - kind: suppress
+        targetTagOrSlug: system:wound-penalty
+---
+
+# Example Effect Frontmatter Patterns
+
+This file is a reference template for authoring official `effects:` blocks inside `packages/content/collections/mechanics/` MDX documents.

@@ -14,19 +14,24 @@
     "dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node --enable-source-maps dist/main",
-    "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix"
+    "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
+    "test": "jest"
   },
   "dependencies": {
     "@nestjs/common": "^12.1.2",
     "@nestjs/core": "^12.1.2",
     "@nestjs/platform-fastify": "^12.1.2",
+    "@realm/common": "workspace:*",
+    "@realm/content": "workspace:*",
     "@realm/core": "workspace:*",
     "@realm/database": "workspace:*",
     "@realm/logger": "workspace:*",
+    "@realm/repositories": "workspace:*",
     "dotenv": "^18.0.7",
     "fastify": "^5.12.5",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.2"
+    "rxjs": "^7.8.2",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@nestjs/cli": "^12.0.8",
@@ -36,22 +41,5 @@
     "@types/supertest": "^7.2.1",
     "supertest": "^7.3.1",
     "ts-loader": "^9.6.2"
-  },
-  "jest": {
-    "moduleFileExtensions": [
-      "js",
-      "json",
-      "ts"
-    ],
-    "rootDir": "src",
-    "testRegex": ".*\\.spec\\.ts$",
-    "transform": {
-      "^.+\\.(t|j)s$": "ts-jest"
-    },
-    "collectCoverageFrom": [
-      "**/*.(t|j)s"
-    ],
-    "coverageDirectory": "../coverage",
-    "testEnvironment": "node"
   }
 }

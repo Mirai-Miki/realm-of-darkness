@@ -7,6 +7,14 @@ import {
 import { Splat } from "@realm/common";
 import { encodeSessionCustomId } from "../../../framework";
 import { CharacterControl } from "../../../features/character/character-session.definitions";
+import {
+  formatConsumableTracker,
+  formatCounterTracker,
+  formatDamageTracker5th,
+  formatDotRating,
+  formatHealthTracker20th,
+  formatHumanityTracker5th,
+} from "../../utils";
 import type { CharacterData, Snowflake } from "@realm/common";
 import type { UIComponent } from "../../engine";
 
@@ -37,10 +45,8 @@ export interface CharacterTrackersProps {
 }
 
 /**
- * Renders the visual resource trackers appropriate to the character's splat.
- *
- * Automatically formats Hunger/Humanity for V5, Rage/Form for W5,
- * Blood Pool for V20, Quintessence/Paradox for M20, etc.
+ * Renders the visual resource trackers appropriate to the character's splat
+ * using custom application emojis from `@realm/assets`.
  *
  * @param props - Character data record
  * @returns `TextDisplayBuilder` containing formatted tracker bars
@@ -48,140 +54,177 @@ export interface CharacterTrackersProps {
 export const CharacterTrackersComponent: UIComponent<
   CharacterTrackersProps
 > = ({ character }) => {
-  const lines: string[] = ["### Trackers"];
+  const splatLines: string[] = [];
+  const healthLines: string[] = [];
 
   switch (character.splat) {
     case Splat.Vampire5th: {
       const v5 = character;
-      lines.push(`**Hunger:** ${formatTrackerBoxes(v5.hunger, 5, "🩸")}`);
-      const humTotal = v5.humanity?.total ?? 7;
-      const stains = v5.humanity?.stains ?? 0;
-      const emptyHum = Math.max(0, 10 - humTotal - stains);
-      lines.push(
-        `**Humanity:** ${"◽".repeat(humTotal)}${"◾".repeat(stains)}${"▫️".repeat(emptyHum)} (${humTotal}/10${stains > 0 ? `, ${stains} stains` : ""})`
+      splatLines.push("### Splat Resources");
+      splatLines.push(
+        `**Hunger:** ${formatDotRating(v5.hunger, 5)}  *(${v5.hunger}/5)* • **Blood Potency:** ${formatDotRating(v5.bloodPotency, 5)}  *(${v5.bloodPotency})*`
       );
-      lines.push(
-        `**Health (Superficial):** ${formatTrackerBoxes(v5.health.superficial, v5.health.total, "❤️")}`
+      if (v5.hunger >= 5) {
+        splatLines.push(
+          `↳ ⚠️ *Hunger is at 5! You can no longer intentionally rouse the blood (p.211).*`
+        );
+      }
+      splatLines.push(`**Humanity:** ${formatHumanityTracker5th(v5.humanity)}`);
+      healthLines.push(
+        `**Health:** ${formatDamageTracker5th(v5.health, "health")}`
       );
-      lines.push(
-        `**Willpower (Superficial):** ${formatTrackerBoxes(v5.willpower.superficial, v5.willpower.total, "🧠")}`
+      healthLines.push(
+        `**Willpower:** ${formatDamageTracker5th(v5.willpower, "willpower")}`
+      );
+      break;
+    }
+
+    case Splat.Ghoul5th:
+    case Splat.Human5th: {
+      const m5 = character;
+      splatLines.push("### Splat Resources");
+      splatLines.push(`**Humanity:** ${formatHumanityTracker5th(m5.humanity)}`);
+      healthLines.push(
+        `**Health:** ${formatDamageTracker5th(m5.health, "health")}`
+      );
+      healthLines.push(
+        `**Willpower:** ${formatDamageTracker5th(m5.willpower, "willpower")}`
       );
       break;
     }
 
     case Splat.Werewolf5th: {
       const w5 = character;
-      lines.push(`**Rage:** ${formatTrackerBoxes(w5.rage, 5, "🐺")}`);
-      lines.push(
-        `**Active Form:** 🐺 **${w5.form}**${w5.form === "Crinos" ? " *(+4 Health active)*" : ""}`
+      splatLines.push("### Splat Resources");
+      splatLines.push(
+        `**Rage:** ${formatDotRating(w5.rage, 5)}  *(${w5.rage}/5)* • **Form:** 🐺 **${w5.form}**${w5.form === "Crinos" ? " *(+4 Health active)*" : ""}`
       );
-      lines.push(
-        `**Harano:** ${formatTrackerBoxes(w5.harano, 5, "🖤")} | **Hauglosk:** ${formatTrackerBoxes(w5.hauglosk, 5, "⚡")}`
+      splatLines.push(
+        `**Harano:** ${formatDotRating(w5.harano, 5)} *(${w5.harano}/5)* • **Hauglosk:** ${formatDotRating(w5.hauglosk, 5)} *(${w5.hauglosk}/5)*`
       );
-      lines.push(
-        `**Health (Superficial):** ${formatTrackerBoxes(w5.health.superficial, w5.health.total, "❤️")}`
+      healthLines.push(
+        `**Health:** ${formatDamageTracker5th(w5.health, "health")}`
       );
-      lines.push(
-        `**Willpower (Superficial):** ${formatTrackerBoxes(w5.willpower.superficial, w5.willpower.total, "🧠")}`
+      healthLines.push(
+        `**Willpower:** ${formatDamageTracker5th(w5.willpower, "willpower")}`
       );
       break;
     }
 
     case Splat.Hunter5th: {
       const h5 = character;
-      lines.push(
-        `**Desperation:** ${formatTrackerBoxes(h5.desperation, 5, "🎯")} | **Danger:** ${formatTrackerBoxes(h5.danger, 5, "⚠️")}`
+      splatLines.push("### Splat Resources");
+      splatLines.push(
+        `**Desperation:** ${formatDotRating(h5.desperation, 5)} *(${h5.desperation}/5)* • **Danger:** ${formatDotRating(h5.danger, 5)} *(${h5.danger}/5)*`
       );
-      lines.push(
-        `**Status:** ${h5.despair ? "❌ **In Despair**" : "✅ Clear"}`
+      splatLines.push(
+        `**Status:** ${h5.despair ? "❌ **In Despair** (Devil's Bargain active)" : "✅ Clear"}`
       );
-      lines.push(
-        `**Health (Superficial):** ${formatTrackerBoxes(h5.health.superficial, h5.health.total, "❤️")}`
+      healthLines.push(
+        `**Health:** ${formatDamageTracker5th(h5.health, "health")}`
       );
-      lines.push(
-        `**Willpower (Superficial):** ${formatTrackerBoxes(h5.willpower.superficial, h5.willpower.total, "🧠")}`
+      healthLines.push(
+        `**Willpower:** ${formatDamageTracker5th(h5.willpower, "willpower")}`
       );
       break;
     }
 
     case Splat.Vampire20th: {
       const v20 = character;
-      lines.push(
-        `**Blood Pool:** ${formatTrackerBoxes(v20.bloodPool.current, v20.bloodPool.total, "🩸")}`
+      splatLines.push("### Splat Resources");
+      splatLines.push(
+        `**Blood Pool:** ${formatConsumableTracker(v20.bloodPool)}`
       );
-      lines.push(
-        `**Morality (${v20.morality.name}):** ${v20.morality.value}/10`
+      splatLines.push(
+        `**Morality (${v20.morality.name}):** ${formatDotRating(v20.morality.value, 10)} *(${v20.morality.value}/10)*`
       );
-      lines.push(
-        `**Health:** ${v20.health.total} boxes (Bashing: ${v20.health.bashing}, Lethal: ${v20.health.lethal}, Agg: ${v20.health.aggravated})`
+      healthLines.push(`**Health:** ${formatHealthTracker20th(v20.health)}`);
+      healthLines.push(
+        `**Willpower:** ${formatCounterTracker(v20.willpower, 10)}`
       );
-      lines.push(
-        `**Willpower:** ${formatTrackerBoxes(v20.willpower.current, v20.willpower.total, "🧠")}`
+      break;
+    }
+
+    case Splat.Ghoul20th: {
+      const g20 = character;
+      splatLines.push("### Splat Resources");
+      splatLines.push(
+        `**Blood:** ${g20.blood} • **Vitae:** ${g20.vitae} • **Humanity:** ${formatDotRating(g20.humanity, 10)} *(${g20.humanity}/10)*`
+      );
+      healthLines.push(`**Health:** ${formatHealthTracker20th(g20.health)}`);
+      healthLines.push(
+        `**Willpower:** ${formatCounterTracker(g20.willpower, 10)}`
       );
       break;
     }
 
     case Splat.Werewolf20th: {
       const w20 = character;
-      lines.push(
-        `**Rage:** ${formatTrackerBoxes(w20.rage.current, w20.rage.total, "🐺")} *(Unlocked)*`
-      );
-      lines.push(
-        `**Gnosis:** ${formatTrackerBoxes(w20.gnosis.current, w20.gnosis.total, "🌕")}`
-      );
-      lines.push(
-        `**Health:** ${w20.health.total} boxes (Bashing: ${w20.health.bashing}, Lethal: ${w20.health.lethal}, Agg: ${w20.health.aggravated})`
-      );
-      lines.push(
-        `**Willpower:** ${formatTrackerBoxes(w20.willpower.current, w20.willpower.total, "🧠")}`
+      splatLines.push("### Splat Resources");
+      splatLines.push(`**Rage:** ${formatConsumableTracker(w20.rage)}`);
+      splatLines.push(`**Gnosis:** ${formatConsumableTracker(w20.gnosis)}`);
+      healthLines.push(`**Health:** ${formatHealthTracker20th(w20.health)}`);
+      healthLines.push(
+        `**Willpower:** ${formatCounterTracker(w20.willpower, 10)}`
       );
       break;
     }
 
     case Splat.Mage20th: {
       const m20 = character;
-      lines.push(`**Arete:** ${m20.arete}`);
-      lines.push(
-        `**Quintessence:** ${m20.quintessence.quintessence}/20 | **Paradox:** ${m20.quintessence.paradox}/20 *(Available Wheel Cap: ${20 - m20.quintessence.paradox})*`
+      splatLines.push("### Splat Resources");
+      splatLines.push(
+        `**Arete:** ${formatDotRating(m20.arete, 10)} *(${m20.arete}/10)*`
       );
-      lines.push(
-        `**Health:** ${m20.health.total} boxes (Bashing: ${m20.health.bashing}, Lethal: ${m20.health.lethal}, Agg: ${m20.health.aggravated})`
+      splatLines.push(
+        `**Quintessence:** ${m20.quintessence.quintessence}/20 • **Paradox:** ${m20.quintessence.paradox}/20 *(Available Wheel Cap: ${20 - m20.quintessence.paradox})*`
       );
-      lines.push(
-        `**Willpower:** ${formatTrackerBoxes(m20.willpower.current, m20.willpower.total, "🧠")}`
+      healthLines.push(`**Health:** ${formatHealthTracker20th(m20.health)}`);
+      healthLines.push(
+        `**Willpower:** ${formatCounterTracker(m20.willpower, 10)}`
+      );
+      break;
+    }
+
+    case Splat.Changeling20th: {
+      const c20 = character;
+      splatLines.push("### Splat Resources");
+      splatLines.push(`**Glamour:** ${formatConsumableTracker(c20.glamour)}`);
+      splatLines.push(
+        `**Banality:** ${formatCounterTracker(c20.banality, 10)}`
+      );
+      splatLines.push(
+        `**Imbalance / Nightmare:** ${formatCounterTracker(c20.nightmare, 10)}`
+      );
+      healthLines.push(`**Health:** ${formatHealthTracker20th(c20.health)}`);
+      healthLines.push(
+        `**Chimerical Health:** ${formatHealthTracker20th(c20.chimericalHealth)}`
+      );
+      healthLines.push(
+        `**Willpower:** ${formatCounterTracker(c20.willpower, 10)}`
       );
       break;
     }
 
     default: {
-      // Generic / Mortal / Ghoul
-      if ("health" in character && "willpower" in character) {
-        const char5 = character as {
-          health: {
-            total: number;
-            superficial?: number;
-            bashing?: number;
-            lethal?: number;
-          };
-          willpower: { total: number; superficial?: number; current?: number };
-        };
-        const healthFilled =
-          char5.health.superficial ??
-          (char5.health.bashing ?? 0) + (char5.health.lethal ?? 0);
-        lines.push(
-          `**Health:** ${formatTrackerBoxes(healthFilled, char5.health.total, "❤️")}`
-        );
-        const wpFilled =
-          char5.willpower.superficial ?? char5.willpower.current ?? 0;
-        lines.push(
-          `**Willpower:** ${formatTrackerBoxes(wpFilled, char5.willpower.total, "🧠")}`
-        );
-      }
+      const c20 = character;
+      healthLines.push(`**Health:** ${formatHealthTracker20th(c20.health)}`);
+      healthLines.push(
+        `**Willpower:** ${formatCounterTracker(c20.willpower, 10)}`
+      );
       break;
     }
   }
 
-  return new TextDisplayBuilder().setContent(lines.join("\n"));
+  const allLines: string[] = [];
+  if (splatLines.length > 0) {
+    allLines.push(...splatLines);
+  }
+  if (healthLines.length > 0) {
+    allLines.push("### Health & Condition", ...healthLines);
+  }
+
+  return new TextDisplayBuilder().setContent(allLines.join("\n"));
 };
 
 /**
@@ -197,7 +240,7 @@ export interface TrackerQuickButtonsProps {
 }
 
 /**
- * Renders the splat-adaptive instant adjustment button row for the character sheet.
+ * Renders the splat-adaptive instant adjustment button row for tracker follow-up views.
  *
  * @param props - Button wiring and character data
  * @returns `ActionRowBuilder<ButtonBuilder>`
@@ -354,7 +397,6 @@ export const TrackerQuickButtonsComponent: UIComponent<
         .setDisabled(v20.willpower.current >= v20.willpower.total)
     );
   } else {
-    // Default 5th / 20th willpower controls
     row.addComponents(
       new ButtonBuilder()
         .setCustomId(

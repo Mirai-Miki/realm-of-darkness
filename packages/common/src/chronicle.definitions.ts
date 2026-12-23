@@ -36,6 +36,99 @@ export const GameEditionSchema = z.enum(GameEdition);
 export type GameEdition = z.infer<typeof GameEditionSchema>;
 
 /**
+ * Supported default game lines for a chronicle.
+ * Includes all 5th Edition, 20th Anniversary Edition, and Chronicles of Darkness game lines.
+ */
+export const ChronicleGame = {
+  // 5th Edition
+  Vampire5th: "vampire5th",
+  Werewolf5th: "werewolf5th",
+  Hunter5th: "hunter5th",
+  Human5th: "human5th",
+  Ghoul5th: "ghoul5th",
+
+  // 20th Anniversary Edition
+  Vampire20th: "vampire20th",
+  Werewolf20th: "werewolf20th",
+  Mage20th: "mage20th",
+  Changeling20th: "changeling20th",
+  Demon20th: "demon20th",
+  Wraith20th: "wraith20th",
+  Human20th: "human20th",
+  Ghoul20th: "ghoul20th",
+
+  // Chronicles of Darkness
+  Cod: "cod",
+} as const;
+
+/**
+ * Zod schema for validating supported chronicle game lines.
+ */
+export const ChronicleGameSchema = z.enum(ChronicleGame);
+
+/**
+ * Inferred TypeScript type for chronicle game lines.
+ */
+export type ChronicleGame = z.infer<typeof ChronicleGameSchema>;
+
+/**
+ * Supported dice roller engine types across the platform.
+ */
+export const DiceRollerType = {
+  V5: "v5",
+  W5: "w5",
+  H5: "h5",
+  Wod20: "wod20",
+  Cod: "cod",
+  General: "general",
+} as const;
+
+/**
+ * Zod schema for validating dice roller engine types.
+ */
+export const DiceRollerTypeSchema = z.enum(DiceRollerType);
+
+/**
+ * Inferred TypeScript type for dice roller engine types.
+ */
+export type DiceRollerType = z.infer<typeof DiceRollerTypeSchema>;
+
+/**
+ * Resolves the appropriate `DiceRollerType` for a given `ChronicleGame` or character `Splat`.
+ *
+ * @param game - The chronicle game line or character splat
+ * @returns The matching `DiceRollerType`
+ *
+ * @example
+ * ```typescript
+ * const roller = resolveDiceRollerFromGame(ChronicleGame.Werewolf5th); // "w5"
+ * ```
+ */
+export function resolveDiceRollerFromGame(game: ChronicleGame): DiceRollerType {
+  switch (game) {
+    case ChronicleGame.Vampire5th:
+    case ChronicleGame.Human5th:
+    case ChronicleGame.Ghoul5th:
+      return DiceRollerType.V5;
+    case ChronicleGame.Werewolf5th:
+      return DiceRollerType.W5;
+    case ChronicleGame.Hunter5th:
+      return DiceRollerType.H5;
+    case ChronicleGame.Cod:
+      return DiceRollerType.Cod;
+    case ChronicleGame.Vampire20th:
+    case ChronicleGame.Werewolf20th:
+    case ChronicleGame.Mage20th:
+    case ChronicleGame.Changeling20th:
+    case ChronicleGame.Demon20th:
+    case ChronicleGame.Wraith20th:
+    case ChronicleGame.Human20th:
+    case ChronicleGame.Ghoul20th:
+      return DiceRollerType.Wod20;
+  }
+}
+
+/**
  * Chronicle name with length constraints.
  */
 export const ChronicleNameSchema = z
@@ -61,7 +154,7 @@ export const ChronicleDataSchema = z.object({
   id: SnowflakeSchema,
   name: ChronicleNameSchema,
   iconUrl: ChronicleIconUrlSchema,
-  defaultVersion: GameEditionSchema.default(GameEdition.Fifth),
+  defaultGame: ChronicleGameSchema.default(ChronicleGame.Vampire5th),
   storytellerRoleIds: z.array(SnowflakeSchema).default([]),
   createdAt: z.date(),
   lastUpdated: z.date(),
@@ -77,7 +170,7 @@ export const ChronicleRepositoryInputSchema = z.object({
   id: SnowflakeSchema,
   name: ChronicleNameSchema,
   iconUrl: ChronicleIconUrlSchema.optional(),
-  defaultVersion: GameEditionSchema.optional(),
+  defaultGame: ChronicleGameSchema.optional(),
   storytellerRoleIds: z.array(SnowflakeSchema).optional(),
 });
 export type ChronicleRepositoryInput = z.infer<

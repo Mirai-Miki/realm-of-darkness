@@ -15,6 +15,8 @@ export const W5StandardDiceSchema = z.object({
   rage: z.int().min(0).max(5).default(0),
   difficulty: z.int().min(1).max(20).default(1),
   specialty: z.boolean().default(false),
+  trainedParticipants: z.int().min(0).max(20).optional(),
+  untrainedParticipants: z.int().min(0).max(20).optional(),
 });
 export type W5StandardDice = z.infer<typeof W5StandardDiceSchema>;
 
@@ -45,17 +47,22 @@ export const W5StandardResultSchema = z.object({
 
   rageCritical: z.boolean(),
   brutalOutcome: z.boolean(),
+  brutalCount: z.int().min(0).default(0),
+  brutalGainApplied: z.boolean().default(false),
   totalFailure: z.boolean(),
 
   resultType: W5ResultTypeField,
 
   canReroll: z.boolean(),
+  canRerollRage: z.boolean().default(false),
   failedDiceIndices: z.array(z.int()).default([]),
+  failedRageDiceIndices: z.array(z.int()).default([]),
 });
 export type W5StandardResult = z.infer<typeof W5StandardResultSchema>;
 
 export const W5RerollDiceSchema = z.object({
-  diceIndices: z.array(z.int()).min(1).max(3),
+  diceIndices: z.array(z.int()).default([]),
+  rageDiceIndices: z.array(z.int()).default([]),
   originalRoll: W5StandardResultSchema,
 });
 export type W5RerollDice = z.infer<typeof W5RerollDiceSchema>;

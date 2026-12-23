@@ -65,3 +65,6 @@ export {
 
 // Loader
 export { Loader, loader } from "./loader";
+
+// Emoji Manager
+export { EmojiManager, initializeEmojis, emojiManager } from "./emoji-manager";

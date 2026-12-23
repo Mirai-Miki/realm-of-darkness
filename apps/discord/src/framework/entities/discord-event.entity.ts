@@ -6,7 +6,9 @@ import { logger } from "@realm/logger";
  * Base class for Discord event handlers.
  * Provides a structured way to handle Discord.js client events.
  */
-export abstract class DiscordEvent<K extends keyof ClientEvents = any> {
+export abstract class DiscordEvent<
+  K extends keyof ClientEvents = keyof ClientEvents,
+> {
   /**
    * The name of the Discord event to listen for.
    * Examples: 'ready', 'interactionCreate', 'messageCreate', 'guildCreate'

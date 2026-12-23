@@ -53,7 +53,7 @@ describe("Characters Database Schema", () => {
         id: validSnowflakeId,
         userId: validUserId,
         name: "Invalid Splat",
-        splat: "invalid_splat" as any,
+        splat: "invalid_splat" as unknown as Splat,
         status: CharacterStatus.Active,
         data: {},
       };

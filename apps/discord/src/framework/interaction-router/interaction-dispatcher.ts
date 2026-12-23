@@ -85,13 +85,49 @@ export class InteractionDispatcher {
     }
 
     // If this is a button/select interaction and delivery is not forced to "reply",
-    // update the component's parent message in place
-    if (interaction.isMessageComponent() && payload.delivery !== "reply") {
-      await interaction.update({
-        components,
-        flags: MessageFlags.IsComponentsV2,
-      });
-      return;
+    // check if the interaction's source message has matching ephemeral status.
+    // If the payload is ephemeral but the message is public, we cannot update it in-place
+    // because that would leak the ephemeral content to the public channel.
+    if (
+      typeof interaction.isMessageComponent === "function" &&
+      interaction.isMessageComponent() &&
+      payload.delivery !== "reply"
+    ) {
+      const isPublicMessage = Boolean(
+        interaction.message &&
+        !interaction.message.flags?.has(MessageFlags.Ephemeral)
+      );
+
+      if (!(payload.ephemeral && isPublicMessage)) {
+        await interaction.update({
+          components,
+          flags: MessageFlags.IsComponentsV2,
+        });
+        return;
+      }
+    }
+
+    // If this is a modal submitted from a message component (e.g. roll builder modifier modal),
+    // update the originating message in-place when appropriate.
+    if (
+      typeof interaction.isModalSubmit === "function" &&
+      interaction.isModalSubmit() &&
+      typeof interaction.isFromMessage === "function" &&
+      interaction.isFromMessage() &&
+      payload.delivery !== "reply"
+    ) {
+      const isPublicMessage = Boolean(
+        interaction.message &&
+        !interaction.message.flags?.has(MessageFlags.Ephemeral)
+      );
+
+      if (!(payload.ephemeral && isPublicMessage)) {
+        await interaction.update({
+          components,
+          flags: MessageFlags.IsComponentsV2,
+        });
+        return;
+      }
     }
 
     // Otherwise, send a brand new reply (with Ephemeral flag if configured)

@@ -204,15 +204,20 @@ async function main(): Promise<void> {
     } catch (error) {
       console.error("❌ Error fetching message:", (error as Error).message);
 
-      if ((error as any).code === 50001) {
+      const errorCode =
+        typeof error === "object" && error !== null && "code" in error
+          ? (error as { code: unknown }).code
+          : undefined;
+
+      if (errorCode === 50001) {
         console.log(
           "💡 This might be a permissions issue. Make sure the bot has access to the channel/guild."
         );
-      } else if ((error as any).code === 10008) {
+      } else if (errorCode === 10008) {
         console.log(
           "💡 Message not found. Check the message ID and make sure it exists."
         );
-      } else if ((error as any).code === 10003) {
+      } else if (errorCode === 10003) {
         console.log(
           "💡 Channel not found. Check the channel ID and guild ID (if specified)."
         );

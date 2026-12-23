@@ -61,3 +61,12 @@ Every feature, repository, service, and validation schema introduced or modified
   - All tests must run cleanly via `pnpm test` and package-filtered test scripts.
 - **DRY Schema Protection**:
   - All schemas and types must originate from `@realm/common` as the single source of truth. Never create duplicate schemas that can cause Zod schema drift across packages.
+
+## 6. Modular Architecture & Anti-Bloat Standards
+
+- **Zero "God Files"**: No single file or class may handle multiple distinct concerns. Never consolidate command routing, interaction handling, domain mutations, dice algorithms, and UI formatting into a monolithic file.
+- **500-Line File Budget**: If any source file exceeds 500 lines, it is an immediate architectural warning that modularity and DRY principles are being violated. Files exceeding this threshold must be refactored into smaller, cohesive units.
+- **Coordinators vs. Actions vs. Services**:
+  - **Coordinators (`apps/discord/src/features/<feature>/*coordinator.ts`)**: Pure orchestrators (<300 lines). Responsible only for parsing command options, routing session steps, checking permissions, invoking actions or services, and delegating to `renderEngine.build(Recipe, props)`. Coordinators must never directly execute dice calculations or domain entity state mutations.
+  - **Actions (`apps/discord/src/features/<feature>/actions/*.action.ts`)**: Encapsulate reusable interaction operations and workflow state updates (e.g., `CreateChronicleAction`, `ExecuteMainRollAction`, `CharacterTrackerAction`).
+  - **Services (`packages/core/src/services/` or app-specific services)**: Encapsulate pure domain business logic, system calculations, and tabletop rules (e.g., dice mechanics, rouse checks, frenzy rolls). Any logic that can or should be shared between `apps/api` and `apps/discord` **must** reside in `@realm/core`.

@@ -1,10 +1,17 @@
 import { TextDisplayBuilder } from "discord.js";
 import { Splat } from "@realm/common";
+import {
+  EffectResolutionEngine,
+  type ResolvedCharacterSheet,
+} from "@realm/core";
+import { formatDotRating } from "../../utils";
 import type { CharacterData } from "@realm/common";
 import type { UIComponent } from "../../engine";
 
+const effectEngine = new EffectResolutionEngine();
+
 /**
- * Formats a dot rating string (e.g. `●●●○○ (3)`).
+ * Formats a dot rating string using custom application dot emojis.
  *
  * @param rating - Number of filled dots
  * @param max - Maximum number of dots (default: 5)
@@ -12,8 +19,7 @@ import type { UIComponent } from "../../engine";
  */
 export function formatDots(rating: number, max: number = 5): string {
   const safeRating = Math.max(0, Math.min(rating, max));
-  const empty = Math.max(0, max - safeRating);
-  return `${"●".repeat(safeRating)}${"○".repeat(empty)} (${safeRating})`;
+  return `${formatDotRating(safeRating, max)} (${safeRating})`;
 }
 
 /**
@@ -22,6 +28,27 @@ export function formatDots(rating: number, max: number = 5): string {
 export interface CharacterTraitsProps {
   /** The full character data DTO */
   character: CharacterData;
+  /** Optional pre-resolved sheet projection used to highlight modified traits */
+  resolvedSheet?: ResolvedCharacterSheet;
+}
+
+/**
+ * Formats a trait rating, displaying `base → effective` when active effects alter it.
+ */
+function formatTraitDots(
+  key: string,
+  base: number,
+  prefix: "attribute" | "skill",
+  resolvedSheet?: ResolvedCharacterSheet
+): string {
+  const effective = resolvedSheet
+    ? effectEngine.getEffectiveStatValue(resolvedSheet, `${prefix}.${key}`)
+    : base;
+  const clamped = Math.max(0, Math.min(Math.round(effective), 5));
+  if (effective !== base) {
+    return `${formatDotRating(clamped, 5)} (${base} → ${effective})`;
+  }
+  return formatDots(base);
 }
 
 /**
@@ -33,10 +60,7 @@ function formatTraitName(key: string): string {
 }
 
 /**
- * Renders a character's Attributes and Skills using visual dot notation.
- *
- * Automatically formats 5th Edition (9 attributes, 27 skills) or 20th Anniversary
- * Edition (9 attributes, 30 abilities across Talents, Skills, Knowledges).
+ * Internal representation of a trait entry with rating and specialties.
  */
 interface TraitEntry {
   rating: number;
@@ -52,13 +76,15 @@ const FIFTH_EDITION_SPLATS: readonly Splat[] = [
 ];
 
 /**
- * Renders Attributes and Skills formatted for either 5th Edition or 20th Anniversary Edition.
+ * Renders Attributes and Skills formatted for either 5th Edition or 20th Anniversary Edition
+ * using custom dot emojis.
  *
  * @param props - Character data record
  * @returns `TextDisplayBuilder` containing formatted traits
  */
 export const CharacterTraitsComponent: UIComponent<CharacterTraitsProps> = ({
   character,
+  resolvedSheet,
 }) => {
   const is5th = FIFTH_EDITION_SPLATS.includes(character.splat);
 
@@ -70,27 +96,31 @@ export const CharacterTraitsComponent: UIComponent<CharacterTraitsProps> = ({
 
     lines.push("## Attributes");
     lines.push(
-      `**Strength:** ${formatDots(attrs.strength ?? 1)} | **Charisma:** ${formatDots(attrs.charisma ?? 1)} | **Intelligence:** ${formatDots(attrs.intelligence ?? 1)}`
+      `**Strength:** ${formatTraitDots("strength", attrs.strength ?? 1, "attribute", resolvedSheet)} | **Charisma:** ${formatTraitDots("charisma", attrs.charisma ?? 1, "attribute", resolvedSheet)} | **Intelligence:** ${formatTraitDots("intelligence", attrs.intelligence ?? 1, "attribute", resolvedSheet)}`
     );
     lines.push(
-      `**Dexterity:** ${formatDots(attrs.dexterity ?? 1)} | **Manipulation:** ${formatDots(attrs.manipulation ?? 1)} | **Wits:** ${formatDots(attrs.wits ?? 1)}`
+      `**Dexterity:** ${formatTraitDots("dexterity", attrs.dexterity ?? 1, "attribute", resolvedSheet)} | **Manipulation:** ${formatTraitDots("manipulation", attrs.manipulation ?? 1, "attribute", resolvedSheet)} | **Wits:** ${formatTraitDots("wits", attrs.wits ?? 1, "attribute", resolvedSheet)}`
     );
     lines.push(
-      `**Stamina:** ${formatDots(attrs.stamina ?? 1)} | **Composure:** ${formatDots(attrs.composure ?? 1)} | **Resolve:** ${formatDots(attrs.resolve ?? 1)}`
+      `**Stamina:** ${formatTraitDots("stamina", attrs.stamina ?? 1, "attribute", resolvedSheet)} | **Composure:** ${formatTraitDots("composure", attrs.composure ?? 1, "attribute", resolvedSheet)} | **Resolve:** ${formatTraitDots("resolve", attrs.resolve ?? 1, "attribute", resolvedSheet)}`
     );
 
     lines.push("\n## Skills");
     const skillEntries = Object.entries(skills);
-    // Display non-zero skills first, or grouped summary
-    const trained = skillEntries.filter(([, s]) => s.rating > 0);
+    const trained = skillEntries.filter(([skillKey, s]) => {
+      const effective = resolvedSheet
+        ? effectEngine.getEffectiveStatValue(resolvedSheet, `skill.${skillKey}`)
+        : s.rating;
+      return s.rating > 0 || effective > 0;
+    });
     if (trained.length > 0) {
       for (const [name, data] of trained) {
-        const spec =
-          data.specialties && data.specialties.length > 0
-            ? ` *(${data.specialties.join(", ")})*`
-            : "";
+        const specs = resolvedSheet
+          ? effectEngine.getEffectiveSpecialties(resolvedSheet, name)
+          : (data.specialties ?? []);
+        const spec = specs.length > 0 ? ` *(${specs.join(", ")})*` : "";
         lines.push(
-          `• **${formatTraitName(name)}:** ${formatDots(data.rating)}${spec}`
+          `• **${formatTraitName(name)}:** ${formatTraitDots(name, data.rating, "skill", resolvedSheet)}${spec}`
         );
       }
     } else {
@@ -103,13 +133,13 @@ export const CharacterTraitsComponent: UIComponent<CharacterTraitsProps> = ({
 
     lines.push("## Attributes");
     lines.push(
-      `**Strength:** ${formatDots(attrs.strength?.rating ?? 1)} | **Charisma:** ${formatDots(attrs.charisma?.rating ?? 1)} | **Perception:** ${formatDots(attrs.perception?.rating ?? 1)}`
+      `**Strength:** ${formatTraitDots("strength", attrs.strength?.rating ?? 1, "attribute", resolvedSheet)} | **Charisma:** ${formatTraitDots("charisma", attrs.charisma?.rating ?? 1, "attribute", resolvedSheet)} | **Perception:** ${formatTraitDots("perception", attrs.perception?.rating ?? 1, "attribute", resolvedSheet)}`
     );
     lines.push(
-      `**Dexterity:** ${formatDots(attrs.dexterity?.rating ?? 1)} | **Manipulation:** ${formatDots(attrs.manipulation?.rating ?? 1)} | **Intelligence:** ${formatDots(attrs.intelligence?.rating ?? 1)}`
+      `**Dexterity:** ${formatTraitDots("dexterity", attrs.dexterity?.rating ?? 1, "attribute", resolvedSheet)} | **Manipulation:** ${formatTraitDots("manipulation", attrs.manipulation?.rating ?? 1, "attribute", resolvedSheet)} | **Intelligence:** ${formatTraitDots("intelligence", attrs.intelligence?.rating ?? 1, "attribute", resolvedSheet)}`
     );
     lines.push(
-      `**Stamina:** ${formatDots(attrs.stamina?.rating ?? 1)} | **Appearance:** ${formatDots(attrs.appearance?.rating ?? 1)} | **Wits:** ${formatDots(attrs.wits?.rating ?? 1)}`
+      `**Stamina:** ${formatTraitDots("stamina", attrs.stamina?.rating ?? 1, "attribute", resolvedSheet)} | **Appearance:** ${formatTraitDots("appearance", attrs.appearance?.rating ?? 1, "attribute", resolvedSheet)} | **Wits:** ${formatTraitDots("wits", attrs.wits?.rating ?? 1, "attribute", resolvedSheet)}`
     );
 
     lines.push("\n## Abilities");
@@ -117,12 +147,12 @@ export const CharacterTraitsComponent: UIComponent<CharacterTraitsProps> = ({
     const trained = abilityEntries.filter(([, s]) => s.rating > 0);
     if (trained.length > 0) {
       for (const [name, data] of trained) {
-        const spec =
-          data.specialties && data.specialties.length > 0
-            ? ` *(${data.specialties.join(", ")})*`
-            : "";
+        const specs = resolvedSheet
+          ? effectEngine.getEffectiveSpecialties(resolvedSheet, name)
+          : (data.specialties ?? []);
+        const spec = specs.length > 0 ? ` *(${specs.join(", ")})*` : "";
         lines.push(
-          `• **${formatTraitName(name)}:** ${formatDots(data.rating)}${spec}`
+          `• **${formatTraitName(name)}:** ${formatTraitDots(name, data.rating, "skill", resolvedSheet)}${spec}`
         );
       }
     } else {

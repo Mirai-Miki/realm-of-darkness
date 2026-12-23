@@ -5,7 +5,7 @@ import {
   StorytellerRepository,
   UserRepository,
 } from "@realm/repositories";
-import { GameEditionSchema, RealmError, UserError } from "@realm/common";
+import { RealmError, UserError } from "@realm/common";
 import {
   Coordinator,
   buildSlashCommandFromMdx,
@@ -16,22 +16,20 @@ import {
   CheckStorytellerPermissionAction,
   CreateChronicleAction,
   DeleteChronicleAction,
+  ManageStorytellersAction,
+  SwitchChronicleAction,
 } from "./actions";
 import {
   CHRONICLE_HANDLER_ID,
   ChronicleDashboardRecipe,
   ConfirmDeleteChronicleRecipe,
   CreateChronicleModalRecipe,
-  ManageStorytellersRecipe,
-  SelectActiveChronicleRecipe,
-  SelectVersionRecipe,
 } from "./chronicle.recipes";
 import {
   ChronicleControl,
   ChronicleSessionStateDataSchema,
   ChronicleWorkflowStep,
 } from "./chronicle-session.definitions";
-import type { UserSelectMenuInteraction } from "discord.js";
 import type { CommandContext, InterfaceContext } from "../../framework";
 import type {
   ChronicleData,
@@ -40,7 +38,6 @@ import type {
   IStorytellerRepository,
   IUserRepository,
   Snowflake,
-  UserData,
 } from "@realm/common";
 import type { NormalizedRenderEnvelope } from "../../ui";
 import type { ChronicleSessionStateData } from "./chronicle-session.definitions";
@@ -60,16 +57,23 @@ export class ChronicleCoordinator extends Coordinator {
   private readonly checkStorytellerAction: CheckStorytellerPermissionAction;
   private readonly createChronicleAction: CreateChronicleAction;
   private readonly deleteChronicleAction: DeleteChronicleAction;
+  private readonly manageStorytellersAction: ManageStorytellersAction;
+  private readonly switchChronicleAction: SwitchChronicleAction;
 
   /**
-   * Creates a new `ChronicleCoordinator` instance.
+   * Initializes the ChronicleCoordinator with required repositories and actions.
    */
   constructor(
     sessionRepo?: InteractionSessionRepository,
     chronicleRepo?: IChronicleRepository,
     linkRepo?: IDiscordGuildChronicleRepository,
     storytellerRepo?: IStorytellerRepository,
-    userRepo?: IUserRepository
+    userRepo?: IUserRepository,
+    checkStorytellerAction?: CheckStorytellerPermissionAction,
+    createChronicleAction?: CreateChronicleAction,
+    deleteChronicleAction?: DeleteChronicleAction,
+    manageStorytellersAction?: ManageStorytellersAction,
+    switchChronicleAction?: SwitchChronicleAction
   ) {
     super();
     this.sessionRepo = sessionRepo ?? new InteractionSessionRepository();
@@ -78,129 +82,89 @@ export class ChronicleCoordinator extends Coordinator {
     this.storytellerRepo = storytellerRepo ?? new StorytellerRepository();
     this.userRepo = userRepo ?? new UserRepository();
 
-    this.checkStorytellerAction = new CheckStorytellerPermissionAction(
-      this.storytellerRepo
-    );
-    this.createChronicleAction = new CreateChronicleAction(
-      this.chronicleRepo,
-      this.linkRepo,
-      this.storytellerRepo
-    );
-    this.deleteChronicleAction = new DeleteChronicleAction(
-      this.chronicleRepo,
-      this.linkRepo,
-      this.createChronicleAction
-    );
+    this.checkStorytellerAction =
+      checkStorytellerAction ??
+      new CheckStorytellerPermissionAction(this.storytellerRepo);
+    this.createChronicleAction =
+      createChronicleAction ??
+      new CreateChronicleAction(
+        this.chronicleRepo,
+        this.linkRepo,
+        this.storytellerRepo
+      );
+    this.deleteChronicleAction =
+      deleteChronicleAction ??
+      new DeleteChronicleAction(
+        this.chronicleRepo,
+        this.linkRepo,
+        this.createChronicleAction
+      );
+    this.manageStorytellersAction =
+      manageStorytellersAction ??
+      new ManageStorytellersAction(
+        this.chronicleRepo,
+        this.storytellerRepo,
+        this.userRepo,
+        this.sessionRepo
+      );
+    this.switchChronicleAction =
+      switchChronicleAction ??
+      new SwitchChronicleAction(
+        this.chronicleRepo,
+        this.linkRepo,
+        this.sessionRepo
+      );
   }
 
   /**
-   * Resolves a selected Discord user into an RoD user record, inserting them if they have never interacted before.
-   *
-   * @param interaction - The user select menu interaction containing Discord user cache
-   * @param discordId - Discord snowflake ID
-   * @returns The resolved RoD UserData record
-   */
-  private async resolveTargetUser(
-    interaction: UserSelectMenuInteraction,
-    discordId: Snowflake
-  ): Promise<UserData> {
-    const existing = await this.userRepo.findByDiscordId(discordId);
-    if (existing) {
-      return existing;
-    }
-
-    const discordUser =
-      interaction.users.get(discordId) ??
-      (await interaction.client.users.fetch(discordId).catch(() => null));
-
-    return this.userRepo.upsertFromDiscordProfile({
-      discordId,
-      displayName:
-        discordUser?.displayName ?? discordUser?.username ?? "Storyteller",
-      avatarUrl: discordUser?.displayAvatarURL() ?? "",
-    });
-  }
-
-  /**
-   * Retrieves the Discord Snowflake IDs for all storytellers assigned to a chronicle.
-   *
-   * @param chronicleId - Chronicle snowflake ID
-   * @returns Array of Discord snowflake IDs
-   */
-  private async getChronicleStorytellerDiscordIds(
-    chronicleId: Snowflake
-  ): Promise<Snowflake[]> {
-    const stUsers = await this.storytellerRepo.findByChronicle(chronicleId);
-    const userIds = [...new Set(stUsers.map((s) => s.userId))];
-    if (userIds.length === 0) {
-      return [];
-    }
-    const users = await this.userRepo.findManyByIds(userIds);
-    return users
-      .map((u) => u?.discordId)
-      .filter((id): id is string => Boolean(id));
-  }
-
-  /**
-   * Executes the `/chronicle` slash command and displays the Chronicle Dashboard.
-   *
-   * @param ctx - The Discord command context
-   * @returns Normalized render envelope for the Chronicle Settings Dashboard
-   * @throws {UserError} If executed outside a guild or if user is unauthorized
+   * Executes the `/chronicle` slash command, bootstrapping a dashboard session.
    */
   public async execute(ctx: CommandContext): Promise<NormalizedRenderEnvelope> {
-    const { interaction, guild, actor } = ctx;
+    const { interaction, actor, guild } = ctx;
 
     if (!interaction.guild || !guild) {
-      throw new UserError(
-        "The /chronicle command can only be used within a Discord server."
-      );
+      throw new UserError("This command must be run inside a Discord server.");
     }
 
     const userId = actor?.id ?? interaction.user.id;
-
-    // Resolve or establish linked chronicles
     const links = await this.linkRepo.findByDiscordId(guild.discordId);
-    let activeChronicle: ChronicleData;
 
+    let activeChronicle: ChronicleData;
     if (links.length === 0) {
       activeChronicle = await this.createChronicleAction.execute({
         discordId: guild.discordId,
         name: interaction.guild.name,
         creatorUserId: userId,
-        iconUrl: interaction.guild.iconURL() ?? undefined,
       });
     } else {
       const firstLink = links[0];
       if (!firstLink) {
-        throw new UserError("Failed to resolve linked chronicle.");
+        throw new RealmError("Unexpected missing chronicle link index");
       }
       const existing = await this.chronicleRepo.findById(firstLink.chronicleId);
       if (!existing) {
-        throw new UserError("Active chronicle not found.");
+        throw new UserError(
+          "Linked chronicle record could not be found. Please contact support."
+        );
       }
       activeChronicle = existing;
     }
 
-    // Verify Storyteller authorization
     await this.checkStorytellerAction.execute(ctx, {
       chronicleId: activeChronicle.id,
       chronicleStorytellerRoleIds: activeChronicle.storytellerRoleIds,
     });
-
-    // Create stateless session
-    const initialState: ChronicleSessionStateData = {
-      guildId: guild.discordId,
-      activeChronicleId: activeChronicle.id,
-      history: [],
-    };
 
     const session = await this.sessionRepo.create(
       {
         userId,
         handlerId: this.handlerId,
         step: ChronicleWorkflowStep.Dashboard,
-        state: initialState,
+        state: {
+          guildId: guild.discordId,
+          activeChronicleId: activeChronicle.id,
+          history: [],
+        },
       },
       ChronicleSessionStateDataSchema
     );
@@ -213,10 +177,7 @@ export class ChronicleCoordinator extends Coordinator {
   }
 
   /**
-   * Routes all interactive buttons, selects, and modals for `/chronicle`.
-   *
-   * @param ctx - The Discord interface context
-   * @returns Normalized render envelope for the target screen or modal
+   * Handles all interactive buttons, selects, and modals for `/chronicle`.
    */
   public async handleInterface(
     ctx: InterfaceContext
@@ -236,7 +197,6 @@ export class ChronicleCoordinator extends Coordinator {
       userId
     );
 
-    // Verify Storyteller permissions
     const activeChronicle = await this.chronicleRepo.findById(
       session.state.activeChronicleId
     );
@@ -292,30 +252,11 @@ export class ChronicleCoordinator extends Coordinator {
       }
 
       case ChronicleControl.OpenSwitchChronicle: {
-        const links = await this.linkRepo.findByDiscordId(guild.discordId);
-        const linkedChronicles = await this.chronicleRepo.findManyByIds(
-          links.map((l) => l.chronicleId)
-        );
-
-        const nextState: ChronicleSessionStateData = {
-          ...session.state,
-          history: [...session.state.history, ChronicleWorkflowStep.Dashboard],
-        };
-
-        const updated = await this.sessionRepo.update(
+        return this.switchChronicleAction.openSwitchMenu(
           session.id,
-          {
-            step: ChronicleWorkflowStep.SelectActiveChronicle,
-            state: nextState,
-          },
-          ChronicleSessionStateDataSchema
+          session.state,
+          guild.discordId
         );
-
-        return renderEngine.build(SelectActiveChronicleRecipe, {
-          sessionId: updated.id,
-          activeChronicleId: updated.state.activeChronicleId,
-          chronicles: linkedChronicles,
-        });
       }
 
       case ChronicleControl.SwitchChronicleMenu: {
@@ -326,109 +267,48 @@ export class ChronicleCoordinator extends Coordinator {
         if (!selectedId) {
           throw new UserError("Please select a valid chronicle.");
         }
-        const selected = await this.chronicleRepo.findById(selectedId);
-        if (!selected) {
-          throw new UserError("Selected chronicle not found.");
-        }
-
-        const nextState: ChronicleSessionStateData = {
-          ...session.state,
-          activeChronicleId: selected.id,
-          lastActionBanner: `Switched active chronicle to **${selected.name}**.`,
-          history: [],
-        };
-
-        const updated = await this.sessionRepo.update(
-          session.id,
-          { step: ChronicleWorkflowStep.Dashboard, state: nextState },
-          ChronicleSessionStateDataSchema
-        );
-
-        return this.renderDashboardEnvelope(
-          updated.id,
-          updated.state,
-          selected
-        );
+        const { nextState, selected } =
+          await this.switchChronicleAction.handleSwitchSelection(
+            session.id,
+            session.state,
+            selectedId
+          );
+        return this.renderDashboardEnvelope(session.id, nextState, selected);
       }
 
       case ChronicleControl.OpenVersionMenu: {
-        const nextState: ChronicleSessionStateData = {
-          ...session.state,
-          history: [...session.state.history, ChronicleWorkflowStep.Dashboard],
-        };
-
-        const updated = await this.sessionRepo.update(
+        return this.switchChronicleAction.openVersionMenu(
           session.id,
-          { step: ChronicleWorkflowStep.SelectVersion, state: nextState },
-          ChronicleSessionStateDataSchema
+          session.state,
+          activeChronicle
         );
-
-        return renderEngine.build(SelectVersionRecipe, {
-          sessionId: updated.id,
-          currentVersion: activeChronicle.defaultVersion,
-        });
       }
 
       case ChronicleControl.SelectVersionMenu: {
         if (!interaction.isStringSelectMenu()) {
           throw new RealmError("Expected StringSelectMenuInteraction");
         }
-        const parsedVersion = GameEditionSchema.safeParse(
-          interaction.values[0]
-        );
-        if (!parsedVersion.success) {
-          throw new UserError("Invalid game edition selected.");
-        }
-
-        const updatedChronicle = await this.chronicleRepo.update({
-          id: activeChronicle.id,
-          name: activeChronicle.name,
-          defaultVersion: parsedVersion.data,
-        });
-
-        const nextState: ChronicleSessionStateData = {
-          ...session.state,
-          lastActionBanner: `Updated default game edition to **${parsedVersion.data}**.`,
-          history: [],
-        };
-
-        const updated = await this.sessionRepo.update(
-          session.id,
-          { step: ChronicleWorkflowStep.Dashboard, state: nextState },
-          ChronicleSessionStateDataSchema
-        );
-
+        const selectedGame = interaction.values[0] ?? "";
+        const { nextState, updatedChronicle } =
+          await this.switchChronicleAction.handleVersionSelection(
+            session.id,
+            session.state,
+            activeChronicle,
+            selectedGame
+          );
         return this.renderDashboardEnvelope(
-          updated.id,
-          updated.state,
+          session.id,
+          nextState,
           updatedChronicle
         );
       }
 
       case ChronicleControl.OpenStorytellers: {
-        const nextState: ChronicleSessionStateData = {
-          ...session.state,
-          history: [...session.state.history, ChronicleWorkflowStep.Dashboard],
-        };
-
-        const updated = await this.sessionRepo.update(
+        return this.manageStorytellersAction.open(
           session.id,
-          {
-            step: ChronicleWorkflowStep.ManageStorytellers,
-            state: nextState,
-          },
-          ChronicleSessionStateDataSchema
+          session.state,
+          activeChronicle
         );
-
-        const stDiscordIds = await this.getChronicleStorytellerDiscordIds(
-          activeChronicle.id
-        );
-
-        return renderEngine.build(ManageStorytellersRecipe, {
-          sessionId: updated.id,
-          activeChronicle,
-          storytellerDiscordIds: stDiscordIds,
-        });
       }
 
       case ChronicleControl.AddStorytellerRoleMenu: {
@@ -439,43 +319,12 @@ export class ChronicleCoordinator extends Coordinator {
         if (!selectedRoleId) {
           throw new UserError("Please select a role.");
         }
-
-        const existingRoles = activeChronicle.storytellerRoleIds;
-        const exists = existingRoles.includes(selectedRoleId);
-        const updatedRoles = exists
-          ? existingRoles.filter((r) => r !== selectedRoleId)
-          : [...existingRoles, selectedRoleId];
-
-        const updatedChronicle = await this.chronicleRepo.update({
-          id: activeChronicle.id,
-          name: activeChronicle.name,
-          storytellerRoleIds: updatedRoles,
-        });
-
-        const bannerText = exists
-          ? `Removed Storyteller role <@&${selectedRoleId}>.`
-          : `Added Storyteller role <@&${selectedRoleId}>.`;
-
-        const nextState: ChronicleSessionStateData = {
-          ...session.state,
-          lastActionBanner: bannerText,
-        };
-
-        await this.sessionRepo.update(
+        return this.manageStorytellersAction.toggleRole(
           session.id,
-          { state: nextState },
-          ChronicleSessionStateDataSchema
+          session.state,
+          activeChronicle,
+          selectedRoleId
         );
-
-        const stDiscordIds = await this.getChronicleStorytellerDiscordIds(
-          updatedChronicle.id
-        );
-
-        return renderEngine.build(ManageStorytellersRecipe, {
-          sessionId: session.id,
-          activeChronicle: updatedChronicle,
-          storytellerDiscordIds: stDiscordIds,
-        });
       }
 
       case ChronicleControl.AddStorytellerUserMenu: {
@@ -486,54 +335,14 @@ export class ChronicleCoordinator extends Coordinator {
         if (!selectedDiscordId) {
           throw new UserError("Please select a user.");
         }
-
-        const targetUser = await this.resolveTargetUser(
+        return this.manageStorytellersAction.toggleUser(
+          session.id,
+          session.state,
+          activeChronicle,
+          guild.discordId,
           interaction,
           selectedDiscordId
         );
-
-        const isCurrentlySt = await this.storytellerRepo.check(
-          activeChronicle.id,
-          targetUser.id
-        );
-
-        if (isCurrentlySt) {
-          await this.storytellerRepo.revokeAllForUser(
-            activeChronicle.id,
-            targetUser.id
-          );
-        } else {
-          await this.storytellerRepo.grant({
-            userId: targetUser.id,
-            chronicleId: activeChronicle.id,
-            provider: guild.discordId,
-          });
-        }
-
-        const bannerText = isCurrentlySt
-          ? `Revoked Storyteller status from <@${selectedDiscordId}>.`
-          : `Granted Storyteller status to <@${selectedDiscordId}>.`;
-
-        const nextState: ChronicleSessionStateData = {
-          ...session.state,
-          lastActionBanner: bannerText,
-        };
-
-        await this.sessionRepo.update(
-          session.id,
-          { state: nextState },
-          ChronicleSessionStateDataSchema
-        );
-
-        const stDiscordIds = await this.getChronicleStorytellerDiscordIds(
-          activeChronicle.id
-        );
-
-        return renderEngine.build(ManageStorytellersRecipe, {
-          sessionId: session.id,
-          activeChronicle,
-          storytellerDiscordIds: stDiscordIds,
-        });
       }
 
       case ChronicleControl.OpenDeleteConfirm: {
@@ -633,7 +442,7 @@ export class ChronicleCoordinator extends Coordinator {
       }
 
       default:
-        throw new RealmError("Unknown chronicle interaction control", {
+        throw new RealmError("Unknown /chronicle interaction control", {
           fields: { control: control ?? "undefined" },
         });
     }
@@ -661,6 +470,6 @@ export class ChronicleCoordinator extends Coordinator {
 }
 
 /**
- * Singleton instance automatically picked up by Loader.
+ * Exported singleton instance for automatic registration by the framework `Loader`.
  */
 export const chronicleCoordinator = new ChronicleCoordinator();

@@ -1,0 +1,43 @@
+---
+title: Wound Penalty (20th)
+description: Standard 20th Anniversary Edition wound penalty applied to dice pools.
+effects:
+  - slug: wod20:system:wound-penalty
+    name: Wound Penalty
+    description: Subtracts the character's current Health wound penalty from rolls unless suppressed.
+    category: system
+    splats:
+      - vampire20th
+      - werewolf20th
+      - mage20th
+      - changeling20th
+      - demon20th
+      - wraith20th
+      - human20th
+      - ghoul20th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: false
+    defaultEnabled: true
+    tags:
+      - system:wound-penalty
+    sourceRef: V20 Corebook p282
+    modifiers:
+      - kind: roll
+        slug: system:wound-penalty
+        label: Wound Penalty
+        selectors:
+          - roll:standard
+        target: pool
+        op: add
+        value: "@derived.woundPenalty"
+        applicationMode: auto
+        priority: 50
+        tags:
+          - system:wound-penalty
+---
+
+# Wound Penalty (20th Anniversary)
+
+Applies the character's current wound penalty automatically unless suppressed by merits or powers (such as High Pain Tolerance or Fortitude).

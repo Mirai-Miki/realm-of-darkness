@@ -1,0 +1,39 @@
+---
+title: Blood Surge
+description: Temporary surge of vampiric vitae adding Blood Potency bonus dice to a single roll.
+effects:
+  - slug: v5:effect:blood-surge
+    name: Blood Surge
+    description: Adds Blood Surge dice based on Blood Potency to a single standard roll.
+    category: buff
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: uses
+      uses: 1
+      consumeOnSelectors:
+        - roll:standard
+    stacking: refresh
+    stackKey: v5:effect:blood-surge
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - blood-surge
+      - vampiric
+    sourceRef: V5 Corebook p216
+    modifiers:
+      - kind: roll
+        slug: blood-surge-bonus
+        label: Blood Surge
+        selectors:
+          - roll:standard
+        target: pool
+        op: add
+        value: "@derived.bloodSurgeDice"
+        applicationMode: auto
+        priority: 15
+---
+
+# Blood Surge
+
+Spending a Rouse Check temporarily surges a vampire's Blood, adding bonus dice to one roll scaled by Blood Potency.

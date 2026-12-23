@@ -129,6 +129,21 @@ export class Vampire20th extends Character20th implements IVampire20th {
     this._bloodPool = new BloodTracker({ current, total });
   }
 
+  /**
+   * Spends blood points to heal Bashing, Lethal, or Aggravated health damage.
+   *
+   * @param damageType - Damage type to heal ("bashing", "lethal", or "aggravated")
+   * @param amount - Amount of blood to spend and health boxes to heal (default: 1)
+   * @throws {RealmError} If insufficient blood is available
+   */
+  public healWithBlood(
+    damageType: "bashing" | "lethal" | "aggravated",
+    amount = 1
+  ): void {
+    this.spendBlood(amount);
+    this.healHealthDamage({ [damageType]: amount });
+  }
+
   // ============================================================================
   // Morality System
   // ============================================================================

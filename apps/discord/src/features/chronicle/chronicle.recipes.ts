@@ -14,8 +14,7 @@ import {
   formatMentionsList,
 } from "../../ui";
 import { ChronicleControl } from "./chronicle-session.definitions";
-import type { ChronicleData, Snowflake } from "@realm/common";
-import type { GameEdition } from "@realm/common";
+import type { ChronicleData, ChronicleGame, Snowflake } from "@realm/common";
 import type { ScreenRecipe } from "../../ui";
 import type { ChronicleSessionStateData } from "./chronicle-session.definitions";
 
@@ -110,30 +109,30 @@ export const SelectActiveChronicleRecipe: ScreenRecipe<
  */
 export interface SelectVersionRecipeProps {
   sessionId: Snowflake;
-  currentVersion: GameEdition;
+  currentGame: ChronicleGame;
 }
 
 /**
- * Screen Recipe: Choose default game version/edition for the chronicle.
+ * Screen Recipe: Choose default game line for the chronicle.
  */
 export const SelectVersionRecipe: ScreenRecipe<SelectVersionRecipeProps> = ({
   sessionId,
-  currentVersion,
+  currentGame,
 }) => ({
   primary: {
     ephemeral: true,
     body: [
       TextBlockComponent({
         content:
-          `# ⚙️ Configure Default Game Edition\n\n` +
-          `Current edition: **${formatGameEditionLabel(currentVersion)}**\n\n` +
-          `Select the default edition for this chronicle:`,
+          `# ⚙️ Configure Default Game System\n\n` +
+          `Current system: **${formatGameEditionLabel(currentGame)}**\n\n` +
+          `Select the default game line for this chronicle:`,
       }),
       DividerComponent(),
       GameEditionSelectComponent({
         handlerId: CHRONICLE_HANDLER_ID,
         sessionId,
-        currentVersion,
+        currentGame,
       }),
       BackButtonComponent({
         handlerId: CHRONICLE_HANDLER_ID,

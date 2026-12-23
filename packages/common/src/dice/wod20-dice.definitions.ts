@@ -17,9 +17,9 @@ export const Wod20DiceConstraints = {
   DifficultyMin: 2,
   DifficultyMax: 10,
   DifficultyDefault: 6,
-  ModifierMin: -10,
-  ModifierMax: 10,
-  NightmareDiceMin: 1,
+  ModifierMin: -20,
+  ModifierMax: 20,
+  NightmareDiceMin: 0,
   NightmareDiceMax: 50,
   SpecialtyMaxLength: 100,
 } as const;
@@ -85,6 +85,28 @@ export const Wod20DiceResultSchema = z.object({
   resultType: Wod20DiceResultTypeField,
 });
 export type Wod20DiceResult = z.infer<typeof Wod20DiceResultSchema>;
+
+export const Wod20InitiativeInputSchema = z.object({
+  dexPlusWits: z.int().min(-20).max(50),
+  modifier: z.int().min(-20).max(50).default(0),
+});
+export type Wod20InitiativeInput = z.infer<typeof Wod20InitiativeInputSchema>;
+
+export const Wod20InitiativeResultSchema = z.object({
+  roll: Wod20DieResultField,
+  dexPlusWits: z.int(),
+  modifier: z.int(),
+  total: z.int(),
+});
+export type Wod20InitiativeResult = z.infer<typeof Wod20InitiativeResultSchema>;
+
+export const Wod20WoundPenaltySchema = z.object({
+  penalty: z.int().max(0),
+  label: z.string(),
+  description: z.string(),
+  incapacitated: z.boolean(),
+});
+export type Wod20WoundPenalty = z.infer<typeof Wod20WoundPenaltySchema>;
 
 // ============================================================================
 // Action Schemas

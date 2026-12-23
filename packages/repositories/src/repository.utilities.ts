@@ -19,7 +19,7 @@ import isEqual from "fast-deep-equal";
  * ```
  */
 export function hasDataChanged<
-  T extends Record<string, any>,
+  T extends Record<string, unknown>,
   U extends Partial<T>,
 >(
   current: T,

@@ -3,6 +3,7 @@ import {
   BaseCharacterDataSchema,
   ExperienceTrackerSchema,
 } from "../character.definitions";
+import { ActiveEffectInstanceDataSchema } from "../../effects";
 import type { ICharacter } from "../character.definitions";
 import { Splat } from "../character.definitions";
 
@@ -103,10 +104,14 @@ export const HealthTracker20thDataSchema = z
     lethal: z.int().min(0).default(0),
     aggravated: z.int().min(0).default(0),
   })
+  // Validate against absolute max capacity rather than base `total` so temporary
+  // health buffs can hold overflow damage cleanly in JSONB persistence.
   .refine(
-    (data) => data.bashing + data.lethal + data.aggravated <= data.total,
+    (data) =>
+      data.bashing + data.lethal + data.aggravated <=
+      Wod20CharacterConstraints.Health.Max,
     {
-      message: "Damage cannot exceed Total Health",
+      message: "Damage cannot exceed maximum Health capacity",
     }
   );
 export type HealthTracker20thData = z.infer<typeof HealthTracker20thDataSchema>;
@@ -133,6 +138,7 @@ export const Character20thSheetSchema = z.object({
   willpower: WillpowerTracker20thDataSchema,
   attributes: Wod20AttributesDataSchema,
   skills: Wod20SkillsDataSchema,
+  activeEffects: z.array(ActiveEffectInstanceDataSchema).optional(),
 });
 export type Character20thSheetData = z.infer<typeof Character20thSheetSchema>;
 

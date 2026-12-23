@@ -1,9 +1,22 @@
-import type { Vampire5thData } from "@realm/common";
-import type { IVampire5th } from "@realm/common";
+import type {
+  IVampire5th,
+  V5DamageType,
+  V5DiceResult,
+  V5HealSuperficialResult,
+  V5RemorseResult,
+  V5RouseResult,
+  V5WakeResult,
+  Vampire5thData,
+} from "@realm/common";
 
-import { Splat, RealmError } from "@realm/common";
+import {
+  Splat,
+  RealmError,
+  V5DamageType as V5DamageTypeEnum,
+} from "@realm/common";
 import { Character5th } from "./character-5th.entity";
 import { Humanity5thVO } from "./value-objects/humanity-5th.vo";
+import type { V5DiceService } from "../../services/dice/v5-dice.service";
 
 /**
  * Vampire 5th Edition character entity.
@@ -180,6 +193,154 @@ export class Vampire5th extends Character5th implements IVampire5th {
     if (stains !== undefined) {
       this._humanity = this._humanity.setStains(stains);
     }
+  }
+
+  // ============================================================================
+  // V5 Special Rolls & Domain Mutations
+  // ============================================================================
+
+  /**
+   * Executes a V5 Rouse Check for this vampire and increments Hunger on failure.
+   *
+   * @param diceService - Core V5DiceService instance
+   * @param reroll - Whether Discipline power grants a Rouse reroll
+   * @returns Rouse check result and before/after Hunger state
+   */
+  public performRouseCheck(
+    diceService: V5DiceService,
+    reroll = false
+  ): {
+    check: V5RouseResult;
+    hungerBefore: number;
+    hungerAfter: number;
+    torporRisk: boolean;
+  } {
+    const hungerBefore = this._hunger;
+    const check = diceService.rouseCheck({ reroll });
+    let torporRisk = false;
+
+    if (!check.passed) {
+      if (hungerBefore >= 5) {
+        torporRisk = true;
+      } else {
+        this.increaseHunger(1);
+      }
+    }
+
+    return {
+      check,
+      hungerBefore,
+      hungerAfter: this._hunger,
+      torporRisk,
+    };
+  }
+
+  /**
+   * Executes a V5 Remorse Check for this vampire and applies the resulting
+   * Stain clearance or Humanity loss directly to the entity.
+   *
+   * @param diceService - Core V5DiceService instance
+   * @returns V5RemorseResult
+   */
+  public performRemorseCheck(diceService: V5DiceService): V5RemorseResult {
+    const result = diceService.remorseCheck({
+      humanity: this._humanity.total,
+      stains: this._humanity.stains,
+    });
+
+    this.setHumanity(result.newHumanity, result.newStains);
+    return result;
+  }
+
+  /**
+   * Executes a V5 Frenzy Resistance check using `floor(Humanity / 3) + undamaged Willpower`.
+   *
+   * @param diceService - Core V5DiceService instance
+   * @param difficulty - Target difficulty (default: 2)
+   * @param modifier - Optional pool modifier (default: 0)
+   * @returns V5DiceResult
+   */
+  public performFrenzyCheck(
+    diceService: V5DiceService,
+    difficulty = 2,
+    modifier = 0
+  ): V5DiceResult {
+    return diceService.frenzyCheck({
+      humanity: this._humanity.total,
+      undamagedWillpower: this.undamagedWillpower,
+      difficulty,
+      modifier,
+    });
+  }
+
+  /**
+   * Executes a V5 Wake for the Night sequence and applies Hunger, Aggravated Health healing,
+   * and Superficial Willpower recovery directly to the entity.
+   *
+   * @param diceService - Core V5DiceService instance
+   * @param options - Optional flags for healing Aggravated Health, Blush of Life, and Willpower recovery
+   * @returns Complete V5WakeResult
+   */
+  public performWakeRoll(
+    diceService: V5DiceService,
+    options: {
+      healAgg?: boolean;
+      blushOfLife?: boolean;
+      healWillpower?: boolean;
+    } = {}
+  ): V5WakeResult {
+    const result = diceService.wakeCheck({
+      currentHunger: this._hunger,
+      humanity: this._humanity.total,
+      resolve: this._attributes.resolve ?? 2,
+      composure: this._attributes.composure ?? 2,
+      healAgg: options.healAgg ?? false,
+      blushOfLife: options.blushOfLife ?? false,
+      healWillpower: options.healWillpower ?? false,
+    });
+
+    this.setHunger(result.hungerAfter);
+
+    if (result.aggravatedHealed > 0) {
+      this.healHealthDamage({ aggravated: result.aggravatedHealed });
+    }
+
+    if (result.willpowerHealed > 0) {
+      this.healWillpowerDamage({ superficial: result.willpowerHealed });
+    }
+
+    return result;
+  }
+
+  /**
+   * Executes a V5 Superficial Damage Mend action (performing a Rouse check for Health)
+   * and applies the healing and Hunger change directly to the entity.
+   *
+   * @param diceService - Core V5DiceService instance
+   * @param damageType - Whether to mend superficial Health or Willpower
+   * @returns V5HealSuperficialResult
+   */
+  public performMendSuperficial(
+    diceService: V5DiceService,
+    damageType: V5DamageType = V5DamageTypeEnum.Health
+  ): V5HealSuperficialResult {
+    const result = diceService.healSuperficialCheck({
+      damageType,
+      bloodPotency: this._bloodPotency,
+      currentHunger: this._hunger,
+    });
+
+    this.setHunger(result.hungerAfter);
+
+    if (!result.skippedAtMaxHunger && result.healAmount > 0) {
+      if (damageType === V5DamageTypeEnum.Health) {
+        this.healHealthDamage({ superficial: result.healAmount });
+      } else {
+        this.healWillpowerDamage({ superficial: result.healAmount });
+      }
+    }
+
+    return result;
   }
 
   // ============================================================================

@@ -11,7 +11,7 @@ import {
   GuildNameConstraints,
   DiscordCdnUrlMaxLength,
   SnowflakeSchema,
-  GameEditionSchema,
+  ChronicleGameSchema,
 } from "@realm/common";
 import { snowflake } from "../schema.types";
 import { chronicleMembers } from "./chronicle-members";
@@ -26,7 +26,7 @@ export const chronicles = pgTable("chronicles", {
     length: GuildNameConstraints.MaxLength,
   }).notNull(),
   iconUrl: varchar({ length: DiscordCdnUrlMaxLength }).notNull().default(""),
-  defaultVersion: varchar({ length: 16 }).notNull().default("5th"),
+  defaultGame: varchar({ length: 32 }).notNull().default("vampire5th"),
   storytellerRoleIds: snowflake().array().notNull().default([]),
 
   createdAt: timestamp().defaultNow().notNull(),
@@ -53,7 +53,7 @@ export type ChronicleDb = InferSelectModel<typeof chronicles>;
  */
 export const selectChronicleSchema = createSelectSchema(chronicles, {
   id: SnowflakeSchema,
-  defaultVersion: GameEditionSchema,
+  defaultGame: ChronicleGameSchema,
   storytellerRoleIds: SnowflakeSchema.array(),
 });
 export type SelectChronicleData = z.infer<typeof selectChronicleSchema>;
@@ -63,7 +63,7 @@ export type SelectChronicleData = z.infer<typeof selectChronicleSchema>;
  */
 export const insertChronicleSchema = createInsertSchema(chronicles, {
   id: SnowflakeSchema,
-  defaultVersion: GameEditionSchema.optional(),
+  defaultGame: ChronicleGameSchema.optional(),
   storytellerRoleIds: SnowflakeSchema.array().optional(),
 });
 export type InsertChronicleData = z.infer<typeof insertChronicleSchema>;
@@ -73,7 +73,7 @@ export type InsertChronicleData = z.infer<typeof insertChronicleSchema>;
  */
 export const updateChronicleSchema = createUpdateSchema(chronicles, {
   id: SnowflakeSchema,
-  defaultVersion: GameEditionSchema.optional(),
+  defaultGame: ChronicleGameSchema.optional(),
   storytellerRoleIds: SnowflakeSchema.array().optional(),
 });
 export type UpdateChronicleData = z.infer<typeof updateChronicleSchema>;

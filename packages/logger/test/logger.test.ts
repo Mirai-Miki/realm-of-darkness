@@ -214,7 +214,7 @@ describe("Logging", () => {
         (arg) =>
           typeof arg === "object" &&
           arg !== null &&
-          (arg as any).customField === "value"
+          (arg as Record<string, unknown>).customField === "value"
       );
       expect(hasFields).toBe(true);
 
@@ -294,7 +294,8 @@ describe("Logging", () => {
         (arg) =>
           typeof arg === "object" &&
           arg !== null &&
-          (arg as any)["Raised by RealmError"] === "RealmError: Wrapper error"
+          (arg as Record<string, unknown>)["Raised by RealmError"] ===
+            "RealmError: Wrapper error"
       );
       expect(hasWrapperMessage).toBe(true);
 

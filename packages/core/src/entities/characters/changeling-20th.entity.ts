@@ -112,6 +112,21 @@ export class Changeling20th extends Character20th implements IChangeling20th {
     }
   }
 
+  /**
+   * Evaluates rolled Nightmare dice and gains 1 temporary Nightmare for each 10 rolled.
+   *
+   * @param nightmareDice - The array of rolled Nightmare dice faces.
+   * @returns The number of temporary Nightmare points gained.
+   */
+  public applyNightmareRoll(nightmareDice: readonly number[]): number {
+    // Count how many 10s were rolled on the Nightmare dice
+    const tensCount = nightmareDice.filter((d) => d === 10).length;
+    if (tensCount > 0) {
+      this.gainNightmare(tensCount);
+    }
+    return tensCount;
+  }
+
   override toData(): Changeling20thData {
     return {
       ...super.toData(),

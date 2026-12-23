@@ -254,14 +254,19 @@ describe("Character Splats & Domain Trackers", () => {
       });
 
       expect(werewolf.health.total).toBe(6);
+      expect(werewolf.getEffectiveHealthTotal()).toBe(6);
       expect(werewolf.form).toBe("Homid");
 
       werewolf.setForm("Crinos");
-      expect(werewolf.health.total).toBe(10); // 6 + 4
+      expect(werewolf.health.total).toBe(6); // Base health stays unmodified
+      expect(werewolf.getEffectiveHealthTotal()).toBe(10); // 6 base + 4 Crinos effect
+      expect(werewolf.activeEffects).toHaveLength(1);
       expect(werewolf.form).toBe("Crinos");
 
       werewolf.setForm("Lupus");
-      expect(werewolf.health.total).toBe(6); // Reverted back
+      expect(werewolf.health.total).toBe(6);
+      expect(werewolf.getEffectiveHealthTotal()).toBe(6); // Bound effect detached
+      expect(werewolf.activeEffects).toHaveLength(0);
       expect(werewolf.form).toBe("Lupus");
     });
 

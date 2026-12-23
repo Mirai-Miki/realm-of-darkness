@@ -22,6 +22,11 @@ export { ChronicleMemberRepository } from "./chronicle-member.repository";
 export { SystemRepository } from "./system.repository";
 
 export { CharacterRepository } from "./character.repository";
+export {
+  CustomEffectRepository,
+  DatabaseEffectDefinitionProvider,
+  toCustomEffectRecord,
+} from "./custom-effect.repository";
 export { ChronicleRepository } from "./chronicle.repository";
 export { StorytellerRepository } from "./storyteller.repository";
 export {

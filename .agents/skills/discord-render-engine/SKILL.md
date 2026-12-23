@@ -98,9 +98,12 @@ export const GoodRecipe: ScreenRecipe<Props> = ({ sessionId, character }) => ({
 apps/discord/src/
 ├── features/
 │   ├── <feature>/
-│   │   ├── <feature>.coordinator.ts        # Coordinator handling slash command & interactions
+│   │   ├── <feature>.coordinator.ts        # Pure Coordinator (<300 lines) handling routing & dispatching
 │   │   ├── <feature>-session.definitions.ts # Session schemas, controls, and workflows
-│   │   └── <feature>.recipes.ts            # PURE Screen Recipes (no builders!)
+│   │   ├── <feature>.recipes.ts            # PURE Screen Recipes (no builders!)
+│   │   └── actions/                        # Focused action classes (<200 lines each)
+│   │       ├── <action-1>.action.ts
+│   │       └── <action-2>.action.ts
 ├── ui/
 │   ├── components/
 │   │   ├── common/                         # Universal building blocks (ConfirmationBar, BackButton, TextBlock)
@@ -117,7 +120,23 @@ apps/discord/src/
 
 ---
 
-## 4. Modal Conventions
+## 4. Modular Separation: Coordinators vs. Actions vs. Services
+
+- **Strict 500-Line File Budget**: No file in the application layer may exceed 500 lines. Oversized files must be decomposed into dedicated actions or services.
+- **Coordinators (`*coordinator.ts`)**:
+  - Thin orchestrators (<300 lines).
+  - Responsible for slash command option parsing, session retrieval/creation, delegating to action classes, and returning `renderEngine.build(Recipe, props)`.
+  - **Never** perform direct dice calculations, character domain mutations, or complex business logic.
+- **Actions (`actions/*.action.ts`)**:
+  - Encapsulate specific interaction workflows (e.g. `ExecuteMainRollAction`, `CharacterTrackerAction`).
+  - Coordinate between repositories and domain services, update session state, and prepare props for recipes.
+- **Services (`packages/core/src/services/` or app-specific services)**:
+  - Domain business logic, system calculations, and tabletop rules (e.g. dice mechanics, rouse checks, frenzy rolls).
+  - Shared tabletop logic lives in `@realm/core` to ensure complete parity across `apps/discord` and `apps/api`.
+
+---
+
+## 5. Modal Conventions
 
 Modals require `ModalBuilder`. Encapsulate modal generation into dedicated modal builder factory functions in `src/ui/components/<feature>/`:
 ```typescript
@@ -145,3 +164,10 @@ export const EditCharacterBioModalRecipe: ScreenRecipe<CharacterBioModalProps> =
 - [ ] Does every interactive component use `encodeSessionCustomId` with a valid `handlerId`, `sessionId`, and `control`?
 - [ ] Are shared UI components (e.g. Back button, confirmation bar) placed in `src/ui/components/common/` rather than duplicated?
 - [ ] Do all tests in `apps/discord/test/` pass without errors?
+
+---
+
+## 6. Related Skills
+
+- **`discord-components-v2`**: Full API reference for Discord Components V2 (Types 1–23), constraints (flag `1 << 15`, section accessory requirements, modal `LabelBuilder` form controls), and exact official `discord.js` builder method chains.
+

@@ -22,7 +22,7 @@ import {
   RealmError,
   SnowflakeSchema,
   generateSnowflake,
-  GameEdition,
+  ChronicleGame,
 } from "@realm/common";
 import { hasDataChanged } from "./repository.utilities";
 
@@ -31,7 +31,7 @@ function toChronicleData(db: ChronicleDb): ChronicleData {
     id: db.id,
     name: db.name,
     iconUrl: db.iconUrl,
-    defaultVersion: (db.defaultVersion as GameEdition) ?? GameEdition.Fifth,
+    defaultGame: (db.defaultGame as ChronicleGame) ?? ChronicleGame.Vampire5th,
     storytellerRoleIds: Array.isArray(db.storytellerRoleIds)
       ? [...db.storytellerRoleIds]
       : [],
@@ -101,7 +101,7 @@ export class ChronicleRepository implements IChronicleRepository {
         id: chronicleId,
         name: input.name,
         iconUrl: input.iconUrl || "",
-        defaultVersion: input.defaultVersion ?? GameEdition.Fifth,
+        defaultGame: input.defaultGame ?? ChronicleGame.Vampire5th,
         storytellerRoleIds: input.storytellerRoleIds ?? [],
       };
       const validatedData = insertChronicleSchema.parse(dbRecord);
@@ -166,10 +166,10 @@ export class ChronicleRepository implements IChronicleRepository {
           input.iconUrl !== undefined
             ? input.iconUrl
             : currentChronicle.iconUrl,
-        defaultVersion:
-          input.defaultVersion !== undefined
-            ? input.defaultVersion
-            : (currentChronicle.defaultVersion as GameEdition),
+        defaultGame:
+          input.defaultGame !== undefined
+            ? input.defaultGame
+            : (currentChronicle.defaultGame as ChronicleGame),
         storytellerRoleIds:
           input.storytellerRoleIds !== undefined
             ? input.storytellerRoleIds

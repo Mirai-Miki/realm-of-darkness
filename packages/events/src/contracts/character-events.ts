@@ -228,11 +228,52 @@ export type CharacterGuildChangedEvent = z.infer<
  * );
  * ```
  */
+/**
+ * Published when one or more active effects are applied to a character.
+ */
+export const CharacterEffectAppliedEventSchema = BaseEventSchema.extend({
+  type: z.literal("character:effectApplied"),
+  data: z.object({
+    characterId: z.string(),
+    userId: z.string(),
+    chronicleId: z.string().optional(),
+    effectId: z.string(),
+    effectName: z.string(),
+    sourceKind: z.string(),
+    sourceRefId: z.string().optional(),
+  }),
+});
+
+export type CharacterEffectAppliedEvent = z.infer<
+  typeof CharacterEffectAppliedEventSchema
+>;
+
+/**
+ * Published when an active effect expires or is removed from a character.
+ */
+export const CharacterEffectExpiredEventSchema = BaseEventSchema.extend({
+  type: z.literal("character:effectExpired"),
+  data: z.object({
+    characterId: z.string(),
+    userId: z.string(),
+    chronicleId: z.string().optional(),
+    effectId: z.string(),
+    effectName: z.string(),
+    reason: z.enum(["expired", "removed", "detached", "consumed", "narrative"]),
+  }),
+});
+
+export type CharacterEffectExpiredEvent = z.infer<
+  typeof CharacterEffectExpiredEventSchema
+>;
+
 export const CharacterEventSchema = z.discriminatedUnion("type", [
   CharacterCreatedEventSchema,
   CharacterUpdatedEventSchema,
   CharacterDeletedEventSchema,
   CharacterGuildChangedEventSchema,
+  CharacterEffectAppliedEventSchema,
+  CharacterEffectExpiredEventSchema,
 ]);
 
 export type CharacterEvent = z.infer<typeof CharacterEventSchema>;

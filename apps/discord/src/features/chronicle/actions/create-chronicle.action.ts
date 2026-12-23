@@ -3,7 +3,7 @@ import {
   DiscordGuildChronicleRepository,
   StorytellerRepository,
 } from "@realm/repositories";
-import { GameEdition } from "@realm/common";
+import { ChronicleGame } from "@realm/common";
 import { logger } from "@realm/logger";
 import type {
   ChronicleData,
@@ -23,8 +23,8 @@ export interface CreateNewChronicleInput {
   readonly name: string;
   /** Internal user ID of the creator */
   readonly creatorUserId: Snowflake;
-  /** Optional default game edition (defaults to 5th) */
-  readonly defaultVersion?: GameEdition;
+  /** Optional default game line (defaults to Vampire 5th) */
+  readonly defaultGame?: ChronicleGame;
   /** Optional icon URL */
   readonly iconUrl?: string;
 }
@@ -71,13 +71,13 @@ export class CreateChronicleAction {
    * ```
    */
   public async execute(input: CreateNewChronicleInput): Promise<ChronicleData> {
-    const defaultVersion = input.defaultVersion ?? GameEdition.Fifth;
+    const defaultGame = input.defaultGame ?? ChronicleGame.Vampire5th;
 
     // 1. Create the backend chronicle record
     const chronicle = await this.chronicleRepo.create({
       name: input.name,
       iconUrl: input.iconUrl ?? "",
-      defaultVersion,
+      defaultGame,
       storytellerRoleIds: [],
     });
 

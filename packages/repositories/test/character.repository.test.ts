@@ -130,11 +130,9 @@ describe("CharacterRepository & Helper Functions", () => {
 
     mockSelect.mockReturnValue({ from: mockSelectFrom });
     mockSelectFrom.mockReturnValue({ where: mockSelectWhere });
-    mockSelectWhere.mockImplementation(() => {
-      const promise = Promise.resolve([]) as any;
-      promise.limit = mockSelectLimit;
-      return promise;
-    });
+    mockSelectWhere.mockImplementation(() =>
+      Object.assign(Promise.resolve([]), { limit: mockSelectLimit })
+    );
     mockSelectLimit.mockResolvedValue([]);
 
     mockInsert.mockReturnValue({ values: mockInsertValues });

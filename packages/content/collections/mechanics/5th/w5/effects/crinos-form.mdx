@@ -1,0 +1,47 @@
+---
+title: Crinos Form
+description: The towering Werewolf 5th Edition war form.
+effects:
+  - slug: w5:form:crinos
+    name: Crinos Form
+    description: Grants +4 Health levels and +4 dice to Physical tests while in the war form.
+    category: form
+    splats:
+      - werewolf5th
+    defaultDuration:
+      kind: manual
+    stacking: ignore_if_present
+    stackKey: w5:form:crinos
+    toggleable: false
+    defaultEnabled: true
+    tags:
+      - werewolf
+      - form
+      - crinos
+    sourceRef: W5 Corebook
+    modifiers:
+      - kind: sheet
+        slug: crinos-health-bonus
+        label: Crinos Form Health
+        target: tracker.health.max
+        op: add
+        value: 4
+        overflowPolicy: keep
+      - kind: roll
+        slug: crinos-physical-bonus
+        label: Crinos Form
+        selectors:
+          - category:physical
+        target: pool
+        op: add
+        value: 4
+        applicationMode: optional
+        priority: 20
+      - kind: grant
+        grantType: tag
+        target: self:form:crinos
+---
+
+# Crinos Form
+
+The towering war form of the Garou grants +4 Health levels and +4 dice to Physical tests.

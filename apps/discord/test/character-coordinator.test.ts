@@ -611,7 +611,15 @@ describe("Discord Stateless Session & CharacterCoordinator (@realm/discord)", ()
       const crinosWerewolf = (await characterRepo.findById(
         savedWerewolf.id
       )) as Werewolf5thData;
-      expect(crinosWerewolf.health.total).toBe(baselineHealthTotal + 4);
+      // Base health stays unmodified; Crinos grants +4 via its bound active effect
+      expect(crinosWerewolf.health.total).toBe(baselineHealthTotal);
+      expect(crinosWerewolf.activeEffects).toHaveLength(1);
+      const crinosEntity = CharacterFactory.create(crinosWerewolf);
+      if ("getEffectiveHealthTotal" in crinosEntity) {
+        expect(crinosEntity.getEffectiveHealthTotal()).toBe(
+          baselineHealthTotal + 4
+        );
+      }
 
       // Increase Rage
       const incRageCtx = {

@@ -2,13 +2,13 @@ import {
   RealmError,
   ChronicleNameSchema,
   ChronicleIconUrlSchema,
-  GameEditionSchema,
+  ChronicleGameSchema,
   SnowflakeSchema,
 } from "@realm/common";
 import type {
   ChronicleData,
   ChronicleRepositoryInput,
-  GameEdition,
+  ChronicleGame,
   Snowflake,
 } from "@realm/common";
 
@@ -82,17 +82,17 @@ export class Chronicle {
   }
 
   /**
-   * Get the Chronicle's default game edition/version.
+   * Get the Chronicle's default game line.
    *
-   * @returns Default game edition (5th, 20th, cod)
+   * @returns Default game line (e.g. vampire5th, werewolf5th, vampire20th, cod)
    *
    * @example
    * ```typescript
-   * const version = chronicle.defaultVersion;
+   * const game = chronicle.defaultGame;
    * ```
    */
-  public get defaultVersion(): GameEdition {
-    return this._data.defaultVersion;
+  public get defaultGame(): ChronicleGame {
+    return this._data.defaultGame;
   }
 
   /**
@@ -180,24 +180,24 @@ export class Chronicle {
   }
 
   /**
-   * Update the Chronicle's default game edition/version.
+   * Update the Chronicle's default game line.
    *
-   * @param version - New default edition
-   * @throws {RealmError} If version is invalid according to GameEditionSchema
+   * @param game - New default game line
+   * @throws {RealmError} If game is invalid according to ChronicleGameSchema
    *
    * @example
    * ```typescript
-   * chronicle.setDefaultVersion(GameEdition.Twentieth);
+   * chronicle.setDefaultGame(ChronicleGame.Vampire20th);
    * ```
    */
-  public setDefaultVersion(version: GameEdition): void {
-    const result = GameEditionSchema.safeParse(version);
+  public setDefaultGame(game: ChronicleGame): void {
+    const result = ChronicleGameSchema.safeParse(game);
     if (!result.success) {
-      throw new RealmError("Invalid game edition", {
+      throw new RealmError("Invalid chronicle game line", {
         cause: result.error,
       });
     }
-    this._data.defaultVersion = result.data;
+    this._data.defaultGame = result.data;
   }
 
   /**
@@ -273,7 +273,7 @@ export class Chronicle {
       id: this._data.id,
       name: this._data.name,
       iconUrl: this._data.iconUrl,
-      defaultVersion: this._data.defaultVersion,
+      defaultGame: this._data.defaultGame,
       storytellerRoleIds: this._data.storytellerRoleIds,
     };
   }

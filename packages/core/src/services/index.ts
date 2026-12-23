@@ -4,3 +4,4 @@
  */
 
 export * from "./dice/index.js";
+export * from "./effects/index.js";

@@ -9,6 +9,7 @@
  * @packageDocumentation
  */
 import type { Snowflake } from "../primitives";
+import type { ActiveEffectInstanceData } from "../effects";
 
 import { z } from "zod";
 import { SnowflakeSchema } from "../primitives";
@@ -290,6 +291,9 @@ export interface ICharacter {
 
   // Experience (value object with immutable updates)
   get experience(): IExperience;
+
+  // Active Effects (runtime modifier instances)
+  get activeEffects(): readonly ActiveEffectInstanceData[];
 
   // Methods
   /**

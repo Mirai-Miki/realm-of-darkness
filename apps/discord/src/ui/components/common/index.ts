@@ -3,11 +3,15 @@ export {
   DividerComponent,
   ActionBannerComponent,
   ErrorAlertComponent,
+  SectionComponent,
   type TextBlockProps,
   type DividerProps,
   type ActionBannerProps,
   type ErrorAlertProps,
+  type SectionProps,
 } from "./primitives.component";
+
+export { CardComponent, type CardProps } from "./card.component";
 
 export {
   ConfirmationBarComponent,

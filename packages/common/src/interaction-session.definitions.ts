@@ -40,7 +40,7 @@ export interface TypedInteractionSession<TState> extends Omit<
 /**
  * Input contract for creating a new interaction session.
  */
-export interface CreateInteractionSessionInput<TState> {
+export interface CreateInteractionSessionInput<TState, TInput = TState> {
   /** Owner user ID (RoD Snowflake) */
   userId: z.infer<typeof SnowflakeSchema>;
   /** Target coordinator/handler ID */
@@ -48,7 +48,7 @@ export interface CreateInteractionSessionInput<TState> {
   /** Initial step identifier */
   step: string;
   /** Feature-specific state payload */
-  state: TState;
+  state: TInput;
   /** Optional custom TTL in milliseconds (defaults to 24 hours) */
   ttlMs?: number;
 }

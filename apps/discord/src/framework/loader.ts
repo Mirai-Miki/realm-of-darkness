@@ -8,7 +8,19 @@ import {
 } from "./entities/interaction-handlers.entity";
 import { DiscordEvent } from "./entities/discord-event.entity";
 import { registry } from "./registry";
-import type { Client } from "discord.js";
+import type { Client, ClientEvents } from "discord.js";
+
+/**
+ * Type guard to safely identify DiscordEvent instances without losing generic narrowing.
+ *
+ * @param item - Value to evaluate.
+ * @returns Whether the item is a valid DiscordEvent.
+ */
+function isDiscordEvent(
+  item: unknown
+): item is DiscordEvent<keyof ClientEvents> {
+  return item instanceof DiscordEvent;
+}
 
 /**
  * Dynamic loader for interaction handlers and Discord events.
@@ -150,14 +162,14 @@ export class Loader {
         // Scan all exports
         for (const [, exportedItem] of Object.entries(module)) {
           // Check for event instances
-          if (exportedItem instanceof DiscordEvent) {
+          if (isDiscordEvent(exportedItem)) {
             registry.registerDiscordEvent(exportedItem);
             exportedItem.register(client);
           }
           // Support arrays of events
           else if (Array.isArray(exportedItem)) {
             for (const item of exportedItem) {
-              if (item instanceof DiscordEvent) {
+              if (isDiscordEvent(item)) {
                 registry.registerDiscordEvent(item);
                 item.register(client);
               }

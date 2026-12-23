@@ -125,3 +125,6 @@ celerybeat-schedule
 
 # mkdocs documentation
 /site
+
+# User saved files
+notes/

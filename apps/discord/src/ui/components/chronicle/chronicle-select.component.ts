@@ -52,7 +52,7 @@ export const ChronicleSelectComponent: UIComponent<ChronicleSelectProps> = ({
       chronicles.slice(0, MAX_SELECT_OPTIONS).map((c) =>
         new StringSelectMenuOptionBuilder()
           .setLabel(c.name.slice(0, 100))
-          .setDescription(`Edition: ${c.defaultVersion}`.slice(0, 100))
+          .setDescription(`Game: ${c.defaultGame}`.slice(0, 100))
           .setValue(c.id)
           .setDefault(c.id === activeChronicleId)
       )

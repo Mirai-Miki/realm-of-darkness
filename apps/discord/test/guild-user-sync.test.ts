@@ -1,5 +1,5 @@
 import { Collection } from "discord.js";
-import { RealmError, GameEdition } from "@realm/common";
+import { RealmError, ChronicleGame } from "@realm/common";
 import { User } from "@realm/core";
 import { CreateGuildAction, GuildSyncAction } from "../src/features/guild";
 import {
@@ -45,7 +45,7 @@ describe("Discord Guild, Chronicle & User Synchronization", () => {
     id: chronicleId,
     name: "Elysium Server",
     iconUrl: "https://cdn.discordapp.com/icons/111/icon.png",
-    defaultVersion: GameEdition.Fifth,
+    defaultGame: ChronicleGame.Vampire5th,
     storytellerRoleIds: [],
     createdAt: now,
     lastUpdated: now,

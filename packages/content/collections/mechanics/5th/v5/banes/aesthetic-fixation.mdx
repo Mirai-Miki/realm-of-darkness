@@ -3,6 +3,33 @@ title: Aesthetic Fixation
 clan: Toreador
 sidebar:
   hidden: true
+effects:
+  - slug: v5:bane:aesthetic-fixation
+    name: Aesthetic Fixation
+    description: Subtract Bane Severity from Discipline dice pools in drab or unbeautiful surroundings.
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+      - toreador
+    sourceRef: Corebook p91
+    modifiers:
+      - kind: roll
+        slug: aesthetic-fixation-penalty
+        label: Aesthetic Fixation
+        selectors:
+          - action:discipline
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: optional
+        priority: 20
 ---
 
 # Aesthetic Fixation

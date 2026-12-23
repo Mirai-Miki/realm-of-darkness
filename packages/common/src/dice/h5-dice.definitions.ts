@@ -23,12 +23,20 @@ export const H5ResultType = {
   TotalFailure: "totalFailure",
   Failure: "failure",
   Success: "success",
+  Overreach: "overreach",
   CriticalOverreach: "criticalOverreach",
   ChooseYourFate: "chooseYourFate",
   Critical: "critical",
 } as const;
 export const H5ResultTypeSchema = z.enum(H5ResultType);
 export type H5ResultType = z.infer<typeof H5ResultTypeSchema>;
+
+export const H5Choice = {
+  Overreach: "overreach",
+  Despair: "despair",
+} as const;
+export const H5ChoiceSchema = z.enum(H5Choice);
+export type H5Choice = z.infer<typeof H5ChoiceSchema>;
 
 export const H5DiceResultSchema = z.object({
   pool: z.int(),
@@ -56,7 +64,7 @@ export const H5DiceResultSchema = z.object({
 export type H5DiceResult = z.infer<typeof H5DiceResultSchema>;
 
 export const H5RerollDiceSchema = z.object({
-  diceIndices: z.array(z.int()).min(1).max(3),
+  diceIndices: z.array(z.int()).min(1).max(6),
   originalRoll: H5DiceResultSchema,
 });
 export type H5RerollDice = z.infer<typeof H5RerollDiceSchema>;

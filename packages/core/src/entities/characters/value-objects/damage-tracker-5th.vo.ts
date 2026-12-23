@@ -118,15 +118,31 @@ export class DamageTracker5th implements IDamageTracker5th {
       });
     }
 
-    const newSuperficial = Math.min(
-      this.total - this.aggravated,
-      this.superficial + amount
+    if (amount === 0) {
+      return this;
+    }
+
+    // Unfilled open boxes that can accept superficial damage
+    const unfilled = Math.max(
+      0,
+      this.total - (this.superficial + this.aggravated)
     );
+    const toFill = Math.min(amount, unfilled);
+    const overflow = amount - toFill;
+
+    // Open boxes are filled with superficial damage first
+    const filledSuperficial = this.superficial + toFill;
+
+    // As per V5 Corebook p. 128-129:
+    // Once impaired/full, each additional point converts one existing superficial to aggravated (1-to-1)
+    const toConvert = Math.min(overflow, filledSuperficial);
+    const finalSuperficial = filledSuperficial - toConvert;
+    const finalAggravated = Math.min(this.total, this.aggravated + toConvert);
 
     return new DamageTracker5th({
       total: this.total,
-      superficial: newSuperficial,
-      aggravated: this.aggravated,
+      superficial: finalSuperficial,
+      aggravated: finalAggravated,
     });
   }
 
@@ -134,7 +150,7 @@ export class DamageTracker5th implements IDamageTracker5th {
    * Take aggravated damage.
    *
    * Returns a new tracker with increased aggravated damage.
-   * Aggravated damage pushes out superficial damage if needed.
+   * Aggravated damage fills open boxes first, and converts/pushes out superficial damage if needed.
    *
    * @param amount - Amount of aggravated damage to take (must be >= 0)
    * @returns New tracker with increased aggravated damage
@@ -154,16 +170,31 @@ export class DamageTracker5th implements IDamageTracker5th {
       });
     }
 
-    const newAggravated = Math.min(this.total, this.aggravated + amount);
+    if (amount === 0) {
+      return this;
+    }
 
-    // Aggravated damage pushes out superficial
-    const maxSuperficial = this.total - newAggravated;
-    const newSuperficial = Math.min(this.superficial, maxSuperficial);
+    // Unfilled open boxes that can accept aggravated damage
+    const unfilled = Math.max(
+      0,
+      this.total - (this.superficial + this.aggravated)
+    );
+    const toFill = Math.min(amount, unfilled);
+    const overflow = amount - toFill;
+
+    // Open boxes are marked as aggravated damage first
+    const filledAggravated = this.aggravated + toFill;
+
+    // As per V5 Corebook p. 128-129:
+    // When full/impaired, aggravated damage converts/replaces existing superficial damage
+    const toConvert = Math.min(overflow, this.superficial);
+    const finalSuperficial = this.superficial - toConvert;
+    const finalAggravated = Math.min(this.total, filledAggravated + toConvert);
 
     return new DamageTracker5th({
       total: this.total,
-      superficial: newSuperficial,
-      aggravated: newAggravated,
+      superficial: finalSuperficial,
+      aggravated: finalAggravated,
     });
   }
 

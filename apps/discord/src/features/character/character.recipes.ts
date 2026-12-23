@@ -1,17 +1,25 @@
 import {
   ActionBannerComponent,
+  CharacterEffectsComponent,
+  CharacterHealthMenuComponent,
   CharacterIdentityComponent,
   CharacterQuickActionsComponent,
+  CharacterSplatTrackerMenuComponent,
   CharacterTrackersComponent,
   CharacterTraitsComponent,
+  CharacterWillpowerMenuComponent,
   ConfirmationBarComponent,
   DividerComponent,
+  RollResultCardComponent,
   SheetTabBarComponent,
   SplatSelectComponent,
   TextBlockComponent,
   TrackerQuickButtonsComponent,
   createCharacterBioModal,
+  createCharacterTrackerTotalsModal,
+  type RollResultCardProps,
 } from "../../ui";
+import type { ResolvedCharacterSheet } from "@realm/core";
 import {
   CharacterControl,
   CharacterSheetTab,
@@ -49,6 +57,21 @@ export interface CharacterSheetRecipeProps {
   ambition?: string;
   /** Optional status or roll banner */
   bannerText?: string;
+  /**
+   * Optional public dice roll broadcast text. When present, the primary ephemeral
+   * character sheet updates in-place first, and the public roll result is emitted
+   * as a non-ephemeral follow-up second so it appears last in the channel.
+   */
+  publicRollBroadcast?: string;
+  /**
+   * Optional structured roll result card properties.
+   * When present, renders the standalone jumbo dice tray and the Components V2 Card container.
+   */
+  rollResultCard?: RollResultCardProps;
+  /**
+   * Optional pre-resolved sheet projection highlighting effect-modified traits.
+   */
+  resolvedSheet?: ResolvedCharacterSheet;
   /**
    * Optional flag indicating whether a secondary ephemeral tracker follow-up
    * should also be emitted alongside the primary response.
@@ -110,6 +133,13 @@ export const SelectSplatRecipe: ScreenRecipe<CharacterCreationRecipeProps> = ({
 
 /**
  * Screen Recipe: Interactive Character Editor Dashboard (Trackers Tab).
+ *
+ * Uses all 5 Discord ActionRow slots cleanly:
+ * - Row 1: Tab Bar + Quick Primary Resource (+/- Hunger/Rage/Desperation/Blood)
+ * - Row 2: Dedicated Health Tracker Dropdown
+ * - Row 3: Dedicated Willpower Tracker Dropdown
+ * - Row 4: Dedicated Humanity / Splat Tracker Dropdown
+ * - Row 5: Rolling & General Sheet Actions Dropdown
  */
 export const CharacterEditorHomeRecipe: ScreenRecipe<
   CharacterSheetRecipeProps
@@ -119,6 +149,8 @@ export const CharacterEditorHomeRecipe: ScreenRecipe<
   concept,
   ambition,
   bannerText,
+  publicRollBroadcast,
+  rollResultCard,
   emitTrackerFollowUp,
 }) => ({
   primary: {
@@ -135,11 +167,22 @@ export const CharacterEditorHomeRecipe: ScreenRecipe<
         handlerId: CHARACTER_HANDLER_ID,
         sessionId,
         activeTab: CharacterSheetTab.Trackers,
+        character,
       }),
       DividerComponent(),
       CharacterTrackersComponent({ character }),
       DividerComponent(),
-      TrackerQuickButtonsComponent({
+      CharacterHealthMenuComponent({
+        handlerId: CHARACTER_HANDLER_ID,
+        sessionId,
+        character,
+      }),
+      CharacterWillpowerMenuComponent({
+        handlerId: CHARACTER_HANDLER_ID,
+        sessionId,
+        character,
+      }),
+      CharacterSplatTrackerMenuComponent({
         handlerId: CHARACTER_HANDLER_ID,
         sessionId,
         character,
@@ -152,6 +195,19 @@ export const CharacterEditorHomeRecipe: ScreenRecipe<
     ],
   },
   followUps: [
+    rollResultCard
+      ? {
+          ephemeral: false,
+          body: [RollResultCardComponent(rollResultCard)],
+        }
+      : Boolean(publicRollBroadcast) && {
+          ephemeral: false,
+          body: [
+            TextBlockComponent({
+              content: publicRollBroadcast ?? "",
+            }),
+          ],
+        },
     Boolean(emitTrackerFollowUp) && {
       ephemeral: true,
       body: [
@@ -176,6 +232,7 @@ export const CharacterTraitsRecipe: ScreenRecipe<CharacterSheetRecipeProps> = ({
   concept,
   ambition,
   bannerText,
+  resolvedSheet,
 }) => ({
   primary: {
     ephemeral: true,
@@ -193,7 +250,38 @@ export const CharacterTraitsRecipe: ScreenRecipe<CharacterSheetRecipeProps> = ({
         activeTab: CharacterSheetTab.Traits,
       }),
       DividerComponent(),
-      CharacterTraitsComponent({ character }),
+      CharacterTraitsComponent({ character, resolvedSheet }),
+    ],
+  },
+});
+
+/**
+ * Screen Recipe: Interactive Character Effects Tab.
+ */
+export const CharacterEffectsRecipe: ScreenRecipe<
+  CharacterSheetRecipeProps
+> = ({ sessionId, character, concept, ambition, bannerText }) => ({
+  primary: {
+    ephemeral: true,
+    body: [
+      CharacterIdentityComponent({
+        characterName: character.name,
+        splat: character.splat,
+        concept: concept ?? "Unwritten Soul",
+        ambition: ambition ?? "Survive the night",
+        bannerText,
+      }),
+      SheetTabBarComponent({
+        handlerId: CHARACTER_HANDLER_ID,
+        sessionId,
+        activeTab: CharacterSheetTab.Effects,
+      }),
+      DividerComponent(),
+      CharacterEffectsComponent({
+        handlerId: CHARACTER_HANDLER_ID,
+        sessionId,
+        character,
+      }),
     ],
   },
 });
@@ -283,5 +371,24 @@ export const EditCharacterBioModalRecipe: ScreenRecipe<{
     characterName,
     concept,
     ambition,
+  }),
+});
+
+/**
+ * Screen Recipe: Discord Modal popup for configuring Max Health & Willpower Totals.
+ */
+export const EditCharacterTrackerTotalsModalRecipe: ScreenRecipe<{
+  sessionId: Snowflake;
+  characterName: string;
+  healthTotal: number;
+  willpowerTotal: number;
+}> = ({ sessionId, characterName, healthTotal, willpowerTotal }) => ({
+  kind: "modal",
+  modal: createCharacterTrackerTotalsModal({
+    handlerId: CHARACTER_HANDLER_ID,
+    sessionId,
+    characterName,
+    healthTotal,
+    willpowerTotal,
   }),
 });

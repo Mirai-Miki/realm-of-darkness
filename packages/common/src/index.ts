@@ -20,21 +20,22 @@
  */
 
 // Errors
-export { RealmError, UserError } from "./error.definitions.js";
+export { RealmError, UserError } from "./error.definitions";
 
 // Exports
 export * from "./primitives";
+export * from "./effects";
 export * from "./character";
 export * from "./dice";
 export * from "./logger";
 export * from "./event-system.definitions";
 export * from "./repository.definitions";
-export * from "./supporter.definitions.js";
-export * from "./user.definitions.js";
-export * from "./chronicle.definitions.js";
-export * from "./discord-guild.definitions.js";
-export * from "./discord-guild-chronicle.definitions.js";
-export * from "./chronicle-member.definitions.js";
+export * from "./supporter.definitions";
+export * from "./user.definitions";
+export * from "./chronicle.definitions";
+export * from "./discord-guild.definitions";
+export * from "./discord-guild-chronicle.definitions";
+export * from "./chronicle-member.definitions";
 export * from "./storyteller.definitions";
 export * from "./system.definitions";
 export * from "./interaction-session.definitions";

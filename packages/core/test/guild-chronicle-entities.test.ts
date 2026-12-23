@@ -1,5 +1,6 @@
 import {
   ChronicleDataSchema,
+  ChronicleGame,
   ChronicleMemberDataSchema,
   DiscordCdnUrlMaxLength,
   DiscordGuildDataSchema,
@@ -29,12 +30,13 @@ describe("Guild, Chronicle & User Domain Entities", () => {
       id: validChronicleId,
       name: "Chicago by Night",
       iconUrl: "https://cdn.discordapp.com/icons/123/abc.png",
+      defaultGame: ChronicleGame.Vampire5th,
       createdAt: now,
       lastUpdated: now,
       ...overrides,
     });
 
-    it("should expose getters and mutate name/iconUrl independently from DiscordGuild", () => {
+    it("should expose getters and mutate name/iconUrl/defaultGame independently from DiscordGuild", () => {
       const chronicle = new Chronicle(createMockChronicleData());
 
       expect(chronicle.id).toBe(validChronicleId);
@@ -42,6 +44,7 @@ describe("Guild, Chronicle & User Domain Entities", () => {
       expect(chronicle.iconUrl).toBe(
         "https://cdn.discordapp.com/icons/123/abc.png"
       );
+      expect(chronicle.defaultGame).toBe(ChronicleGame.Vampire5th);
       expect(chronicle.createdAt).toBe(now);
       expect(chronicle.lastUpdated).toBe(now);
 
@@ -51,6 +54,9 @@ describe("Guild, Chronicle & User Domain Entities", () => {
       chronicle.updateIconUrl("");
       expect(chronicle.iconUrl).toBe("");
 
+      chronicle.setDefaultGame(ChronicleGame.Werewolf5th);
+      expect(chronicle.defaultGame).toBe(ChronicleGame.Werewolf5th);
+
       const data = chronicle.toData();
       expect(ChronicleDataSchema.safeParse(data).success).toBe(true);
 
@@ -59,6 +65,7 @@ describe("Guild, Chronicle & User Domain Entities", () => {
         id: validChronicleId,
         name: "LA by Night",
         iconUrl: "",
+        defaultGame: ChronicleGame.Werewolf5th,
       });
     });
 

@@ -167,21 +167,39 @@ describe("Character Schemas", () => {
       expect(() => Vampire5thDataSchema.parse(input)).toThrow();
     });
 
-    it("should reject damage exceeding total tracker boxes", () => {
+    it("should allow temporary overflow damage above base total up to absolute ceiling", () => {
       const input = {
         id: validSnowflakeId,
         userId: validUserId,
         name: "Marcus Cole",
         splat: Splat.Vampire5th,
         hunger: 1,
-        health: { total: 5, superficial: 4, aggravated: 2 }, // 4 + 2 = 6 > 5
+        health: { total: 5, superficial: 4, aggravated: 2 }, // 4 + 2 = 6 > base 5 (valid under Crinos/+Health buffs)
+        willpower: { total: 5, superficial: 0, aggravated: 0 },
+        attributes: validV5Attributes,
+        skills: validV5Skills,
+      };
+
+      const parsed = Vampire5thDataSchema.parse(input);
+      expect(parsed.health.superficial + parsed.health.aggravated).toBe(6);
+      expect(parsed.activeEffects ?? []).toEqual([]);
+    });
+
+    it("should reject damage exceeding absolute maximum tracker capacity (20)", () => {
+      const input = {
+        id: validSnowflakeId,
+        userId: validUserId,
+        name: "Marcus Cole",
+        splat: Splat.Vampire5th,
+        hunger: 1,
+        health: { total: 5, superficial: 15, aggravated: 6 }, // 21 > 20 ceiling
         willpower: { total: 5, superficial: 0, aggravated: 0 },
         attributes: validV5Attributes,
         skills: validV5Skills,
       };
 
       expect(() => Vampire5thDataSchema.parse(input)).toThrow(
-        /Damage cannot exceed total tracker boxes/
+        /Damage cannot exceed maximum tracker capacity/
       );
     });
   });

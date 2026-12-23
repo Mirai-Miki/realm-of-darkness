@@ -1,0 +1,51 @@
+---
+title: "/roll"
+description: "Unified context-sensitive dice roller for stored characters and ad-hoc pools across V5, W5, H5, WoD 20th, CofD, and General XdY."
+command:
+  name: roll
+  description: "Roll dice for a character or ad-hoc pool"
+  dmPermission: false
+  options:
+    - name: name
+      type: string
+      description: "Character name (autocompletes stored characters) or custom roller label"
+      required: true
+      autocomplete: true
+      minLength: 2
+      maxLength: 50
+    - name: roller
+      type: string
+      description: "Optional dice roller override (defaults to character splat or chronicle default game)"
+      required: false
+      choices:
+        - name: "Vampire: The Masquerade 5th Edition (V5)"
+          value: "v5"
+        - name: "Werewolf: The Apocalypse 5th Edition (W5)"
+          value: "w5"
+        - name: "Hunter: The Reckoning 5th Edition (H5)"
+          value: "h5"
+        - name: "World of Darkness 20th Anniversary (WoD20)"
+          value: "wod20"
+        - name: "Chronicles of Darkness (CofD)"
+          value: "cod"
+        - name: "General Dice (XdY)"
+          value: "general"
+---
+
+# `/roll` Command
+
+The `/roll` command consolidates all dice rolling in **Realm of Darkness** into a single, context-sensitive slash command.
+
+## Usage
+
+```text
+/roll name:<Character or Roller Name> [roller:<v5|w5|h5|wod20|cod|general>]
+```
+
+## Context-Sensitive Resolution
+
+1. **Stored Character**:
+   - When `name` matches one of your stored characters, `/roll` automatically detects that character's splat and opens an **Ephemeral Dice Pool Builder** populated with their Attributes and Skills/Abilities, plus splat-specific special rolls (Rouse Check, Remorse, Frenzy, Wake, Mend Superficial, Resonance, Compulsion, Rage Check, Rite, Initiative).
+   - Executing a roll updates your character's ephemeral tracker state **in-place first**, and then posts the **Public Dice Roll Result** as a follow-up so the public roll is the final message at the bottom of the channel.
+2. **Ad-Hoc / NPC Roll**:
+   - When `name` does not match a stored character, `/roll` resolves the dice system from the optional `roller` argument or your server's active Chronicle `defaultGame` setting, opening a numeric pool & difficulty builder.

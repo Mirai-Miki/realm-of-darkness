@@ -1,4 +1,5 @@
 import type {
+  ActiveEffectInstanceData,
   BaseCharacterData,
   ICharacter,
   IVampire5th,
@@ -29,6 +30,7 @@ import { Experience } from "./value-objects/experience.vo";
 export abstract class Character implements ICharacter {
   protected data: BaseCharacterData;
   protected _experience: IExperience;
+  protected _activeEffects: ActiveEffectInstanceData[];
 
   constructor(data: BaseCharacterData) {
     // Trust the data - already validated at boundary
@@ -42,6 +44,10 @@ export abstract class Character implements ICharacter {
       current: expData?.current ?? 0,
       total: expData?.total ?? 0,
     });
+
+    const rawEffects = (data as { activeEffects?: ActiveEffectInstanceData[] })
+      .activeEffects;
+    this._activeEffects = Array.isArray(rawEffects) ? [...rawEffects] : [];
   }
 
   // ============================================================================
@@ -116,6 +122,26 @@ export abstract class Character implements ICharacter {
 
   get experience(): IExperience {
     return this._experience;
+  }
+
+  // ============================================================================
+  // Active Effects
+  // ============================================================================
+
+  /**
+   * Read-only list of runtime active effect instances attached to this character.
+   */
+  get activeEffects(): readonly ActiveEffectInstanceData[] {
+    return this._activeEffects;
+  }
+
+  /**
+   * Replaces the character's active effect instances list with a defensive copy.
+   *
+   * @param effects - Updated active effect instances array
+   */
+  public setActiveEffects(effects: readonly ActiveEffectInstanceData[]): void {
+    this._activeEffects = [...effects];
   }
 
   /**

@@ -5,6 +5,7 @@ import {
   BaseCharacterDataSchema,
   ExperienceTrackerSchema,
 } from "../character.definitions";
+import { ActiveEffectInstanceDataSchema } from "../../effects";
 
 // ============================================================================
 // 5th Edition Character Constraints & Schema
@@ -95,9 +96,17 @@ export const DamageTracker5thDataSchema = z
     superficial: z.int().min(0).default(0),
     aggravated: z.int().min(0).default(0),
   })
-  .refine((data) => data.superficial + data.aggravated <= data.total, {
-    message: "Damage cannot exceed total tracker boxes",
-  });
+  // Enforce the absolute schema ceiling here rather than base `total` so damage
+  // taken under temporary max-tracker buffs (e.g. Crinos +4 Health) persists safely.
+  // Domain entities and the effect engine enforce effective capacity & overflow rules.
+  .refine(
+    (data) =>
+      data.superficial + data.aggravated <=
+      Character5thConstraints.DamageTotal.Max,
+    {
+      message: "Damage cannot exceed maximum tracker capacity",
+    }
+  );
 export type DamageTracker5thData = z.infer<typeof DamageTracker5thDataSchema>;
 
 export const Character5thSheetSchema = z.object({
@@ -106,6 +115,7 @@ export const Character5thSheetSchema = z.object({
   willpower: DamageTracker5thDataSchema,
   attributes: Wod5AttributesDataSchema,
   skills: Wod5SkillsDataSchema,
+  activeEffects: z.array(ActiveEffectInstanceDataSchema).optional(),
 });
 export type Character5thSheetData = z.infer<typeof Character5thSheetSchema>;
 

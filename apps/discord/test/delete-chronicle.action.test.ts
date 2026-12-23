@@ -1,4 +1,4 @@
-import { GameEdition, UserError } from "@realm/common";
+import { ChronicleGame, UserError } from "@realm/common";
 import { CreateChronicleAction } from "../src/features/chronicle/actions/create-chronicle.action";
 import { DeleteChronicleAction } from "../src/features/chronicle/actions/delete-chronicle.action";
 import type {
@@ -19,7 +19,7 @@ describe("DeleteChronicleAction", () => {
     id: chronicleId2,
     name: "Second Chronicle",
     iconUrl: "https://example.com/icon2.png",
-    defaultVersion: GameEdition.Twentieth,
+    defaultGame: ChronicleGame.Vampire20th,
     storytellerRoleIds: [],
     createdAt: now,
     lastUpdated: now,
@@ -171,7 +171,7 @@ describe("DeleteChronicleAction", () => {
       id: "444444444444444444",
       name: "Elysium Server",
       iconUrl: "https://cdn.discordapp.com/icons/111/icon.png",
-      defaultVersion: GameEdition.Fifth,
+      defaultGame: ChronicleGame.Vampire5th,
       storytellerRoleIds: [],
       createdAt: now,
       lastUpdated: now,

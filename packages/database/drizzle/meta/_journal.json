@@ -5,29 +5,8 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1779519767652,
-      "tag": "0000_lively_bloodaxe",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1779522934671,
-      "tag": "0001_fat_mercury",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1791786211777,
-      "tag": "0002_wise_piledriver",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1791883610164,
-      "tag": "0003_clammy_marvel_zombies",
+      "when": 1791948439831,
+      "tag": "0000_clear_the_twelve",
       "breakpoints": true
     }
   ]

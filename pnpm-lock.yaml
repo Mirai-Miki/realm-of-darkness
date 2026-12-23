@@ -106,6 +106,12 @@ importers:
       '@nestjs/platform-fastify':
         specifier: ^12.1.2
         version: 12.1.2(@nestjs/common@12.1.2(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.1.2(@nestjs/common@12.1.2(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2))
+      '@realm/common':
+        specifier: workspace:*
+        version: link:../../packages/common
+      '@realm/content':
+        specifier: workspace:*
+        version: link:../../packages/content
       '@realm/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -115,6 +121,9 @@ importers:
       '@realm/logger':
         specifier: workspace:*
         version: link:../../packages/logger
+      '@realm/repositories':
+        specifier: workspace:*
+        version: link:../../packages/repositories
       dotenv:
         specifier: ^18.0.7
         version: 18.0.7
@@ -127,6 +136,9 @@ importers:
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.5
     devDependencies:
       '@nestjs/cli':
         specifier: ^12.0.8

@@ -18,6 +18,11 @@ export {
 } from "./character-traits.component";
 
 export {
+  CharacterEffectsComponent,
+  type CharacterEffectsProps,
+} from "./character-effects.component";
+
+export {
   SheetTabBarComponent,
   type SheetTabBarProps,
 } from "./sheet-tab-bar.component";
@@ -29,11 +34,16 @@ export {
 } from "./splat-select.component";
 
 export {
+  CharacterHealthMenuComponent,
+  CharacterWillpowerMenuComponent,
+  CharacterSplatTrackerMenuComponent,
   CharacterQuickActionsComponent,
   type CharacterQuickActionsProps,
 } from "./character-quick-actions.component";
 
 export {
   createCharacterBioModal,
+  createCharacterTrackerTotalsModal,
   type CharacterBioModalProps,
+  type CharacterTrackerTotalsModalProps,
 } from "./character-bio-modal.component";

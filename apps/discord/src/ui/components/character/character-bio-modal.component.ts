@@ -68,3 +68,63 @@ export function createCharacterBioModal(
       )
     );
 }
+
+/**
+ * Props for `createCharacterTrackerTotalsModal`.
+ */
+export interface CharacterTrackerTotalsModalProps {
+  /** Target coordinator/handler ID */
+  handlerId: string;
+  /** PostgreSQL `interaction_sessions` Snowflake ID */
+  sessionId: Snowflake;
+  /** Name of the character being edited */
+  characterName: string;
+  /** Current max health total */
+  healthTotal: number;
+  /** Current max willpower total */
+  willpowerTotal: number;
+}
+
+/**
+ * Constructs the Discord Modal popup for configuring a character's maximum Health and Willpower box totals.
+ *
+ * @param props - Tracker totals modal configuration
+ * @returns Fully constructed `ModalBuilder`
+ */
+export function createCharacterTrackerTotalsModal(
+  props: CharacterTrackerTotalsModalProps
+): ModalBuilder {
+  const healthInput = new TextInputBuilder()
+    .setCustomId("healthTotal")
+    .setLabel("Max Health Boxes (1-20)")
+    .setStyle(TextInputStyle.Short)
+    .setRequired(true)
+    .setMaxLength(2)
+    .setValue(String(props.healthTotal));
+
+  const willpowerInput = new TextInputBuilder()
+    .setCustomId("willpowerTotal")
+    .setLabel("Max Willpower Boxes (1-10)")
+    .setStyle(TextInputStyle.Short)
+    .setRequired(true)
+    .setMaxLength(2)
+    .setValue(String(props.willpowerTotal));
+
+  return new ModalBuilder()
+    .setCustomId(
+      encodeSessionCustomId(
+        props.handlerId,
+        props.sessionId,
+        CharacterControl.EditTrackerTotalsModal
+      )
+    )
+    .setTitle(`Tracker Totals — ${props.characterName}`)
+    .addComponents(
+      new ActionRowBuilder<ModalActionRowComponentBuilder>().addComponents(
+        healthInput
+      ),
+      new ActionRowBuilder<ModalActionRowComponentBuilder>().addComponents(
+        willpowerInput
+      )
+    );
+}
