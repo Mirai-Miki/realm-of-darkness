@@ -9,11 +9,18 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+from collections.abc import Callable
 from typing import Any, Literal
 
 from mcp.server.mcpserver import MCPServer
 
-from realm_oracle.core.catalog import check_errata, get_catalog, get_toc, search_tables
+from realm_oracle.core.catalog import (
+    check_errata,
+    get_catalog,
+    get_stats,
+    get_toc,
+    search_tables,
+)
 from realm_oracle.core.config import Edition
 from realm_oracle.core.reader import read_pages, read_section, search_sections
 from realm_oracle.core.render import render_page_to_png
@@ -27,6 +34,14 @@ logging.basicConfig(
 )
 
 mcp = MCPServer("sourcebook-oracle")
+
+
+def _safe_call(fn: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
+    """Convert expected validation/not-found errors into structured MCP error dicts."""
+    try:
+        return fn(*args, **kwargs)
+    except (ValueError, FileNotFoundError) as exc:
+        return {"error": str(exc)}
 
 
 @mcp.tool()
@@ -60,7 +75,8 @@ def oracle_search(
     Returns:
         Structured dict with ``results``, ``errata_alerts``, ``mode_used``, and ``elapsed_ms``.
     """
-    return search_chunks(
+    result: dict[str, Any] = _safe_call(
+        search_chunks,
         edition,
         query,
         system=system,
@@ -72,6 +88,7 @@ def oracle_search(
         mode=mode,
         rerank=rerank,
     )
+    return result
 
 
 @mcp.tool()
@@ -81,7 +98,7 @@ def oracle_sections(
     system: str | None = None,
     book: str | None = None,
     limit: int = 50,
-) -> list[dict[str, Any]]:
+) -> list[dict[str, Any]] | dict[str, Any]:
     """Discover chapter and section headings with hierarchical printed page spans.
 
     Args:
@@ -94,7 +111,10 @@ def oracle_sections(
     Returns:
         List of matching sections with breadcrumbs and printed page ranges.
     """
-    return search_sections(edition, query, system=system, book=book, limit=limit)
+    result: list[dict[str, Any]] | dict[str, Any] = _safe_call(
+        search_sections, edition, query, system=system, book=book, limit=limit
+    )
+    return result
 
 
 @mcp.tool()
@@ -111,7 +131,7 @@ def oracle_read_section(
     Args:
         edition: Required rules edition (``"5th"``, ``"20th"``, or ``"cod"``).
         book: Book filename, title, or relative path substring.
-        section: Section heading or breadcrumb substring.
+        section: Section heading or breadcrumb substring (falls back to stemmed FTS5).
         system: Optional hard game-line filter inside the edition.
         max_pages: Maximum pages returned in this call (default 10, max 30).
         page_offset: Page offset for continuing truncated long chapters.
@@ -119,7 +139,8 @@ def oracle_read_section(
     Returns:
         Section Markdown content, ``errata_alerts``, ``other_matches``, and pagination hints.
     """
-    result = read_section(
+    result: dict[str, Any] | None = _safe_call(
+        read_section,
         edition,
         book,
         section,
@@ -154,7 +175,8 @@ def oracle_read_pages(
     Returns:
         Markdown page content with printed/PDF citation and ``errata_alerts``.
     """
-    result = read_pages(
+    result: dict[str, Any] | None = _safe_call(
+        read_pages,
         edition,
         book,
         start_page,
@@ -177,6 +199,7 @@ def oracle_lookup_tables(
     edition: Edition,
     query: str,
     system: str | None = None,
+    prefer_system: str | None = None,
     book: str | None = None,
     mechanics_only: bool = False,
     limit: int = 5,
@@ -187,6 +210,7 @@ def oracle_lookup_tables(
         edition: Required rules edition (``"5th"``, ``"20th"``, or ``"cod"``).
         query: Table query (e.g., ``"blood potency"``, ``"weapon damage"``).
         system: Optional hard game-line filter inside the edition.
+        prefer_system: Optional soft boost (1.15x) keeping shared edition lore visible.
         book: Optional book filename/title substring filter.
         mechanics_only: Exclude adventure/story modules and character sheets when ``True``.
         limit: Maximum number of tables to return.
@@ -194,14 +218,17 @@ def oracle_lookup_tables(
     Returns:
         Dict containing intact GFM Markdown tables and system-scoped ``errata_alerts``.
     """
-    return search_tables(
+    result: dict[str, Any] = _safe_call(
+        search_tables,
         edition,
         query,
         system=system,
+        prefer_system=prefer_system,
         book=book,
         mechanics_only=mechanics_only,
         limit=limit,
     )
+    return result
 
 
 @mcp.tool()
@@ -211,7 +238,7 @@ def oracle_check_errata(
     query: str | None = None,
     printed_page: int | None = None,
     limit: int = 10,
-) -> list[dict[str, Any]]:
+) -> list[dict[str, Any]] | dict[str, Any]:
     """Look up official errata and rules updates by system, topic, or core printed page.
 
     Args:
@@ -224,13 +251,15 @@ def oracle_check_errata(
     Returns:
         List of official errata links with source book, page, topic, and excerpt.
     """
-    return check_errata(
+    result: list[dict[str, Any]] | dict[str, Any] = _safe_call(
+        check_errata,
         edition,
         system=system,
         query=query,
         printed_page=printed_page,
         limit=limit,
     )
+    return result
 
 
 @mcp.tool()
@@ -255,7 +284,16 @@ def oracle_render_page(
     Returns:
         Dict with ``png_path``, image dimensions, and citation metadata.
     """
-    return render_page_to_png(edition, book, page, system=system, page_type=page_type, dpi=dpi)
+    result: dict[str, Any] = _safe_call(
+        render_page_to_png,
+        edition,
+        book,
+        page,
+        system=system,
+        page_type=page_type,
+        dpi=dpi,
+    )
+    return result
 
 
 @mcp.tool()
@@ -276,7 +314,9 @@ def oracle_toc(
     Returns:
         TOC dict or error message if no matching book was found.
     """
-    result = get_toc(edition, book, system=system, max_depth=max_depth)
+    result: dict[str, Any] | None = _safe_call(
+        get_toc, edition, book, system=system, max_depth=max_depth
+    )
     if result is None:
         return {"error": f"No book matched '{book}' in edition '{edition}'."}
     return result
@@ -287,7 +327,7 @@ def oracle_catalog(
     edition: Edition,
     system: str | None = None,
     role: str | None = None,
-) -> list[dict[str, Any]]:
+) -> list[dict[str, Any]] | dict[str, Any]:
     """List indexed sourcebooks, roles, page offsets, and counts for an edition.
 
     Args:
@@ -298,7 +338,24 @@ def oracle_catalog(
     Returns:
         Sorted list of indexed sourcebook summaries.
     """
-    return get_catalog(edition, system=system, role=role)
+    result: list[dict[str, Any]] | dict[str, Any] = _safe_call(
+        get_catalog, edition, system=system, role=role
+    )
+    return result
+
+
+@mcp.tool()
+def oracle_stats(edition: Edition | None = None) -> list[dict[str, Any]] | dict[str, Any]:
+    """Return index health, DB sizes, book counts, and coverage metrics across editions.
+
+    Args:
+        edition: Optional single edition to inspect; returns all editions when omitted.
+
+    Returns:
+        List of per-edition health summary dicts.
+    """
+    result: list[dict[str, Any]] | dict[str, Any] = _safe_call(get_stats, edition)
+    return result
 
 
 def main(argv: list[str] | None = None) -> None:

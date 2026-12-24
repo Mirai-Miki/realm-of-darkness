@@ -14,6 +14,7 @@ from realm_oracle.core.text_clean import (
     is_running_noise_block,
     merge_cross_block_hyphen,
     normalize_glyphs,
+    repair_ligature_spaces,
 )
 
 
@@ -104,6 +105,29 @@ def test_merge_cross_block_hyphen_and_running_noise() -> None:
     assert is_running_noise_block("C O R E B O O K")
     assert not is_running_noise_block("Blood Potency")
     assert not is_running_noise_block("I am here")
+
+
+def test_repair_ligature_spaces_and_pua_ascii_and_c1() -> None:
+    """Ligature-split words rejoin cleanly, PUA ASCII decodes, repeated glyphs stay intact."""
+    assert repair_ligature_spaces("fi nd diffi culty refl exive infl uence fl esh") == (
+        "find difficulty reflexive influence flesh"
+    )
+    assert repair_ligature_spaces("take it off the table and stuff of legends") == (
+        "take it off the table and stuff of legends"
+    )
+    assert repair_ligature_spaces("sci-fi novel and wifi signal") == "sci-fi novel and wifi signal"
+
+    raw = (
+        "\uf04e\uf061\uf06d\uf065\uf03a Alice  "
+        "Boxes: \uf06f\uf06f\uf06f  Arrow: \uf0e0  Dot: \uf09f  C1:\x88\x98ok"
+    )
+    norm = normalize_glyphs(raw)
+    assert "Name: Alice" in norm
+    assert "☐☐☐" in norm
+    assert "→" in norm
+    assert "●" in norm
+    assert "\x88" not in norm
+    assert "\x98" not in norm
 
 
 @pytest.mark.parametrize(

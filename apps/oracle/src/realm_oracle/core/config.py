@@ -69,7 +69,7 @@ _COD_FOLDER_MAP: tuple[tuple[str, SystemId], ...] = (
 )
 
 _SHEET_KEYWORDS: tuple[str, ...] = (
-    "character sheets",
+    "character sheet",
     "ready made characters",
     "interactive",
     "worksheet",
@@ -120,6 +120,10 @@ _STORY_KEYWORDS: tuple[str, ...] = (
     "trails of ash and bone",
     "deepest of wounds",
     "the new kid",
+    "cookbook",
+    "jyhad diary",
+    "quickstart",
+    "jumpstart",
 )
 
 
@@ -317,21 +321,29 @@ def _classify_role(rel_lower: str, stem_lower: str) -> BookRole:
     """Assign an authority/content role used for ranking boosts and default filtering."""
     if any(kw in rel_lower for kw in _SHEET_KEYWORDS):
         return "sheet"
-    if "errata" in stem_lower:
+    if "errata" in stem_lower or "rules update" in stem_lower:
         return "errata"
+    if "screen" in stem_lower or "quickreference" in stem_lower or "quick reference" in stem_lower:
+        return "screen"
+    if any(kw in stem_lower for kw in _STORY_KEYWORDS):
+        return "story"
+    if (
+        "players guide" in stem_lower
+        or "player's guide" in stem_lower
+        or "storytellers guide" in stem_lower
+        or "storyteller's guide" in stem_lower
+        or "companion" in stem_lower
+    ):
+        return "players_guide"
     if (
         stem_lower in _CORE_EXACT_STEMS
         or "core rulebook" in stem_lower
         or "corebook" in stem_lower
         or "core book" in stem_lower
+        or "20th anniversary" in stem_lower
+        or ("dark ages" in stem_lower and "core" in stem_lower)
     ):
         return "core"
-    if "players guide" in stem_lower or "player's guide" in stem_lower or "companion" in stem_lower:
-        return "players_guide"
-    if "screen" in stem_lower or "quickreference" in stem_lower or "quick reference" in stem_lower:
-        return "screen"
-    if any(kw in stem_lower for kw in _STORY_KEYWORDS):
-        return "story"
     return "supplement"
 
 

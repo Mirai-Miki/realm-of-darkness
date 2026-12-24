@@ -34,6 +34,16 @@ from realm_oracle.core.config import (
         ("cod/Hunter - The Vigil/Character Sheets/HtV1-Page.pdf", "cod", "htv", "sheet"),
         ("cod/World of Darkness/World of Darkness.pdf", "cod", "cod", "core"),
         ("cod/Chronicles of Darkness Core Rulebook.pdf", "cod", "cod", "core"),
+        (
+            "cod/Mage - The Awakening/Mage the Awakening - Character Sheet.pdf",
+            "cod",
+            "mta",
+            "sheet",
+        ),
+        ("20th/w20/W20 - Cookbook.pdf", "20th", "w20", "story"),
+        ("20th/v20/V20 - Becketts Jyhad Diary.pdf", "20th", "v20", "story"),
+        ("20th/v20/V20 - Dark Ages Core.pdf", "20th", "v20", "core"),
+        ("20th/w20/W20 - Storytellers Guide.pdf", "20th", "w20", "players_guide"),
     ],
 )
 def test_detect_metadata(rel: str, edition: str, system: str, role: str) -> None:

@@ -5,7 +5,7 @@ description: Search and retrieve official TTRPG rules, lore, and mechanics from 
 
 # Sourcebook Oracle (`@realm/oracle`)
 
-The Sourcebook Oracle lives in `apps/oracle/` as a first-class, edition-isolated monorepo app backed by **IBM Docling (`TableFormerMode.ACCURATE`)**, **external-content SQLite FTS5 (Porter stemming)**, **`sqlite-vec` (`BAAI/bge-base-en-v1.5`)**, **`BAAI/bge-reranker-base`**, and automatic **system-scoped `[ERRATA ALERT]`** injection.
+The Sourcebook Oracle lives in `apps/oracle/` as a first-class, edition-isolated monorepo app backed by **IBM Docling (`TableFormerMode.ACCURATE`)**, **external-content SQLite FTS5 (Porter stemming)**, **`sqlite-vec` (`BAAI/bge-base-en-v1.5`)**, **`Xenova/ms-marco-MiniLM-L-6-v2`**, and automatic **system-scoped `[ERRATA ALERT]`** injection.
 
 ---
 
@@ -37,11 +37,12 @@ When the `sourcebook-oracle` MCP server is connected (auto-loaded by `.agents/pl
 | `oracle_sections` | Discover chapters and sections across books with true hierarchical printed page spans (`pp. start–end`). |
 | `oracle_read_section` | Read a full contiguous section across page boundaries with pagination (`max_pages`, `page_offset`), `other_matches` disambiguation, and `[ERRATA ALERT]`. |
 | `oracle_read_pages` | Read a specific printed page or page range (defaults to **printed** book numbering so `(see p. 301)` resolves directly). |
-| `oracle_lookup_tables` | Retrieve intact TableFormer GitHub-Flavored Markdown tables (Blood Potency, Weapon Ratings, XP Costs, Forms). |
+| `oracle_lookup_tables` | Retrieve intact TableFormer GitHub-Flavored Markdown tables (Blood Potency, Weapon Ratings, XP Costs, Forms) with optional `system`, `prefer_system`, and `mechanics_only`. |
 | `oracle_check_errata` | Query official errata & rules-update links by `edition`, `system`, `query`, or `printed_page`. |
 | `oracle_render_page` | Render any page to PNG inside `.cache/oracle/rendered/` for visual inspection via `read_file` when verifying charts, dot ratings, or diagrams. |
 | `oracle_toc` | Inspect a book's hierarchical table of contents. |
 | `oracle_catalog` | List indexed books, roles, page offsets, and table counts in an edition. |
+| `oracle_stats` | Inspect index health, DB sizes, book counts, and coverage metrics across editions (`edition` optional). |
 
 ---
 
@@ -60,7 +61,7 @@ pnpm oracle search "Rouse Check" --edition 5th --system v5 --mechanics-only
 pnpm oracle tables "Blood Potency" --edition 5th --system v5
 
 # Read full contiguous section
-pnpm oracle read-section --edition 5th --system w5 --book "Corebook" --section "Rage Checks"
+pnpm oracle read-section --edition 5th --system w5 --book "Corebook" --section "Rage Dice"
 
 # Read by PRINTED page number
 pnpm oracle page --edition 5th --system w5 --book "Corebook" --page 133

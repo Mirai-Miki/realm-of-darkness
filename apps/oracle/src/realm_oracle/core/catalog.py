@@ -76,6 +76,7 @@ def search_tables(
             return conn.execute(
                 f"""
                 SELECT
+                    t.id AS table_id,
                     b.edition, b.system, b.filename, b.title, b.book_role,
                     t.pdf_page, t.printed_page, t.section_breadcrumb,
                     t.caption, t.headers, t.markdown,
@@ -90,7 +91,19 @@ def search_tables(
                 params,
             ).fetchall()
 
-        rows = _query(plan.strict_query) or _query(plan.prefix_query)
+        rows = _query(plan.strict_query)
+        # Merge prefix matches when strict AND under-recalls ("Experience Point Costs").
+        if len(rows) < limit and plan.prefix_query != plan.strict_query:
+            seen_ids = {int(r["table_id"]) for r in rows}
+            merged = list(rows)
+            for extra in _query(plan.prefix_query):
+                tid = int(extra["table_id"])
+                if tid not in seen_ids:
+                    merged.append(extra)
+                    seen_ids.add(tid)
+                    if len(merged) >= pool_limit:
+                        break
+            rows = merged
         scored_rows: list[tuple[float, sqlite3.Row]] = []
         for r in rows:
             # SQLite bm25() is negative (more negative = better match).

@@ -190,6 +190,28 @@ def detect_gpu_profile(
     )
 
 
+def is_mojibake_text(text: str) -> bool:
+    """Detect garbled text layers caused by broken PDF CMaps or shifted encodings.
+
+    Flags pages with >= 5 C1 control characters (U+0080..U+009F) or > 15% Latin-1
+    supplement bytes (U+00A0..U+00FF) so Docling runs full-page OCR instead of indexing noise.
+
+    Args:
+        text: Extracted native text layer for one PDF page.
+
+    Returns:
+        ``True`` if the page text appears corrupted/unreadable.
+    """
+    stripped = text.strip()
+    if len(stripped) < 40:
+        return False
+    c1_count = sum(1 for ch in stripped if 0x0080 <= ord(ch) <= 0x009F)
+    if c1_count >= 5:
+        return True
+    latin1_hi = sum(1 for ch in stripped if 0x00A0 <= ord(ch) <= 0x00FF)
+    return (latin1_hi / len(stripped)) > 0.15
+
+
 def should_run_ocr(
     ocr_mode: OcrMode,
     book_role: str,

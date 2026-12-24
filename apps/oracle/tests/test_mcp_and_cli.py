@@ -13,7 +13,7 @@ from realm_oracle.server.mcp_server import mcp
 
 
 def test_mcp_exposes_expected_tools_with_required_edition() -> None:
-    """All Oracle MCP tools must require the ``edition`` argument."""
+    """All Oracle query MCP tools require ``edition``; ``oracle_stats`` accepts optional."""
     tools = asyncio.run(mcp.list_tools())
     names = {t.name for t in tools}
     expected = {
@@ -26,15 +26,40 @@ def test_mcp_exposes_expected_tools_with_required_edition() -> None:
         "oracle_render_page",
         "oracle_toc",
         "oracle_catalog",
+        "oracle_stats",
     }
     assert expected.issubset(names)
 
     for tool in tools:
         schema = tool.input_schema
+        if tool.name == "oracle_stats":
+            assert "edition" in schema["properties"]
+            continue
         required = schema.get("required", [])
         assert "edition" in required, f"{tool.name} must require 'edition'"
         ed_schema = schema["properties"]["edition"]
         assert set(ed_schema["enum"]) == {"5th", "20th", "cod"}
+
+
+def test_mcp_returns_structured_errors_for_invalid_system(
+    temp_workspace: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """MCP tools return actionable ``{"error": ...}`` dicts instead of raw exceptions."""
+    from realm_oracle.server.mcp_server import oracle_render_page, oracle_search, oracle_stats
+
+    monkeypatch.setenv("ORACLE_WORKSPACE_ROOT", str(temp_workspace))
+    bad_sys = oracle_search(edition="5th", query="Frenzy", system="v20")
+    assert "error" in bad_sys
+    assert "not valid for edition '5th'" in bad_sys["error"]
+
+    missing_pg = oracle_render_page(edition="5th", book="NoSuchBook", page=999)
+    assert "error" in missing_pg
+    assert "No printed page 999" in missing_pg["error"]
+
+    stats = oracle_stats(edition="5th")
+    assert isinstance(stats, list)
+    assert stats[0]["books"] == 4
 
 
 def test_cli_search_and_stats_json(

@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import logging
 import os
-from collections import Counter
 from pathlib import Path
 from typing import Any, cast
 
@@ -13,7 +12,16 @@ from typing import Any, cast
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
 from realm_oracle.core.config import EXTRACTOR_VERSION, BookMetadata
-from realm_oracle.core.text_clean import clean_heading, clean_page_text
+from realm_oracle.core.text_clean import clean_page_text
+from realm_oracle.ingest.docling_helpers import (
+    MIN_NATIVE_CHARS_FOR_TEXT_PAGE,
+    docling_item_to_block,
+    forward_fill_table_markdown,
+    group_contiguous_pages,
+    infer_sections_from_docling_blocks,
+    infer_sections_from_fitz_fonts,
+    recover_empty_native_pages,
+)
 from realm_oracle.ingest.pdf_meta import (
     GpuProfile,
     OcrMode,
@@ -22,16 +30,16 @@ from realm_oracle.ingest.pdf_meta import (
     detect_gpu_profile,
     detect_printed_page_offset,
     extract_fitz_toc,
+    is_mojibake_text,
     should_run_ocr,
 )
 
 logger = logging.getLogger(__name__)
 
-_MIN_NATIVE_CHARS_FOR_TEXT_PAGE = 40
-
 # Module-level singletons prevent reloading 770 model weights on every PDF (~20s saved/book).
 _CONVERTER_NO_OCR: Any | None = None
 _CONVERTER_OCR: Any | None = None
+_CONVERTER_FULL_OCR: Any | None = None
 
 __all__ = [
     "build_hierarchical_sections",
@@ -43,130 +51,46 @@ __all__ = [
 ]
 
 
-def _infer_sections_from_docling_blocks(pages: list[dict[str, Any]]) -> list[tuple[str, int, int]]:
-    """Fallback heading outline inferred from Docling visual ``SectionHeaderItem`` blocks."""
-    inferred: list[tuple[str, int, int]] = []
-    for page in pages:
-        pdf_page = int(page["pdf_page"])
-        for blk in page["blocks"]:
-            if blk["kind"] == "heading":
-                lvl = max(0, int(blk.get("level", 1)) - 1)
-                if lvl <= 2:
-                    inferred.append((str(blk["text"]), pdf_page, lvl))
-    return inferred
-
-
-def _infer_sections_from_fitz_fonts(doc: Any) -> list[tuple[str, int, int]]:
-    """Fallback heading outline inferred from font-size outliers on bookmark-less PDFs."""
-    size_counts: Counter[float] = Counter()
-    for page in doc:
-        for block in page.get_text("dict").get("blocks", []):
-            for line in block.get("lines", []):
-                for span in line.get("spans", []):
-                    text = str(span.get("text", "")).strip()
-                    if text:
-                        size_counts[round(float(span.get("size", 0.0)), 1)] += len(text)
-    if not size_counts:
-        return []
-    body_size = size_counts.most_common(1)[0][0]
-    threshold = body_size * 1.25
-    large_threshold = body_size * 1.55
-
-    inferred: list[tuple[str, int, int]] = []
-    for idx, page in enumerate(doc):
-        pdf_page = idx + 1
-        for block in page.get_text("dict").get("blocks", []):
-            for line in block.get("lines", []):
-                spans = line.get("spans", [])
-                if not spans:
-                    continue
-                max_size = max(float(s.get("size", 0.0)) for s in spans)
-                if max_size < threshold:
-                    continue
-                text = clean_heading("".join(str(s.get("text", "")) for s in spans))
-                if 3 <= len(text) <= 90 and not text.isdigit():
-                    lvl = 0 if max_size >= large_threshold else 1
-                    inferred.append((text, pdf_page, lvl))
-    return inferred
-
-
-def _forward_fill_table_markdown(rows: list[list[str | None]]) -> str:
-    """Format extracted table rows into GFM Markdown."""
-    if not rows:
-        return ""
-    width = max(len(r) for r in rows)
-    normalized: list[list[str]] = []
-    for r in rows:
-        padded = [clean_heading(str(c)) if c is not None else "" for c in r]
-        padded.extend([""] * (width - len(padded)))
-        normalized.append([c.replace("|", "\\|") for c in padded])
-
-    header = normalized[0]
-    sep = ["---"] * width
-    lines = ["| " + " | ".join(header) + " |", "| " + " | ".join(sep) + " |"]
-    for row in normalized[1:]:
-        lines.append("| " + " | ".join(row) + " |")
-    return "\n".join(lines)
-
-
-def _docling_item_to_block(item: Any, doc: Any) -> tuple[int | None, dict[str, Any] | None]:
-    """Convert a single Docling document item into a canonical ``ExtractedBlock`` dict."""
-    prov = getattr(item, "prov", None)
-    if not prov:
-        return None, None
-    pdf_page = int(prov[0].page_no)
-    cls_name = type(item).__name__
-
-    if cls_name == "TableItem":
-        try:
-            md = str(item.export_to_markdown(doc=doc)).strip()
-        except TypeError:
-            md = str(item.export_to_markdown()).strip()
-        if not md:
-            return pdf_page, None
-        caption = ""
-        try:
-            cap_text = item.caption_text(doc=doc)
-            caption = clean_heading(str(cap_text)) if cap_text else ""
-        except Exception:
-            caption = ""
-        return pdf_page, {"kind": "table", "text": md, "level": 0, "caption": caption}
-
-    raw_text = str(getattr(item, "text", "") or "").strip()
-    if not raw_text:
-        return pdf_page, None
-
-    if cls_name in ("SectionHeaderItem", "TitleItem"):
-        lvl = 1 if cls_name == "TitleItem" else int(getattr(item, "level", 2) or 2)
-        return pdf_page, {"kind": "heading", "text": clean_heading(raw_text), "level": lvl}
-    if cls_name == "ListItem":
-        return pdf_page, {"kind": "list", "text": f"- {raw_text}", "level": 0}
-    if cls_name == "TextItem":
-        return pdf_page, {"kind": "text", "text": raw_text, "level": 0}
-    return pdf_page, None
-
-
-def _get_docling_converter(*, do_ocr: bool, profile: GpuProfile) -> Any:
+def _get_docling_converter(
+    *,
+    do_ocr: bool,
+    profile: GpuProfile,
+    force_full_page_ocr: bool = False,
+) -> Any:
     """Return a cached singleton ``ThreadedStandardPdfPipeline`` converter."""
-    global _CONVERTER_NO_OCR, _CONVERTER_OCR
-    cached = _CONVERTER_OCR if do_ocr else _CONVERTER_NO_OCR
+    global _CONVERTER_NO_OCR, _CONVERTER_OCR, _CONVERTER_FULL_OCR
+    if not do_ocr:
+        cached = _CONVERTER_NO_OCR
+    elif force_full_page_ocr:
+        cached = _CONVERTER_FULL_OCR
+    else:
+        cached = _CONVERTER_OCR
     if cached is not None:
         return cached
 
     from docling.datamodel.accelerator_options import AcceleratorDevice, AcceleratorOptions
     from docling.datamodel.base_models import InputFormat
     from docling.datamodel.pipeline_options import (
+        OcrAutoOptions,
         TableFormerMode,
         TableStructureOptions,
         ThreadedPdfPipelineOptions,
     )
+    from docling.datamodel.pipeline_options import OcrMode as DoclingOcrMode
     from docling.document_converter import DocumentConverter, PdfFormatOption
     from docling.pipeline.threaded_standard_pdf_pipeline import ThreadedStandardPdfPipeline
 
     device = AcceleratorDevice.CUDA if profile.cuda_available else AcceleratorDevice.CPU
+    # Force full-page OCR + broken-text replacement on corrupted CMap/mojibake PDFs.
+    ocr_opts = (
+        OcrAutoOptions(mode=DoclingOcrMode.FULL_PAGE, replace_broken_text_layer=True)
+        if force_full_page_ocr
+        else OcrAutoOptions()
+    )
     # Cap CPU threads to 4 so page prep feeds CUDA streams without saturating all cores.
     pipeline_options = ThreadedPdfPipelineOptions(
         do_ocr=do_ocr,
+        ocr_options=ocr_opts,
         do_table_structure=True,
         table_structure_options=TableStructureOptions(
             mode=TableFormerMode.ACCURATE,
@@ -187,18 +111,21 @@ def _get_docling_converter(*, do_ocr: bool, profile: GpuProfile) -> Any:
             )
         }
     )
-    if do_ocr:
-        _CONVERTER_OCR = converter
-    else:
+    if not do_ocr:
         _CONVERTER_NO_OCR = converter
+    elif force_full_page_ocr:
+        _CONVERTER_FULL_OCR = converter
+    else:
+        _CONVERTER_OCR = converter
     return converter
 
 
 def release_docling_converters() -> None:
     """Release cached Docling converter singletons and flush CUDA memory pools."""
-    global _CONVERTER_NO_OCR, _CONVERTER_OCR
+    global _CONVERTER_NO_OCR, _CONVERTER_OCR, _CONVERTER_FULL_OCR
     _CONVERTER_NO_OCR = None
     _CONVERTER_OCR = None
+    _CONVERTER_FULL_OCR = None
     try:
         import torch
 
@@ -206,46 +133,6 @@ def release_docling_converters() -> None:
             torch.cuda.empty_cache()
     except Exception:
         pass
-
-
-def _recover_empty_native_pages(
-    pdf_path: Path,
-    rel_path: str,
-    page_count: int,
-    blocks_by_page: dict[int, list[dict[str, Any]]],
-) -> None:
-    """Recover pages where Docling emitted zero blocks despite >= 40 native text chars."""
-    empty_pages = [p for p in range(1, page_count + 1) if not blocks_by_page.get(p)]
-    if not empty_pages:
-        return
-    import pymupdf as fitz
-
-    pdf_mod: Any = cast(Any, fitz)
-    recovered = 0
-    fallback_doc: Any = pdf_mod.open(str(pdf_path))
-    try:
-        for pnum in empty_pages:
-            page = fallback_doc[pnum - 1]
-            if len(page.get_text("text").strip()) < _MIN_NATIVE_CHARS_FOR_TEXT_PAGE:
-                continue
-            fb_blocks: list[dict[str, Any]] = []
-            for raw_blk in page.get_text("blocks"):
-                if int(raw_blk[6]) != 0:
-                    continue
-                cleaned = clean_page_text(str(raw_blk[4]))
-                if cleaned:
-                    fb_blocks.append({"kind": "text", "text": cleaned, "level": 0})
-            if fb_blocks:
-                blocks_by_page[pnum] = fb_blocks
-                recovered += 1
-    finally:
-        fallback_doc.close()
-    if recovered:
-        logger.info(
-            "Recovered %d native-text page(s) via PyMuPDF fallback in %s",
-            recovered,
-            rel_path,
-        )
 
 
 def _extract_docling_batch_pages(
@@ -260,10 +147,44 @@ def _extract_docling_batch_pages(
     grouped: dict[int, list[dict[str, Any]]] = {p: [] for p in range(start_page, end_page + 1)}
 
     for item, _level in doc.iterate_items():
-        pdf_page, blk = _docling_item_to_block(item, doc)
+        pdf_page, blk = docling_item_to_block(item, doc)
         if pdf_page is not None and blk is not None:
             grouped.setdefault(pdf_page, []).append(blk)
     return grouped
+
+
+def _run_ocr_ranges(
+    *,
+    pdf_path: Path,
+    rel_path: str,
+    target_pages: set[int],
+    profile: GpuProfile,
+    force_full_page_ocr: bool,
+    max_span: int,
+    blocks_by_page: dict[int, list[dict[str, Any]]],
+    ocr_used_pages: set[int],
+) -> None:
+    """Run batched selective OCR over contiguous page spans and update block maps."""
+    ocr_converter = _get_docling_converter(
+        do_ocr=True,
+        profile=profile,
+        force_full_page_ocr=force_full_page_ocr,
+    )
+    for start_p, end_p in group_contiguous_pages(target_pages, max_span=max_span):
+        try:
+            ocr_blocks = _extract_docling_batch_pages(ocr_converter, pdf_path, start_p, end_p)
+            for pnum in range(start_p, end_p + 1):
+                if ocr_blocks.get(pnum):
+                    blocks_by_page[pnum] = ocr_blocks[pnum]
+                    ocr_used_pages.add(pnum)
+        except Exception as exc:
+            logger.warning(
+                "Selective OCR failed on %s pp.%d-%d: %s",
+                rel_path,
+                start_p,
+                end_p,
+                exc,
+            )
 
 
 def extract_book_docling(
@@ -304,12 +225,15 @@ def extract_book_docling(
         page_count = len(fitz_doc)
         page_offset, page_labels = detect_printed_page_offset(fitz_doc)
         fitz_outline = extract_fitz_toc(fitz_doc)
-        ocr_needed: set[int] = set()
+        sparse_ocr_needed: set[int] = set()
+        mojibake_pages: set[int] = set()
         for idx in range(page_count):
             page = fitz_doc[idx]
-            native_len = len(page.get_text("text").strip())
-            if native_len < _MIN_NATIVE_CHARS_FOR_TEXT_PAGE and len(page.get_images()) > 0:
-                ocr_needed.add(idx + 1)
+            native_text = str(page.get_text("text")).strip()
+            if is_mojibake_text(native_text):
+                mojibake_pages.add(idx + 1)
+            elif len(native_text) < MIN_NATIVE_CHARS_FOR_TEXT_PAGE and len(page.get_images()) > 0:
+                sparse_ocr_needed.add(idx + 1)
     finally:
         fitz_doc.close()
 
@@ -322,6 +246,9 @@ def extract_book_docling(
 
     for start in range(1, page_count + 1, effective_slice):
         end = min(page_count, start + effective_slice - 1)
+        # Skip non-OCR conversion for slices where every page has broken CMap mojibake.
+        if ocr_mode != "never" and all(p in mojibake_pages for p in range(start, end + 1)):
+            continue
         ckpt_file = (ckpt_root / f"batch_{start}_{end}.json") if ckpt_root else None
         if ckpt_file and ckpt_file.exists():
             raw = json.loads(ckpt_file.read_text(encoding="utf-8"))
@@ -343,31 +270,51 @@ def extract_book_docling(
             ckpt_file.write_text(json.dumps(batch_blocks, ensure_ascii=False), encoding="utf-8")
 
     ocr_used_pages: set[int] = set()
-    if should_run_ocr(ocr_mode, meta.book_role, len(ocr_needed), page_count):
+    # Always force full-page OCR on broken-CMap/mojibake pages unless OCR is disabled.
+    if ocr_mode != "never" and mojibake_pages:
         logger.info(
-            "Running selective OCR (%s mode) on %d/%d pages of %s",
-            ocr_mode,
-            len(ocr_needed),
+            "Running full-page OCR on %d/%d broken-CMap/mojibake pages of %s",
+            len(mojibake_pages),
             page_count,
             rel_path,
         )
-        ocr_converter = _get_docling_converter(do_ocr=True, profile=gpu)
-        for pnum in sorted(ocr_needed):
-            try:
-                ocr_blocks = _extract_docling_batch_pages(ocr_converter, pdf_path, pnum, pnum)
-                if ocr_blocks.get(pnum):
-                    blocks_by_page[pnum] = ocr_blocks[pnum]
-                    ocr_used_pages.add(pnum)
-            except Exception as exc:
-                logger.warning("Selective OCR failed on %s p.%d: %s", rel_path, pnum, exc)
-    elif ocr_needed:
+        _run_ocr_ranges(
+            pdf_path=pdf_path,
+            rel_path=rel_path,
+            target_pages=mojibake_pages,
+            profile=gpu,
+            force_full_page_ocr=True,
+            max_span=50,
+            blocks_by_page=blocks_by_page,
+            ocr_used_pages=ocr_used_pages,
+        )
+
+    if should_run_ocr(ocr_mode, meta.book_role, len(sparse_ocr_needed), page_count):
+        logger.info(
+            "Running selective OCR (%s mode) on %d/%d sparse image pages of %s",
+            ocr_mode,
+            len(sparse_ocr_needed),
+            page_count,
+            rel_path,
+        )
+        _run_ocr_ranges(
+            pdf_path=pdf_path,
+            rel_path=rel_path,
+            target_pages=sparse_ocr_needed,
+            profile=gpu,
+            force_full_page_ocr=False,
+            max_span=25,
+            blocks_by_page=blocks_by_page,
+            ocr_used_pages=ocr_used_pages,
+        )
+    elif sparse_ocr_needed:
         logger.info(
             "Skipping OCR on %d sparse art/divider pages in born-digital %s",
-            len(ocr_needed),
+            len(sparse_ocr_needed),
             rel_path,
         )
 
-    _recover_empty_native_pages(pdf_path, rel_path, page_count, blocks_by_page)
+    recover_empty_native_pages(pdf_path, rel_path, page_count, blocks_by_page)
 
     pages_payload: list[dict[str, Any]] = []
     for pdf_page in range(1, page_count + 1):
@@ -385,7 +332,7 @@ def extract_book_docling(
     if fitz_outline:
         sections = build_hierarchical_sections(fitz_outline, page_count, page_offset, "outline")
     else:
-        docling_headings = _infer_sections_from_docling_blocks(pages_payload)
+        docling_headings = infer_sections_from_docling_blocks(pages_payload)
         sections = build_hierarchical_sections(docling_headings, page_count, page_offset, "docling")
 
     return {
@@ -443,7 +390,7 @@ def extract_book_pymupdf(pdf_path: Path, rel_path: str, meta: BookMetadata) -> d
                 for tbl in found.tables:
                     bbox: Any = pdf_mod.Rect(tbl.bbox)
                     table_rects.append(bbox)
-                    md = _forward_fill_table_markdown(tbl.extract())
+                    md = forward_fill_table_markdown(tbl.extract())
                     if md:
                         blocks.append({"kind": "table", "text": md, "level": 0, "caption": ""})
             except Exception:
@@ -472,7 +419,7 @@ def extract_book_pymupdf(pdf_path: Path, rel_path: str, meta: BookMetadata) -> d
         if fitz_outline:
             sections = build_hierarchical_sections(fitz_outline, page_count, page_offset, "outline")
         else:
-            inferred = _infer_sections_from_fitz_fonts(doc)
+            inferred = infer_sections_from_fitz_fonts(doc)
             sections = build_hierarchical_sections(inferred, page_count, page_offset, "inferred")
     finally:
         doc.close()

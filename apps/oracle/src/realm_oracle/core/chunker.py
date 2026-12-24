@@ -29,6 +29,14 @@ _CALLOUT_HEADING_PREFIXES: tuple[str, ...] = (
     "tip:",
     "warning:",
 )
+_SHEET_DOT_GRID_RE = re.compile(r"(?:O{5,}|○{5,}|☐{5,})")
+
+
+def _is_character_sheet_table(caption: str, headers: str, markdown: str) -> bool:
+    """Detect embedded fill-in-the-blank or dot-grid character sheet tables."""
+    if markdown.count("____") >= 3:
+        return True
+    return bool(_SHEET_DOT_GRID_RE.search(caption) or _SHEET_DOT_GRID_RE.search(headers))
 
 
 @dataclass(frozen=True, slots=True)
@@ -258,12 +266,16 @@ def chunk_page_blocks(
             )
             rendered_parts.append(table_md)
 
-            # Keep back-of-book Index pages readable in pages.content_md without polluting
-            # tables_fts or generating giant collapsed Index table chunks.
-            if caption.lower() == "index" or leaf_bc == "index":
+            md_headers = _extract_markdown_headers(table_md)
+            # Keep Index and embedded character-sheet tables readable in pages.content_md
+            # without polluting tables_fts or generating giant blank-grid chunks.
+            if (
+                caption.lower() == "index"
+                or leaf_bc == "index"
+                or _is_character_sheet_table(caption, md_headers, table_md)
+            ):
                 continue
 
-            md_headers = _extract_markdown_headers(table_md)
             explicit_headers = clean_heading(block.headers)
             if explicit_headers:
                 headers = explicit_headers

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from realm_oracle.core.catalog import search_tables
+from realm_oracle.core.catalog import check_errata, search_tables
 from realm_oracle.core.reader import read_pages, read_section
 from realm_oracle.core.search import search_chunks
 
@@ -79,3 +79,67 @@ def test_shared_5th_lore_and_zero_fts_crashes() -> None:
     for bad_q in ("blood-potency", "non-lethal", "AND OR NOT", '"unclosed'):
         out = search_chunks("5th", bad_q, mode="fts", rerank=False)
         assert isinstance(out["results"], list)
+
+
+@pytest.mark.eval
+def test_w5_read_section_fts_fallback() -> None:
+    """``read_section`` resolves 'Rage Checks' via Porter-stemmed FTS5 fallback."""
+    sec = read_section("5th", "Corebook", "Rage Checks", system="w5", max_pages=2)
+    assert sec is not None
+    assert "rage" in sec["section"].lower()
+
+
+@pytest.mark.eval
+def test_20th_core_mechanics_and_tables() -> None:
+    """20th edition core tables and mechanics resolve cleanly across V20, W20, and M20."""
+    gen_tbl = search_tables("20th", "Generation Blood Pool", system="v20", mechanics_only=True)
+    assert len(gen_tbl["tables"]) >= 1
+    assert gen_tbl["tables"][0]["book_role"] == "core"
+
+    xp_exact = search_tables("20th", "Experience Costs", system="v20", mechanics_only=True)
+    assert len(xp_exact["tables"]) >= 1
+    assert xp_exact["tables"][0]["book_role"] == "core"
+
+    xp_broad = search_tables("20th", "Experience Point Costs", system="v20", mechanics_only=True)
+    assert any(t["book_role"] == "core" for t in xp_broad["tables"][:3])
+
+    w20 = search_chunks("20th", "Rage spending extra actions", system="w20", mechanics_only=True)
+    assert len(w20["results"]) >= 1
+    assert "w20 core" in w20["results"][0]["title"].lower()
+
+    m20 = search_tables("20th", "Magickal Difficulty", system="m20", mechanics_only=True)
+    assert len(m20["tables"]) >= 1
+    assert "mage 20th" in m20["tables"][0]["title"].lower()
+
+
+@pytest.mark.eval
+def test_cod_core_mechanics_blood_potency_errata_and_mojibake_free() -> None:
+    """CoD edition resolves core rules, VtR Blood Potency #1, errata, and zero mojibake."""
+    import sqlite3
+
+    from realm_oracle.core.config import db_path_for_edition
+
+    cod = search_chunks("cod", "Breaking Points integrity", system="cod", mechanics_only=True)
+    assert len(cod["results"]) >= 1
+    assert cod["results"][0]["book_role"] == "core"
+
+    bp = search_tables("cod", "Blood Potency", system="vtr", mechanics_only=True)
+    assert len(bp["tables"]) >= 1
+    assert bp["tables"][0]["book_role"] == "core"
+
+    err = check_errata("cod", limit=5)
+    assert len(err) >= 5
+
+    # Verify the 2 previously corrupted-CMap PDFs are mojibake-free after OCR re-extract.
+    conn = sqlite3.connect(f"file:{db_path_for_edition('cod').as_posix()}?mode=ro", uri=True)
+    try:
+        bad = 0
+        for (txt,) in conn.execute("SELECT content_md FROM pages").fetchall():
+            if len(txt) < 80:
+                continue
+            hi = sum(1 for ch in txt if 0x00C0 <= ord(ch) <= 0x00FF)
+            if hi / len(txt) > 0.20:
+                bad += 1
+        assert bad == 0, f"Found {bad} mojibake pages in cod.db"
+    finally:
+        conn.close()

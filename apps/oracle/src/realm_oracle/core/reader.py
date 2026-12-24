@@ -176,6 +176,40 @@ def read_section(
         ).fetchall()
 
         if not matches:
+            # Fall back to Porter-stemmed sections_fts (e.g., "Rage Checks" -> "Rage").
+            plan = build_fts_queries(section)
+            for fts_expr in (plan.strict_query, plan.prefix_query):
+                if not fts_expr:
+                    continue
+                fts_clauses: list[str] = ["sections_fts MATCH ?"]
+                fts_params: list[Any] = [fts_expr]
+                append_book_filter(fts_clauses, fts_params, book)
+                if norm_sys:
+                    fts_clauses.append("b.system = ?")
+                    fts_params.append(norm_sys)
+                matches = conn.execute(
+                    f"""
+                    SELECT
+                        b.id AS book_id, b.edition, b.system, b.filename, b.title,
+                        s.id AS section_id, s.title AS section_title, s.breadcrumb, s.level,
+                        s.pdf_start_page, s.pdf_end_page,
+                        s.printed_start_page, s.printed_end_page
+                    FROM sections_fts
+                    JOIN sections s ON s.id = sections_fts.rowid
+                    JOIN books b ON b.id = s.book_id
+                    WHERE {" AND ".join(fts_clauses)}
+                    ORDER BY
+                        CASE WHEN b.book_role = 'core' THEN 0 ELSE 1 END,
+                        bm25(sections_fts, 4.0, 1.0) ASC,
+                        s.pdf_start_page ASC
+                    LIMIT 10
+                    """,
+                    fts_params,
+                ).fetchall()
+                if matches:
+                    break
+
+        if not matches:
             return None
 
         primary = matches[0]

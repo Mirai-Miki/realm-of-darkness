@@ -221,8 +221,8 @@ def test_search_tables_authority_ranking_and_mechanics_only(tmp_path: Path) -> N
         edition="5th",
         system="v5",
         book_role="story",
-        filename="Story Module.pdf",
-        title="Story Module",
+        filename="Fall of London.pdf",
+        title="Fall of London",
         sections=[],
         pages=[
             {
@@ -369,3 +369,23 @@ def test_read_section_pagination_skips_blank_page_gaps(tmp_path: Path) -> None:
     assert p2["shown_start_page"] == 4
     assert "Page three text" not in p2["content"]
     assert "Page four text" in p2["content"]
+
+
+def test_read_section_fts_fallback_and_table_prefix_merge(temp_workspace: Path) -> None:
+    """``read_section`` falls back to stemmed FTS5 and ``search_tables`` merges prefix hits."""
+    db5 = db_path_for_edition("5th", temp_workspace)
+    # "Frenzies" doesn't match "Frenzy" via LIKE, so sections_fts Porter fallback resolves it.
+    sec = read_section(
+        "5th",
+        "Core Book",
+        "Frenzies",
+        system="v5",
+        db_path_override=db5,
+    )
+    assert sec is not None
+    assert sec["section"] == "Frenzy"
+
+    # Extra token "Chart" makes strict AND miss, so prefix merge still surfaces Blood Potency.
+    tbls = search_tables("5th", "Blood Potency Chart", system="v5", limit=3, db_path_override=db5)
+    assert len(tbls["tables"]) >= 1
+    assert tbls["tables"][0]["caption"] == "Blood Potency"

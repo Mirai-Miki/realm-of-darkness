@@ -152,3 +152,27 @@ def test_chunk_page_ignores_callout_captions_folds_headings_and_skips_index_tabl
     assert "Alpha, 1" in idx_md
     assert idx_tables == []
     assert [c for c in idx_chunks if c.has_table] == []
+
+
+def test_chunk_page_skips_embedded_character_sheet_tables() -> None:
+    """Embedded fill-in-the-blank and dot-grid sheet tables stay out of tables_fts."""
+    sheet_md = (
+        "| Trait | Rating |\n"
+        "| --- | --- |\n"
+        "| Strength ____________ | OOOOO |\n"
+        "| Dexterity ____________ | OOOOO |\n"
+        "| Stamina ____________ | OOOOO |"
+    )
+    page = ExtractedPage(
+        pdf_page=128,
+        printed_page=128,
+        printed_label="128",
+        blocks=[
+            ExtractedBlock(kind="heading", text="humanity blood potency OOOOOOOOOO", level=2),
+            ExtractedBlock(kind="table", text=sheet_md, caption=""),
+        ],
+    )
+    page_md, chunks, tables = chunk_page_blocks(page, "Character Sheet")
+    assert "Strength" in page_md
+    assert tables == []
+    assert [c for c in chunks if c.has_table] == []

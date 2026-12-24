@@ -58,13 +58,17 @@ _LIGATURES: dict[str, str] = {
     "\u00a0": " ",
     "\u200b": "",
     "\u00ad": "",
-    # Verified TTRPG PUA rating dots, tracker boxes, dice bullets, and table checkmarks.
+    # Verified TTRPG PUA rating dots, tracker boxes, dice bullets, arrows, and checkmarks.
     "\uf0a1": "○",
     "\uf0a8": "☐",
     "\uf06f": "☐",
     "\uf06c": "●",
     "\uf0fc": "✓",
     "\uf06e": "■",
+    "\uf0e0": "→",
+    "\uf09f": "●",
+    "\uf0f1": "",
+    "\uf0f2": "",
 }
 
 _DEHYPHEN_RE = re.compile(r"([A-Za-z]{2,})([ \t]*)-\s*\r?\n[ \t]*([a-z]{2,})")
@@ -72,8 +76,14 @@ _INLINE_DEHYPHEN_RE = re.compile(r"([A-Za-z]{2,})-[ \t]+([a-z]{2,})")
 _CROSS_TAIL_RE = re.compile(r"([A-Za-z]{2,})([ \t]*)-$")
 _CROSS_HEAD_RE = re.compile(r"^([a-z]{2,})(.*)$", re.DOTALL)
 _BROKEN_BULLET_RE = re.compile(r"(?m)^[ \t]*[ƒ■▪●\uf0b7][ \t]+")
-# Strip ASCII control bytes (except \t, \n, \r) and U+FFFD replacement dot leaders.
-_CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffd]+")
+# Strip C0/C1 control bytes (except \t, \n, \r) and U+FFFD replacement dot leaders.
+_CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x80-\x9f\ufffd]+")
+# Decode Symbol/PUA-shifted ASCII runs (e.g. Mage 20th p.250 "\uf04e\uf061\uf06d\uf065" -> "Name").
+_PUA_ASCII_RUN_RE = re.compile(r"[\uf020-\uf07e]{3,}")
+# Repair kerning spaces after fi/fl/ffi/ffl ligatures ("diffi culty" -> "difficulty").
+# Intentionally excludes "ff" so valid phrases like "off the" / "stuff of" are untouched.
+_LIGATURE_SPACE_EXCLUDED: frozenset[str] = frozenset({"wifi", "hifi", "scifi", "sufi", "mufti"})
+_LIGATURE_SPACE_RE = re.compile(r"(?<![A-Za-z-])([A-Za-z]*(?:ffi|ffl|fi|fl)) ([a-z]{2,})\b")
 # Remove per-buyer store watermark lines while keeping legitimate publisher credit URLs.
 _WATERMARK_LINE_RE = re.compile(
     r"(?im)^[^\n]*(?:\.pdf-renegadegames\.com|renegadegames\.com-#|"
@@ -203,11 +213,44 @@ def clean_table_markdown(table_md: str) -> str:
     return dehyphenate_inline(normalize_glyphs(table_md))
 
 
+def repair_ligature_spaces(text: str) -> str:
+    """Repair kerning spaces inserted after ``fi``/``fl``/``ffi``/``ffl`` ligatures.
+
+    Older White Wolf / Onyx Path PDFs split words like ``"diffi culty"``, ``"fi nd"``,
+    and ``"refl exive"``. Excludes ``ff`` words (``"off the"``) and short standalone
+    exceptions (``"wifi"``, ``"sufi"``).
+
+    Args:
+        text: Text possibly containing ligature-induced spaces.
+
+    Returns:
+        Text with split ligature words rejoined.
+    """
+
+    def _replace(match: re.Match[str]) -> str:
+        left, right = match.group(1), match.group(2)
+        if left.lower() in _LIGATURE_SPACE_EXCLUDED:
+            return match.group(0)
+        return f"{left}{right}"
+
+    return _LIGATURE_SPACE_RE.sub(_replace, text)
+
+
+def _decode_pua_ascii_run(match: re.Match[str]) -> str:
+    """Shift mixed-char PUA runs (U+F020..U+F07E) back to ASCII; keep repeated glyphs."""
+    run = match.group(0)
+    # Single repeated glyphs (e.g., 10x \uf06f tracker boxes) must fall through to _LIGATURES.
+    if len(set(run)) == 1:
+        return run
+    return "".join(chr(ord(ch) - 0xF000) for ch in run)
+
+
 def normalize_glyphs(text: str) -> str:
     """Normalize PDF typography artifacts while preserving TTRPG dot ratings.
 
-    Converts ligatures, non-breaking/en spaces, and broken private-use bullet glyphs
-    (``ƒ``, ``■``) into clean Markdown while keeping dot ratings (``•``, ``●`` inline).
+    Converts ligatures, non-breaking/en spaces, PUA-shifted ASCII runs, ligature-split
+    words, and broken private-use bullet glyphs into clean Markdown while keeping dot
+    ratings (``•``, ``●`` inline).
 
     Args:
         text: Raw extracted text.
@@ -217,6 +260,8 @@ def normalize_glyphs(text: str) -> str:
     """
     out = _WATERMARK_LINE_RE.sub("", text)
     out = _CONTROL_CHARS_RE.sub("", out)
+    # Decode multi-char PUA-shifted ASCII words before single-glyph symbol mapping.
+    out = _PUA_ASCII_RUN_RE.sub(_decode_pua_ascii_run, out)
     for bad, good in _LIGATURES.items():
         if bad in out:
             out = out.replace(bad, good)
@@ -224,6 +269,7 @@ def normalize_glyphs(text: str) -> str:
     # Normalize bullet glyphs only at line starts so inline dot ratings (e.g. ●●●) stay intact.
     out = _BROKEN_BULLET_RE.sub("- ", out)
     out = re.sub(r"[ \t]+", " ", out)
+    out = repair_ligature_spaces(out)
     out = re.sub(r"\n{3,}", "\n\n", out)
     return out.strip()
 

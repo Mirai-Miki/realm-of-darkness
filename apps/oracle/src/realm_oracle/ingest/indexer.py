@@ -308,6 +308,14 @@ def _refresh_payload_offsets(payload: dict[str, Any], root: Path) -> bool:
     return changed
 
 
+def _cleanup_sqlite_sidecars(db_path: Path) -> None:
+    """Remove leftover SQLite WAL/SHM sidecar files for a given DB path."""
+    for suffix in (f"{db_path.name}-wal", f"{db_path.name}-shm"):
+        sidecar = db_path.with_name(suffix)
+        if sidecar.exists():
+            sidecar.unlink(missing_ok=True)
+
+
 def reindex_from_cache(
     *,
     edition: Edition | None = None,
@@ -319,8 +327,8 @@ def reindex_from_cache(
     """Rebuild per-edition SQLite databases directly from cached Stage-1 JSON artifacts.
 
     Never imports Docling or PyTorch — ideal for fast chunking/schema/embedding upgrades.
-    When ``refresh_offsets`` is ``True``, re-runs lightweight PyMuPDF margin inspection
-    against source PDFs and atomically updates cached JSONs if offsets changed.
+    Full-edition rebuilds (``system is None``) write into a temp SQLite file and atomically
+    swap it into place so DBs stay compact and live reads remain unblocked.
 
     Args:
         edition: Optional edition filter (``5th``, ``20th``, or ``cod``).
@@ -337,6 +345,7 @@ def reindex_from_cache(
     root = books_root(workspace_root)
     extracted_root = oracle_cache_root(workspace_root) / "extracted"
     targets: tuple[Edition, ...] = (edition,) if edition else EDITIONS
+    atomic_swap = system is None
 
     try:
         for ed in targets:
@@ -344,22 +353,55 @@ def reindex_from_cache(
             if not ed_dir.exists():
                 continue
             db_path = db_path_for_edition(ed, workspace_root)
-            conn, vec_loaded = open_edition_db(db_path, load_vec=not skip_embed, read_only=False)
+            target_db = db_path.with_suffix(".db.tmp") if atomic_swap else db_path
+            if atomic_swap:
+                _cleanup_sqlite_sidecars(target_db)
+                target_db.unlink(missing_ok=True)
+
+            conn, vec_loaded = open_edition_db(target_db, load_vec=not skip_embed, read_only=False)
             vec_enabled = init_schema(conn, enable_vec=vec_loaded and not skip_embed)
             valid_paths: set[str] = set()
+            swapped = False
             try:
                 for json_file in sorted(ed_dir.rglob("*.json")):
                     payload = json.loads(json_file.read_text(encoding="utf-8"))
                     if system and str(payload.get("system")) != system.lower():
                         continue
+
+                    dirty = False
+                    rel_path = str(payload.get("relative_path", ""))
+                    if rel_path:
+                        try:
+                            meta = detect_metadata(Path(rel_path))
+                        except ValueError:
+                            meta = None
+                        if meta is not None:
+                            if meta.book_role == "sheet":
+                                logger.info("Pruning newly-classified sheet: %s", rel_path)
+                                summary.pruned_books += 1
+                                continue
+                            if payload.get("book_role") != meta.book_role:
+                                logger.info(
+                                    "Updated book_role for %s: %s -> %s",
+                                    rel_path,
+                                    payload.get("book_role"),
+                                    meta.book_role,
+                                )
+                                payload["book_role"] = meta.book_role
+                                dirty = True
+
                     if refresh_offsets and _refresh_payload_offsets(payload, root):
                         logger.info(
                             "Updated printed-page offset for %s -> %s",
                             payload.get("relative_path"),
                             payload.get("page_offset"),
                         )
+                        dirty = True
+
+                    if dirty:
                         _write_cache_json(json_file, payload)
-                    valid_paths.add(str(payload["relative_path"]))
+
+                    valid_paths.add(rel_path)
                     embedded = upsert_book_into_db(
                         conn,
                         payload,
@@ -369,13 +411,24 @@ def reindex_from_cache(
                     )
                     summary.indexed_books += 1
                     summary.embedded_chunks += embedded
-                if not system:
+
+                if not atomic_swap and not system:
                     summary.pruned_books += prune_deleted_books(
                         conn, valid_paths, vec_enabled=vec_enabled
                     )
                 conn.commit()
+                if atomic_swap:
+                    # Flush WAL pages into the single temp DB file before atomic swap.
+                    conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
+                    conn.execute("PRAGMA journal_mode=DELETE;")
+                    swapped = True
             finally:
                 conn.close()
+
+            if atomic_swap and swapped:
+                _cleanup_sqlite_sidecars(target_db)
+                _cleanup_sqlite_sidecars(db_path)
+                target_db.replace(db_path)
     finally:
         release_gpu_models()
 

@@ -225,3 +225,30 @@ def test_torch_cuda_embeddings_match_fastembed_onnx() -> None:
         cn = math.sqrt(sum(b * b for b in cv))
         cos_sim = dot / (gn * cn)
         assert cos_sim > 0.999, f"Expected cosine > 0.999, got {cos_sim:.6f}"
+
+
+def test_is_mojibake_text_and_group_contiguous_pages() -> None:
+    """Broken-CMap gibberish and C1 bytes trigger mojibake detection; prose does not."""
+    from realm_oracle.ingest.docling_helpers import group_contiguous_pages
+    from realm_oracle.ingest.pdf_meta import is_mojibake_text
+
+    # Construct mojibake sample via latin-1 bytes to satisfy strict ASCII ambiguity lint rules.
+    garbled = (
+        b"\xc9\xae\xb7\xac\xac\xbb\xb2 \xbe\xa7\xe6 \xd0\xbf\xb3\xbb\xb4\xbf "
+        b"\xdd\xb1\xb4\xb4\xb7\xb2-\xf4 \xdf\xbf\xae\xb1\xb2 "
+        b"\xdc\xbb\xb3\xbe-\xb5\xb7\xf3 \xde\xb1\xa9\xbc\xbb\xb2"
+    ).decode("latin-1")
+    c1_bad = "normal prefix " + "\x88\x98\x8f\x9c\x93" * 3 + " trailing gibberish text here"
+    clean_spanish = "¡Hola! La descripción del vampiro es rápida, elegante y completamente legible."
+    assert is_mojibake_text(garbled)
+    assert is_mojibake_text(c1_bad)
+    assert not is_mojibake_text(clean_spanish)
+    assert not is_mojibake_text("short")
+
+    assert group_contiguous_pages({1, 2, 3, 7, 8, 9, 10}, max_span=2) == [
+        (1, 2),
+        (3, 3),
+        (7, 8),
+        (9, 10),
+    ]
+    assert group_contiguous_pages(set()) == []
