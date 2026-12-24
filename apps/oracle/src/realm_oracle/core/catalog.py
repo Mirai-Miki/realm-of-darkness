@@ -12,8 +12,12 @@ from realm_oracle.core.config import (
     db_path_for_edition,
     validate_edition_system,
 )
-from realm_oracle.core.errata import find_errata_alerts
-from realm_oracle.core.reader import _require_db
+from realm_oracle.core.query_helpers import (
+    append_book_filter,
+    authority_multiplier,
+    collect_errata_alerts,
+    require_edition_db,
+)
 from realm_oracle.core.schema import has_vec_table, open_edition_db
 from realm_oracle.core.text_clean import build_fts_queries
 
@@ -23,17 +27,24 @@ def search_tables(
     query: str,
     *,
     system: str | None = None,
+    prefer_system: str | None = None,
     book: str | None = None,
+    mechanics_only: bool = False,
     limit: int = 5,
     db_path_override: Path | None = None,
 ) -> dict[str, Any]:
     """Search extracted Markdown tables by caption, column headers, or cell contents.
 
+    Applies ``BOOK_ROLE_WEIGHTS`` authority multipliers and caption/header match boosts
+    so canonical rule tables outrank adventure/story NPC statblocks.
+
     Args:
         edition: Target rules edition.
         query: Table lookup query (e.g., ``"blood potency"``, ``"weapon damage"``).
         system: Optional hard game-line filter inside the edition.
+        prefer_system: Optional soft boost (1.15x) keeping shared edition lore visible.
         book: Optional substring matching book filename, path, or title.
+        mechanics_only: Exclude ``story`` and ``sheet`` modules when ``True``.
         limit: Maximum number of tables to return.
         db_path_override: Optional SQLite DB path override for tests.
 
@@ -41,14 +52,16 @@ def search_tables(
         Dict with matching ``tables`` and system-scoped ``errata_alerts``.
     """
     norm_sys = validate_edition_system(edition, system)
+    norm_prefer = validate_edition_system(edition, prefer_system)
     plan = build_fts_queries(query)
     if not plan.strict_query:
         return {"edition": edition, "errata_alerts": [], "tables": []}
 
     conn, _ = open_edition_db(
-        _require_db(edition, db_path_override), load_vec=False, read_only=True
+        require_edition_db(edition, db_path_override), load_vec=False, read_only=True
     )
     try:
+        pool_limit = max(limit * 5, 25)
 
         def _query(expr: str) -> list[sqlite3.Row]:
             clauses = ["tables_fts MATCH ?"]
@@ -56,30 +69,47 @@ def search_tables(
             if norm_sys:
                 clauses.append("t.system = ?")
                 params.append(norm_sys)
-            if book:
-                clauses.append("(b.filename LIKE ? OR b.relative_path LIKE ? OR b.title LIKE ?)")
-                params.extend([f"%{book}%", f"%{book}%", f"%{book}%"])
-            params.append(limit)
+            append_book_filter(clauses, params, book)
+            if mechanics_only:
+                clauses.append("b.book_role NOT IN ('story', 'sheet')")
+            params.append(pool_limit)
             return conn.execute(
                 f"""
                 SELECT
                     b.edition, b.system, b.filename, b.title, b.book_role,
                     t.pdf_page, t.printed_page, t.section_breadcrumb,
-                    t.caption, t.headers, t.markdown
+                    t.caption, t.headers, t.markdown,
+                    bm25(tables_fts, 12.0, 4.0, 1.0) AS rank_score
                 FROM tables_fts
                 JOIN tables t ON t.id = tables_fts.rowid
                 JOIN books b ON b.id = t.book_id
                 WHERE {" AND ".join(clauses)}
-                ORDER BY bm25(tables_fts, 6.0, 4.0, 1.0) ASC
+                ORDER BY rank_score ASC
                 LIMIT ?
                 """,
                 params,
             ).fetchall()
 
         rows = _query(plan.strict_query) or _query(plan.prefix_query)
+        scored_rows: list[tuple[float, sqlite3.Row]] = []
+        for r in rows:
+            # SQLite bm25() is negative (more negative = better match).
+            base = max(1e-6, -float(r["rank_score"]))
+            mult = authority_multiplier(str(r["book_role"]), str(r["system"]), norm_prefer)
+            cap_lower = str(r["caption"]).lower()
+            hdr_lower = str(r["headers"]).lower()
+            if plan.terms and all(t in cap_lower for t in plan.terms):
+                cap_boost = 1.6
+            elif plan.terms and all(t in hdr_lower for t in plan.terms):
+                cap_boost = 1.25
+            else:
+                cap_boost = 1.0
+            scored_rows.append((base * mult * cap_boost, r))
+
+        scored_rows.sort(key=lambda item: item[0], reverse=True)
         tables: list[dict[str, Any]] = []
         pages_by_sys: dict[str, list[int]] = {}
-        for r in rows:
+        for _score, r in scored_rows[:limit]:
             cite_p = r["printed_page"] if r["printed_page"] is not None else r["pdf_page"]
             if r["printed_page"] is not None:
                 pages_by_sys.setdefault(str(r["system"]), []).append(int(r["printed_page"]))
@@ -100,21 +130,13 @@ def search_tables(
                 }
             )
 
-        alerts: list[dict[str, Any]] = []
-        seen: set[str] = set()
-        alert_systems = [norm_sys] if norm_sys else sorted(pages_by_sys.keys())
-        for alert_sys in alert_systems:
-            for alert in find_errata_alerts(
-                conn,
-                alert_sys,
-                printed_pages=pages_by_sys.get(alert_sys),
-                query=query,
-                limit=3,
-            ):
-                if alert["message"] not in seen:
-                    seen.add(alert["message"])
-                    alerts.append(alert)
-
+        alerts = collect_errata_alerts(
+            conn,
+            system_filter=norm_sys,
+            pages_by_system=pages_by_sys,
+            query=query,
+            limit=3,
+        )
         return {"edition": edition, "errata_alerts": alerts, "tables": tables}
     finally:
         conn.close()
@@ -144,7 +166,7 @@ def check_errata(
     """
     norm_sys = validate_edition_system(edition, system)
     conn, _ = open_edition_db(
-        _require_db(edition, db_path_override), load_vec=False, read_only=True
+        require_edition_db(edition, db_path_override), load_vec=False, read_only=True
     )
     try:
         clauses = ["1=1"]
@@ -215,11 +237,12 @@ def get_toc(
     """
     norm_sys = validate_edition_system(edition, system)
     conn, _ = open_edition_db(
-        _require_db(edition, db_path_override), load_vec=False, read_only=True
+        require_edition_db(edition, db_path_override), load_vec=False, read_only=True
     )
     try:
-        clauses = ["(filename LIKE ? OR relative_path LIKE ? OR title LIKE ?)"]
-        params: list[Any] = [f"%{book}%", f"%{book}%", f"%{book}%"]
+        clauses: list[str] = []
+        params: list[Any] = []
+        append_book_filter(clauses, params, book, alias="")
         if norm_sys:
             clauses.append("system = ?")
             params.append(norm_sys)
@@ -294,7 +317,7 @@ def get_catalog(
     """
     norm_sys = validate_edition_system(edition, system)
     conn, _ = open_edition_db(
-        _require_db(edition, db_path_override), load_vec=False, read_only=True
+        require_edition_db(edition, db_path_override), load_vec=False, read_only=True
     )
     try:
         clauses = ["1=1"]

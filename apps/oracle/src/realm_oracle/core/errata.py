@@ -17,6 +17,12 @@ _ERRATA_REF_RE = re.compile(
     r"(?:\s*[\u2013\-]\s*(?P<end>\d{1,4}))?\s*\)\s*:?"
 )
 
+# Matches CoD / older White Wolf errata like "Page 208: The EOD Merit should be 2 dots."
+_ERRATA_PAGE_PREFIX_RE = re.compile(
+    r"(?m)^(?:#+\s*)?Pages?\s+(?P<start>\d{1,4})"
+    r"(?:\s*[\u2013\-]\s*(?P<end>\d{1,4}))?\s*:\s*(?P<snippet>[^\n]{4,140})"
+)
+
 _ERRATA_HEADER_KEYWORDS: tuple[str, ...] = (
     "errata",
     "rules update",
@@ -124,6 +130,34 @@ def extract_errata_links(
                     target_page,
                     topic.lower(),
                 )
+                if key in seen:
+                    continue
+                seen.add(key)
+                records.append(
+                    ErrataLinkRecord(
+                        system=system,
+                        errata_pdf_page=pdf_page,
+                        errata_printed_page=printed_page,
+                        target_book_role="core",
+                        target_printed_page=target_page,
+                        target_topic=topic,
+                        excerpt=excerpt,
+                    )
+                )
+
+        # 1b. "Page NNN: ..." prefix errata format used in CoD & older White Wolf PDFs.
+        for match in _ERRATA_PAGE_PREFIX_RE.finditer(content_md):
+            raw_snippet = match.group("snippet")
+            topic = clean_heading(raw_snippet.split(".")[0])[:70]
+            if len(topic) < 3:
+                continue
+            start_page = int(match.group("start"))
+            end_page = int(match.group("end")) if match.group("end") else start_page
+            span_end = min(end_page, start_page + 5)
+            excerpt_start = match.start()
+            excerpt = re.sub(r"\s+", " ", content_md[excerpt_start : excerpt_start + 220]).strip()
+            for target_page in range(start_page, span_end + 1):
+                key = (system, pdf_page, target_page, topic.lower())
                 if key in seen:
                     continue
                 seen.add(key)

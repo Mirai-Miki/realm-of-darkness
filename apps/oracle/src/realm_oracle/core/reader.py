@@ -6,24 +6,11 @@ import sqlite3
 from pathlib import Path
 from typing import Any, Literal
 
-from realm_oracle.core.config import (
-    Edition,
-    db_path_for_edition,
-    validate_edition_system,
-)
+from realm_oracle.core.config import Edition, validate_edition_system
 from realm_oracle.core.errata import find_errata_alerts
+from realm_oracle.core.query_helpers import append_book_filter, require_edition_db
 from realm_oracle.core.schema import open_edition_db
 from realm_oracle.core.text_clean import build_fts_queries
-
-
-def _require_db(edition: Edition, db_path_override: Path | None) -> Path:
-    """Resolve and verify an edition database exists on disk."""
-    db_path = db_path_override or db_path_for_edition(edition)
-    if not db_path.exists():
-        raise FileNotFoundError(
-            f"Edition database not found: {db_path}. Run `oracle ingest --edition {edition}` first."
-        )
-    return db_path
 
 
 def _format_page_span(
@@ -66,7 +53,7 @@ def search_sections(
         return []
 
     conn, _ = open_edition_db(
-        _require_db(edition, db_path_override), load_vec=False, read_only=True
+        require_edition_db(edition, db_path_override), load_vec=False, read_only=True
     )
     try:
 
@@ -76,9 +63,7 @@ def search_sections(
             if norm_sys:
                 clauses.append("s.system = ?")
                 params.append(norm_sys)
-            if book:
-                clauses.append("(b.filename LIKE ? OR b.relative_path LIKE ? OR b.title LIKE ?)")
-                params.extend([f"%{book}%", f"%{book}%", f"%{book}%"])
+            append_book_filter(clauses, params, book)
             params.append(limit)
             return conn.execute(
                 f"""
@@ -158,20 +143,12 @@ def read_section(
     """
     norm_sys = validate_edition_system(edition, system)
     conn, _ = open_edition_db(
-        _require_db(edition, db_path_override), load_vec=False, read_only=True
+        require_edition_db(edition, db_path_override), load_vec=False, read_only=True
     )
     try:
-        clauses = [
-            "(b.filename LIKE ? OR b.relative_path LIKE ? OR b.title LIKE ?)",
-            "(s.title LIKE ? OR s.breadcrumb LIKE ?)",
-        ]
-        params: list[Any] = [
-            f"%{book}%",
-            f"%{book}%",
-            f"%{book}%",
-            f"%{section}%",
-            f"%{section}%",
-        ]
+        clauses: list[str] = ["(s.title LIKE ? OR s.breadcrumb LIKE ?)"]
+        params: list[Any] = [f"%{section}%", f"%{section}%"]
+        append_book_filter(clauses, params, book)
         if norm_sys:
             clauses.append("b.system = ?")
             params.append(norm_sys)
@@ -190,6 +167,7 @@ def read_section(
                 CASE WHEN LOWER(s.title) = LOWER(?) THEN 0
                      WHEN LOWER(s.title) LIKE LOWER(?) THEN 1
                      ELSE 2 END,
+                CASE WHEN b.book_role = 'core' THEN 0 ELSE 1 END,
                 (s.pdf_end_page - s.pdf_start_page) DESC,
                 s.pdf_start_page ASC
             LIMIT 10
@@ -255,7 +233,8 @@ def read_section(
             limit=5,
         )
 
-        next_offset = safe_offset + len(pages)
+        # Advance by PDF page span so blank art pages inside chapters never cause overlap.
+        next_offset = (slice_end_pdf - full_start_pdf) + 1
         hint = (
             f"Showing pp. {shown_sp}-{shown_ep} of pp. {sp}-{ep}. "
             f"Pass page_offset={next_offset} to continue reading."
@@ -314,11 +293,12 @@ def read_pages(
     page_col = "p.printed_page" if page_type == "printed" else "p.pdf_page"
 
     conn, _ = open_edition_db(
-        _require_db(edition, db_path_override), load_vec=False, read_only=True
+        require_edition_db(edition, db_path_override), load_vec=False, read_only=True
     )
     try:
-        clauses = ["(b.filename LIKE ? OR b.relative_path LIKE ? OR b.title LIKE ?)"]
-        params: list[Any] = [f"%{book}%", f"%{book}%", f"%{book}%"]
+        clauses: list[str] = []
+        params: list[Any] = []
+        append_book_filter(clauses, params, book)
         if norm_sys:
             clauses.append("b.system = ?")
             params.append(norm_sys)

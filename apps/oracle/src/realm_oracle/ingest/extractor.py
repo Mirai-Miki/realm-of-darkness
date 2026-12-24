@@ -208,6 +208,46 @@ def release_docling_converters() -> None:
         pass
 
 
+def _recover_empty_native_pages(
+    pdf_path: Path,
+    rel_path: str,
+    page_count: int,
+    blocks_by_page: dict[int, list[dict[str, Any]]],
+) -> None:
+    """Recover pages where Docling emitted zero blocks despite >= 40 native text chars."""
+    empty_pages = [p for p in range(1, page_count + 1) if not blocks_by_page.get(p)]
+    if not empty_pages:
+        return
+    import pymupdf as fitz
+
+    pdf_mod: Any = cast(Any, fitz)
+    recovered = 0
+    fallback_doc: Any = pdf_mod.open(str(pdf_path))
+    try:
+        for pnum in empty_pages:
+            page = fallback_doc[pnum - 1]
+            if len(page.get_text("text").strip()) < _MIN_NATIVE_CHARS_FOR_TEXT_PAGE:
+                continue
+            fb_blocks: list[dict[str, Any]] = []
+            for raw_blk in page.get_text("blocks"):
+                if int(raw_blk[6]) != 0:
+                    continue
+                cleaned = clean_page_text(str(raw_blk[4]))
+                if cleaned:
+                    fb_blocks.append({"kind": "text", "text": cleaned, "level": 0})
+            if fb_blocks:
+                blocks_by_page[pnum] = fb_blocks
+                recovered += 1
+    finally:
+        fallback_doc.close()
+    if recovered:
+        logger.info(
+            "Recovered %d native-text page(s) via PyMuPDF fallback in %s",
+            recovered,
+            rel_path,
+        )
+
+
 def _extract_docling_batch_pages(
     converter: Any,
     pdf_path: Path,
@@ -327,35 +367,7 @@ def extract_book_docling(
             rel_path,
         )
 
-    # Recover pages where Docling emitted zero blocks despite >= 40 native text chars
-    # (e.g., decorative white-on-dark-art chapter-opener epigraphs).
-    empty_pages = [p for p in range(1, page_count + 1) if not blocks_by_page.get(p)]
-    if empty_pages:
-        recovered = 0
-        fallback_doc: Any = pdf_mod.open(str(pdf_path))
-        try:
-            for pnum in empty_pages:
-                page = fallback_doc[pnum - 1]
-                if len(page.get_text("text").strip()) < _MIN_NATIVE_CHARS_FOR_TEXT_PAGE:
-                    continue
-                fb_blocks: list[dict[str, Any]] = []
-                for raw_blk in page.get_text("blocks"):
-                    if int(raw_blk[6]) != 0:
-                        continue
-                    cleaned = clean_page_text(str(raw_blk[4]))
-                    if cleaned:
-                        fb_blocks.append({"kind": "text", "text": cleaned, "level": 0})
-                if fb_blocks:
-                    blocks_by_page[pnum] = fb_blocks
-                    recovered += 1
-        finally:
-            fallback_doc.close()
-        if recovered:
-            logger.info(
-                "Recovered %d native-text page(s) via PyMuPDF fallback in %s",
-                recovered,
-                rel_path,
-            )
+    _recover_empty_native_pages(pdf_path, rel_path, page_count, blocks_by_page)
 
     pages_payload: list[dict[str, Any]] = []
     for pdf_page in range(1, page_count + 1):

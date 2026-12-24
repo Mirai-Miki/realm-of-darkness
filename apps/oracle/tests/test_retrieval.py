@@ -207,3 +207,165 @@ def test_tables_sections_errata_toc_catalog_stats(temp_workspace: Path) -> None:
     stats = get_stats("5th", db_path_override=db5)
     assert stats[0]["exists"] is True
     assert stats[0]["books"] == 4
+
+
+def test_search_tables_authority_ranking_and_mechanics_only(tmp_path: Path) -> None:
+    """Core tables outrank story tables with identical keywords; mechanics_only excludes story."""
+    import json
+
+    from conftest import make_cached_book_payload
+
+    from realm_oracle.ingest.indexer import reindex_from_cache
+
+    story = make_cached_book_payload(
+        edition="5th",
+        system="v5",
+        book_role="story",
+        filename="Story Module.pdf",
+        title="Story Module",
+        sections=[],
+        pages=[
+            {
+                "pdf_page": 1,
+                "printed_page": 5,
+                "printed_label": "5",
+                "ocr_used": False,
+                "blocks": [
+                    {
+                        "kind": "table",
+                        "caption": "NPC Blood Potency",
+                        "text": "| Blood Potency | Surge |\n| --- | --- |\n| 1 | 1 |",
+                    }
+                ],
+            }
+        ],
+    )
+    core = make_cached_book_payload(
+        edition="5th",
+        system="v5",
+        book_role="core",
+        filename="Core Book.pdf",
+        title="V5 Core Book",
+        sections=[],
+        pages=[
+            {
+                "pdf_page": 1,
+                "printed_page": 216,
+                "printed_label": "216",
+                "ocr_used": False,
+                "blocks": [
+                    {
+                        "kind": "table",
+                        "caption": "Blood Potency",
+                        "text": (
+                            "| Level | Surge | Mended | Bonus |\n"
+                            "| --- | --- | --- | --- |\n"
+                            "| 1 | Add 1 die | 1 Superficial | None |\n"
+                            "| 2 | Add 1 die | 2 Superficial | Add 1 die |\n"
+                            "| 3 | Add 2 dice | 2 Superficial | Add 1 die |"
+                        ),
+                    }
+                ],
+            }
+        ],
+    )
+    for payload in (story, core):
+        out = (
+            tmp_path / ".cache" / "oracle" / "extracted" / "5th" / "v5" / f"{payload['slug']}.json"
+        )
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(payload), encoding="utf-8")
+
+    reindex_from_cache(skip_embed=True, refresh_offsets=False, workspace_root=tmp_path)
+    db5 = db_path_for_edition("5th", tmp_path)
+
+    ranked = search_tables("5th", "Blood Potency", system="v5", db_path_override=db5)
+    assert ranked["tables"][0]["book_role"] == "core"
+    assert ranked["tables"][0]["caption"] == "Blood Potency"
+
+    mech = search_tables(
+        "5th", "Blood Potency", system="v5", mechanics_only=True, db_path_override=db5
+    )
+    assert len(mech["tables"]) == 1
+    assert all(t["book_role"] != "story" for t in mech["tables"])
+
+
+def test_read_section_pagination_skips_blank_page_gaps(tmp_path: Path) -> None:
+    """Pagination next_offset advances by PDF page span so blank art gaps don't repeat."""
+    import json
+
+    from conftest import make_cached_book_payload
+
+    from realm_oracle.ingest.indexer import reindex_from_cache
+
+    book = make_cached_book_payload(
+        edition="5th",
+        system="v5",
+        book_role="core",
+        filename="Core Book.pdf",
+        title="V5 Core Book",
+        sections=[
+            {
+                "parent_idx": None,
+                "title": "Chapter One",
+                "breadcrumb": "Chapter One",
+                "level": 0,
+                "pdf_start_page": 1,
+                "pdf_end_page": 4,
+                "printed_start_page": 1,
+                "printed_end_page": 4,
+                "source": "outline",
+            }
+        ],
+        pages=[
+            {
+                "pdf_page": 1,
+                "printed_page": 1,
+                "printed_label": "1",
+                "ocr_used": False,
+                "blocks": [{"kind": "text", "text": "Page one text."}],
+            },
+            # pdf_page 2 is blank art (no blocks emitted).
+            {
+                "pdf_page": 2,
+                "printed_page": 2,
+                "printed_label": "2",
+                "ocr_used": False,
+                "blocks": [],
+            },
+            {
+                "pdf_page": 3,
+                "printed_page": 3,
+                "printed_label": "3",
+                "ocr_used": False,
+                "blocks": [{"kind": "text", "text": "Page three text."}],
+            },
+            {
+                "pdf_page": 4,
+                "printed_page": 4,
+                "printed_label": "4",
+                "ocr_used": False,
+                "blocks": [{"kind": "text", "text": "Page four text."}],
+            },
+        ],
+    )
+    out = tmp_path / ".cache" / "oracle" / "extracted" / "5th" / "v5" / f"{book['slug']}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(book), encoding="utf-8")
+
+    reindex_from_cache(skip_embed=True, refresh_offsets=False, workspace_root=tmp_path)
+    db5 = db_path_for_edition("5th", tmp_path)
+
+    p1 = read_section("5th", "Core Book", "Chapter One", max_pages=3, db_path_override=db5)
+    assert p1 is not None
+    assert p1["truncated"] is True
+    assert p1["continuation_hint"] is not None
+    assert "page_offset=3" in p1["continuation_hint"]
+
+    p2 = read_section(
+        "5th", "Core Book", "Chapter One", max_pages=3, page_offset=3, db_path_override=db5
+    )
+    assert p2 is not None
+    assert p2["shown_start_page"] == 4
+    assert "Page three text" not in p2["content"]
+    assert "Page four text" in p2["content"]

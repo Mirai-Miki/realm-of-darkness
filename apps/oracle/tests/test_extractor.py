@@ -83,6 +83,36 @@ def test_detect_printed_page_offset_spaced_ten_zero_offset(tmp_path: Path) -> No
     assert labels[19][0] == 20
 
 
+def test_detect_printed_page_offset_overrides_bad_page_labels(tmp_path: Path) -> None:
+    """Misconfigured PDF /PageLabels (off by 1) yield to strong margin-digit consensus."""
+    pdf_path = tmp_path / "bad_labels.pdf"
+    doc = fitz.open()
+    for pdf_num in range(1, 31):
+        page = doc.new_page(width=612, height=792)
+        printed = pdf_num - 2
+        if printed >= 1:
+            page.insert_text((280, 760), " ".join(str(printed)), fontsize=10)
+    # Set bogus /PageLabels off by 1 (cover='i', page 2='1', ..., so label_modal=+1).
+    doc.set_page_labels(
+        [
+            {"startpage": 0, "style": "r", "firstpagenum": 1},
+            {"startpage": 1, "style": "D", "firstpagenum": 1},
+        ]
+    )
+    doc.save(str(pdf_path))
+    doc.close()
+
+    reopened = fitz.open(str(pdf_path))
+    try:
+        offset, labels = detect_printed_page_offset(reopened)
+    finally:
+        reopened.close()
+
+    assert offset == 2
+    assert labels[9][0] == 8
+    assert labels[29][0] == 28
+
+
 def test_build_hierarchical_sections_fixes_end_pages() -> None:
     """Chapters must span all nested children and the final section must reach page_count."""
     raw = [

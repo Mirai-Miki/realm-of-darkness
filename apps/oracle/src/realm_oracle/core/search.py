@@ -7,18 +7,19 @@ import sqlite3
 import struct
 import time
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Any, Literal
 
 from realm_oracle.core.config import (
-    BOOK_ROLE_WEIGHTS,
-    PREFER_SYSTEM_BOOST,
-    BookRole,
     Edition,
-    db_path_for_edition,
     validate_edition_system,
 )
-from realm_oracle.core.errata import find_errata_alerts
 from realm_oracle.core.models import embed_texts, rerank_documents
+from realm_oracle.core.query_helpers import (
+    append_book_filter,
+    authority_multiplier,
+    collect_errata_alerts,
+    require_edition_db,
+)
 from realm_oracle.core.schema import has_vec_table, open_edition_db
 from realm_oracle.core.text_clean import build_fts_queries
 
@@ -30,6 +31,8 @@ SearchMode = Literal["hybrid", "fts", "semantic"]
 _RRF_K = 60
 _CANDIDATE_POOL = 25
 _RERANK_TOP_K = 12
+# Cap reranker input chars to keep CPU ONNX inference fast (~90ms) with parity ranking.
+_RERANK_MAX_CHARS = 1000
 
 
 def _pack_f32(vector: list[float]) -> bytes:
@@ -57,9 +60,7 @@ def _fts_candidates(
         if system:
             clauses.append("c.system = ?")
             params.append(system)
-        if book:
-            clauses.append("(b.filename LIKE ? OR b.relative_path LIKE ? OR b.title LIKE ?)")
-            params.extend([f"%{book}%", f"%{book}%", f"%{book}%"])
+        append_book_filter(clauses, params, book)
         if mechanics_only:
             clauses.append("b.book_role NOT IN ('story', 'sheet')")
 
@@ -152,9 +153,7 @@ def _vec_candidates(
     placeholders = ", ".join("?" for _ in ids)
     clauses = [f"c.id IN ({placeholders})"]
     params: list[Any] = [*ids]
-    if book:
-        clauses.append("(b.filename LIKE ? OR b.relative_path LIKE ? OR b.title LIKE ?)")
-        params.extend([f"%{book}%", f"%{book}%", f"%{book}%"])
+    append_book_filter(clauses, params, book)
     if mechanics_only:
         clauses.append("b.book_role NOT IN ('story', 'sheet')")
 
@@ -171,18 +170,6 @@ def _vec_candidates(
     }
     filtered = [(cid, dist_by_id[cid]) for cid in ids if cid in valid]
     return filtered[:limit]
-
-
-def _authority_multiplier(
-    book_role: str,
-    row_system: str,
-    prefer_system: str | None,
-) -> float:
-    """Compute authority prior multiplier combining book role and preferred system."""
-    role_weight = float(BOOK_ROLE_WEIGHTS.get(cast(BookRole, book_role), 1.0))
-    if prefer_system and row_system == prefer_system:
-        return role_weight * PREFER_SYSTEM_BOOST
-    return role_weight
 
 
 def _apply_per_book_limit(
@@ -252,11 +239,7 @@ def search_chunks(
     norm_sys = validate_edition_system(edition, system)
     norm_prefer = validate_edition_system(edition, prefer_system)
 
-    db_path = db_path_override or db_path_for_edition(edition)
-    if not db_path.exists():
-        raise FileNotFoundError(
-            f"Edition database not found: {db_path}. Run `oracle ingest --edition {edition}` first."
-        )
+    db_path = require_edition_db(edition, db_path_override)
 
     need_vec = mode in ("hybrid", "semantic")
     conn, vec_loaded = open_edition_db(db_path, load_vec=need_vec, read_only=True)
@@ -332,7 +315,7 @@ def search_chunks(
         candidates = [row_by_id[cid] for cid in top_ids if cid in row_by_id]
 
         def _to_result(row: Any, base_score: float) -> dict[str, Any]:
-            mult = _authority_multiplier(str(row["book_role"]), str(row["system"]), norm_prefer)
+            mult = authority_multiplier(str(row["book_role"]), str(row["system"]), norm_prefer)
             # Cross-encoder logits can be negative; scale positively around relevance ordering.
             final_score = base_score * mult if base_score >= 0 else base_score / mult
             cite_page = row["printed_page"] if row["printed_page"] is not None else row["pdf_page"]
@@ -359,7 +342,10 @@ def search_chunks(
             rerank_head = candidates[:_RERANK_TOP_K]
             rerank_tail = candidates[_RERANK_TOP_K:]
             try:
-                docs = [f"{r['section_breadcrumb']}\n{r['content']}" for r in rerank_head]
+                docs = [
+                    f"{r['section_breadcrumb']}\n{r['content']}"[:_RERANK_MAX_CHARS]
+                    for r in rerank_head
+                ]
                 head_scores = rerank_documents(query, docs)
                 reranked = True
                 scored_head = [
@@ -389,20 +375,13 @@ def search_chunks(
             if item["printed_page"] is not None:
                 pages_by_sys.setdefault(str(item["system"]), []).append(int(item["printed_page"]))
 
-        all_alerts: list[dict[str, Any]] = []
-        seen_alert_msgs: set[str] = set()
-        alert_systems = [norm_sys] if norm_sys else sorted(pages_by_sys.keys())
-        for alert_sys in alert_systems:
-            for alert in find_errata_alerts(
-                conn,
-                alert_sys,
-                printed_pages=pages_by_sys.get(alert_sys),
-                query=query,
-                limit=3,
-            ):
-                if alert["message"] not in seen_alert_msgs:
-                    seen_alert_msgs.add(alert["message"])
-                    all_alerts.append(alert)
+        all_alerts = collect_errata_alerts(
+            conn,
+            system_filter=norm_sys,
+            pages_by_system=pages_by_sys,
+            query=query,
+            limit=3,
+        )
 
         if reranked:
             mode_used = f"{mode_used}+rerank"

@@ -55,7 +55,7 @@ def oracle_search(
         per_book: Optional cap on hits per matching sourcebook (sweep mode).
         limit: Maximum number of results to return.
         mode: Retrieval strategy (``"hybrid"``, ``"fts"``, or ``"semantic"``).
-        rerank: Apply ``BAAI/bge-reranker-base`` cross-encoder reranking.
+        rerank: Apply ``Xenova/ms-marco-MiniLM-L-6-v2`` cross-encoder reranking.
 
     Returns:
         Structured dict with ``results``, ``errata_alerts``, ``mode_used``, and ``elapsed_ms``.
@@ -178,6 +178,7 @@ def oracle_lookup_tables(
     query: str,
     system: str | None = None,
     book: str | None = None,
+    mechanics_only: bool = False,
     limit: int = 5,
 ) -> dict[str, Any]:
     """Search extracted TableFormer Markdown tables by caption, headers, or cells.
@@ -187,12 +188,20 @@ def oracle_lookup_tables(
         query: Table query (e.g., ``"blood potency"``, ``"weapon damage"``).
         system: Optional hard game-line filter inside the edition.
         book: Optional book filename/title substring filter.
+        mechanics_only: Exclude adventure/story modules and character sheets when ``True``.
         limit: Maximum number of tables to return.
 
     Returns:
         Dict containing intact GFM Markdown tables and system-scoped ``errata_alerts``.
     """
-    return search_tables(edition, query, system=system, book=book, limit=limit)
+    return search_tables(
+        edition,
+        query,
+        system=system,
+        book=book,
+        mechanics_only=mechanics_only,
+        limit=limit,
+    )
 
 
 @mcp.tool()

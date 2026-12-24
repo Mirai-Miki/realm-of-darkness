@@ -238,44 +238,13 @@ def compute_sha256(file_path: Path) -> str:
     return digest.hexdigest()
 
 
-def detect_printed_page_offset(doc: Any) -> tuple[int, list[tuple[int | None, str]]]:
-    """Infer the printed book page number for every PDF page.
-
-    Checks native PDF ``/PageLabels`` first. When labels are trivial ``1..N``,
-    samples top/bottom margin blocks across interior pages and selects the modal
-    ``pdf_page - printed_int`` offset.
-
-    Args:
-        doc: Open PyMuPDF document.
+def _vote_margin_offset(doc: Any) -> tuple[int | None, int, int]:
+    """Vote for ``pdf_page - printed_page`` using interior header/footer margin digits.
 
     Returns:
-        Tuple of ``(modal_offset, per_page_labels)``.
+        Tuple of ``(modal_offset_or_none, vote_count, sampled_page_count)``.
     """
     page_count = len(doc)
-    if page_count == 0:
-        return 0, []
-
-    raw_labels: list[str] = []
-    non_trivial_matches = 0
-    for idx in range(page_count):
-        label = str(doc[idx].get_label() or "").strip()
-        raw_labels.append(label)
-        if label and label != str(idx + 1):
-            non_trivial_matches += 1
-
-    if non_trivial_matches >= max(3, page_count // 10):
-        parsed: list[tuple[int | None, str]] = []
-        offsets: Counter[int] = Counter()
-        for idx, lbl in enumerate(raw_labels):
-            if lbl.isdigit():
-                num = int(lbl)
-                parsed.append((num, lbl))
-                offsets[idx + 1 - num] += 1
-            else:
-                parsed.append((None, lbl))
-        modal = offsets.most_common(1)[0][0] if offsets else 0
-        return modal, parsed
-
     start_idx = max(0, int(page_count * 0.15))
     end_idx = min(page_count, max(start_idx + 1, int(page_count * 0.85)))
     offset_votes: Counter[int] = Counter()
@@ -326,17 +295,72 @@ def detect_printed_page_offset(doc: Any) -> tuple[int, list[tuple[int | None, st
             offset_votes[diff] += 1
 
     sampled = max(1, end_idx - start_idx)
-    modal_offset = 0
-    if offset_votes:
-        best_diff, best_count = offset_votes.most_common(1)[0]
-        if best_count >= max(3, int(sampled * 0.25)):
-            modal_offset = best_diff
+    if not offset_votes:
+        return None, 0, sampled
+    best_diff, best_count = offset_votes.most_common(1)[0]
+    if best_count >= max(3, int(sampled * 0.25)):
+        return best_diff, best_count, sampled
+    return None, best_count, sampled
 
+
+def _build_linear_labels(page_count: int, modal_offset: int) -> list[tuple[int | None, str]]:
+    """Build linear ``(printed_page, label)`` pairs from a modal PDF offset."""
     per_page: list[tuple[int | None, str]] = []
     for idx in range(page_count):
         printed = (idx + 1) - modal_offset
         per_page.append((printed, str(printed)) if printed >= 1 else (None, ""))
-    return modal_offset, per_page
+    return per_page
+
+
+def detect_printed_page_offset(doc: Any) -> tuple[int, list[tuple[int | None, str]]]:
+    """Infer the printed book page number for every PDF page.
+
+    Checks native PDF ``/PageLabels`` first, then cross-validates them against
+    interior margin digits so misconfigured publisher labels (e.g., Tattered Facade
+    being off by 1) are automatically corrected.
+
+    Args:
+        doc: Open PyMuPDF document.
+
+    Returns:
+        Tuple of ``(modal_offset, per_page_labels)``.
+    """
+    page_count = len(doc)
+    if page_count == 0:
+        return 0, []
+
+    raw_labels: list[str] = []
+    non_trivial_matches = 0
+    for idx in range(page_count):
+        label = str(doc[idx].get_label() or "").strip()
+        raw_labels.append(label)
+        if label and label != str(idx + 1):
+            non_trivial_matches += 1
+
+    margin_diff, margin_votes, sampled = _vote_margin_offset(doc)
+
+    if non_trivial_matches >= max(3, page_count // 10):
+        parsed: list[tuple[int | None, str]] = []
+        offsets: Counter[int] = Counter()
+        for idx, lbl in enumerate(raw_labels):
+            if lbl.isdigit():
+                num = int(lbl)
+                parsed.append((num, lbl))
+                offsets[idx + 1 - num] += 1
+            else:
+                parsed.append((None, lbl))
+        label_modal = offsets.most_common(1)[0][0] if offsets else 0
+        # Override misconfigured /PageLabels when interior printed digits strongly disagree.
+        if (
+            margin_diff is not None
+            and margin_diff != label_modal
+            and margin_votes >= max(5, int(sampled * 0.40))
+        ):
+            return margin_diff, _build_linear_labels(page_count, margin_diff)
+        return label_modal, parsed
+
+    modal_offset = margin_diff if margin_diff is not None else 0
+    return modal_offset, _build_linear_labels(page_count, modal_offset)
 
 
 def build_hierarchical_sections(

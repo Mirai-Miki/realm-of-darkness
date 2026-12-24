@@ -15,9 +15,11 @@ from realm_oracle.core.search import search_chunks
 
 @pytest.mark.eval
 def test_v5_blood_potency_table_intact_and_errata_alert() -> None:
-    """V5 Blood Potency table preserves all rows and alerts on Companion updates."""
-    tbls = search_tables("5th", "Blood Potency", system="v5", book="Core Book")
+    """V5 Blood Potency table ranks Core/Companion #1 unfiltered and alerts on updates."""
+    tbls = search_tables("5th", "Blood Potency", system="v5")
     assert len(tbls["tables"]) >= 1
+    assert tbls["tables"][0]["book_role"] in ("core", "players_guide")
+    assert "blood potency" in tbls["tables"][0]["caption"].lower()
     md = tbls["tables"][0]["markdown"]
     for level in range(1, 11):
         assert f"| {level} |" in md
@@ -70,7 +72,9 @@ def test_shared_5th_lore_and_zero_fts_crashes() -> None:
     """5th edition queries stay isolated to 5th and adversarial inputs never crash."""
     shared = search_chunks("5th", "Second Inquisition", prefer_system="v5", limit=10)
     assert all(r["edition"] == "5th" for r in shared["results"])
-    assert shared["elapsed_ms"] < 2000
+    # Second call measures warm hybrid+rerank latency (after ONNX model load).
+    warm = search_chunks("5th", "Second Inquisition", prefer_system="v5", limit=10)
+    assert warm["elapsed_ms"] < 600
 
     for bad_q in ("blood-potency", "non-lethal", "AND OR NOT", '"unclosed'):
         out = search_chunks("5th", bad_q, mode="fts", rerank=False)

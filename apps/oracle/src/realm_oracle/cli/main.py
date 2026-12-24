@@ -141,7 +141,12 @@ def _cmd_page(args: argparse.Namespace) -> None:
 
 def _cmd_tables(args: argparse.Namespace) -> None:
     data = search_tables(
-        args.edition, args.query, system=args.system, book=args.book, limit=args.limit
+        args.edition,
+        args.query,
+        system=args.system,
+        book=args.book,
+        mechanics_only=args.mechanics_only,
+        limit=args.limit,
     )
     if args.json:
         print(json.dumps(data, indent=2))
@@ -310,6 +315,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_tb.add_argument("--edition", required=True, choices=EDITIONS)
     p_tb.add_argument("--system", default=None)
     p_tb.add_argument("--book", default=None)
+    p_tb.add_argument("--mechanics-only", action="store_true")
     p_tb.add_argument("--limit", type=int, default=5)
     p_tb.add_argument("--json", action="store_true")
 

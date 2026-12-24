@@ -11,6 +11,8 @@ from realm_oracle.core.text_clean import (
     clean_table_markdown,
     dehyphenate,
     dehyphenate_inline,
+    is_running_noise_block,
+    merge_cross_block_hyphen,
     normalize_glyphs,
 )
 
@@ -63,6 +65,45 @@ def test_dehyphenate_inline_and_clean_table_markdown() -> None:
     table_clean = clean_table_markdown(table_md)
     assert "| 0 | 1 point of Superficial damage, five-dot limit |" in table_clean
     assert table_clean.count("\n") == 2
+
+
+def test_normalize_glyphs_pua_dots_controls_and_watermarks() -> None:
+    """PUA dots/checkboxes normalize cleanly, Spanish ¡ stays, and buyer watermarks drop."""
+    raw = (
+        "V5-Sabbat.pdf-renegadegames.com-#a11397-103\n"
+        "Visit www.renegadegames.com for credits.\n"
+        "Strength \uf0a1\uf0a1\uf0a1 Health \uf0a8\uf0a8 "
+        "Done \uf0fc Box \uf06f End \uf06e Dot \uf06c\n"
+        "Charisma ¡¡¡¡¡ ¡Hola! Index\x08\ufffd\ufffd\ufffd 42"
+    )
+    norm = normalize_glyphs(raw)
+    assert "#a11397" not in norm
+    assert "www.renegadegames.com" in norm
+    assert "○○○" in norm
+    assert "☐☐" in norm
+    assert "✓" in norm
+    assert "☐" in norm
+    assert "■" in norm
+    assert "●" in norm
+    assert "Charisma ○○○○○" in norm
+    assert "¡Hola!" in norm
+    assert "\x08" not in norm
+    assert "\ufffd" not in norm
+
+
+def test_merge_cross_block_hyphen_and_running_noise() -> None:
+    """Cross-block soft hyphens rejoin while respecting compound prefixes and noise checks."""
+    assert merge_cross_block_hyphen("Test Per-", "suasion now.") == ("Test Persuasion", "now.")
+    assert merge_cross_block_hyphen("A non-", "lethal blow") == ("A non-lethal", "blow")
+    assert merge_cross_block_hyphen("re -", "alize") == ("realize", "")
+    assert merge_cross_block_hyphen("Normal text.", "Next block") is None
+
+    assert is_running_noise_block("1 0")
+    assert is_running_noise_block("2 1 6")
+    assert is_running_noise_block("C L A N S")
+    assert is_running_noise_block("C O R E B O O K")
+    assert not is_running_noise_block("Blood Potency")
+    assert not is_running_noise_block("I am here")
 
 
 @pytest.mark.parametrize(

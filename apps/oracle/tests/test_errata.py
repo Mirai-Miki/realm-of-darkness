@@ -48,6 +48,23 @@ def test_extract_errata_links_parses_page_refs_and_companion_updates() -> None:
     )
 
 
+def test_extract_errata_links_parses_page_prefix_format() -> None:
+    """Parses CoD / classic White Wolf 'Page NNN: ...' errata entries."""
+    cod_pages = [
+        (
+            3,
+            3,
+            "Armory Errata",
+            "Page 208: The EOD Merit should be 2 dots, not 4.\n"
+            "Pages 91-92: The Size traits of the Dart and Sling should be 1/P.",
+        )
+    ]
+    links = extract_errata_links("cod", "errata", cod_pages)
+    assert any(lnk.target_printed_page == 208 and "EOD Merit" in lnk.target_topic for lnk in links)
+    assert any(lnk.target_printed_page == 91 for lnk in links)
+    assert any(lnk.target_printed_page == 92 for lnk in links)
+
+
 def test_errata_alerts_are_strictly_system_scoped(temp_workspace: Path) -> None:
     """V5 Core p. 213 triggers an alert while W5 Core p. 213 must NOT trigger V5 errata."""
     db_path = db_path_for_edition("5th", temp_workspace)

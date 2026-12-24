@@ -58,11 +58,31 @@ _LIGATURES: dict[str, str] = {
     "\u00a0": " ",
     "\u200b": "",
     "\u00ad": "",
+    # Verified TTRPG PUA rating dots, tracker boxes, dice bullets, and table checkmarks.
+    "\uf0a1": "○",
+    "\uf0a8": "☐",
+    "\uf06f": "☐",
+    "\uf06c": "●",
+    "\uf0fc": "✓",
+    "\uf06e": "■",
 }
 
 _DEHYPHEN_RE = re.compile(r"([A-Za-z]{2,})([ \t]*)-\s*\r?\n[ \t]*([a-z]{2,})")
 _INLINE_DEHYPHEN_RE = re.compile(r"([A-Za-z]{2,})-[ \t]+([a-z]{2,})")
+_CROSS_TAIL_RE = re.compile(r"([A-Za-z]{2,})([ \t]*)-$")
+_CROSS_HEAD_RE = re.compile(r"^([a-z]{2,})(.*)$", re.DOTALL)
 _BROKEN_BULLET_RE = re.compile(r"(?m)^[ \t]*[ƒ■▪●\uf0b7][ \t]+")
+# Strip ASCII control bytes (except \t, \n, \r) and U+FFFD replacement dot leaders.
+_CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffd]+")
+# Remove per-buyer store watermark lines while keeping legitimate publisher credit URLs.
+_WATERMARK_LINE_RE = re.compile(
+    r"(?im)^[^\n]*(?:\.pdf-renegadegames\.com|renegadegames\.com-#|"
+    r"drivethrurpg\.com[^\n]*order|#a[0-9a-f]{5,})[^\n]*$"
+)
+# Normalize Paradox empty-dot runs of '¡' without touching Spanish punctuation like '¡Hola!'.
+_DOT_RUN_BANG_RE = re.compile(r"¡{2,}|(?<=[●•○])¡|¡(?=[●•○])|(?<=[●•○] )¡|¡(?= [●•○])")
+_SPACED_PAGE_NUM_RE = re.compile(r"^\d(?:[ \t]+\d){0,3}$")
+_SPACED_CAPS_HDR_RE = re.compile(r"^(?:[A-Z] ){3,}[A-Z](?:\s+[A-Z](?: [A-Z])+)*$")
 _QUOTED_PHRASE_RE = re.compile(r'"([^"]+)"')
 _TOKEN_RE = re.compile(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*")
 
@@ -82,6 +102,16 @@ class FtsQueryPlan:
     terms: tuple[str, ...]
 
 
+def _join_hyphen_parts(left: str, pre_space: str, right: str) -> str:
+    """Rejoin a hyphenated word split across lines or blocks using shared prefix rules."""
+    # Whitespace before the hyphen (like "re -\nalize" in V20/W5) is always a wrap break.
+    if pre_space:
+        return f"{left}{right}"
+    if left.lower() in _PRESERVED_COMPOUND_PREFIXES:
+        return f"{left}-{right}"
+    return f"{left}{right}"
+
+
 def dehyphenate(text: str) -> str:
     """Repair soft line-wrap hyphens introduced by narrow TTRPG PDF columns.
 
@@ -95,17 +125,45 @@ def dehyphenate(text: str) -> str:
     Returns:
         Text with soft word wraps rejoined.
     """
+    return _DEHYPHEN_RE.sub(
+        lambda m: _join_hyphen_parts(m.group(1), m.group(2), m.group(3)),
+        text,
+    )
 
-    def _replace(match: re.Match[str]) -> str:
-        left, pre_space, right = match.group(1), match.group(2), match.group(3)
-        # Whitespace before the hyphen (like "re -\nalize" in V20/W5) is always a wrap break.
-        if pre_space:
-            return f"{left}{right}"
-        if left.lower() in _PRESERVED_COMPOUND_PREFIXES:
-            return f"{left}-{right}"
-        return f"{left}{right}"
 
-    return _DEHYPHEN_RE.sub(_replace, text)
+def merge_cross_block_hyphen(prev_text: str, next_text: str) -> tuple[str, str] | None:
+    """Repair a hyphenated word split across two consecutive Docling text blocks.
+
+    Args:
+        prev_text: Cleaned text of the preceding block.
+        next_text: Cleaned text of the immediately following block.
+
+    Returns:
+        ``(merged_prev, remainder_next)`` if a split word was joined, or ``None``.
+    """
+    tail = _CROSS_TAIL_RE.search(prev_text)
+    if tail is None:
+        return None
+    head = _CROSS_HEAD_RE.match(next_text)
+    if head is None:
+        return None
+    joined = _join_hyphen_parts(tail.group(1), tail.group(2), head.group(1))
+    return prev_text[: tail.start()] + joined, head.group(2).lstrip()
+
+
+def is_running_noise_block(text: str) -> bool:
+    """Identify standalone running-header or spaced-digit page-number noise blocks.
+
+    Args:
+        text: Cleaned block text.
+
+    Returns:
+        ``True`` if the block is purely a spaced page number or running header.
+    """
+    stripped = text.strip()
+    if not stripped:
+        return True
+    return bool(_SPACED_PAGE_NUM_RE.fullmatch(stripped) or _SPACED_CAPS_HDR_RE.fullmatch(stripped))
 
 
 def dehyphenate_inline(text: str) -> str:
@@ -157,10 +215,12 @@ def normalize_glyphs(text: str) -> str:
     Returns:
         Normalized Unicode text.
     """
-    out = text
+    out = _WATERMARK_LINE_RE.sub("", text)
+    out = _CONTROL_CHARS_RE.sub("", out)
     for bad, good in _LIGATURES.items():
         if bad in out:
             out = out.replace(bad, good)
+    out = _DOT_RUN_BANG_RE.sub(lambda m: "○" * len(m.group(0)), out)
     # Normalize bullet glyphs only at line starts so inline dot ratings (e.g. ●●●) stay intact.
     out = _BROKEN_BULLET_RE.sub("- ", out)
     out = re.sub(r"[ \t]+", " ", out)

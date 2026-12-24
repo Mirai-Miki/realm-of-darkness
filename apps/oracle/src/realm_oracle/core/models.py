@@ -21,6 +21,8 @@ os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 logger = logging.getLogger(__name__)
 
 _MODEL_LOCK = threading.Lock()
+# Cap ONNX threads to avoid hybrid P+E core contention in onnxruntime (6x faster rerank).
+_ONNX_THREADS = min(8, os.cpu_count() or 4)
 _EMBEDDER: Any | None = None
 _RERANKER: Any | None = None
 _TORCH_TOKENIZER: Any | None = None
@@ -42,7 +44,7 @@ def get_embedder() -> Any:
             from fastembed import TextEmbedding
 
             logger.info("Loading ONNX embedding model: %s", EMBEDDING_MODEL)
-            _EMBEDDER = TextEmbedding(model_name=EMBEDDING_MODEL)
+            _EMBEDDER = TextEmbedding(model_name=EMBEDDING_MODEL, threads=_ONNX_THREADS)
     return _EMBEDDER
 
 
@@ -61,7 +63,7 @@ def get_reranker() -> Any:
             from fastembed.rerank.cross_encoder import TextCrossEncoder
 
             logger.info("Loading ONNX cross-encoder reranker: %s", RERANKER_MODEL)
-            _RERANKER = TextCrossEncoder(model_name=RERANKER_MODEL)
+            _RERANKER = TextCrossEncoder(model_name=RERANKER_MODEL, threads=_ONNX_THREADS)
     return _RERANKER
 
 

@@ -99,3 +99,56 @@ def test_chunk_page_captures_pre_table_banner_headers_and_cleans_cells() -> None
     assert len(table_chunks) == 1
     assert "blood potency blood surge damage mended (per rouse)" in table_chunks[0].content
     assert "Superficial" in table_chunks[0].content
+
+
+def test_chunk_page_merges_cross_block_hyphens_and_drops_noise() -> None:
+    """Adjacent text blocks with trailing hyphens join cleanly and running noise drops."""
+    page = ExtractedPage(
+        pdf_page=12,
+        printed_page=10,
+        printed_label="10",
+        blocks=[
+            ExtractedBlock(kind="text", text="C L A N S"),
+            ExtractedBlock(kind="text", text="1 0"),
+            ExtractedBlock(kind="text", text="Use Per-"),
+            ExtractedBlock(kind="text", text="suasion to convince the guard."),
+        ],
+    )
+    page_md, chunks, _ = chunk_page_blocks(page, "Skills")
+    assert "C L A N S" not in page_md
+    assert "Persuasion" in page_md
+    assert "Per-\n\nsuasion" not in page_md
+    assert len(chunks) == 1
+
+
+def test_chunk_page_ignores_callout_captions_folds_headings_and_skips_index_tables() -> None:
+    """Callout headings don't overwrite table captions, orphan headings fold, Index skips."""
+    tbl = "| 0 | Add 1 die |\n| --- | --- |\n| 1 | Add 2 dice |"
+    page = ExtractedPage(
+        pdf_page=63,
+        printed_page=63,
+        printed_label="63",
+        blocks=[
+            ExtractedBlock(kind="heading", text="Blood Potency", level=2),
+            ExtractedBlock(kind="heading", text="DESIGNER'S COMMENT:", level=3),
+            ExtractedBlock(kind="table", text=tbl, caption=""),
+        ],
+    )
+    _, chunks, tables = chunk_page_blocks(page, "Errata")
+    assert len(tables) == 1
+    assert tables[0].caption == "Blood Potency"
+    assert len([c for c in chunks if not c.has_table]) == 0
+
+    idx_page = ExtractedPage(
+        pdf_page=152,
+        printed_page=150,
+        printed_label="150",
+        blocks=[
+            ExtractedBlock(kind="heading", text="INDEX", level=1),
+            ExtractedBlock(kind="table", text="| A | B |\n| --- | --- |\n| Alpha, 1 | Beta, 2 |"),
+        ],
+    )
+    idx_md, idx_chunks, idx_tables = chunk_page_blocks(idx_page, "INDEX")
+    assert "Alpha, 1" in idx_md
+    assert idx_tables == []
+    assert [c for c in idx_chunks if c.has_table] == []

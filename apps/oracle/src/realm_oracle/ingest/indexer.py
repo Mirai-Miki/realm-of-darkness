@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import shutil
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -178,10 +179,13 @@ def ingest_books(
                     )
                     sha256 = compute_sha256(pdf_path)
 
+                    book_ckpt_dir = ckpt_dir / sha256[:16]
                     if not force and _cache_is_fresh(cache_path, sha256, engine):
                         summary.skipped_cached += 1
                         payload = json.loads(cache_path.read_text(encoding="utf-8"))
                     else:
+                        if force and book_ckpt_dir.exists():
+                            shutil.rmtree(book_ckpt_dir, ignore_errors=True)
                         t_ext = time.perf_counter()
                         logger.info("Extracting [%s/%s] %s (%s)", ed, meta.system, rel_str, engine)
                         try:
@@ -212,6 +216,8 @@ def ingest_books(
                             pcount / ext_sec,
                         )
                         _write_cache_json(cache_path, payload)
+                        if book_ckpt_dir.exists():
+                            shutil.rmtree(book_ckpt_dir, ignore_errors=True)
                         summary.extracted += 1
 
                     db_row = conn.execute(

@@ -9,10 +9,10 @@ from typing import Any, Literal, cast
 from realm_oracle.core.config import (
     Edition,
     books_root,
-    db_path_for_edition,
     render_dir,
     validate_edition_system,
 )
+from realm_oracle.core.query_helpers import append_book_filter, require_edition_db
 from realm_oracle.core.schema import open_edition_db
 
 
@@ -56,16 +56,13 @@ def render_page_to_png(
     import pymupdf
 
     norm_sys = validate_edition_system(edition, system)
-    db_path = db_path_override or db_path_for_edition(edition)
-    if not db_path.exists():
-        raise FileNotFoundError(
-            f"Edition database not found: {db_path}. Run `oracle ingest --edition {edition}` first."
-        )
+    db_path = require_edition_db(edition, db_path_override)
 
     conn, _ = open_edition_db(db_path, load_vec=False, read_only=True)
     try:
-        clauses = ["(b.filename LIKE ? OR b.relative_path LIKE ? OR b.title LIKE ?)"]
-        params: list[Any] = [f"%{book}%", f"%{book}%", f"%{book}%"]
+        clauses: list[str] = []
+        params: list[Any] = []
+        append_book_filter(clauses, params, book)
         if norm_sys:
             clauses.append("b.system = ?")
             params.append(norm_sys)

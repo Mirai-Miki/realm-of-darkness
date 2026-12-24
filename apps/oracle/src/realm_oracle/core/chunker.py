@@ -6,7 +6,13 @@ import re
 from dataclasses import dataclass, field
 from typing import Literal
 
-from realm_oracle.core.text_clean import clean_heading, clean_page_text, clean_table_markdown
+from realm_oracle.core.text_clean import (
+    clean_heading,
+    clean_page_text,
+    clean_table_markdown,
+    is_running_noise_block,
+    merge_cross_block_hyphen,
+)
 
 BlockKind = Literal["heading", "text", "list", "table"]
 
@@ -14,6 +20,15 @@ DEFAULT_TARGET_WORDS = 320
 DEFAULT_MAX_WORDS = 450
 _MAX_BANNER_BLOCK_CHARS = 80
 _MAX_BANNER_BLOCKS = 10
+# Callout labels shouldn't overwrite the real rule heading used to caption following tables.
+_CALLOUT_HEADING_PREFIXES: tuple[str, ...] = (
+    "example:",
+    "designer's comment:",
+    "note:",
+    "sidebar:",
+    "tip:",
+    "warning:",
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -141,6 +156,34 @@ def _split_oversized_text(text: str, max_words: int) -> list[str]:
     return [" ".join(words[i : i + max_words]) for i in range(0, len(words), max_words)]
 
 
+def _prepare_page_blocks(blocks: list[ExtractedBlock]) -> list[tuple[ExtractedBlock, str]]:
+    """Clean blocks, drop running-header noise, and merge cross-block soft hyphens."""
+    prepared: list[tuple[ExtractedBlock, str]] = []
+    for block in blocks:
+        if block.kind == "table":
+            table_md = clean_table_markdown(block.text.strip())
+            if table_md:
+                prepared.append((block, table_md))
+            continue
+
+        cleaned = clean_page_text(block.text)
+        if not cleaned or is_running_noise_block(cleaned):
+            continue
+
+        # Merge words hyphenated across adjacent Docling TextItem blocks (e.g., "Per-\n\nsuasion").
+        if prepared and block.kind == "text" and prepared[-1][0].kind == "text":
+            merged = merge_cross_block_hyphen(prepared[-1][1], cleaned)
+            if merged is not None:
+                merged_prev, remainder = merged
+                prepared[-1] = (prepared[-1][0], merged_prev)
+                if not remainder:
+                    continue
+                cleaned = remainder
+
+        prepared.append((block, cleaned))
+    return prepared
+
+
 def chunk_page_blocks(
     page: ExtractedPage,
     section_breadcrumb: str,
@@ -171,6 +214,7 @@ def chunk_page_blocks(
     recent_banner_blocks: list[str] = []
     chunk_idx = 0
     last_heading = clean_heading(section_breadcrumb.split(" > ")[-1]) if section_breadcrumb else ""
+    leaf_bc = last_heading.lower()
 
     def _flush_buffer() -> None:
         nonlocal buffer, buffer_words, chunk_idx
@@ -192,12 +236,15 @@ def chunk_page_blocks(
         buffer = []
         buffer_words = 0
 
-    for block in page.blocks:
+    for block, cleaned in _prepare_page_blocks(page.blocks):
         if block.kind == "table":
-            table_md = clean_table_markdown(block.text.strip())
-            if not table_md:
-                continue
-            _flush_buffer()
+            table_md = cleaned
+            # Fold tiny heading-only buffers into the table rather than emitting orphan chunks.
+            if buffer and buffer_words <= 15 and all(item.startswith("#") for item in buffer):
+                buffer = []
+                buffer_words = 0
+            else:
+                _flush_buffer()
             banner_text = clean_heading(" ".join(recent_banner_blocks))
             recent_banner_blocks.clear()
 
@@ -209,6 +256,13 @@ def chunk_page_blocks(
                 if (raw_caption and not raw_caption.isdigit())
                 else (last_heading or banner_text)
             )
+            rendered_parts.append(table_md)
+
+            # Keep back-of-book Index pages readable in pages.content_md without polluting
+            # tables_fts or generating giant collapsed Index table chunks.
+            if caption.lower() == "index" or leaf_bc == "index":
+                continue
+
             md_headers = _extract_markdown_headers(table_md)
             explicit_headers = clean_heading(block.headers)
             if explicit_headers:
@@ -218,7 +272,6 @@ def chunk_page_blocks(
             else:
                 headers = banner_text or md_headers
 
-            rendered_parts.append(table_md)
             tables.append(
                 TableRecord(
                     pdf_page=page.pdf_page,
@@ -248,10 +301,6 @@ def chunk_page_blocks(
             chunk_idx += 1
             continue
 
-        cleaned = clean_page_text(block.text)
-        if not cleaned:
-            continue
-
         if block.kind == "heading":
             recent_banner_blocks.clear()
             heading_text = clean_heading(cleaned.lstrip("#").strip())
@@ -260,7 +309,8 @@ def chunk_page_blocks(
             hashes = "#" * min(max(block.level, 1), 6)
             md_line = f"{hashes} {heading_text}"
             rendered_parts.append(md_line)
-            last_heading = heading_text
+            if not heading_text.lower().startswith(_CALLOUT_HEADING_PREFIXES):
+                last_heading = heading_text
             # Flush before starting a new sub-rule heading once the chunk has enough context.
             if buffer_words >= max(60, target_words // 3):
                 _flush_buffer()
