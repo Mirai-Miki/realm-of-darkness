@@ -24,6 +24,10 @@ def test_v5_blood_potency_table_intact_and_errata_alert() -> None:
     for level in range(1, 11):
         assert f"| {level} |" in md
     assert any("ERRATA ALERT" in a["message"] for a in tbls["errata_alerts"])
+    assert any(
+        a["errata_filename"] == "Companion.pdf" and a["errata_page"] == 63
+        for a in tbls["errata_alerts"]
+    )
 
 
 @pytest.mark.eval
@@ -107,9 +111,19 @@ def test_20th_core_mechanics_and_tables() -> None:
     assert len(w20["results"]) >= 1
     assert "w20 core" in w20["results"][0]["title"].lower()
 
+    w20_forms = search_chunks(
+        "20th",
+        "Glabro Crinos Hispo Lupus Strength Stamina Manipulation modifiers",
+        system="w20",
+        mechanics_only=True,
+    )
+    assert len(w20_forms["results"]) >= 1
+    assert all("character sheet" not in r["section"].lower() for r in w20_forms["results"])
+
     m20 = search_tables("20th", "Magickal Difficulty", system="m20", mechanics_only=True)
     assert len(m20["tables"]) >= 1
     assert "mage 20th" in m20["tables"][0]["title"].lower()
+    assert all("table of contents" not in t["section"].lower() for t in m20["tables"])
 
 
 @pytest.mark.eval
@@ -130,7 +144,7 @@ def test_cod_core_mechanics_blood_potency_errata_and_mojibake_free() -> None:
     err = check_errata("cod", limit=5)
     assert len(err) >= 5
 
-    # Verify the 2 previously corrupted-CMap PDFs are mojibake-free after OCR re-extract.
+    # Verify OCR-recovered broken-CMap PDFs are mojibake-free and have exact +2 offsets.
     conn = sqlite3.connect(f"file:{db_path_for_edition('cod').as_posix()}?mode=ro", uri=True)
     try:
         bad = 0
@@ -141,5 +155,10 @@ def test_cod_core_mechanics_blood_potency_errata_and_mojibake_free() -> None:
             if hi / len(txt) > 0.20:
                 bad += 1
         assert bad == 0, f"Found {bad} mojibake pages in cod.db"
+        for fname in ("World of Darkness - Antagonists.pdf", "Vampire the Requiem - VII.pdf"):
+            row = conn.execute(
+                "SELECT page_offset FROM books WHERE filename = ?", (fname,)
+            ).fetchone()
+            assert row is not None and int(row[0]) == 2, f"Expected offset 2 for {fname}, got {row}"
     finally:
         conn.close()

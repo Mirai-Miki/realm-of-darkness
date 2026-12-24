@@ -62,6 +62,32 @@ def append_book_filter(
     params.extend([pattern, pattern, pattern])
 
 
+def append_mechanics_filter(
+    clauses: list[str],
+    *,
+    book_alias: str = "b",
+    section_col: str | None = None,
+) -> None:
+    """Exclude non-rules books and back-of-book sections for ``mechanics_only`` queries.
+
+    Args:
+        clauses: Mutable list of SQL predicate strings.
+        book_alias: SQL table alias for the ``books`` table (empty string for unaliased).
+        section_col: Optional SQL column expression for ``section_breadcrumb``.
+    """
+    prefix = f"{book_alias}." if book_alias else ""
+    clauses.append(f"{prefix}book_role NOT IN ('story', 'sheet')")
+    if section_col:
+        clauses.append(
+            f"(LOWER({section_col}) NOT LIKE '%character sheet%'"
+            f" AND LOWER({section_col}) NOT LIKE '%table of contents%'"
+            f" AND LOWER({section_col}) != 'index'"
+            f" AND LOWER({section_col}) NOT LIKE '%> index'"
+            f" AND LOWER({section_col}) != 'contents'"
+            f" AND LOWER({section_col}) NOT LIKE '%> contents')"
+        )
+
+
 def authority_multiplier(
     book_role: str,
     row_system: str,

@@ -389,3 +389,122 @@ def test_read_section_fts_fallback_and_table_prefix_merge(temp_workspace: Path) 
     tbls = search_tables("5th", "Blood Potency Chart", system="v5", limit=3, db_path_override=db5)
     assert len(tbls["tables"]) >= 1
     assert tbls["tables"][0]["caption"] == "Blood Potency"
+
+
+def test_mechanics_only_excludes_non_rules_sections(tmp_path: Path) -> None:
+    """``mechanics_only=True`` skips Character Sheet, TOC, and leaf Index chunks."""
+    import json
+
+    from conftest import make_cached_book_payload
+
+    from realm_oracle.ingest.indexer import reindex_from_cache
+
+    book = make_cached_book_payload(
+        edition="20th",
+        system="w20",
+        book_role="core",
+        filename="W20 - Core Rulebook.pdf",
+        title="W20 Core Rulebook",
+        sections=[
+            {
+                "parent_idx": None,
+                "title": "Garou Forms",
+                "breadcrumb": "Chapter Six > Garou Forms",
+                "level": 1,
+                "pdf_start_page": 1,
+                "pdf_end_page": 1,
+                "printed_start_page": 170,
+                "printed_end_page": 170,
+                "source": "outline",
+            },
+            {
+                "parent_idx": None,
+                "title": "Character Sheet",
+                "breadcrumb": "Character Sheet",
+                "level": 0,
+                "pdf_start_page": 2,
+                "pdf_end_page": 2,
+                "printed_start_page": 551,
+                "printed_end_page": 551,
+                "source": "outline",
+            },
+            {
+                "parent_idx": None,
+                "title": "Table of Contents",
+                "breadcrumb": "Table of Contents",
+                "level": 0,
+                "pdf_start_page": 3,
+                "pdf_end_page": 3,
+                "printed_start_page": 6,
+                "printed_end_page": 6,
+                "source": "outline",
+            },
+            {
+                "parent_idx": None,
+                "title": "Index",
+                "breadcrumb": "Back Matter > Index",
+                "level": 1,
+                "pdf_start_page": 4,
+                "pdf_end_page": 4,
+                "printed_start_page": 560,
+                "printed_end_page": 560,
+                "source": "outline",
+            },
+        ],
+        pages=[
+            {
+                "pdf_page": 1,
+                "printed_page": 170,
+                "printed_label": "170",
+                "ocr_used": False,
+                "blocks": [
+                    {"kind": "text", "text": "Crinos form grants +4 Strength and +3 Stamina."}
+                ],
+            },
+            {
+                "pdf_page": 2,
+                "printed_page": 551,
+                "printed_label": "551",
+                "ocr_used": False,
+                "blocks": [{"kind": "text", "text": "Crinos form Strength(+4)_____ Stamina_____"}],
+            },
+            {
+                "pdf_page": 3,
+                "printed_page": 6,
+                "printed_label": "6",
+                "ocr_used": False,
+                "blocks": [{"kind": "text", "text": "Crinos form modifiers ... 170"}],
+            },
+            {
+                "pdf_page": 4,
+                "printed_page": 560,
+                "printed_label": "560",
+                "ocr_used": False,
+                "blocks": [{"kind": "text", "text": "Crinos form, 170, 551"}],
+            },
+        ],
+    )
+    out = tmp_path / ".cache" / "oracle" / "extracted" / "20th" / "w20" / f"{book['slug']}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(book), encoding="utf-8")
+
+    reindex_from_cache(skip_embed=True, refresh_offsets=False, workspace_root=tmp_path)
+    db20 = db_path_for_edition("20th", tmp_path)
+
+    mech = search_chunks(
+        "20th",
+        "Crinos form",
+        system="w20",
+        mechanics_only=True,
+        mode="fts",
+        rerank=False,
+        limit=10,
+        db_path_override=db20,
+    )
+    assert len(mech["results"]) == 1
+    assert mech["results"][0]["printed_page"] == 170
+
+    # Raw page read still accesses Character Sheet pages normally.
+    sheet = read_pages("20th", "W20", 551, system="w20", db_path_override=db20)
+    assert sheet is not None
+    assert "Strength(+4)" in sheet["content"]

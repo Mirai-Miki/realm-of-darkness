@@ -39,6 +39,24 @@ def _is_character_sheet_table(caption: str, headers: str, markdown: str) -> bool
     return bool(_SHEET_DOT_GRID_RE.search(caption) or _SHEET_DOT_GRID_RE.search(headers))
 
 
+def _is_non_rules_table(
+    caption: str,
+    leaf_bc: str,
+    section_breadcrumb: str,
+    headers: str,
+    markdown: str,
+) -> bool:
+    """Return ``True`` for Index, Table of Contents, or character-sheet tables."""
+    caption_lower = caption.lower()
+    if caption_lower in ("index", "table of contents", "contents"):
+        return True
+    if leaf_bc in ("index", "table of contents", "contents"):
+        return True
+    if "table of contents" in section_breadcrumb.lower() or "table of contents" in caption_lower:
+        return True
+    return _is_character_sheet_table(caption, headers, markdown)
+
+
 @dataclass(frozen=True, slots=True)
 class ExtractedBlock:
     """Single layout block emitted by Docling or PyMuPDF for a page.
@@ -267,13 +285,9 @@ def chunk_page_blocks(
             rendered_parts.append(table_md)
 
             md_headers = _extract_markdown_headers(table_md)
-            # Keep Index and embedded character-sheet tables readable in pages.content_md
-            # without polluting tables_fts or generating giant blank-grid chunks.
-            if (
-                caption.lower() == "index"
-                or leaf_bc == "index"
-                or _is_character_sheet_table(caption, md_headers, table_md)
-            ):
+            # Keep Index, TOC, and embedded character-sheet tables readable in pages.content_md
+            # without polluting tables_fts or generating giant blank-grid/TOC chunks.
+            if _is_non_rules_table(caption, leaf_bc, section_breadcrumb, md_headers, table_md):
                 continue
 
             explicit_headers = clean_heading(block.headers)

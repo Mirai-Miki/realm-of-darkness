@@ -14,6 +14,7 @@ from realm_oracle.core.config import (
 )
 from realm_oracle.core.query_helpers import (
     append_book_filter,
+    append_mechanics_filter,
     authority_multiplier,
     collect_errata_alerts,
     require_edition_db,
@@ -71,7 +72,7 @@ def search_tables(
                 params.append(norm_sys)
             append_book_filter(clauses, params, book)
             if mechanics_only:
-                clauses.append("b.book_role NOT IN ('story', 'sheet')")
+                append_mechanics_filter(clauses, book_alias="b", section_col="t.section_breadcrumb")
             params.append(pool_limit)
             return conn.execute(
                 f"""

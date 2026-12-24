@@ -176,3 +176,32 @@ def test_chunk_page_skips_embedded_character_sheet_tables() -> None:
     assert "Strength" in page_md
     assert tables == []
     assert [c for c in chunks if c.has_table] == []
+
+
+def test_chunk_page_skips_table_of_contents_tables() -> None:
+    """TOC tables stay readable in page_md but are excluded from tables and table chunks."""
+    toc_md = "| Chapter | Page |\n| --- | --- |\n| Introduction | 12 |\n| Rules | 120 |"
+    page = ExtractedPage(
+        pdf_page=6,
+        printed_page=6,
+        printed_label="6",
+        blocks=[
+            ExtractedBlock(kind="heading", text="Table of Contents", level=2),
+            ExtractedBlock(kind="table", text=toc_md, caption="Table of Contents"),
+        ],
+    )
+    page_md, chunks, tables = chunk_page_blocks(page, "Front Matter > Table of Contents")
+    assert "Introduction" in page_md
+    assert tables == []
+    assert [c for c in chunks if c.has_table] == []
+
+    short_page = ExtractedPage(
+        pdf_page=7,
+        printed_page=7,
+        printed_label="7",
+        blocks=[ExtractedBlock(kind="table", text=toc_md, caption="Contents")],
+    )
+    short_md, short_chunks, short_tables = chunk_page_blocks(short_page, "Contents")
+    assert "Rules" in short_md
+    assert short_tables == []
+    assert [c for c in short_chunks if c.has_table] == []

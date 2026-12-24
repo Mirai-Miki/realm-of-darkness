@@ -34,6 +34,7 @@ from realm_oracle.ingest.pdf_meta import (
     GpuProfile,
     OcrMode,
     apply_vram_limit,
+    build_hierarchical_sections,
     detect_gpu_profile,
     detect_printed_page_offset,
     flush_cuda_cache,
@@ -308,6 +309,37 @@ def _refresh_payload_offsets(payload: dict[str, Any], root: Path) -> bool:
     return changed
 
 
+def _sanitize_payload_sections(payload: dict[str, Any]) -> bool:
+    """Clean junk bookmarks (``.pdf``, ``.indd``, ``_GoBack``) and ``U+FFFC`` in cached sections.
+
+    Returns:
+        ``True`` if ``payload["sections"]`` was rebuilt.
+    """
+    sections = payload.get("sections", [])
+    if not sections:
+        return False
+    needs_clean = any(
+        any(
+            tok in str(sec.get(field, "")).lower() for tok in (".pdf", ".indd", "_goback", "\ufffc")
+        )
+        for sec in sections
+        for field in ("title", "breadcrumb")
+    )
+    if not needs_clean:
+        return False
+    raw_items = [
+        (str(sec["title"]), int(sec["pdf_start_page"]), int(sec["level"])) for sec in sections
+    ]
+    source = str(sections[0].get("source", "outline"))
+    payload["sections"] = build_hierarchical_sections(
+        raw_items,
+        int(payload.get("page_count", 1)),
+        int(payload.get("page_offset", 0)),
+        source,
+    )
+    return True
+
+
 def _cleanup_sqlite_sidecars(db_path: Path) -> None:
     """Remove leftover SQLite WAL/SHM sidecar files for a given DB path."""
     for suffix in (f"{db_path.name}-wal", f"{db_path.name}-shm"):
@@ -389,6 +421,13 @@ def reindex_from_cache(
                                 )
                                 payload["book_role"] = meta.book_role
                                 dirty = True
+
+                    if _sanitize_payload_sections(payload):
+                        logger.info(
+                            "Sanitized junk bookmarks/chars for %s",
+                            payload.get("relative_path"),
+                        )
+                        dirty = True
 
                     if refresh_offsets and _refresh_payload_offsets(payload, root):
                         logger.info(

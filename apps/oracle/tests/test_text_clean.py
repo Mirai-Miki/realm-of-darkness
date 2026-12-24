@@ -130,6 +130,22 @@ def test_repair_ligature_spaces_and_pua_ascii_and_c1() -> None:
     assert "\x98" not in norm
 
 
+def test_strip_fffc_and_collapse_double_bullets() -> None:
+    """Object replacement chars strip cleanly and chained Docling bullets collapse."""
+    assert clean_heading("Characters > Discipline Powers > \ufffcDominate") == (
+        "Characters > Discipline Powers > Dominate"
+    )
+    raw = (
+        "Power:\n- ■ ■ Cost: One Rouse Check\n■ ▪ Dice Pool: Dexterity + Athletics\nKeep ●●● inline"
+    )
+    norm = normalize_glyphs(raw)
+    assert "\ufffc" not in norm
+    assert "- Cost: One Rouse Check" in norm
+    assert "- Dice Pool: Dexterity + Athletics" in norm
+    assert "- ■" not in norm
+    assert "Keep ●●● inline" in norm
+
+
 @pytest.mark.parametrize(
     "raw_query",
     [

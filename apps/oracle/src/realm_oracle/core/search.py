@@ -16,6 +16,7 @@ from realm_oracle.core.config import (
 from realm_oracle.core.models import embed_texts, rerank_documents
 from realm_oracle.core.query_helpers import (
     append_book_filter,
+    append_mechanics_filter,
     authority_multiplier,
     collect_errata_alerts,
     require_edition_db,
@@ -62,7 +63,7 @@ def _fts_candidates(
             params.append(system)
         append_book_filter(clauses, params, book)
         if mechanics_only:
-            clauses.append("b.book_role NOT IN ('story', 'sheet')")
+            append_mechanics_filter(clauses, book_alias="b", section_col="c.section_breadcrumb")
 
         # Weight section_breadcrumb (col 0) 5x higher than body prose (col 1).
         sql = f"""
@@ -155,7 +156,7 @@ def _vec_candidates(
     params: list[Any] = [*ids]
     append_book_filter(clauses, params, book)
     if mechanics_only:
-        clauses.append("b.book_role NOT IN ('story', 'sheet')")
+        append_mechanics_filter(clauses, book_alias="b", section_col="c.section_breadcrumb")
 
     valid = {
         int(r["id"])

@@ -111,11 +111,14 @@ def extract_errata_links(
         if not in_errata_chapter:
             continue
 
+        page_explicit_count = 0
+
         # 1. Explicit "(p. NNN)" or "(pp. NNN-MMM)" citations in errata prose.
         for match in _ERRATA_REF_RE.finditer(content_md):
             topic = clean_heading(match.group("topic").lstrip("#-•* "))
             if len(topic) < 3:
                 continue
+            page_explicit_count += 1
             start_page = int(match.group("start"))
             end_page = int(match.group("end")) if match.group("end") else start_page
             # Guard against huge bogus page spans from unrelated regex matches.
@@ -151,6 +154,7 @@ def extract_errata_links(
             topic = clean_heading(raw_snippet.split(".")[0])[:70]
             if len(topic) < 3:
                 continue
+            page_explicit_count += 1
             start_page = int(match.group("start"))
             end_page = int(match.group("end")) if match.group("end") else start_page
             span_end = min(end_page, start_page + 5)
@@ -173,7 +177,12 @@ def extract_errata_links(
                     )
                 )
 
-        # 2. Known updated rules tables inside errata chapters lacking inline "(p. NNN)".
+        # 2. Known updated rules tables inside supplement errata chapters lacking "(p. NNN)".
+        # Skip on dedicated errata PDFs or pages with explicit citations so incidental mentions
+        # (e.g., "Blood Potency" inside Diablerie errata) never fabricate core p. 216 alerts.
+        if book_role == "errata" or page_explicit_count > 0:
+            continue
+
         content_flat = re.sub(r"\s+", " ", content_md)
         content_lower = content_flat.lower()
         for known_sys, known_topic, known_page in _KNOWN_UPDATED_TOPICS:
@@ -236,6 +245,9 @@ def find_errata_alerts(
     """
     clauses: list[str] = []
     params: list[Any] = [system.lower()]
+    valid_pages: list[int] = []
+    order_prefix = ""
+    order_params: list[Any] = []
 
     if printed_pages:
         valid_pages = sorted({p for p in printed_pages if p is not None})
@@ -243,7 +255,12 @@ def find_errata_alerts(
             placeholders = ", ".join("?" for _ in valid_pages)
             clauses.append(f"e.target_printed_page IN ({placeholders})")
             params.extend(valid_pages)
+            order_prefix = (
+                f"CASE WHEN e.target_printed_page IN ({placeholders}) THEN 0 ELSE 1 END, "
+            )
+            order_params.extend(valid_pages)
 
+    tokens: list[str] = []
     if query:
         tokens = [t.lower() for t in re.findall(r"[A-Za-z0-9]{4,}", query)][:5]
         for tok in tokens:
@@ -257,6 +274,7 @@ def find_errata_alerts(
         SELECT DISTINCT
             b.title AS errata_book,
             b.filename AS errata_filename,
+            b.book_role AS errata_book_role,
             e.errata_pdf_page,
             e.errata_printed_page,
             e.target_printed_page,
@@ -266,33 +284,71 @@ def find_errata_alerts(
         JOIN books b ON b.id = e.errata_book_id
         WHERE e.system = ?
           AND ({" OR ".join(clauses)})
-        ORDER BY e.target_printed_page ASC, b.book_role ASC
-        LIMIT ?
+        ORDER BY {order_prefix}e.target_printed_page ASC, b.book_role ASC
+        LIMIT 100
     """
-    params.append(limit)
+    params.extend(order_params)
     rows = conn.execute(sql, params).fetchall()
 
-    alerts: list[dict[str, Any]] = []
+    valid_pages_set = set(valid_pages)
+    query_lower = (query or "").strip().lower()
+    # Deduplicate by (errata_filename, target_printed_page), keeping best match / latest page
+    # so updated tables (e.g., Companion p. 63) win over commentary (p. 61).
+    best_by_key: dict[
+        tuple[str, int | None],
+        tuple[tuple[int, int, int], tuple[int, int, int, int, int], dict[str, Any]],
+    ] = {}
+
     for row in rows:
-        err_page = (
+        err_page = int(
             row["errata_printed_page"]
             if row["errata_printed_page"] is not None
             else row["errata_pdf_page"]
         )
-        alerts.append(
-            {
-                "errata_book": row["errata_book"],
-                "errata_filename": row["errata_filename"],
-                "errata_page": err_page,
-                "errata_pdf_page": row["errata_pdf_page"],
-                "target_printed_page": row["target_printed_page"],
-                "topic": row["target_topic"],
-                "excerpt": row["excerpt"],
-                "message": (
-                    f"[ERRATA ALERT] '{row['target_topic']}' "
-                    f"(p. {row['target_printed_page'] or '?'}) may be amended by "
-                    f"{row['errata_book']}, p. {err_page}."
-                ),
-            }
+        target_page = (
+            int(row["target_printed_page"]) if row["target_printed_page"] is not None else None
         )
-    return alerts
+        exact_page = target_page in valid_pages_set
+        topic = str(row["target_topic"])
+        topic_lower = topic.lower()
+        matched_tokens = sum(1 for tok in tokens if tok in topic_lower)
+
+        # Drop weak single-token topic matches when a multi-word query didn't hit the page.
+        if not exact_page:
+            phrase_match = bool(query_lower and query_lower in topic_lower)
+            if not (
+                phrase_match
+                or (len(tokens) <= 1 and matched_tokens >= 1)
+                or (len(tokens) >= 2 and matched_tokens >= 2)
+            ):
+                continue
+
+        dedup_key = (str(row["errata_filename"]), target_page)
+        keep_rank = (1 if exact_page else 0, matched_tokens, err_page)
+        sort_rank = (
+            0 if exact_page else 1,
+            -matched_tokens,
+            0 if str(row["errata_book_role"]) == "errata" else 1,
+            target_page if target_page is not None else 999999,
+            -err_page,
+        )
+        alert_dict: dict[str, Any] = {
+            "errata_book": row["errata_book"],
+            "errata_filename": row["errata_filename"],
+            "errata_page": err_page,
+            "errata_pdf_page": row["errata_pdf_page"],
+            "target_printed_page": target_page,
+            "topic": topic,
+            "excerpt": row["excerpt"],
+            "message": (
+                f"[ERRATA ALERT] '{topic}' "
+                f"(p. {target_page or '?'}) may be amended by "
+                f"{row['errata_book']}, p. {err_page}."
+            ),
+        }
+        prev = best_by_key.get(dedup_key)
+        if prev is None or keep_rank > prev[0]:
+            best_by_key[dedup_key] = (keep_rank, sort_rank, alert_dict)
+
+    ranked = sorted(best_by_key.values(), key=lambda item: item[1])
+    return [item[2] for item in ranked[:limit]]

@@ -252,3 +252,96 @@ def test_is_mojibake_text_and_group_contiguous_pages() -> None:
         (9, 10),
     ]
     assert group_contiguous_pages(set()) == []
+
+
+def test_sanitize_outline_items_unwraps_pdf_and_drops_goback() -> None:
+    """Wrapper .pdf/.indd roots unwrap promoting children; _GoBack and U+FFFC drop."""
+    from realm_oracle.ingest.pdf_meta import sanitize_outline_items
+
+    raw = [
+        ("WtWf-HtV-HunterTheVigil.pdf", 1, 0),
+        ("Tactics", 223, 1),
+        ("Sub-Tactic\ufffc", 224, 2),
+        ("W20CB_252-.pdf", 252, 0),
+        ("_GoBack", 252, 1),
+        ("Book.indd", 260, 0),
+        ("Appendix", 260, 1),
+    ]
+    cleaned = sanitize_outline_items(raw)
+    assert cleaned == [
+        ("Tactics", 223, 0),
+        ("Sub-Tactic", 224, 1),
+        ("Appendix", 260, 0),
+    ]
+
+    sections = build_hierarchical_sections(raw, page_count=270, page_offset=2, source="outline")
+    assert all(".pdf" not in s["breadcrumb"].lower() for s in sections)
+    assert all(".indd" not in s["breadcrumb"].lower() for s in sections)
+    assert all("_goback" not in s["breadcrumb"].lower() for s in sections)
+    assert all("\ufffc" not in s["breadcrumb"] for s in sections)
+    assert sections[0]["breadcrumb"] == "Tactics"
+    assert sections[1]["breadcrumb"] == "Tactics > Sub-Tactic"
+
+
+def test_ocr_margin_offset_fallback_recovers_mojibake_and_skips_clean_pdf(tmp_path: Path) -> None:
+    """RapidOCR margin fallback runs only on mojibake/image-sparse PDFs and votes +2."""
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    from realm_oracle.ingest.pdf_meta import _vote_ocr_margin_offset
+
+    # 1. Clean native-text PDF must NOT invoke RapidOCR.
+    clean_pdf = make_synthetic_pdf(
+        tmp_path / "clean.pdf",
+        [f"Clean readable text body for page {i}." for i in range(1, 21)],
+        page_offset=2,
+    )
+    doc_clean = fitz.open(str(clean_pdf))
+    try:
+        with patch("realm_oracle.ingest.pdf_meta._get_rapid_ocr") as mock_get_ocr:
+            res = _vote_ocr_margin_offset(doc_clean)
+        assert res == (None, 0, res[2])
+        mock_get_ocr.assert_not_called()
+    finally:
+        doc_clean.close()
+
+    # 2. Broken-CMap mojibake PDF invokes RapidOCR margin strips and recovers offset +2.
+    garbled = (
+        b"\xc9\xae\xb7\xac\xac\xbb\xb2 \xbe\xa7\xe6 \xd0\xbf\xb3\xbb\xb4\xbf "
+        b"\xdd\xb1\xb4\xb4\xb7\xb2-\xf4 \xdf\xbf\xae\xb1\xb2 "
+        b"\xdc\xbb\xb3\xbe-\xb5\xb7\xf3 \xde\xb1\xa9\xbc\xbb\xb2"
+    ).decode("latin-1")
+    moji_path = tmp_path / "moji.pdf"
+    doc_m = fitz.open()
+    for pdf_num in range(1, 31):
+        page = doc_m.new_page(width=612, height=792)
+        page.insert_text((72, 200), garbled, fontsize=10)
+        # Render the true printed page number cleanly in the bottom margin (invisible to native).
+        page.insert_text((72, 760), f"{pdf_num}", fontsize=10)  # placeholder
+    doc_m.save(str(moji_path))
+    doc_m.close()
+
+    # Map call index (2 strips per sampled page) to printed page number (pdf_num - 2).
+    doc_ro = fitz.open(str(moji_path))
+    try:
+        calls: list[int] = []
+
+        def _fake_ocr(_img_bytes: bytes, *, use_cls: bool = True) -> SimpleNamespace:
+            assert use_cls is False
+            idx = len(calls)
+            calls.append(idx)
+            # Sampled pages for 30p (15%..85% -> idx 4..25, 9 evenly spaced)
+            start_idx = int(30 * 0.15)
+            end_idx = int(30 * 0.85)
+            step = (end_idx - start_idx) / 8
+            sample_indices = sorted({round(start_idx + i * step) for i in range(9)})
+            page_idx = sample_indices[idx]
+            pdf_num = page_idx + 1
+            return SimpleNamespace(txts=[str(pdf_num - 2)])
+
+        with patch("realm_oracle.ingest.pdf_meta._get_rapid_ocr", return_value=_fake_ocr):
+            offset, votes, _sampled = _vote_ocr_margin_offset(doc_ro)
+        assert offset == 2
+        assert votes >= 3
+    finally:
+        doc_ro.close()

@@ -78,3 +78,84 @@ def test_errata_alerts_are_strictly_system_scoped(temp_workspace: Path) -> None:
         assert w5_alerts == []
     finally:
         conn.close()
+
+
+def test_extract_errata_skips_known_topic_fallback_on_explicit_errata_pages() -> None:
+    """Dedicated errata PDFs mentioning 'Blood Potency' inside other rules don't hit p. 216."""
+    errata_pages = [
+        (
+            2,
+            2,
+            "",
+            "# Diablerie (p. 235):\n"
+            "Roll Humanity + Blood Potency vs. victim's Resolve + Blood Potency.",
+        )
+    ]
+    links = extract_errata_links("v5", "errata", errata_pages)
+    assert any(lnk.target_printed_page == 235 and lnk.target_topic == "Diablerie" for lnk in links)
+    assert not any(lnk.target_printed_page == 216 for lnk in links)
+
+
+def test_find_errata_alerts_prioritizes_exact_page_and_deduplicates_companion(
+    tmp_path: Path,
+) -> None:
+    """Blood Potency alert returns Companion p. 63, dedups p. 61, and drops Blood Bond p. 58."""
+    import sqlite3
+
+    from realm_oracle.core.schema import init_schema
+
+    db_path = tmp_path / "5th_errata.db"
+    conn = sqlite3.connect(str(db_path))
+    conn.row_factory = sqlite3.Row
+    init_schema(conn, enable_vec=False)
+    try:
+        err_id = int(
+            conn.execute(
+                """
+                INSERT INTO books (
+                    relative_path, filename, sha256, edition, system, book_role, title,
+                    page_count, page_offset, extractor_engine, extractor_version,
+                    mtime, file_size, indexed_at
+                ) VALUES ('5th/v5/err.pdf', 'Core Errata V5 2.0.pdf', 'a', '5th', 'v5',
+                          'errata', 'Core Errata V5 2.0', 6, 0, 'docling', '2.0', 0, 1, 'now')
+                """
+            ).lastrowid
+            or 0
+        )
+        comp_id = int(
+            conn.execute(
+                """
+                INSERT INTO books (
+                    relative_path, filename, sha256, edition, system, book_role, title,
+                    page_count, page_offset, extractor_engine, extractor_version,
+                    mtime, file_size, indexed_at
+                ) VALUES ('5th/v5/comp.pdf', 'Companion.pdf', 'b', '5th', 'v5',
+                          'players_guide', 'Companion', 65, 0, 'docling', '2.0', 0, 1, 'now')
+                """
+            ).lastrowid
+            or 0
+        )
+        conn.executemany(
+            """
+            INSERT INTO errata_links (
+                system, errata_book_id, errata_pdf_page, errata_printed_page,
+                target_book_role, target_printed_page, target_topic, excerpt
+            ) VALUES (?, ?, ?, ?, 'core', ?, ?, ?)
+            """,
+            [
+                ("v5", err_id, 1, 1, 58, "Blood Bond", "Blood Bond update."),
+                ("v5", comp_id, 61, 61, 216, "Blood Potency", "Commentary on Blood Potency."),
+                ("v5", comp_id, 63, 63, 216, "Blood Potency", "Updated Blood Potency table."),
+                ("v5", comp_id, 63, 63, 216, "Blood Surge", "Updated Blood Surge column."),
+            ],
+        )
+        conn.commit()
+
+        alerts = find_errata_alerts(conn, "v5", printed_pages=[216], query="Blood Potency", limit=3)
+        assert len(alerts) == 1
+        assert alerts[0]["errata_filename"] == "Companion.pdf"
+        assert alerts[0]["errata_page"] == 63
+        assert alerts[0]["topic"] == "Blood Potency"
+        assert all(a["topic"] != "Blood Bond" for a in alerts)
+    finally:
+        conn.close()

@@ -58,6 +58,7 @@ _LIGATURES: dict[str, str] = {
     "\u00a0": " ",
     "\u200b": "",
     "\u00ad": "",
+    "\ufffc": "",
     # Verified TTRPG PUA rating dots, tracker boxes, dice bullets, arrows, and checkmarks.
     "\uf0a1": "○",
     "\uf0a8": "☐",
@@ -75,7 +76,7 @@ _DEHYPHEN_RE = re.compile(r"([A-Za-z]{2,})([ \t]*)-\s*\r?\n[ \t]*([a-z]{2,})")
 _INLINE_DEHYPHEN_RE = re.compile(r"([A-Za-z]{2,})-[ \t]+([a-z]{2,})")
 _CROSS_TAIL_RE = re.compile(r"([A-Za-z]{2,})([ \t]*)-$")
 _CROSS_HEAD_RE = re.compile(r"^([a-z]{2,})(.*)$", re.DOTALL)
-_BROKEN_BULLET_RE = re.compile(r"(?m)^[ \t]*[ƒ■▪●\uf0b7][ \t]+")
+_BROKEN_BULLET_RE = re.compile(r"(?m)^[ \t]*(?:-[ \t]+)?(?:[ƒ■▪●\uf0b7][ \t]+)+")
 # Strip C0/C1 control bytes (except \t, \n, \r) and U+FFFD replacement dot leaders.
 _CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x80-\x9f\ufffd]+")
 # Decode Symbol/PUA-shifted ASCII runs (e.g. Mage 20th p.250 "\uf04e\uf061\uf06d\uf065" -> "Name").
