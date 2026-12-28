@@ -1,0 +1,54 @@
+---
+slug: v5:power:dominate:the-forgetful-mind
+kind: v5:power
+name: The Forgetful Mind
+summary: Rewrite or remove extended stretches of a subject's memories through spoken fabrication.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - memory
+sources:
+  - book: Core Book
+    page: 257
+mechanics:
+  discipline: v5:discipline:dominate
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Dominate
+      defender:
+        - Intelligence
+        - Resolve
+      note: Margin controls how many memories are edited or erased
+  duration:
+    kind: permanent
+    label: Indefinitely
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that paints new recollections over existing ones without revealing what originally happened.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Maintain uninterrupted eye contact and attention while narrating the replacement events aloud.
+- Winning alters one memory, and every point of margin lets you insert or delete an additional memory.
+- Standard edits stay hazy and crumble under probing questions, whereas a critical win produces a seamless recollection.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

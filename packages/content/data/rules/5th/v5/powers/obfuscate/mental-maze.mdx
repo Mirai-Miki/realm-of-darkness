@@ -1,0 +1,64 @@
+---
+slug: v5:power:obfuscate:mental-maze
+kind: v5:power
+name: Mental Maze
+summary: Strip a victim's sense of direction so they wander trapped within an interior space.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - control
+sources:
+  - book: Players Guide
+    page: 77
+    pageEnd: 78
+mechanics:
+  discipline: v5:discipline:obfuscate
+  level: 3
+  passive: false
+  amalgam:
+    discipline: v5:discipline:dominate
+    level: 1
+  prerequisites: []
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: One Rouse Check for a building; three total for one room or dense outdoor area
+  dicePools:
+    - attacker:
+        - Charisma
+        - Obfuscate
+      defender:
+        - Wits
+        - Resolve
+    - attacker:
+        - Resolve
+        - Awareness
+      note: Supernatural escape roll once per scene (Difficulty equals user's initial successes; no Teamwork)
+  duration:
+    kind: night
+    label: One night
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} twisting spatial perception until exits loop endlessly back inside.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Activation Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Escape Roll:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Requires eye contact; lower-Generation Kindred may spend 1 Willpower to cancel it under <RuleLink slug="v5:discipline:dominate" /> rules.
+- Mortals stay trapped outright. Supernatural victims may attempt the escape test once per scene, taking 1 Superficial Willpower damage per missing success on failure.
+- Immediate physical danger (such as fire) dispels the labyrinth unless you know <RuleLink slug="v5:power:dominate:terminal-decree" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

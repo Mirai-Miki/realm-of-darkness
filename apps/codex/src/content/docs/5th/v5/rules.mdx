@@ -1,0 +1,18 @@
+---
+title: V5 System Rules
+description: Directory of core Vampire 5th Edition system rules and mechanics.
+---
+
+import { RuleKind } from "@realm/common";
+import RuleTable from "../../../../components/rules/RuleTable.astro";
+import { getV5Rules } from "../../../../lib/rules";
+
+export const rules = await getV5Rules(RuleKind.RuleSystem);
+
+Core system rules covering Blood Potency, Hunger, Frenzy, Remorse, and related mechanics.
+
+<RuleTable
+  entries={rules}
+  metaLabel="Type"
+  emptyMessage="No V5 system rules have been compiled yet — upcoming content waves will populate this directory automatically."
+/>

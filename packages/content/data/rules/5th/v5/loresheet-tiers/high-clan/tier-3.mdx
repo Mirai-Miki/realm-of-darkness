@@ -1,0 +1,75 @@
+---
+slug: v5:loresheet-tier:high-clan:tier-3
+kind: v5:loresheet-tier
+name: Elevate the Low
+summary: Once per chronicle, formally raise one local Low Clan to High Clan standing; gain +1 die on Social rolls dangling that promise.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - social
+  - politics
+sources:
+  - book: Core Book
+    page: 400
+  - book: Core Errata V5 2.0
+    page: 5
+errata:
+  - source: Core Errata V5 2.0
+    page: 5
+    summary: Integrated into Core Book p. 400 from PDF-only bonus text.
+mechanics:
+  loresheet: v5:loresheet:high-clan
+  level: 3
+  dicePools: []
+  duration:
+    kind: special
+    label: Once per chronicle
+effects:
+  - slug: v5:loresheet-tier:high-clan:tier-3:bonus
+    name: Elevate the Low
+    description: Add 1 die to Social tests against Low Clan Kindred when hinting at elevation.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - social
+    sourceRef: Core Book p400
+    modifiers:
+      - kind: roll
+        slug: elevate-the-low-social-bonus
+        label: Elevate the Low
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:high-clan:tier-3:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> granting ancient legal or lineage authority to reclassify a clan's local standing.
+
+## System
+
+- Once per chronicle, declare one local Low Clan elevated to High Clan status.
+- Before exercising that decree, add 1 die to Social rolls against Low Clan Kindred whenever you hint at bestowing the honor.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

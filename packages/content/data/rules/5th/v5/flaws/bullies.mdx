@@ -1,0 +1,70 @@
+---
+slug: v5:flaw:bullies
+kind: v5:flaw
+name: Bullies
+summary: A reputation for past tyranny penalizes non-Intimidation Social pools with local vampires by one die.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - coterie
+sources:
+  - book: Players Guide
+    page: 172
+mechanics:
+  category: flaw
+  group: coterie
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:bullies
+    name: Bullies
+    description: Subtract one die from non-Intimidation Social pools against city vampires outside your former master's allies.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - coterie
+    sourceRef: Players Guide p172
+    modifiers:
+      - kind: roll
+        slug: bullies-social-penalty
+        label: Bullies
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:bullies
+---
+
+## Overview
+
+Coterie Flaw marking your group as enforcers for a despised former ruler whose enemies remember your deeds.
+
+## System
+
+- Subtract **1 die** from Social pools other than **Intimidation** when dealing with city vampires.
+- Former cronies and loyalists of that past ruler do not impose this penalty.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

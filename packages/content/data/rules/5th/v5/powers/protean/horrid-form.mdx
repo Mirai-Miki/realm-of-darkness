@@ -1,0 +1,56 @@
+---
+slug: v5:power:protean:horrid-form
+kind: v5:power
+name: Horrid Form
+summary: Assume a monstrous battle shape granting free Vicissitude changes equal to Protean at heightened Beast risk.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - amalgam
+  - shapeshifting
+  - combat
+sources:
+  - book: Companion
+    page: 28
+  - book: Players Guide
+    page: 83
+mechanics:
+  discipline: v5:discipline:protean
+  level: 4
+  passive: false
+  amalgam:
+    discipline: v5:discipline:dominate
+    level: 2
+  prerequisites:
+    - v5:power:protean:vicissitude
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene unless ended voluntarily sooner
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} erupting into a nightmarish, customized incarnation of the user's Beast bristling with fangs, plates, or talons.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Amalgam:** <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}
+- **Prerequisite:** <RuleLink slug={frontmatter.mechanics.prerequisites[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Shifting takes one full turn, during which the user may only defend using pre-transformation pools.
+- Grants free <RuleLink slug={frontmatter.mechanics.prerequisites[0]} /> modifications equal to the user's <RuleLink slug={frontmatter.mechanics.discipline} /> rating (zero Attribute dots lost), usable on Redistribution, Weapons, Armor, or Storyteller-approved monstrous traits (e.g., gliding membranes or reach).
+- While active, every critical rolled counts as a Messy Critical, frenzy tests suffer +2 Difficulty, and speech is reduced to snarls, roars, and hisses.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

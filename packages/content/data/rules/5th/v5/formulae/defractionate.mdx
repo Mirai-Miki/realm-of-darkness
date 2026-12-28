@@ -1,0 +1,53 @@
+---
+slug: v5:formula:defractionate
+kind: v5:formula
+name: Defractionate
+summary: Restore fractionated medical blood bags so any vampire can feed from them normally.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - feeding
+sources:
+  - book: Core Book
+    page: 286
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 3
+  cost:
+    kind: free
+    note: "Distillation cost only; tapping Athanor Corporis/Calcinatio requires no repeat distillation"
+  ingredients:
+    - "Alchemist's Blood"
+    - "Sanguine human blood"
+    - "Melancholic human blood"
+    - "Few milliliters of O-negative human blood"
+    - "Moldy spinach"
+    - "Hot black coffee"
+    - "Sodium octanoate"
+  dicePools: []
+  duration:
+    kind: permanent
+    label: "Permanent restoration of treated blood bags"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that creates a restorative tincture reversing industrial blood fractionation for vampiric nourishment.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Each success on the distillation roll yields enough elixir to restore one medical bag (1 Hunger) so Kindred lacking Iron Gullet can slake Hunger from it.
+- **Athanor Corporis:** Tap own vein once nightly for fresh doses without re-distilling until the next feeding or Hunger 5.
+- **Calcinatio:** If the vessel lives, tap them weekly without re-distilling; each extraction deals 3 Aggravated Health damage to that vessel.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

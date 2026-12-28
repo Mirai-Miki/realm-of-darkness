@@ -1,0 +1,72 @@
+---
+slug: v5:flaw:liquidator
+kind: v5:flaw
+name: Liquidator
+summary: Thin-bloods despise you; lose two dice on non-Intimidation Social pools with them.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - caitiff
+sources:
+  - book: Players Guide
+    page: 127
+mechanics:
+  category: flaw
+  group: caitiff
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith:
+    - v5:merit:uncle-fangs
+  dicePools: []
+effects:
+  - slug: v5:flaw:liquidator
+    name: Liquidator
+    description: Subtract two dice from Social skill pools (except Intimidation) directed at thin-bloods.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - caitiff
+    sourceRef: Players Guide p127
+    modifiers:
+      - kind: roll
+        slug: liquidator-social-penalty
+        label: Liquidator (vs Thin-Bloods)
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:liquidator
+---
+
+## Overview
+
+Exclusive to <RuleLink slug="v5:clan:caitiff" />, branding you among Duskborn as a hostile enforcer or betrayer.
+
+## System
+
+- Subtract **2 dice** from all Social Skill pools against <RuleLink slug="v5:clan:thin-blood" /> characters other than **Intimidation**.
+- Thin-bloods also clam up around your allies and coterie mates.
+- Cannot be paired with <RuleLink slug="v5:merit:uncle-fangs" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

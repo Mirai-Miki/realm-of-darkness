@@ -1,0 +1,75 @@
+---
+slug: v5:loresheet-tier:low-clan:tier-5
+kind: v5:loresheet-tier
+name: Criticality Incident
+summary: Add 1 die to Projects undermining High Clans; once per chronicle trade up to 10 Background dots to topple as many rivals.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - politics
+  - domain
+sources:
+  - book: Core Book
+    page: 401
+  - book: Core Errata V5 2.0
+    page: 5
+errata:
+  - source: Core Errata V5 2.0
+    page: 5
+    summary: Integrated into Core Book p. 401 from PDF-only bonus text.
+mechanics:
+  loresheet: v5:loresheet:low-clan
+  level: 5
+  dicePools: []
+  duration:
+    kind: special
+    label: Passive / once per chronicle
+effects:
+  - slug: v5:loresheet-tier:low-clan:tier-5:bonus
+    name: Criticality Incident
+    description: Add 1 die to Project pools targeting local High Clans.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - politics
+    sourceRef: Core Book p401
+    modifiers:
+      - kind: roll
+        slug: criticality-incident-project-bonus
+        label: Criticality Incident
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:low-clan:tier-5:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> representing dangerous leverage among the city's disaffected majority.
+
+## System
+
+- Add 1 bonus die to all Project dice pools aimed at destabilizing local High Clans.
+- Once per chronicle, permanently burn up to 10 dots of your Backgrounds in a coup to bring down an equal number of High Clan vampires.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

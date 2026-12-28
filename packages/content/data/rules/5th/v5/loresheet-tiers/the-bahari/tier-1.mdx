@@ -1,0 +1,66 @@
+---
+slug: v5:loresheet-tier:the-bahari:tier-1
+kind: v5:loresheet-tier
+name: Dangerous Reputation
+summary: Once per story, gain two bonus dice on Intimidation against Caine-believing Kindred who know your creed.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - bahari
+  - social
+sources:
+  - book: Core Book
+    page: 382
+mechanics:
+  loresheet: v5:loresheet:the-bahari
+  level: 1
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:the-bahari:tier-1:bonus
+    name: Dangerous Reputation
+    description: Once per story, add two dice to Intimidation tests against Caine-worshipers aware of your Bahari allegiance.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - bahari
+      - social
+    sourceRef: Core Book p382
+    modifiers:
+      - kind: roll
+        slug: dangerous-reputation-intimidation
+        label: Dangerous Reputation
+        selectors:
+          - trait:skill.intimidation
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:the-bahari:tier-1:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> trading on the unease Lilith's followers inspire in traditional Kindred.
+
+## System
+
+- Once per story, add **2 dice** to an Intimidation pool targeting a vampire who accepts the Cainite mythos and knows you belong to the Bahari.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

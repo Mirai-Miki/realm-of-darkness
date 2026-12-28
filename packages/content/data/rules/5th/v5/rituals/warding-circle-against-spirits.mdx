@@ -1,0 +1,67 @@
+---
+slug: v5:ritual:warding-circle-against-spirits
+kind: v5:ritual
+name: Warding Circle Against Spirits
+summary: Inscribe a three-meter-radius floor circle over an entire night to block and damage spirits trying to cross it.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-3
+  - ward
+sources:
+  - book: Core Book
+    page: 279
+  - book: Core Book
+    page: 275
+    pageEnd: 276
+    note: Standard Warding Circle rules
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 3
+  cost:
+    kind: rouse
+    rouseChecks: 3
+  ingredients:
+    - Iron knife dipped in salt and caster's Blood
+    - Three times standard Ward ingredients
+  process: "Spend one full night etching the circle and pentacles (up to a three-meter radius) with the salted iron blade and vitae."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      defender:
+        - Willpower
+      note: Contested when a spirit attempts to cross the boundary
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 6
+      note: Optional casting roll (+2 Difficulty) to sustain the circle for a year and a day
+  duration:
+    kind: special
+    label: Until dawn (or a year and a day with a +2 Difficulty casting roll)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> Warding Circle barring incorporeal spirits under the rules on pages 275–276. Because it appears frequently in grimoires, mortal occultists can reconstruct its theory on Intelligence + Occult (Difficulty 6), though casting still requires vitae or supernatural power.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Crossing Contest:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Extended Duration:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Ingredients:** An iron knife dipped in salt and vitae (plus triple standard Ward ingredients).
+- **Process:** {frontmatter.mechanics.process}
+- Winning deals 3 Superficial Health damage (3 Aggravated on a critical win) and denies entry; subsequent attempts require spending 1 Willpower.
+- Separate from <RuleLink slug="v5:ritual:ward-against-spirits" />—knowing one does not teach the other.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

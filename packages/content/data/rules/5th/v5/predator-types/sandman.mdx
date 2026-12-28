@@ -1,0 +1,53 @@
+---
+slug: v5:predator-type:sandman
+kind: v5:predator-type
+name: Sandman
+summary: Quiet intruder who slips into residences to feed on sleeping vessels undetected.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - core
+  - stealth
+sources:
+  - book: Core Book
+    page: 177
+  - book: Core Book
+    page: 308
+    note: Hunting pool
+mechanics:
+  huntingPool:
+    attacker:
+      - Dexterity
+      - Stealth
+  disciplineChoices:
+    - v5:discipline:auspex
+    - v5:discipline:obfuscate
+  specialtyChoices:
+    - Medicine (Anesthetics)
+    - Stealth (Break-in)
+  humanityDelta: 0
+  bloodPotencyDelta: 0
+  grantsAdvantages:
+    - slug: v5:background:resources
+      dots: 1
+  grantsFlaws: []
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Sandmen favor stealth, sedatives, or supernatural concealment over confrontation, sneaking past locks to drink from unconscious mortals who never learn they were visited. This approach appeals to reclusive Kindred who avoid nightlife and bloodshed alike.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**1 dot**).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

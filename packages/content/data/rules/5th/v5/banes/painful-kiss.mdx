@@ -1,0 +1,41 @@
+---
+slug: v5:bane:painful-kiss
+kind: v5:bane
+name: Painful Kiss
+summary: Feeding inflicts agony rather than bliss; only harmful drinks are possible and willing victims must resist recoiling.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - hecata
+sources:
+  - book: Players Guide
+    page: 23
+mechanics:
+  clan: v5:clan:hecata
+  variant: primary
+  scalesWithBaneSeverity: true
+  dicePools:
+    - attacker:
+        - Stamina
+        - Resolve
+      note: Coerced or willing mortal test against Difficulty 2 + Bane Severity to endure the bite
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Unlike most Kindred, the fangs of <RuleLink slug={frontmatter.mechanics.clan} /> deliver searing torment instead of euphoria, turning every direct feeding into an ordeal.
+
+## System
+
+- Direct feeding may only be taken as a harmful drink that causes blood loss; harmless feeding is impossible.
+- Unrestrained unwilling victims fight violently to break free immediately.
+- Willing or coerced mortal vessels must pass <DicePool pool={frontmatter.mechanics.dicePools[0]} /> to avoid pulling away in agony.
+- Willing or coerced vampire targets must succeed on a Difficulty 3 frenzy test to avoid entering terror frenzy.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

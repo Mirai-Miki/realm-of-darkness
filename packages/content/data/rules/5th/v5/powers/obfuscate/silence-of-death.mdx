@@ -1,0 +1,45 @@
+---
+slug: v5:power:obfuscate:silence-of-death
+kind: v5:power
+name: Silence of Death
+summary: Erase every sound produced by your body and movement from living listeners.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - stealth
+sources:
+  - book: Core Book
+    page: 261
+mechanics:
+  discipline: v5:discipline:obfuscate
+  level: 1
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power canceling personal footsteps, fabric rustle, and incidental bumps to listeners.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Targets strictly hearing, preventing detection by anyone relying solely on sound (such as listeners in another room).
+- External noises you trigger—slamming doors, shattering glass, or thrown objects—remain audible, and microphones still record normally.
+- Piercing requires <RuleLink slug="v5:power:auspex:sense-the-unseen" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

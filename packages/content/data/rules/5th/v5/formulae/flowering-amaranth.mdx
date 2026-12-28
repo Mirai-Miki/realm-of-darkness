@@ -1,0 +1,60 @@
+---
+slug: v5:formula:flowering-amaranth
+kind: v5:formula
+name: Flowering Amaranth
+summary: Perform a shared pseudo-diablerie letting up to three Duskborn claim a first dot in a target's clan Discipline.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - diablerie
+sources:
+  - book: Players Guide
+    page: 106
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 5
+  cost:
+    kind: special
+    rouseChecks: 1
+    note: "Every participating Thin-Blood rolls 1 Rouse Check; assistants may spend 2 Willpower for +1 die"
+  ingredients:
+    - "Alchemist's Blood"
+    - "Blood of up to two assisting Thin-Bloods"
+    - "Juice from blood-fed red amaranth blossoms"
+    - "Pulverized leeches"
+    - "Hydrogen sulfide"
+    - "Neon"
+  dicePools:
+    - attacker:
+        - Resolve
+        - Thin-Blood Alchemy
+      defender:
+        - Willpower
+        - Blood Potency
+      note: "Contest when the bound full-blooded vampire resists"
+  duration:
+    kind: permanent
+    label: "Permanent"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula enacting a communal harvest of full-blooded vitae to bestow a sliver of true clan power.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Link the alchemist and up to two fellow Thin-Bloods by silk cord in a triangle surrounding a bound full-blooded vampire, then roll <DicePool pool={frontmatter.mechanics.dicePools[0]} />. Each assistant may pay 2 Willpower to contribute +1 die.
+- Success permanently awards each participant 1 dot in a randomly chosen core clan Discipline of the victim (the alchemist selects it on a critical win). It operates like a true Kindred Discipline but can never be raised above dot 1.
+- Generation remains unchanged, yet every participant loses 1 Humanity and acquires the dark-veined aura associated with diablerie.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

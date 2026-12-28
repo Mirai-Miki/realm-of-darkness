@@ -1,0 +1,57 @@
+---
+slug: v5:ritual:escape-to-true-sanctuary
+kind: v5:ritual
+name: Escape to True Sanctuary
+summary: Consecrate paired one-meter floor circles over three nights to teleport instantaneously one-way between them.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-5
+  - movement
+sources:
+  - book: Core Book
+    page: 280
+    pageEnd: 281
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 5
+  cost:
+    kind: special
+    rouseChecks: 2
+    note: "12 Rouse Checks total: 2 Rouse Checks per circle each night for 3 consecutive nights"
+  ingredients:
+    - Two charred circles roughly one meter in diameter burned into floors or ground
+  process: "Burn designated departure and exit circles into solid ground or building floors, then spend two hours chanting and two Rouse Checks per circle for three straight nights."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 6
+      note: Rolled on each teleport attempt (maximum once per scene)
+  duration:
+    kind: permanent
+    label: Permanent until either circle is damaged
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> teleportation rite linking two stationary sanctuaries across any distance on earth.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Travel Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** Two charred circles roughly one meter wide scorched into earth or building floors (never vehicles).
+- **Process:** {frontmatter.mechanics.process}
+- Step inside the departure circle, concentrate for one turn, and roll; on a win, the caster blinks instantaneously to the center of the exit circle (one attempt per scene).
+- The caster may bring one person or roughly human-sized mass of objects along. Only one pair of active circles may exist per vampire, and damaging either destroys both.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

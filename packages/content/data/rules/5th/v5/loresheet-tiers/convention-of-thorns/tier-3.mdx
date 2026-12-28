@@ -1,0 +1,67 @@
+---
+slug: v5:loresheet-tier:convention-of-thorns:tier-3
+kind: v5:loresheet-tier
+name: Convention Secrets
+summary: Gain one bonus die socially against Convention veterans and learn one buyer for a secret per story.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - camarilla
+  - social
+sources:
+  - book: Core Book
+    page: 387
+mechanics:
+  loresheet: v5:loresheet:convention-of-thorns
+  level: 3
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:convention-of-thorns:tier-3:bonus
+    name: Convention Secrets
+    description: Add one die to Social tests involving Kindred who attended the Convention of Thorns.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - camarilla
+      - social
+    sourceRef: Core Book p387
+    modifiers:
+      - kind: roll
+        slug: convention-secrets-social
+        label: Convention Secrets
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:convention-of-thorns:tier-3:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> revealing suppressed proposals worth steep favors.
+
+## System
+
+- Add **1 die** to all Social tests involving vampires who personally attended the Convention of Thorns.
+- You hold classified secrets each worth a **Major Boon** to interested elders; once per story, ask the Storyteller to name a Kindred eager for one.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

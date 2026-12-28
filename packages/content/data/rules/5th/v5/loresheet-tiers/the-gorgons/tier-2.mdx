@@ -1,0 +1,67 @@
+---
+slug: v5:loresheet-tier:the-gorgons:tier-2
+kind: v5:loresheet-tier
+name: Protection
+summary: Add two bonus dice whenever performing the Block maneuver to shield another person.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - hecata
+  - bloodline
+  - combat
+sources:
+  - book: Players Guide
+    page: 228
+mechanics:
+  loresheet: v5:loresheet:the-gorgons
+  level: 2
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:the-gorgons:tier-2:bonus
+    name: Protection
+    description: Add 2 dice when using the Block maneuver to protect another character.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - hecata
+      - combat
+    sourceRef: Players Guide p228
+    modifiers:
+      - kind: roll
+        slug: protection-block-bonus
+        label: Protection
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:the-gorgons:tier-2:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> echoing the Lamiae's sworn duty to defend their charges.
+
+## System
+
+- Gain +2 bonus dice when using the **Block** combat maneuver (Core Book p. 297) on someone else's behalf.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,55 @@
+---
+slug: v5:power:presence:summon
+kind: v5:power
+name: Summon
+summary: Call anyone previously touched by Awe, Entrancement, Majesty, or your Blood toward your current location.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - social
+  - lure
+sources:
+  - book: Core Book
+    page: 268
+mechanics:
+  discipline: v5:discipline:presence
+  level: 4
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Presence
+      defender:
+        - Composure
+        - Intelligence
+      note: Rolled after five minutes of concentration.
+  duration:
+    kind: night
+    label: One night
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power sending a persistent psychic beacon that urges favored prey, servants, or thralls to come seeking the vampire.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Valid targets include mortals or vampires previously affected by <RuleLink slug="v5:power:presence:awe" />, <RuleLink slug="v5:power:presence:entrancement" />, or <RuleLink slug="v5:power:presence:majesty" />, or anyone who has tasted the user's Blood at least once.
+- Concentrate for five minutes before rolling. Targets learn the caller's identity and current location.
+- On a win, the target perceives the pull and may choose whether to respond; on a critical win, they travel as swiftly as possible without risking physical or financial ruin.
+- May be repeated on subsequent nights to keep calling reluctant subjects.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

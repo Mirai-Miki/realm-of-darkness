@@ -1,0 +1,61 @@
+---
+slug: v5:ritual:antebrachia-ignium
+kind: v5:ritual
+name: Antebrachia Ignium
+summary: Coat both forearms in vitae and ignite them without burning the arms, dealing 2 Aggravated damage by touch.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-5
+  - combat
+sources:
+  - book: Players Guide
+    page: 102
+    pageEnd: 103
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 5
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - Sufficient vitae (from any vampire) to coat both arms to the elbows
+    - Source of flame (such as a lighter)
+  process: "Bathe both arms up to the elbows in vitae (Hunger 4+ forces a Difficulty 3 hunger frenzy test); touch flame later that night to ignite."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 6
+    - attacker:
+        - Dexterity
+        - Brawl
+      note: Touch attack inflicting 2 Aggravated Health damage
+  duration:
+    kind: scene
+    label: One scene or until voluntarily extinguished
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> combat rite that sheaths the sorcerer's forearms in living fire held off the skin by enchanted vitae.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Ignition Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Touch Attack:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Ingredients:** Enough vampiric blood to coat both arms to the elbows, plus a flame source.
+- **Process:** {frontmatter.mechanics.process}
+- Igniting the arms forces nearby vampires (other than the caster) to make a Difficulty 2 terror frenzy roll.
+- Touching foes inflicts 2 Aggravated Health damage; grappling sets both combatants' clothing alight until smothered with Composure + Survival (Difficulty 3). Only the arms resist fire—the rest of the caster's body burns normally.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

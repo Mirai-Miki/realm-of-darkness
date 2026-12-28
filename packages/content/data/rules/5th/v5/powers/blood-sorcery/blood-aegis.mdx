@@ -1,0 +1,47 @@
+---
+slug: v5:power:blood-sorcery:blood-aegis
+kind: v5:power
+name: Blood Aegis
+summary: Project a floating barrier of vitae that catches projectiles and absorbs 5 ranged damage per Rouse Check.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - sorcery
+  - defense
+sources:
+  - book: Players Guide
+    page: 98
+    pageEnd: 99
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 4
+  passive: false
+  prerequisites: []
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: One or more Rouse Checks
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene or until absorbed damage is depleted
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that shapes living vitae into a rippling shield reacting automatically against incoming missile fire.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Each Rouse Check spent grants a pool of 5 points of damage reduction against incoming ranged attacks.
+- Interception occurs automatically without a roll, scattering and reforming the barrier until its buffer runs dry, at which point the spent blood splashes inertly across the area.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

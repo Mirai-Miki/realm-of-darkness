@@ -1,0 +1,44 @@
+---
+slug: v5:power:obfuscate:cloak-of-shadows
+kind: v5:power
+name: Cloak of Shadows
+summary: Fade into ambient cover while remaining completely motionless and silent.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - stealth
+sources:
+  - book: Core Book
+    page: 261
+mechanics:
+  discipline: v5:discipline:obfuscate
+  level: 1
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene (until moving or detected)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power blending a stationary vampire seamlessly into background shadows or clutter.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- While you hold perfectly still in partial cover and make zero sound, mundane eyes pass right over you; only machines or supernatural perception can spot you.
+- Follows general <RuleLink slug={frontmatter.mechanics.discipline} /> limits and breaks the instant you move or someone exposes you.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

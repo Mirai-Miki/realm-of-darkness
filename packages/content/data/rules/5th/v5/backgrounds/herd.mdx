@@ -1,0 +1,57 @@
+---
+slug: v5:background:herd
+kind: v5:background
+name: Herd
+summary: A cultivated group of mortal vessels offering reliable weekly feeding without hunting rolls.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - background
+  - feeding
+  - mortals
+sources:
+  - book: Core Book
+    page: 189
+    pageEnd: 190
+  - book: Players Guide
+    page: 113
+mechanics:
+  category: background
+  dots:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+  thinBloodOnly: false
+  repeatable: true
+  mutuallyExclusiveWith:
+    - v5:flaw:obvious-predator
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Insight
+      difficulty: 4
+      note: Once per month at Herd 1, attempt to shift one vessel's Resonance.
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Herd provides a dependable circle of mortals willing to be fed upon regularly, though they lack the strict devotion of Retainers. Overfeeding can kill or scare off vessels, lowering the rating.
+
+## System
+
+- Slake Hunger equal to your Herd rating each week without rolling; this weekly pool may be shared with other vampires.
+- **1 dot:** 1–3 vessels with random Resonance and no Dyscrasias (monthly Manipulation + Insight, Difficulty 4, shifts one vessel's Resonance).
+- **2 dots:** 4–7 vessels, half sharing one chosen Resonance.
+- **3 dots:** 7–15 vessels, offering two selectable Resonances weekly.
+- **4 dots:** 16–30 vessels, two selectable Resonances weekly, requiring periodic cover-ups and recruitment.
+- **5 dots:** 31–60 vessels, three selectable Resonances weekly, drawing active Masquerade scrutiny.
+- Incompatible with <RuleLink slug="v5:flaw:obvious-predator" /> (and unusable for feeding by Blood Leeches).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

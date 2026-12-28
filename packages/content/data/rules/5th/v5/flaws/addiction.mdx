@@ -1,0 +1,71 @@
+---
+slug: v5:flaw:addiction
+kind: v5:flaw
+name: Addiction
+summary: Suffer a one-die penalty across pools unless your last vessel used your chosen substance.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - substance-use
+sources:
+  - book: Core Book
+    page: 180
+mechanics:
+  category: flaw
+  group: substance-use
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:addiction
+    name: Addiction
+    description: Subtract one die from pools when your previous feeding lacked your chosen drug, excluding rolls aimed at securing it immediately.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - substance-use
+    sourceRef: Core Book p180
+    modifiers:
+      - kind: roll
+        slug: addiction-withdrawal-penalty
+        label: Addiction
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:addiction
+---
+
+## Overview
+
+The character craves a non-blood drug and chases vessels whose bloodstream carries it.
+
+## System
+
+- Choose one specific substance when taking this Flaw; effects of consuming laced blood follow the core substance rules.
+- Whenever the most recent victim fed upon was free of that drug, subtract **1 die** from all pools except actions meant to acquire the substance right away.
+- Restricting your diet strictly to drugged or clean vessels also qualifies under <RuleLink slug="v5:flaw:prey-exclusion" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

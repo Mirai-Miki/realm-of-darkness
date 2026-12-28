@@ -1,0 +1,50 @@
+---
+slug: v5:power:animalism:unliving-hive
+kind: v5:power
+name: Unliving Hive
+summary: Extend Animalism powers to insect swarms and optionally house a swarm famulus inside the vampire's body.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - animal
+sources:
+  - book: Core Book
+    page: 246
+    pageEnd: 247
+mechanics:
+  discipline: v5:discipline:animalism
+  level: 3
+  passive: true
+  amalgam:
+    discipline: v5:discipline:obfuscate
+    level: 2
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power (Amalgam: <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}) enabling Animalism to treat an entire insect swarm as one valid creature, even as an internal famulus.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Animalism powers that normally require vertebrates may now affect insect swarms, each counted as a single subject; a swarm bound as a famulus can shelter unseen inside the user's body (only X-rays reveal it).
+- Swarms carry Health 5 and an 8-dice resistance pool, suffering Superficial damage from Brawl and Aggravated damage from fire or insecticide.
+- Useful for reconnaissance, distracting one target (-2 dice to rolls), or unsettling mortals (+1 to +3 dice on Intimidation depending on insect type and phobias).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,58 @@
+---
+slug: v5:ritual:feast-of-ashes
+kind: v5:ritual
+name: Feast of Ashes
+summary: Curse a rival vampire so ingested blood is vomited up for a night and only ashes can reduce Hunger down to 3.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-4
+  - debuff
+sources:
+  - book: Players Guide
+    page: 101
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 4
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - Parchment bearing the target's name
+    - Ashes from burning that parchment
+    - "Caster's Blood"
+  process: "Inscribe the target's name on parchment, burn it completely, blend the ashes with vitae, and paint the ritual sigils."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      defender:
+        - Resolve
+        - Willpower
+  duration:
+    kind: night
+    label: One night
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> malediction designed to starve enemies by fouling every mouthful of vitae they drink.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Contest:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** Parchment inscribed with the target's name, its burnt ashes, and the caster's vitae.
+- **Process:** {frontmatter.mechanics.process}
+- On a win, the victim violently regurgitates all blood consumed for the rest of the night as though it were mortal food.
+- Only ingesting ashes eases their Hunger during the curse, and even then Hunger cannot drop below 3.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

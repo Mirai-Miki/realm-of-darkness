@@ -1,0 +1,57 @@
+---
+slug: v5:predator-type:siren
+kind: v5:predator-type
+name: Siren
+summary: Seductive hunter who disguises feeding beneath romance or sexual encounters.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - core
+  - social
+sources:
+  - book: Core Book
+    page: 178
+  - book: Core Book
+    page: 308
+    note: Hunting pool
+mechanics:
+  huntingPool:
+    attacker:
+      - Charisma
+      - Subterfuge
+  disciplineChoices:
+    - v5:discipline:fortitude
+    - v5:discipline:presence
+  specialtyChoices:
+    - Persuasion (Seduction)
+    - Subterfuge (Seduction)
+  humanityDelta: 0
+  bloodPotencyDelta: 0
+  grantsAdvantages:
+    - slug: v5:merit:beautiful
+      dots: 2
+  grantsFlaws:
+    - slug: v5:flaw:enemies
+      dots: 1
+      note: A jilted lover or jealous former partner
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Sirens blend desire and predation, using charm, clubs, or fleeting intimacy to isolate partners and drink beneath the cover of passion. Past lovers who slip free frequently linger as bitter rivals, stalkers, or fragile Touchstones.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Merit:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**2 dots**).
+- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**1 dot**)—a spurned lover or envious partner.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

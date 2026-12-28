@@ -1,0 +1,97 @@
+---
+slug: v5:power:auspex:fatal-flaw
+kind: v5:power
+name: Fatal Flaw
+summary: Study a target to uncover their weakest mental or physical defense pool and gain +2 dice attacking it.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - combat
+sources:
+  - book: Players Guide
+    page: 71
+mechanics:
+  discipline: v5:discipline:auspex
+  level: 3
+  passive: false
+  amalgam:
+    discipline: v5:discipline:oblivion
+    level: 1
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Auspex
+      defender:
+        - Composure
+        - Subterfuge
+      note: Mental weakness check.
+    - attacker:
+        - Intelligence
+        - Auspex
+      defender:
+        - Stamina
+        - Subterfuge
+      note: Physical weakness check.
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:auspex:fatal-flaw:active
+    name: Fatal Flaw
+    description: Grants +2 dice to attacks targeting the observed foe's weakest defense pool for the scene.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - auspex
+      - combat
+    sourceRef: Players Guide p71
+    modifiers:
+      - kind: roll
+        slug: fatal-flaw-attack-bonus
+        label: Fatal Flaw (weakest defense)
+        selectors:
+          - action:attack
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:auspex:fatal-flaw:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power (Amalgam: <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}) that reveals entropic weak points in a foe's body or psyche.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Spend one turn observing the subject and roll <DicePool pool={frontmatter.mechanics.dicePools[0]} /> (mental) or <DicePool pool={frontmatter.mechanics.dicePools[1]} /> (physical).
+- A win exposes the target's lowest defense pool in that category and grants +2 dice on attacks exploiting it for the scene.
+- Sharing the discovered flaw lets allies claim a +1 die bonus when targeting that same weakness.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

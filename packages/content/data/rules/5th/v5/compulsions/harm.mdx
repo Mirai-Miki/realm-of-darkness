@@ -1,0 +1,75 @@
+---
+slug: v5:compulsion:harm
+kind: v5:compulsion
+name: Harm
+summary: Inflict physical, social, or emotional pain purely for its own sake, taking a two-dice penalty on non-destructive actions.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - universal-compulsion
+sources:
+  - book: Core Book
+    page: 209
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: universal
+  compulsionKey: Harm
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:harm
+    name: Harm
+    description: Subtract two dice from actions not immediately causing harm until a target is incapacitated, destroyed, or driven off.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - universal
+    sourceRef: Core Book p209
+    modifiers:
+      - kind: roll
+        slug: harm-penalty
+        label: Harm
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:harm
+---
+
+## Overview
+
+This universal Compulsion (d10 result 6–7 on the random Compulsion table) drives the vampire toward cruelty and ruin, seeking suffering rather than blood or status.
+
+## System
+
+- Pursue harm against a person or possession; social cruelty and emotional torment qualify alongside physical violence.
+- Apply a {frontmatter.mechanics.penaltyDice}-die penalty to pools that do not directly inflict damage or distress on a target.
+- If directed at an object, that item must matter deeply to someone the vampire cares about (including themselves).
+- Clears once a target is driven away, destroyed, or incapacitated; Willpower cannot suppress the Compulsion.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,72 @@
+---
+slug: v5:power:fortitude:resilience
+kind: v5:power
+name: Resilience
+summary: Permanently add Fortitude rating to the character's maximum Health track.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+  - passive
+sources:
+  - book: Core Book
+    page: 258
+mechanics:
+  discipline: v5:discipline:fortitude
+  level: 1
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects:
+  - slug: v5:power:fortitude:resilience:passive
+    name: Resilience
+    description: Adds Fortitude rating to maximum Health boxes.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - fortitude
+    sourceRef: Core Book p258
+    modifiers:
+      - kind: sheet
+        slug: resilience-health-bonus
+        label: Resilience
+        target: tracker.health.max
+        op: add
+        value: "@sheet.disciplines.fortitude.rating"
+        overflowPolicy: keep
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:fortitude:resilience:passive
+---
+
+## Overview
+
+A passive Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power reinforcing the undead frame to endure greater trauma.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Add your <RuleLink slug={frontmatter.mechanics.discipline} /> rating to your maximum Health track.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

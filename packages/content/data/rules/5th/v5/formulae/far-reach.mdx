@@ -1,0 +1,66 @@
+---
+slug: v5:formula:far-reach
+kind: v5:formula
+name: Far Reach
+summary: Telekinetically push, pull, or lift light objects and resisting targets within close visual range.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - telekinesis
+sources:
+  - book: Core Book
+    page: 284
+    pageEnd: 285
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 1
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "Alchemist's Blood"
+    - "Choleric human blood"
+    - "Melted nylon fibers, grated fridge magnet, or online nootropics"
+  dicePools:
+    - attacker:
+        - Resolve
+        - Thin-Blood Alchemy
+      defender:
+        - Strength
+        - Athletics
+      note: "Shoving or pulling a resisting target"
+    - attacker:
+        - Resolve
+        - Thin-Blood Alchemy
+      difficulty: 3
+      note: "Sustaining suspension each subsequent turn"
+    - attacker:
+        - Wits
+        - Thin-Blood Alchemy
+      note: "Delicate manipulation at Storyteller-assigned Difficulty"
+  duration:
+    kind: turn
+    label: "One turn unless sustained"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that projects unseen mental force to tug, hoist, or shove nearby matter and foes without contact.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Unresisted Objects:** Move items or bodies under 100 kg visible within 10 meters. Velocity rarely hurts targets (though fragile objects may shatter); small blades or metal implements strike via Resolve + Thin-Blood Alchemy at −2 dice for +1 damage.
+- **Resisting Targets:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />. Winning drags the foe into melee reach or hurls them `margin` meters away, knocking them prone and inflicting `margin` Superficial damage.
+- **Sustaining & Precision:** Keeping a weight airborne demands <DicePool pool={frontmatter.mechanics.dicePools[1]} /> every turn. Intricate tasks use <DicePool pool={frontmatter.mechanics.dicePools[2]} />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

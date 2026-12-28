@@ -1,0 +1,71 @@
+---
+slug: v5:flaw:hopeless-addiction
+kind: v5:flaw
+name: Hopeless Addiction
+summary: Suffer a two-die penalty across pools unless your last vessel used your chosen substance.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - substance-use
+sources:
+  - book: Core Book
+    page: 179
+mechanics:
+  category: flaw
+  group: substance-use
+  dots:
+    - 2
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:hopeless-addiction
+    name: Hopeless Addiction
+    description: Subtract two dice from pools when your last feeding lacked your chosen drug, excluding actions to obtain it immediately.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - substance-use
+    sourceRef: Core Book p179
+    modifiers:
+      - kind: roll
+        slug: hopeless-addiction-penalty
+        label: Hopeless Addiction
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:hopeless-addiction
+---
+
+## Overview
+
+A severe craving for a mortal drug dominates your feeding habits, plunging you into debilitating withdrawal without regular doses.
+
+## System
+
+- Name the specific substance; blood laced with it retains its normal core drug effects.
+- If the last vessel you fed from was not using that drug, subtract **2 dice** from all pools except actions aimed at securing a dose right away.
+- Refusing unlaced blood or limiting prey exclusively to users also triggers <RuleLink slug="v5:flaw:prey-exclusion" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

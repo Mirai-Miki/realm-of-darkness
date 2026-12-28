@@ -1,0 +1,57 @@
+---
+slug: v5:power:blood-sorcery:scorpions-touch
+kind: v5:power
+name: Scorpion's Touch
+summary: Transmute vitae into a contact poison that knocks mortals unconscious and burns vampires.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - sorcery
+  - offense
+  - poison
+sources:
+  - book: Core Book
+    page: 273
+    pageEnd: 274
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: One or more Rouse Checks
+  dicePools:
+    - attacker:
+        - Strength
+        - Blood Sorcery
+      defender:
+        - Stamina
+        - Occult
+      note: Fortitude substitutes for Occult on defense
+  duration:
+    kind: scene
+    label: One scene (poison potency)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that brews viscous venomous vitae inside the body for blade coating, spitting, or vein-to-fang traps.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Each Rouse Check takes one turn to produce enough poison to coat one bladed melee weapon or spit one mouthful (Dexterity + Athletics, dodgeable as a ranged attack); direct kisses or drinking from the user's vein also transmit it.
+- The venom dissipates in liquids, clogs syringes, fails on bullets or arrows, and cannot be delivered through the user's own bite.
+- On contact, roll the contest: the margin inflicts Aggravated Health damage to mortals (1 or more points knocks them unconscious) and unhalved Superficial Health damage to vampires.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

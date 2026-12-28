@@ -1,0 +1,76 @@
+---
+slug: v5:compulsion:morbidity
+kind: v5:compulsion
+name: Morbidity
+summary: Feel compelled to push something from life to death or back again, penalizing unrelated actions by two dice.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - clan-compulsion
+  - hecata
+sources:
+  - book: Players Guide
+    page: 24
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: clan
+  clan: v5:clan:hecata
+  compulsionKey: Morbidity
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:morbidity
+    name: Morbidity
+    description: Subtract two dice from actions not directed at ending or resurrecting something until fulfilled.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - hecata
+    sourceRef: Players Guide p24
+    modifiers:
+      - kind: roll
+        slug: morbidity-penalty
+        label: Morbidity
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:morbidity
+---
+
+## Overview
+
+The Clan Compulsion of <RuleLink slug={frontmatter.mechanics.clan} /> grips the vampire with an urgent fascination for the boundary between living and dead, seeking to tip something across that threshold.
+
+## System
+
+- Subtract {frontmatter.mechanics.penaltyDice} dice from any action not aimed at terminating or reviving something.
+- Targets need not be living beings; objects, conversations, or abstract concepts may satisfy the urge figuratively or literally.
+- Persists until the vampire successfully ends or restores something to life.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

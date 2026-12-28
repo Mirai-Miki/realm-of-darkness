@@ -1,0 +1,88 @@
+---
+slug: v5:ritual:douse-the-fear
+kind: v5:ritual
+name: Douse the Fear
+summary: Scorch a sacred symbol to grant two bonus dice against Rotschreck for a night, or total immunity on a critical win.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-1
+  - frenzy
+sources:
+  - book: Players Guide
+    page: 99
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 1
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "A holy symbol or sacred text (such as a crucifix, Bible, or Qur'an)"
+  process: "Touch the sacred item briefly to open flame; full destruction is unnecessary."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 2
+  duration:
+    kind: night
+    label: One night
+effects:
+  - slug: v5:ritual:douse-the-fear:active
+    name: Douse the Fear
+    description: Grants +2 dice on tests to resist Rotschreck (terror frenzy) for one night.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: night
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - ritual
+      - blood-sorcery
+      - frenzy
+    sourceRef: Players Guide p99
+    modifiers:
+      - kind: roll
+        slug: douse-the-fear-rotschreck
+        label: Douse the Fear
+        selectors:
+          - roll:frenzy
+          - action:rotschreck
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:ritual:douse-the-fear:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ritual that temporarily blunts the vampire's instinctive dread of fire.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** Any sacred relic or scripture (for example, a cross, Bible, or Qur'an).
+- **Process:** {frontmatter.mechanics.process}
+- **Win:** Adds two bonus dice to every roll made to resist Rötschreck.
+- **Critical Win:** Removes the need to make terror frenzy rolls entirely for the night.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

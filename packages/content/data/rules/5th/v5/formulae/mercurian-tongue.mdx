@@ -1,0 +1,52 @@
+---
+slug: v5:formula:mercurian-tongue
+kind: v5:formula
+name: Mercurian Tongue
+summary: Temporarily speak the native language of the mortal whose blood fueled the distillation.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - social
+sources:
+  - book: Players Guide
+    page: 103
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 1
+  cost:
+    kind: special
+    rouseChecks: 1
+    note: "Spend 1 Willpower and feed to swap to another mortal's native language"
+  ingredients:
+    - "Alchemist's Blood"
+    - "Blood of a mortal native speaker of another tongue"
+    - "Fish or bird tongue"
+    - "Imported hot sauce"
+    - "Copper filings"
+  dicePools: []
+  duration:
+    kind: special
+    label: "One night, or until feeding on a speaker of the user's native language"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula enabling fluent speech in the native tongue of the donor mortal used during brewing.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- While active, the alchemist converses naturally in the initial donor's first language.
+- Feeding from a different mortal while spending 1 Willpower shifts the granted fluency to that new victim's native language.
+- The effect ends early at dawn's rest or immediately after drinking from someone sharing the alchemist's own native tongue.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,59 @@
+---
+slug: v5:power:auspex:possession
+kind: v5:power
+name: Possession
+summary: Hijack a mortal's body through eye contact while leaving the vampire's own corpse in a torpor-like trance.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - possession
+sources:
+  - book: Core Book
+    page: 251
+    pageEnd: 252
+mechanics:
+  discipline: v5:discipline:auspex
+  level: 5
+  passive: false
+  amalgam:
+    discipline: v5:discipline:dominate
+    level: 3
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 2
+  dicePools:
+    - attacker:
+        - Resolve
+        - Auspex
+      defender:
+        - Resolve
+        - Intelligence
+  duration:
+    kind: special
+    label: Until voluntarily or forcibly ended
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power (Amalgam: <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}) that overrides a mortal's will completely so the vampire drives their flesh as a living vessel.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Works on mortals only (ghouls must already be Blood Bound to the user) and requires eye contact; a total failure grants that mortal permanent immunity for the story.
+- The vampire's own body lies oblivious unless struck by Aggravated damage, which severs control; riding through daylight demands staying-awake rolls.
+- Auspex, Presence, and Dominate function through the host, using the vampire's Skills rather than the victim's memories or habits (Manipulation + Performance vs. Wits + Insight to mimic mannerisms).
+- Aggravated damage to the host requires Resolve + Auspex (Difficulty 2 + damage) to maintain control; host death deals 3 Aggravated Willpower damage, and Storytellers should consider awarding Stains.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

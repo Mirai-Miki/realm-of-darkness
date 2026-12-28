@@ -1,0 +1,81 @@
+---
+slug: v5:power:auspex:heightened-senses
+kind: v5:power
+name: Heightened Senses
+summary: Add Auspex rating to all perception rolls and sharpen mundane senses, risking overload from extreme stimuli.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - perception
+sources:
+  - book: Core Book
+    page: 249
+mechanics:
+  discipline: v5:discipline:auspex
+  level: 1
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+    note: Extended use beyond a scene in intense environments may require Willpower at Storyteller discretion.
+  dicePools:
+    - attacker:
+        - Wits
+        - Resolve
+      difficulty: 3
+      note: Dampen senses in time against sudden extreme stimuli to avoid overload.
+  duration:
+    kind: special
+    label: Until deactivated
+effects:
+  - slug: v5:power:auspex:heightened-senses:active
+    name: Heightened Senses
+    description: Adds Auspex rating to perception dice pools while active.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - auspex
+    sourceRef: Core Book p249
+    modifiers:
+      - kind: roll
+        slug: heightened-senses-perception-bonus
+        label: Heightened Senses
+        selectors:
+          - action:perception
+        target: pool
+        op: add
+        value: "@sheet.disciplines.auspex.rating"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:auspex:heightened-senses:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that amplifies sight, hearing, smell, and touch far past mortal limits, letting the vampire pierce darkness or catch faint cues.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Add the user's <RuleLink slug={frontmatter.mechanics.discipline} /> rating to all perception dice pools while active.
+- Sudden blinding light, deafening blasts, or overwhelming odors force <DicePool pool={frontmatter.mechanics.dicePools[0]} /> (higher Difficulty as warranted); failure imposes a -3 dice penalty to perception pools for the remainder of the scene.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,90 @@
+---
+slug: v5:ritual:one-with-the-blade
+kind: v5:ritual
+name: One with the Blade
+summary: Permanently dedicate one melee weapon that never dulls and grants +2 combat dice when anointed with vitae for a scene.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-3
+  - combat
+  - buff
+sources:
+  - book: Players Guide
+    page: 101
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 3
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: Subsequent combat anointments also cost 1 Rouse Check (one turn) for a full scene
+  ingredients:
+    - One melee weapon
+    - Enough caster's vitae to immerse the weapon completely
+  process: "Submerge the melee weapon entirely inside vitae, swear an oath dedicating unlife to it, and leave it undisturbed until dawn."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 4
+  duration:
+    kind: permanent
+    label: Permanent dedication (anointment lasts one scene)
+effects:
+  - slug: v5:ritual:one-with-the-blade:active
+    name: One with the Blade (Anointed)
+    description: Grants +2 dice to Melee combat rolls while wielding the anointed dedicated weapon for one scene.
+    category: buff
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - ritual
+      - blood-sorcery
+      - melee
+    sourceRef: Players Guide p101
+    modifiers:
+      - kind: roll
+        slug: one-with-the-blade-melee
+        label: One with the Blade
+        selectors:
+          - trait:skill.melee
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:ritual:one-with-the-blade:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> binding ritual that preserves a favored melee weapon indefinitely and empowers it with the sorcerer's vitae.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** A melee weapon and enough of the caster's blood to submerge it wholly.
+- **Process:** {frontmatter.mechanics.process}
+- While kept by the caster, the blade never rusts or dulls. Spending one turn and a Rouse Check to anoint it adds two bonus dice to combat pools using that weapon for the scene.
+- A vampire may hold only one dedicated weapon at once; replacing it requires destroying the previous one first. If another wielder claims it, the weapon ages rapidly and deals Aggravated damage (without bonus dice) if turned against its creator.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

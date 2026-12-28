@@ -1,0 +1,97 @@
+---
+slug: v5:formula:mandagloire
+kind: v5:formula
+name: Mandagloire
+summary: Release a pungent vapor that paralyzes mortals and severely cramps supernatural bodies.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - debuff
+  - combat
+sources:
+  - book: Players Guide
+    page: 104
+    pageEnd: 105
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 3
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "Alchemist's Blood"
+    - "Phlegmatic human blood"
+    - "Human fat"
+    - "Candle wax"
+    - "Ether"
+    - "Sesame oil"
+    - "Iron sulfate or verdigris"
+    - "Borax"
+  dicePools:
+    - attacker:
+        - Stamina
+        - Thin-Blood Alchemy
+      defender:
+        - Stamina
+        - Resolve
+      note: "Resisting the paralytic stench or poisoned Fixatio dose"
+  duration:
+    kind: special
+    label: "Three turns (supernaturals) or rest of scene (mortals)"
+effects:
+  - slug: v5:formula:mandagloire:active
+    name: Mandagloire
+    description: Rigor mortis cramping inflicts a 2-dice penalty on all Physical rolls for supernatural victims.
+    category: debuff
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: rounds
+      rounds: 3
+      tickTiming: end_of_turn
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - formula
+      - thin-blood-alchemy
+      - paralysis
+    sourceRef: "Players Guide pp. 104-105"
+    modifiers:
+      - kind: roll
+        slug: mandagloire-physical-penalty
+        label: Mandagloire
+        selectors:
+          - category:physical
+        target: pool
+        op: add
+        value: -2
+        applicationMode: auto
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: other
+    definitionRef:
+      source: content
+      refId: v5:formula:mandagloire:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula—nicknamed "The Funk"—whose foul vapors lock mortal limbs and stiffen supernatural muscles.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Spilling blood tapped from the athanor blankets a room (or an entire house on a critical win) in noxious fumes, resisted with <DicePool pool={frontmatter.mechanics.dicePools[0]} />.
+- Mortals who fail freeze in conscious paralysis for the scene; supernatural beings suffer intense cramping (−2 dice on Physical rolls for three turns).
+- **Fixatio:** May be laced into food or drink as an ingestible toxin, or burned to disperse the same vapor.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

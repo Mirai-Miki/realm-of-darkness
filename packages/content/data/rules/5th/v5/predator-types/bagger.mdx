@@ -1,0 +1,61 @@
+---
+slug: v5:predator-type:bagger
+kind: v5:predator-type
+name: Bagger
+summary: Scavenger of stored, cold, or black-market blood who avoids hunting living prey.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - core
+  - stealth
+sources:
+  - book: Core Book
+    page: 176
+  - book: Core Book
+    page: 307
+    note: Hunting pool
+  - book: Players Guide
+    page: 107
+    note: Banu Haqim Blood Sorcery access
+mechanics:
+  huntingPool:
+    attacker:
+      - Intelligence
+      - Streetwise
+    note: Sourcing stored blood, morgue access, or illicit hospital supplies.
+  disciplineChoices:
+    - v5:discipline:blood-sorcery
+    - v5:discipline:obfuscate
+  specialtyChoices:
+    - Larceny (Lockpicking)
+    - Streetwise (Black Market)
+  humanityDelta: 0
+  bloodPotencyDelta: 0
+  grantsAdvantages:
+    - slug: v5:merit:iron-gullet
+      dots: 3
+  grantsFlaws:
+    - slug: v5:flaw:enemies
+      dots: 2
+      note: A creditor or rival who keeps you off open streets
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Baggers bypass direct predation by buying, pilfering, or diverting refrigerated blood bags and medical supplies, often leveraging graveyard-shift hospital access, burglary skills, or illicit brokers. <RuleLink slug="v5:clan:ventrue" /> characters cannot select this Predator Type.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> (<RuleLink slug="v5:clan:tremere" /> or <RuleLink slug="v5:clan:banu-haqim" /> only) or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Merit:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**3 dots**).
+- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**2 dots**)—for example, someone claiming you owe a debt or forcing you out of sight.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

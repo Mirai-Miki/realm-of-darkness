@@ -1,0 +1,77 @@
+---
+slug: v5:compulsion:covetousness
+kind: v5:compulsion
+name: Covetousness
+summary: Become fixated on claiming ownership of something in the scene, penalizing unrelated actions by two dice.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - clan-compulsion
+  - tzimisce
+sources:
+  - book: Companion
+    page: 19
+  - book: Players Guide
+    page: 54
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: clan
+  clan: v5:clan:tzimisce
+  compulsionKey: Covetousness
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:covetousness
+    name: Covetousness
+    description: Subtract two dice from actions not directed at claiming the chosen prize until owned or rendered unattainable.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - tzimisce
+    sourceRef: Players Guide p54
+    modifiers:
+      - kind: roll
+        slug: covetousness-penalty
+        label: Covetousness
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:covetousness
+---
+
+## Overview
+
+The Clan Compulsion of <RuleLink slug={frontmatter.mechanics.clan} /> awakens a possessive urge to claim a specific prize within the scene—an item, territory, or even a person—and bring it under the vampire's control.
+
+## System
+
+- Apply a {frontmatter.mechanics.penaltyDice}-die penalty to all actions not aimed at acquiring the desired target.
+- Persists until possession is secured (the Storyteller adjudicates what qualifies for non-object targets) or the prize becomes impossible to attain.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,70 @@
+---
+slug: v5:flaw:transparent
+kind: v5:flaw
+name: Transparent
+summary: Lose one die on all Subterfuge pools and you may never purchase dots in Subterfuge.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - looks
+sources:
+  - book: Players Guide
+    page: 120
+mechanics:
+  category: flaw
+  group: looks
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:transparent
+    name: Transparent
+    description: Subtract one die from Subterfuge dice pools.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - looks
+    sourceRef: Players Guide p120
+    modifiers:
+      - kind: roll
+        slug: transparent-subterfuge-penalty
+        label: Transparent
+        selectors:
+          - trait:skill.subterfuge
+        target: pool
+        op: add
+        value: -1
+        applicationMode: auto
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:transparent
+---
+
+## Overview
+
+Guilt, rigid honesty, or unmistakable tells ruin your ability to spin convincing falsehoods.
+
+## System
+
+- Subtract **1 die** from every dice pool that uses **Subterfuge**.
+- The character cannot acquire dots in **Subterfuge**.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,70 @@
+---
+slug: v5:flaw:night-terrors
+kind: v5:flaw
+name: Night Terrors
+summary: Once per session, waking nightmares inflict a one-die penalty on all actions for the scene.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - thin-blood
+sources:
+  - book: Players Guide
+    page: 135
+mechanics:
+  category: flaw
+  group: thin-blood
+  dots:
+    - 1
+  thinBloodOnly: true
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:night-terrors
+    name: Night Terrors
+    description: Once per session when nightmares strike, subtract one die from all actions for the remainder of the scene.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - thin-blood
+    sourceRef: Players Guide p135
+    modifiers:
+      - kind: roll
+        slug: night-terrors-penalty
+        label: Night Terrors
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:night-terrors
+---
+
+## Overview
+
+A zero-dot <RuleLink slug="v5:clan:thin-blood" /> Flaw (balancing one Thin-Blood Merit) where forgotten daytime dreams crash violently into waking nights.
+
+## System
+
+- Once per session—usually under strain or high Hunger—vivid nightmare visions bleed into reality.
+- Subtract **1 die** from all actions for the rest of that scene.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

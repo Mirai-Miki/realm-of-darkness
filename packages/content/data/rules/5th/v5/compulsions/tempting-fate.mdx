@@ -1,0 +1,78 @@
+---
+slug: v5:compulsion:tempting-fate
+kind: v5:compulsion
+name: Tempting Fate
+summary: Choose the riskiest, most daring solution to the next problem, taking a two-dice penalty on safer approaches.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - clan-compulsion
+  - ravnos
+sources:
+  - book: Companion
+    page: 9
+  - book: Players Guide
+    page: 42
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: clan
+  clan: v5:clan:ravnos
+  compulsionKey: Tempting Fate
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:tempting-fate
+    name: Tempting Fate
+    description: Subtract two dice from attempts at solving the next problem that fall short of the boldest or most hazardous option.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - ravnos
+    sourceRef: Players Guide p42
+    modifiers:
+      - kind: roll
+        slug: tempting-fate-penalty
+        label: Tempting Fate
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:tempting-fate
+---
+
+## Overview
+
+The Clan Compulsion of <RuleLink slug={frontmatter.mechanics.clan} /> nudges the vampire to dance close to ruin, favoring reckless bravado over cautious planning.
+
+## System
+
+- When confronting the next problem, any approach less bold or hazardous than the riskiest option incurs a {frontmatter.mechanics.penaltyDice}-die penalty.
+- Especially dramatic or dangerous stunts may earn Storyteller bonus dice; the vampire may rally allies or proceed solo.
+- Lasts until the problem is resolved or further attempts are no longer possible.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,54 @@
+---
+slug: v5:power:auspex:reveal-temperament
+kind: v5:power
+name: Reveal Temperament
+summary: Discern a mortal's blood Resonance and Dyscrasias—or a vampire's most recent victim's Resonance—by scent.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - resonance
+  - detection
+sources:
+  - book: Players Guide
+    page: 70
+    pageEnd: 71
+mechanics:
+  discipline: v5:discipline:auspex
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Auspex
+      defender:
+        - Composure
+        - Subterfuge
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that reads emotional humors through scent, identifying Resonance, Dyscrasias, and traces of recent Kindred feeding.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- On a win against a mortal, learn their active Resonance and any Dyscrasia in their blood; a critical also adds +2 dice to social interactions with that mortal for the scene.
+- On a win against a vampire, learn the Resonance of their latest meal; a critical further indicates their hunting method and Predator Type.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

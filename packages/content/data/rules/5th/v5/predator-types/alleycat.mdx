@@ -1,0 +1,57 @@
+---
+slug: v5:predator-type:alleycat
+kind: v5:predator-type
+name: Alleycat
+summary: Forceful street hunter who ambushes, subdues, and feeds from victims directly.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - core
+  - combat
+sources:
+  - book: Core Book
+    page: 175
+    pageEnd: 176
+  - book: Core Book
+    page: 307
+    note: Hunting pool
+mechanics:
+  huntingPool:
+    attacker:
+      - Strength
+      - Brawl
+    note: Use Wits + Streetwise to locate criminal targets when acting as a street vigilante.
+  disciplineChoices:
+    - v5:discipline:celerity
+    - v5:discipline:potence
+  specialtyChoices:
+    - Intimidation (Stickups)
+    - Brawl (Grappling)
+  humanityDelta: -1
+  bloodPotencyDelta: 0
+  grantsAdvantages:
+    - slug: v5:background:contacts
+      dots: 3
+      note: Criminal underworld contacts
+  grantsFlaws: []
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Alleycats rely on direct violence or overwhelming intimidation to secure blood, pinning down lone pedestrians and overpowering them before escaping into the night. Some disguise the assault as a mugging or silence survivors through threats or mental compulsion, drawing on hardened street, military, or criminal habits.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Humanity:** {frontmatter.mechanics.humanityDelta} dot
+- **Advantages:** Gain **3 dots** in <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> drawn from criminal circles.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

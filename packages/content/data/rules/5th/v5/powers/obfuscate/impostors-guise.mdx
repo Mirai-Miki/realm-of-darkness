@@ -1,0 +1,59 @@
+---
+slug: v5:power:obfuscate:impostors-guise
+kind: v5:power
+name: Impostor's Guise
+summary: Adopt the exact likeness, voice, and bearing of a specific studied human individual.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - disguise
+sources:
+  - book: Core Book
+    page: 263
+mechanics:
+  discipline: v5:discipline:obfuscate
+  level: 5
+  passive: false
+  prerequisites:
+    - v5:power:obfuscate:mask-of-a-thousand-faces
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Wits
+        - Obfuscate
+      difficulty: 4
+      note: Hidden Storyteller roll for physical resemblance
+    - attacker:
+        - Manipulation
+        - Performance
+      note: Mimicking voice and mannerisms on a standard win
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power forging a convincing replica of one specific mortal across any build or gender after close observation.
+
+## System
+
+- **Prerequisite:** <RuleLink slug="v5:power:obfuscate:mask-of-a-thousand-faces" />
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Likeness Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Behavior Roll:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Requires studying the target's face for 5 minutes from varied angles, plus 10 more minutes observing voice and habits (human forms only).
+- A failed likeness roll alerts close acquaintances immediately; a standard win requires Performance tests to sell speech and poise, while a critical win creates a seamless imitation with no extra rolls.
+- Piercing requires <RuleLink slug="v5:power:auspex:sense-the-unseen" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

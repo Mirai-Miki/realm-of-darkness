@@ -1,0 +1,48 @@
+---
+slug: v5:power:protean:earth-meld
+kind: v5:power
+name: Earth Meld
+summary: Sink into natural earth, stone, or soil to hide or sleep through the day.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - survival
+  - stealth
+sources:
+  - book: Core Book
+    page: 270
+mechanics:
+  discipline: v5:discipline:protean
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: special
+    label: One day or more, or until disturbed
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power dissolving the vampire's body straight into raw earth or stone for refuge and day-sleep.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Requires no roll, but only functions on natural ground (soil, grass, rock)—never asphalt, concrete, or manufactured flooring.
+- Sinking takes one turn and leaves carried equipment lying on the surface.
+- Retain awareness of nearby activity while melded, except during day-sleep, when disturbances wake the vampire normally.
+- Unless entering torpor, the user rises the following night.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

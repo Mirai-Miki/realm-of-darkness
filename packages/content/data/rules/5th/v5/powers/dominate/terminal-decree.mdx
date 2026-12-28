@@ -1,0 +1,45 @@
+---
+slug: v5:power:dominate:terminal-decree
+kind: v5:power
+name: Terminal Decree
+summary: Remove Dominate's barrier against commanding self-harm or suicidal acts.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - command
+sources:
+  - book: Core Book
+    page: 257
+mechanics:
+  discipline: v5:discipline:dominate
+  level: 5
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+    note: No additional Hunger cost; high risk of Humanity Stains
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A passive Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> mastery that overrides instinctual self-preservation, enabling lethal orders against mortals and vampires alike.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Commands pointing toward severe injury or death no longer fail automatically; targets must resist using the underlying power's normal roll.
+- Mortals may be driven to lethal acts, and Kindred can even be forced toward fire or sunlight, though severe Tenet violations risk Stains.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

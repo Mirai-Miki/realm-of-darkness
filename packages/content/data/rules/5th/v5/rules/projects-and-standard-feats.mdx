@@ -1,0 +1,82 @@
+---
+slug: v5:rule:projects-and-standard-feats
+kind: rule:system
+name: Projects and Standard Feats
+summary: Appendix I mental/physical/social feat pools, Appendix II downtime Projects (Launch & Goal rolls), and Streamlined Projects.
+edition: 5th
+splats:
+  - vampire5th
+  - ghoul5th
+tags:
+  - core-rules
+  - projects
+  - standard-feats
+  - downtime
+sources:
+  - book: Core Book
+    page: 409
+    pageEnd: 415
+  - book: Core Book
+    page: 417
+    pageEnd: 421
+  - book: Core Errata V5 2.0
+    page: 5
+    note: Integrates PDF-only Appendices I (Standard Feats) and II (Projects) into Core Book
+  - book: Players Guide
+    page: 214
+    pageEnd: 215
+    note: One-Roll and Streamlined Project systems
+errata:
+  - source: Core Errata V5 2.0
+    page: 5
+    summary: Incorporates Appendices I (Standard Feats), II (Projects), and III (Advice for Considerate Play) into the core rulebook text.
+mechanics:
+  topic: downtime-and-feats
+  dicePools:
+    - attacker:
+        - Skill
+        - Background
+      note: Project Launch roll vs. Difficulty (Scope + 2); no Willpower or Blood Surge.
+    - attacker:
+        - Charisma
+        - Subterfuge
+      defender:
+        - Composure
+        - Insight
+      note: Example Standard Social Feat (fast-talk).
+  relatedRules:
+    - v5:rule:simple-tests-and-taking-half
+    - v5:rule:memoriam
+    - v5:rule:experience-and-improvement
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Appendices I and II pair quick-reference dice pools for recurring Mental, Physical, and Social actions with a structured Project system for long-running schemes, supplemented by _Players Guide_ streamlined variants.
+
+## System
+
+### Standard Feats (Core Book pp. 409–417)
+
+- **Mental:** Artistic Creation, Computer Use, Concealment, Explosives, Perception, Preparedness, Research, Tracking.
+- **Physical:** Climbing, Driving, Falling Damage, Feats of Strength, Intrusion, Pursuit, Shadowing, Sleight of Hand, Sneaking, Swimming.
+- **Social:** Artistic Performance, Carousing, Credibility, Fast-Talk (`Cha + Subterfuge` vs. `Com + Insight`), Interrogation (peaceful `Man + Insight` vs. `Wits + Com`; torture `Man + Intimidation` vs. `Com + Res` deals Resolve Aggravated regardless of win), Intimidation (subtle `Man + Intim.` or blatant `Str + Intim.`), Oration (`Cha + Perf.`), Seduction.
+
+### Full Projects (Core Book pp. 418–421)
+
+- **Scope & Increment:** Set target dot gain (**Scope**) and time step (roughly total span ÷ 10; tasks under 10 days use extended tests).
+- **Launch roll:** Roll `Skill + Background` vs. Difficulty `Scope + 2` (no Willpower or Blood Surge). Success stakes `Scope + 1 − margin` dots (minimum 1; critical stakes 0). Failure raises retry Difficulty by +1; total failure creates or activates enemies.
+- **Goal roll:** Start a **Project Die** at `10` (counting down each increment). Test vs. current Project Die pool (no Willpower, Blood Surge, or player criticals; opposition criticals count). Margin lowers the die; reaching `0` completes the scheme. Losses remove staked Background dots (collapsing at 0).
+- **Longue Durée & Opposition:** Century-spanning plots launch in <RuleLink slug="v5:rule:memoriam" />. Hijacking or looting an enemy project uses a Difficulty 5 extended test targeting `15 − Project Die`.
+
+### Streamlined & One-Roll Projects (_Players Guide_ pp. 214–215)
+
+- Set **2–6 milestones** (typically 3–6) and **1–5 attempts** (or 1 roll for One-Roll Projects).
+- Include **2 Hunger dice** for safe projects, **3** for risky ones (1 for pools of 3 or fewer). Reaching milestones succeeds; Messy Critical adds a complication and Bestial Failure imposes a major setback.
+- See <RuleLink slug="v5:rule:memoriam" /> and <RuleLink slug="v5:rule:simple-tests-and-taking-half" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

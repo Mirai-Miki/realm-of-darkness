@@ -1,0 +1,60 @@
+---
+slug: v5:power:dominate:dementation
+kind: v5:power
+name: Dementation
+summary: Erode a conversational partner's composure to inflict Willpower damage and breakdowns.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - social
+sources:
+  - book: Core Book
+    page: 256
+    pageEnd: 257
+mechanics:
+  discipline: v5:discipline:dominate
+  level: 2
+  passive: false
+  amalgam:
+    discipline: v5:discipline:obfuscate
+    level: 2
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: One Rouse Check per target per scene
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Dominate
+      defender:
+        - Composure
+        - Intelligence
+      note: Inflicts Superficial Willpower damage
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} that slips corrosive pressure into ordinary speech, unraveling a victim's grip on sanity.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- After starting a conversation, you may engage one target per turn in the contested roll to inflict Superficial Willpower damage; targeting extra victims requires a separate Rouse Check each.
+- Mortals who become Impaired suffer a severe breakdown tailored to their temperament and Resonance.
+- Kindred who become Impaired immediately gain a Compulsion selected by the user.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,67 @@
+---
+slug: v5:loresheet-tier:the-circulatory-system:tier-5
+kind: v5:loresheet-tier
+name: Blood Sommelier
+summary: Add two dice to identify Resonance, gain three background dots, and appraise a top vessel once per story.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - resonance
+  - background
+sources:
+  - book: Core Book
+    page: 386
+mechanics:
+  loresheet: v5:loresheet:the-circulatory-system
+  level: 5
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:the-circulatory-system:tier-5:bonus
+    name: Blood Sommelier
+    description: Add two dice to tests made to identify blood Resonance.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - resonance
+    sourceRef: Core Book p386
+    modifiers:
+      - kind: roll
+        slug: blood-sommelier-resonance
+        label: Blood Sommelier
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:the-circulatory-system:tier-5:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> marking mastery of blood tasting, grading, and refinement.
+
+## System
+
+- Add **2 dice** to any test made to determine blood Resonance.
+- Assign **3 dots** across <RuleLink slug="v5:background:contacts" />, <RuleLink slug="v5:background:allies" />, or Haven Merits reflecting your setup.
+- Once per story, ask the Storyteller to reveal the properties of the most valuable vessel's blood.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

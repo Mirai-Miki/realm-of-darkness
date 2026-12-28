@@ -1,0 +1,70 @@
+---
+slug: v5:flaw:creepy
+kind: v5:flaw
+name: Creepy
+summary: Your sinister haven inflicts a two-die penalty on Social pools calming or seducing mortal guests.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - haven
+sources:
+  - book: Core Book
+    page: 188
+mechanics:
+  category: flaw
+  group: haven
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:creepy
+    name: Creepy
+    description: Subtract two dice from Social tests to seduce or reassure mortal guests inside your haven.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - haven
+    sourceRef: Core Book p188
+    modifiers:
+      - kind: roll
+        slug: creepy-social-penalty
+        label: Creepy (Haven)
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:creepy
+---
+
+## Overview
+
+Grim décor, decay, or an oppressive layout gives your <RuleLink slug="v5:background:haven" /> the vibe of a killer's lair.
+
+## System
+
+- Subtract **2 dice** from Social tests attempting to seduce, soothe, or put human visitors at ease inside the haven.
+- Suspicious neighbors may gossip about the property or call local authorities.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

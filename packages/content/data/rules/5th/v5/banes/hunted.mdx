@@ -1,0 +1,42 @@
+---
+slug: v5:bane:hunted
+kind: v5:bane
+name: Hunted
+summary: Non-Salubri drinking Salubri vitae must resist Hunger Frenzy, and activating Disciplines makes the third eye weep vitae.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - salubri
+sources:
+  - book: Companion
+    page: 15
+  - book: Players Guide
+    page: 47
+errata:
+  - source: Players Guide
+    page: 47
+    summary: Clarified that supernatural powers hiding the entire Salubri can obscure the third eye.
+mechanics:
+  clan: v5:clan:salubri
+  variant: primary
+  scalesWithBaneSeverity: true
+  dicePools: []
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+The vitae of <RuleLink slug={frontmatter.mechanics.clan} /> carries a deadly allure for other Kindred, and every Cyclops bears a bleeding third eye that advertises their cursed lineage.
+
+## System
+
+- Any non-Salubri vampire who slakes at least 1 Hunger on Salubri Blood must pass a Hunger Frenzy test at Difficulty `2 + Bane Severity` (or `3 + Bane Severity` for <RuleLink slug="v5:clan:banu-haqim" />); failure forces them to keep feeding until pulled away.
+- Each Salubri inherits a physical third eye on the brow—sometimes inhuman in shape—that can be veiled by mundane clothing, but only supernatural powers that conceal the entire vampire can hide it.
+- Activating any Discipline causes the third eye to bleed vitae in proportion to the power's level, prompting Hunger Frenzy tests from nearby Kindred at Hunger 4 or higher.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

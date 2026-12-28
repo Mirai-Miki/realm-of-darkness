@@ -1,0 +1,71 @@
+---
+slug: v5:bane:repulsiveness
+kind: v5:bane
+name: Repulsiveness
+summary: Counts as having the Repulsive Flaw (-2), cannot improve Looks, and takes -Bane Severity to disguise as non-deformed.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - nosferatu
+sources:
+  - book: Core Book
+    page: 85
+errata:
+  - source: Core Errata V5 2.0
+    page: 1
+    summary: Updated "Revolting Flaw" to "Repulsive Flaw", changed disguise wording to "as non-deformed", and clarified being seen does not normally breach the Masquerade.
+mechanics:
+  clan: v5:clan:nosferatu
+  variant: primary
+  scalesWithBaneSeverity: true
+  dicePools: []
+effects:
+  - slug: v5:bane:repulsiveness
+    name: Repulsiveness
+    description: Subtract Bane Severity from attempts to disguise yourself as non-deformed (including Mask of a Thousand Faces and Impostor's Guise).
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+      - nosferatu
+    sourceRef: Core Book p85
+    modifiers:
+      - kind: roll
+        slug: repulsiveness-disguise-penalty
+        label: Repulsiveness (Disguise)
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:bane:repulsiveness
+---
+
+## Overview
+
+The Embrace twists every member of <RuleLink slug={frontmatter.mechanics.clan} /> into a monstrous, deeply unsettling figure who can never pass easily among conventional mortals.
+
+## System
+
+- All Nosferatu automatically possess the <RuleLink slug="v5:flaw:repulsive" /> Flaw (-2) and may never raise their Looks Merit rating. (The -2 Social penalty is carried by Repulsive rather than duplicated here.)
+- Any attempt to disguise the vampire as non-deformed—including <RuleLink slug="v5:power:obfuscate:mask-of-a-thousand-faces" /> and <RuleLink slug="v5:power:obfuscate:impostors-guise" />—suffers a dice penalty equal to **Bane Severity**.
+- Per the Core Errata 2.0 update, simply being seen does not ordinarily breach the Masquerade; mortals view most Nosferatu as frighteningly disfigured rather than explicitly supernatural.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,67 @@
+---
+slug: v5:loresheet-tier:bankers-of-dunsirn:tier-3
+kind: v5:loresheet-tier
+name: Money Enhances
+summary: Add one bonus die to any roll that benefits from your personally owned equipment.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - hecata
+  - bloodline
+  - equipment
+sources:
+  - book: Players Guide
+    page: 223
+mechanics:
+  loresheet: v5:loresheet:bankers-of-dunsirn
+  level: 3
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:bankers-of-dunsirn:tier-3:bonus
+    name: Money Enhances
+    description: Add 1 die to rolls utilizing your own high-end personal equipment.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - hecata
+      - equipment
+    sourceRef: Players Guide p223
+    modifiers:
+      - kind: roll
+        slug: money-enhances-equipment-bonus
+        label: Money Enhances
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:bankers-of-dunsirn:tier-3:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> ensuring you consistently operate with top-shelf gear.
+
+## System
+
+- Gain +1 bonus die on rolls where you are able to employ your own personal equipment.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

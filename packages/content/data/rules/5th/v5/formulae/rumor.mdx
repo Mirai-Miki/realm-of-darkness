@@ -1,0 +1,58 @@
+---
+slug: v5:formula:rumor
+kind: v5:formula
+name: Rumor
+summary: Compel a single listener to agree with a spoken claim and believe it was their own choice.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - social
+sources:
+  - book: Players Guide
+    page: 105
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 3
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "Alchemist's Blood"
+    - "Phlegmatic human blood"
+    - "Pepper"
+    - "Oil"
+    - "Graphite or mercury"
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Thin-Blood Alchemy
+      defender:
+        - Wits
+        - Awareness
+      note: "Inviting one listener to accept a spoken statement"
+  duration:
+    kind: special
+    label: "One scene, persisting until persuasively contradicted"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that nudges one negotiating partner into endorsing a spoken assertion, though perceptive observers may notice.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Speak a claim and invite agreement, contesting <DicePool pool={frontmatter.mechanics.dicePools[0]} />. Winning makes the target concur and treat that assent as voluntary.
+- Persuading the target to act concretely on the claim typically demands a follow-up Manipulation + Subterfuge (or comparable) contest, adding the Alchemy margin as bonus dice.
+- The conviction holds until convincing evidence or testimony directly contradicts it.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

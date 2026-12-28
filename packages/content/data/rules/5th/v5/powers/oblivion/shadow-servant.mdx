@@ -1,0 +1,56 @@
+---
+slug: v5:power:oblivion:shadow-servant
+kind: v5:power
+name: Shadow Servant
+summary: Detach a mindless fragment of shadow to scout under doors and relay observations when reabsorbed.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - oblivion
+  - shadow
+  - investigation
+sources:
+  - book: Players Guide
+    page: 89
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 3
+  passive: false
+  amalgam:
+    discipline: v5:discipline:auspex
+    level: 1
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    stainOnRouseFailure: true
+  dicePools:
+    - attacker:
+        - Wits
+        - Oblivion
+      difficulty: 3
+      note: Dodge bright light for one turn
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> Amalgam power (<RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}) that animates part of the caster's shadow into an obedient scout.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Evade Light Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- The mindless shadow follows mental orders at running speed, squeezing beneath doors, climbing walls, or riding vehicles as far as it can travel within one night.
+- It records sights and sounds and delivers everything once reabsorbed into the caster's shadow; bright light destroys it unless dodged via the evade roll. Rolling `1` or `10` on the Rouse Check inflicts 1 Stain.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

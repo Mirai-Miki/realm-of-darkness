@@ -1,0 +1,63 @@
+---
+slug: v5:predator-type:scene-queen
+kind: v5:predator-type
+name: Scene Queen
+summary: Insider predator who exploits clout within a tight-knit subculture to feed on admirers.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - core
+  - social
+sources:
+  - book: Core Book
+    page: 178
+  - book: Core Book
+    page: 308
+    note: Hunting pool
+mechanics:
+  huntingPool:
+    attacker:
+      - Manipulation
+      - Persuasion
+  disciplineChoices:
+    - v5:discipline:dominate
+    - v5:discipline:potence
+  specialtyChoices:
+    - Etiquette (Specific Scene)
+    - Leadership (Specific Scene)
+    - Streetwise (Specific Scene)
+  humanityDelta: 0
+  bloodPotencyDelta: 0
+  grantsAdvantages:
+    - slug: v5:background:fame
+      dots: 1
+    - slug: v5:background:contacts
+      dots: 1
+  grantsFlaws:
+    - slug: v5:flaw:disliked
+      dots: 1
+      note: "Option A: Outside your subculture (choose Disliked or Prey Exclusion)"
+    - slug: v5:flaw:prey-exclusion
+      dots: 1
+      note: "Option B: A rival subculture (choose Prey Exclusion or Disliked)"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Scene Queens leverage prestige inside an insular community—underground or elite—to isolate admiring participants and hush inconvenient witnesses. Any outsider who hears rumors of their true nature is dismissed as jealous or unhinged.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]}, {frontmatter.mechanics.specialtyChoices[1]}, or {frontmatter.mechanics.specialtyChoices[2]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**1 dot**) and <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> (**1 dot**).
+- **Flaw (choose one):** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**1 dot**, outside your subculture) or <RuleLink slug={frontmatter.mechanics.grantsFlaws[1].slug} /> (**1 dot**, a different subculture).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

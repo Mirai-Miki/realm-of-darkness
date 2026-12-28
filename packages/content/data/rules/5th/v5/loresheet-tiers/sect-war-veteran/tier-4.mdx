@@ -1,0 +1,70 @@
+---
+slug: v5:loresheet-tier:sect-war-veteran:tier-4
+kind: v5:loresheet-tier
+name: No Vampire's Land
+summary: Add two dots to Domain Portillon and two dice on Streetwise, Larceny, and Stealth in two neighbor domains.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - war
+  - domain
+  - stealth
+sources:
+  - book: Core Book
+    page: 392
+mechanics:
+  loresheet: v5:loresheet:sect-war-veteran
+  level: 4
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:sect-war-veteran:tier-4:bonus
+    name: No Vampire's Land
+    description: Add two dice to relevant Streetwise, Larceny, and Stealth tests in two neighboring domains.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - war
+      - stealth
+    sourceRef: Core Book p392
+    modifiers:
+      - kind: roll
+        slug: no-vampires-land-bonus
+        label: No Vampire's Land
+        selectors:
+          - trait:skill.streetwise
+          - trait:skill.larceny
+          - trait:skill.stealth
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:sect-war-veteran:tier-4:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> exploiting memorized tunnels, ambush alleys, and bolt-holes.
+
+## System
+
+- Increase your Domain's **Portillon** by **2 dots**.
+- Add **2 dice** to applicable Streetwise, Larceny, and Stealth pools across two adjacent domains.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

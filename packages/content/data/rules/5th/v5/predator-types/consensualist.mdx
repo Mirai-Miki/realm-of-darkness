@@ -1,0 +1,58 @@
+---
+slug: v5:predator-type:consensualist
+kind: v5:predator-type
+name: Consensualist
+summary: Scrupulous feeder who obtains blood only from willing, consenting mortals.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - core
+  - social
+sources:
+  - book: Core Book
+    page: 177
+  - book: Core Book
+    page: 307
+    note: Hunting pool
+mechanics:
+  huntingPool:
+    attacker:
+      - Manipulation
+      - Persuasion
+  disciplineChoices:
+    - v5:discipline:auspex
+    - v5:discipline:fortitude
+  specialtyChoices:
+    - Medicine (Phlebotomy)
+    - Persuasion (Victims)
+  humanityDelta: 1
+  bloodPotencyDelta: 0
+  grantsAdvantages: []
+  grantsFlaws:
+    - slug: v5:flaw:dark-secret
+      dots: 1
+      note: Masquerade Breacher
+    - slug: v5:flaw:prey-exclusion
+      dots: 1
+      note: Non-consenting vessels
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Consensualists refuse coerced predation, obtaining blood solely with a donor's voluntary agreement—whether through blood-drive ruses, consensual kink scenes, or candid disclosure of their vampiric nature. While Camarilla enforcers treat full honesty as a Masquerade violation, certain Anarch thinkers tolerate the gamble.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Humanity:** +{frontmatter.mechanics.humanityDelta} dot
+- **Flaws:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**1 dot**, Masquerade Breacher) and <RuleLink slug={frontmatter.mechanics.grantsFlaws[1].slug} /> (**1 dot**, non-consenting prey).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

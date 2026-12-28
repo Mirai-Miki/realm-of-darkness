@@ -1,0 +1,46 @@
+---
+slug: v5:power:dominate:mass-manipulation
+kind: v5:power
+name: Mass Manipulation
+summary: Amplify another Dominate power to affect an entire crowd that sees your eyes.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - command
+sources:
+  - book: Core Book
+    page: 257
+mechanics:
+  discipline: v5:discipline:dominate
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: One Rouse Check in addition to the amplified power's cost
+  dicePools: []
+  duration:
+    kind: special
+    label: As amplified power
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that scales memory edits or commands across an assembled group of mortals or Kindred at once.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Every intended target must maintain clear eye contact with you while you deliver the command or memory rewrite.
+- When a roll is required, resolve a single contest against the strongest resisting individual present.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

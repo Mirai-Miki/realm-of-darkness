@@ -1,0 +1,43 @@
+---
+slug: v5:flaw:knowledge-hungry
+kind: v5:flaw
+name: Knowledge Hungry
+summary: Test Willpower (Difficulty 3) to avoid chasing learning opportunities in your chosen field.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - other
+sources:
+  - book: Players Guide
+    page: 121
+mechanics:
+  category: flaw
+  group: other
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools:
+    - attacker:
+        - Willpower
+      difficulty: 3
+      note: Resist dropping current priorities to study your chosen topic.
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Immortality turned an intellectual curiosity into an overwhelming itch that interrupts even urgent plans.
+
+## System
+
+- Pick one focused field of study during character creation.
+- Whenever books, classes, videos, or mentors offer new insight into that topic, pass a <DicePool pool={frontmatter.mechanics.dicePools[0]} /> roll to pull yourself away.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

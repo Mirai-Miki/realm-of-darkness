@@ -1,0 +1,87 @@
+---
+slug: v5:power:presence:entrancement
+kind: v5:power
+name: Entrancement
+summary: Infatuate one target, adding Presence to Social rolls against them for hours equal to one plus margin.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - social
+  - control
+sources:
+  - book: Core Book
+    page: 268
+mechanics:
+  discipline: v5:discipline:presence
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Charisma
+        - Presence
+      defender:
+        - Composure
+        - Wits
+      note: Requires getting the target's attention first.
+  duration:
+    kind: special
+    label: One hour plus one per point of margin
+effects:
+  - slug: v5:power:presence:entrancement:active
+    name: Entrancement
+    description: Adds Presence rating to Social pools directed against an entranced target. Does not stack with other Presence powers.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - presence
+    sourceRef: Core Book p268
+    modifiers:
+      - kind: roll
+        slug: entrancement-social-bonus
+        label: Entrancement (vs. Target)
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: "@sheet.disciplines.presence.rating"
+        applicationMode: optional
+        stackGroup: "v5:presence"
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:presence:entrancement:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power fastening overwhelming adoration onto a single individual, who works eagerly to please the vampire short of self-harm.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- After capturing the subject's attention and winning the contest, add the user's <RuleLink slug={frontmatter.mechanics.discipline} /> rating to all Social dice pools against that victim.
+- May be renewed indefinitely; failing a renewal ends the hold and shields the target for the rest of the night.
+- Asking for obvious harm to the subject or loved ones, or violations of their Tenets, triggers an immediate fresh contest; failure snaps the effect.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

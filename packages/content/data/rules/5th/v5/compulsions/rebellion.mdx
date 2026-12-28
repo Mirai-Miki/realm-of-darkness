@@ -1,0 +1,75 @@
+---
+slug: v5:compulsion:rebellion
+kind: v5:compulsion
+name: Rebellion
+summary: Defy authority, orders, or expectations in the scene, suffering a two-dice penalty to all rolls until doing so.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - clan-compulsion
+  - brujah
+sources:
+  - book: Core Book
+    page: 210
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: clan
+  clan: v5:clan:brujah
+  compulsionKey: Rebellion
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:rebellion
+    name: Rebellion
+    description: Subtract two dice from all rolls until the vampire defies orders/expectations or forces someone to change their stance.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - brujah
+    sourceRef: Core Book p210
+    modifiers:
+      - kind: roll
+        slug: rebellion-penalty
+        label: Rebellion
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:rebellion
+---
+
+## Overview
+
+The Clan Compulsion of <RuleLink slug={frontmatter.mechanics.clan} /> ignites defiance against whoever or whatever represents authority, consensus, or obligation at that moment.
+
+## System
+
+- Apply a {frontmatter.mechanics.penaltyDice}-die penalty to all rolls until the vampire openly contravenes real or perceived expectations or commands.
+- The Compulsion concludes once the character either performs the opposite of what is expected or pressures someone into reversing their position.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

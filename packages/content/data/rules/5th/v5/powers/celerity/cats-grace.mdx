@@ -1,0 +1,44 @@
+---
+slug: v5:power:celerity:cats-grace
+kind: v5:power
+name: "Cat's Grace"
+summary: Automatically succeed on Dexterity or Athletics checks required to keep balance on any load-bearing surface.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - mobility
+sources:
+  - book: Core Book
+    page: 252
+mechanics:
+  discipline: v5:discipline:celerity
+  level: 1
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power granting unnatural poise that lets the vampire sprint across narrow ledges, wires, or beams without losing footing.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Automatically pass any Dexterity- or Athletics-based check made purely to maintain balance.
+- Supports must still be strong enough to bear the vampire's physical weight.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

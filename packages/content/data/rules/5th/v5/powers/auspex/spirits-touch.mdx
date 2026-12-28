@@ -1,0 +1,51 @@
+---
+slug: v5:power:auspex:spirits-touch
+kind: v5:power
+name: "Spirit's Touch"
+summary: Touch an object or surface to sense lingering emotional impressions of those who previously handled or visited it.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - investigation
+sources:
+  - book: Core Book
+    page: 250
+    pageEnd: 251
+mechanics:
+  discipline: v5:discipline:auspex
+  level: 4
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Auspex
+      note: Difficulty scales with age and intensity (about 3 for recent crimes, 6+ for centuries-old items).
+  duration:
+    kind: turn
+    label: One turn
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that reads psychic echoes embedded in physical items or places through direct touch.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Impressions convey feelings, rough actions, and circumstances rather than crisp replay footage.
+- Each point of win margin steps back roughly one additional earlier handler or significant event, starting with the most recent.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

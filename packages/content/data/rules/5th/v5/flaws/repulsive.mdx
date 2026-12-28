@@ -1,0 +1,78 @@
+---
+slug: v5:flaw:repulsive
+kind: v5:flaw
+name: Repulsive
+summary: Lose two dice from looks-dependent Social pools whenever others can see you.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - looks
+sources:
+  - book: Core Book
+    page: 179
+errata:
+  - source: Core Errata V5 2.0
+    page: 1
+    summary: Corrected the Nosferatu Bane cross-reference from 'Revolting Flaw' to 'Repulsive Flaw'.
+mechanics:
+  category: flaw
+  group: looks
+  dots:
+    - 2
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith:
+    - v5:flaw:ugly
+    - v5:merit:beautiful
+    - v5:merit:stunning
+  dicePools: []
+effects:
+  - slug: v5:flaw:repulsive
+    name: Repulsive
+    description: Subtract two dice from applicable Social pools when visible to others.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - looks
+    sourceRef: Core Book p179
+    modifiers:
+      - kind: roll
+        slug: repulsive-social-penalty
+        label: Repulsive
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:repulsive
+---
+
+## Overview
+
+Unsettling deformities or a deeply off-putting visage make every visible encounter socially uphill.
+
+## System
+
+- Subtract **2 dice** from relevant Social dice pools whenever you are visible.
+- In extended Social conflicts, the Storyteller decides per conflict or per roll whether appearance matters.
+- Also serves as the baseline appearance flaw imposed by the <RuleLink slug="v5:bane:repulsiveness" /> Bane.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

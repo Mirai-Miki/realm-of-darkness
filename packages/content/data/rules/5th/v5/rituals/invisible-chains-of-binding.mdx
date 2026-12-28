@@ -1,0 +1,92 @@
+---
+slug: v5:ritual:invisible-chains-of-binding
+kind: v5:ritual
+name: Invisible Chains of Binding
+summary: Throw a rune-etched chain link at a target's feet to immobilize them and penalize defense, Brawl, and Melee by 4 dice.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-4
+  - combat
+  - debuff
+sources:
+  - book: Players Guide
+    page: 102
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 4
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - A single link of chain
+  process: "Inscribe vitae sigils onto the chain link over one hour, keep it hidden, and toss it beside the target's feet when activating."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      defender:
+        - Strength
+        - Resolve
+      note: Rolled when throwing the prepared link at the target
+  duration:
+    kind: special
+    label: One hour per success in margin (while the link remains intact within 3m)
+effects:
+  - slug: v5:ritual:invisible-chains-of-binding:active
+    name: Invisible Chains of Binding
+    description: Immobilizes the target and applies -4 dice to physical defense, Brawl, and Melee actions.
+    category: debuff
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - ritual
+      - blood-sorcery
+      - debuff
+    sourceRef: Players Guide p102
+    modifiers:
+      - kind: roll
+        slug: invisible-chains-combat-penalty
+        label: Invisible Chains of Binding
+        selectors:
+          - action:dodge
+          - trait:skill.brawl
+          - trait:skill.melee
+        target: pool
+        op: add
+        value: -4
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: other
+    definitionRef:
+      source: content
+      refId: v5:ritual:invisible-chains-of-binding:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> snare ritual that roots a foe in place with unseen fetters.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Contest:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** One link from a chain.
+- **Process:** {frontmatter.mechanics.process}
+- On a win, the victim cannot leave the spot for one hour per point of margin while the link stays unbroken within three meters/yards.
+- While bound, the subject takes a four-dice penalty on physical defense tests as well as Brawl and Melee rolls. Once the rite ends, the link crumbles into rust and dust.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

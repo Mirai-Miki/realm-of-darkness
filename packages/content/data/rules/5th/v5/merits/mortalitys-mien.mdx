@@ -1,0 +1,73 @@
+---
+slug: v5:merit:mortalitys-mien
+kind: v5:merit
+name: Mortality's Mien
+summary: Aura reads as mortal; add +2 dice to attempts to appear living.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - merit
+  - thin-blood
+  - social
+sources:
+  - book: Players Guide
+    page: 136
+mechanics:
+  category: merit
+  group: thin-blood
+  dots:
+    - 1
+  thinBloodOnly: true
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:merit:mortalitys-mien
+    name: Mortality's Mien
+    description: Add two dice to attempts to make yourself appear mortal.
+    category: merit
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - merit
+      - thin-blood
+      - social
+    sourceRef: Players Guide p136
+    modifiers:
+      - kind: roll
+        slug: mortalitys-mien-disguise
+        label: Mortality's Mien (Appear Mortal)
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:merit:mortalitys-mien
+---
+
+## Overview
+
+Humanity lingers so strongly over the Beast that mystical senses mistake this Thin-Blood for kine.
+
+## System
+
+- **Thin-Blood only.** Has no dot cost; balance one-for-one with a Thin-Blood Flaw.
+- Your aura reads as **mortal** rather than undead to supernatural senses.
+- Add **+2 dice** to efforts (such as makeup or demeanor) to pass as alive.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

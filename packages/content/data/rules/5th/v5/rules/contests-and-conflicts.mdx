@@ -1,0 +1,118 @@
+---
+slug: v5:rule:contests-and-conflicts
+kind: rule:system
+name: Contests and Conflicts
+summary: Opposed contests, turn flow, damage, cover, grappling, Bite Attacks, called shots, crippling injuries, and one-roll conflicts.
+edition: 5th
+splats:
+  - vampire5th
+  - ghoul5th
+  - human5th
+tags:
+  - core-rules
+  - combat
+  - conflict
+  - bite-attacks
+  - cover
+sources:
+  - book: Core Book
+    page: 123
+    pageEnd: 127
+  - book: Core Book
+    page: 213
+  - book: Core Book
+    page: 295
+    pageEnd: 303
+  - book: Core Errata V5 2.0
+    page: 2
+    note: Rewritten Bite Attacks rules (flat 2 Aggravated damage; called shot −1 success)
+  - book: Core Errata V5 2.0
+    page: 5
+    note: Cover Table ends at Murder Hole (last two rows removed)
+errata:
+  - source: Core Errata V5 2.0
+    page: 1
+    summary: Fixes Opposition cross-reference on Core Book p. 119 to point to the Difficulty table below.
+  - source: Core Errata V5 2.0
+    page: 2
+    summary: Bite Attacks require a grapple or a −1 success called shot; deals exactly 2 Aggravated Health damage regardless of margin or modifier, and feeding inflicts 1 Aggravated/turn while slaking 1 Hunger (or raising a vampire target's Hunger).
+  - source: Core Errata V5 2.0
+    page: 5
+    summary: Removes the final two rows (Very Hard and Nearly Impossible) from the Cover Table on p. 302 so it ends at Murder Hole.
+mechanics:
+  topic: combat-and-conflicts
+  dicePools:
+    - attacker:
+        - Strength
+        - Brawl
+      defender:
+        - Dexterity
+        - Athletics
+      note: Unarmed attack vs. dodge; Melee uses Dexterity (1H) or Strength (2H) + Melee.
+    - attacker:
+        - Composure
+        - Firearms
+      defender:
+        - Dexterity
+        - Athletics
+      note: Ranged exchange vs. evasion modified by available cover.
+    - attacker:
+        - Strength
+        - Brawl
+      note: "Bite Attack (errata): grapple or called shot (−1 success); deals flat 2 Aggravated."
+  relatedRules:
+    - v5:rule:simple-tests-and-taking-half
+    - v5:rule:slaking-hunger
+    - v5:rule:bane-fire-sunlight-stakes
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Contests resolve direct opposition between two actors, while conflicts apply margin-based damage to Health (physical) or Willpower (social). Advanced options expand combat pacing, maneuvers, and one-roll resolutions.
+
+## System
+
+### Basic Contests and Exchanges
+
+- **Opposed win:** Both sides roll; the actor wins on equal or greater successes (ties in two-sided conflicts deal 1 damage to both sides).
+- **Basic turn order:** Already-engaged melee acts first, then ranged, then newly engaged melee, then other actions (ties broken by Dexterity + Wits, then Skill rating). Optional initiative uses static `Composure + Awareness`.
+- **Dodging:** Defending with Dexterity + Athletics negates incoming hits if successful but deals no return damage.
+- **Multiple foes:** Losing 1 die per successive defense against additional attackers; split the attack pool to strike several targets.
+- **Three Turns and Out:** After three exchanges, consider wrapping up via concession, narrative shift, awarding victory by margin/Aggravated damage, or a One-Roll Conflict (Difficulty 3–6, no Willpower re-rolls or Blood Surges; unmitigated damage equals `2 × Difficulty − successes`).
+
+### Damage, Weapons, and Called Shots
+
+- **Margin + weapon rating:** Winners inflict `margin + weapon rating` (or audience modifier in social conflicts).
+- **All-Out Attack / Defense:** All-Out Attack adds +1 damage with zero defense (empties ranged weapons; missed attacks grant foes +1 die next turn). All-Out Defense grants +1 die to defense pools.
+- **Minor actions:** Readying gear, reloading, or moving beyond immediate reach costs −2 dice from the main action.
+- **Called shots:** Declare before rolling and subtract successes afterward (typically −2 successes; decapitation requires −2 and 10+ raw damage, staking requires −2 and 5+ raw damage).
+
+### Bite Attacks (Errata)
+
+- Declare before rolling: either win a Strength + Brawl grapple first, or make a Strength + Brawl called shot at **−1 success** (no penalty once grappled).
+- Success lodges fangs, grapples the target, and deals **exactly 2 Aggravated Health damage** regardless of margin or damage modifiers.
+- Subsequent feeding inflicts **1 Aggravated Health damage per turn** on mortals while slaking 1 Hunger (or raises a vampire target's Hunger instead). Only vampires deal Aggravated damage with bites.
+
+### Cover Modifiers (Errata)
+
+| Cover Quality    | Defense Dice Modifier |
+| :--------------- | :-------------------: |
+| No cover         |          −2           |
+| Concealment only |          −1           |
+| Hard cover       |          ±0           |
+| Entrenchment     |          +1           |
+| Murder hole      |          +2           |
+
+- Stationary targets defend at static Difficulty 1. Note: the final two rows printed in early 2018 copies were removed by errata.
+
+### Crippling Injuries (Optional)
+
+When taking damage while Impaired, roll `d10 + current Aggravated damage`: `1–6` Stunned, `7–8` Severe head trauma (−1 Physical / −2 Mental), `9–10` Broken limb or Blinded (−3 relevant), `11` Massive wound (−2 all, +1 future damage), `12` Crippled limb, `13+` Death (mortal) or Torpor (vampire).
+
+- See <RuleLink slug="v5:rule:simple-tests-and-taking-half" /> and <RuleLink slug="v5:rule:bane-fire-sunlight-stakes" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

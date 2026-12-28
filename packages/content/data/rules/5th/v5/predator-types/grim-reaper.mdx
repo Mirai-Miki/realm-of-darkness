@@ -1,0 +1,60 @@
+---
+slug: v5:predator-type:grim-reaper
+kind: v5:predator-type
+name: Grim Reaper
+summary: Transient feeder who preys solely on terminally ill or dying mortals.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - players-guide
+  - medical
+sources:
+  - book: Players Guide
+    page: 108
+mechanics:
+  huntingPool:
+    attacker:
+      - Intelligence
+      - Awareness or Medicine
+  disciplineChoices:
+    - v5:discipline:auspex
+    - v5:discipline:oblivion
+  specialtyChoices:
+    - Awareness (Death)
+    - Larceny (Forgery)
+  humanityDelta: 1
+  bloodPotencyDelta: 0
+  grantsAdvantages:
+    - slug: v5:background:allies
+      dots: 1
+      note: "Option A: Medical community contact (choose Allies or Influence)"
+    - slug: v5:background:influence
+      dots: 1
+      note: "Option B: Medical community leverage (choose Influence or Allies)"
+  grantsFlaws:
+    - slug: v5:flaw:prey-exclusion
+      dots: 1
+      note: Healthy mortals
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Grim Reapers—nicknamed plague rats—haunt hospices, shelters, and assisted-living wards, feeding exclusively from people near death. Because their chosen vessels fade quickly, these vampires stay constantly on the move and often struggle to establish lasting roots.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Humanity:** +{frontmatter.mechanics.humanityDelta} dot
+- **Advantage (choose one):** Gain **1 dot** in <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> or <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> within the medical community.
+- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**1 dot**, healthy mortals).
+- **Blood Note:** Grim Reapers may develop a preference for particular illnesses and recognize them readily by flavor.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

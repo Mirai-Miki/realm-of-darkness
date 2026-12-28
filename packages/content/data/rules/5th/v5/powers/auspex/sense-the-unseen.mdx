@@ -1,0 +1,53 @@
+---
+slug: v5:power:auspex:sense-the-unseen
+kind: v5:power
+name: Sense the Unseen
+summary: Detect hidden supernatural presences such as Obfuscated foes, ghosts, Auspex spies, or concealed Blood Sorcery.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - detection
+sources:
+  - book: Core Book
+    page: 249
+mechanics:
+  discipline: v5:discipline:auspex
+  level: 1
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools:
+    - attacker:
+        - Wits
+        - Auspex
+      note: Passive detection (often rolled secretly by the Storyteller or contested against hiding pools).
+    - attacker:
+        - Resolve
+        - Auspex
+      note: Active search for concealed supernatural phenomena.
+  duration:
+    kind: permanent
+    label: Passive
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that alerts the vampire to concealed supernatural beings, observers, or dormant magic.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- When a hidden supernatural presence is nearby, the Storyteller tests <DicePool pool={frontmatter.mechanics.dicePools[0]} /> against a chosen Difficulty or the hider's pool (such as Wits + Obfuscate).
+- When deliberately sweeping for unseen threats, the vampire rolls <DicePool pool={frontmatter.mechanics.dicePools[1]} /> in the same manner.
+- Can uncover Obfuscate users, spirits, psychic eavesdroppers, and dormant Blood Sorcery effects at Storyteller discretion.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,40 @@
+---
+slug: v5:flaw:plague-bearer
+kind: v5:flaw
+name: Plague Bearer
+summary: Mortal diseases still infect you when rolling a 1 per Hunger slaked; cure requires hitting Hunger 0.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - thin-blood
+sources:
+  - book: Players Guide
+    page: 135
+mechanics:
+  category: flaw
+  group: thin-blood
+  dots:
+    - 1
+  thinBloodOnly: true
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A zero-dot <RuleLink slug="v5:clan:thin-blood" /> Flaw (balancing one Thin-Blood Merit) leaving you vulnerable to living pathogens.
+
+## System
+
+- After each feeding, roll **1 die per Hunger slaked**; any **1** means you contract an illness chosen by the Storyteller (penalties or gradual Health harm).
+- Mortal drugs fail to heal you; only reducing **Hunger to 0** clears the infection.
+- While sick, roll the same dice whenever feeding to see whether you pass the contagion to your vessel.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

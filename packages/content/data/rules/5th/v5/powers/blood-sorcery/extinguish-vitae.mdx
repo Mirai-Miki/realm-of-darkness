@@ -1,0 +1,53 @@
+---
+slug: v5:power:blood-sorcery:extinguish-vitae
+kind: v5:power
+name: Extinguish Vitae
+summary: Spoil a visible vampire's blood remotely, spiking their Hunger.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - sorcery
+  - offense
+sources:
+  - book: Core Book
+    page: 273
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      defender:
+        - Stamina
+        - Composure
+  duration:
+    kind: instant
+    label: Instant
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that strips vitality from a rival vampire's inner reserves, instantly deepening their Hunger.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Concentrate for a turn and make a subtle gesture toward a vampire in line of sight.
+- Winning adds 1 Hunger to the target; a critical win adds 2 Hunger.
+- If the victim can see the caster, they may identify the attacker by winning Intelligence + Occult vs. Wits + Subterfuge.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

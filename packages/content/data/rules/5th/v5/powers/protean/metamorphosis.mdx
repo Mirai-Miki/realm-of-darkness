@@ -1,0 +1,47 @@
+---
+slug: v5:power:protean:metamorphosis
+kind: v5:power
+name: Metamorphosis
+summary: Learn a second animal form with freedom to change size, such as a bat, rat, snake, or large insect.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - shapeshifting
+sources:
+  - book: Core Book
+    page: 271
+mechanics:
+  discipline: v5:discipline:protean
+  level: 4
+  passive: false
+  prerequisites:
+    - v5:power:protean:shapechange
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene unless ended voluntarily sooner
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power expanding shapeshifting repertoire with a second animal form unconstrained by the vampire's normal size.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Prerequisite:** <RuleLink slug={frontmatter.mechanics.prerequisites[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Choose an additional animal form capable of being significantly smaller or different in mass (commonly a bat, rat, snake, or oversized insect).
+- Transformation rules, turn timing, stat replacements, and Discipline limits follow <RuleLink slug={frontmatter.mechanics.prerequisites[0]} />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

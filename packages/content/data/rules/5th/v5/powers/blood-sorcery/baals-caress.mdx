@@ -1,0 +1,56 @@
+---
+slug: v5:power:blood-sorcery:baals-caress
+kind: v5:power
+name: Baal's Caress
+summary: Refine vitae into a lethal toxin dealing Aggravated damage to mortals and vampires alike.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - sorcery
+  - offense
+  - poison
+sources:
+  - book: Core Book
+    page: 274
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: One or more Rouse Checks
+  dicePools:
+    - attacker:
+        - Strength
+        - Blood Sorcery
+      defender:
+        - Stamina
+        - Occult
+      note: Fortitude substitutes for Occult on defense
+  duration:
+    kind: scene
+    label: One scene (poison potency)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that intensifies venomous blood into an assassin's killer, following the same delivery rules and limits as <RuleLink slug="v5:power:blood-sorcery:scorpions-touch" />.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Follows the preparation, application, and delivery restrictions of <RuleLink slug="v5:power:blood-sorcery:scorpions-touch" />.
+- When the toxin hits, win the contest to deal the margin in Aggravated Health damage to mortals or vampires; any mortal suffering 1 or more points dies immediately.
+- If a vampire takes Aggravated damage, repeat the contest immediately; another win forces them into torpor the next time they rest.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

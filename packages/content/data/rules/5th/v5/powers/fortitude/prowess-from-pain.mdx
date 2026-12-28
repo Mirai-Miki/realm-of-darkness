@@ -1,0 +1,78 @@
+---
+slug: v5:power:fortitude:prowess-from-pain
+kind: v5:power
+name: Prowess from Pain
+summary: Ignore wound penalties and convert Health damage into temporary Physical Attribute dots.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+  - offense
+sources:
+  - book: Core Book
+    page: 260
+mechanics:
+  discipline: v5:discipline:fortitude
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:fortitude:prowess-from-pain:active
+    name: Prowess from Pain
+    description: Ignores dice penalties from Health damage and lets you boost one Physical Attribute by +1 per box of damage (capped at Blood Surge + 6).
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - fortitude
+    sourceRef: Core Book p260
+    modifiers:
+      - kind: roll
+        slug: prowess-from-pain-ignore-wounds
+        label: Prowess from Pain
+        selectors:
+          - all
+        op: add
+        flag: ignore_wound_penalty
+        applicationMode: auto
+        priority: 30
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:fortitude:prowess-from-pain:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power turning every bruise and burn into surging physical ferocity.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Ignore all dice penalties caused by Health damage, including physical Impairment.
+- Raise one Physical Attribute by +1 dot per marked box on your Health track (Superficial or Aggravated) without changing derived stats.
+- The boosted rating cannot exceed `Blood Surge + 6` (using your Blood Potency Blood Surge value).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

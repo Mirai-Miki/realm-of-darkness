@@ -1,0 +1,88 @@
+---
+slug: v5:power:oblivion:aura-of-decay
+kind: v5:power
+name: Aura of Decay
+summary: Radiate accelerated entropy that spoils supplies, harms the living, and lowers Social pools by 2.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - oblivion
+  - necromancy
+  - offense
+sources:
+  - book: Players Guide
+    page: 88
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    stainOnRouseFailure: true
+  dicePools:
+    - attacker:
+        - Stamina
+        - Oblivion
+      defender:
+        - Stamina
+        - Medicine
+      note: Activation Difficulty 3; living targets contest vs. the activation roll (Fortitude may substitute)
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:oblivion:aura-of-decay:active
+    name: Aura of Decay
+    description: Imposes a -2 penalty to all Social rolls due to the pervasive odor of rot while active.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - oblivion
+    sourceRef: Players Guide p88
+    modifiers:
+      - kind: roll
+        slug: aura-of-decay-social-penalty
+        label: Aura of Decay
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -2
+        applicationMode: auto
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:oblivion:aura-of-decay:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that fills a five-yard radius with rapid blight, spoiling food, cracking stone, and sickening living beings without hastening decay in corpses.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- After passing the activation roll (Difficulty 3), spoiled consumables turn toxic, dealing 2 Superficial Health damage each subsequent scene until treated (Intelligence + Medicine, Difficulty 3).
+- Living creatures caught inside contest Stamina + Medicine against the activation roll, suffering unhalved Superficial Health damage equal to the margin spread over the scene (once per scene per target).
+- The stench of decay imposes `-2` dice on Social pools for the scene. Rolling `1` or `10` on the Rouse Check inflicts 1 Stain.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

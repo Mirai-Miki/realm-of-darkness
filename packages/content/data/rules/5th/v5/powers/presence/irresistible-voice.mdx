@@ -1,0 +1,51 @@
+---
+slug: v5:power:presence:irresistible-voice
+kind: v5:power
+name: Irresistible Voice
+summary: Deliver Dominate commands through voice alone without requiring eye contact.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - social
+  - amalgam
+  - voice
+  - passive
+sources:
+  - book: Core Book
+    page: 268
+mechanics:
+  discipline: v5:discipline:presence
+  level: 4
+  passive: true
+  amalgam:
+    discipline: v5:discipline:dominate
+    level: 1
+  prerequisites: []
+  cost:
+    kind: free
+    note: No additional cost beyond the Dominate power used.
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} letting spoken words carry Dominate without meeting the target's gaze.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Amalgam:** <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Simply being heard in person suffices to initiate <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> powers.
+- Fails if carried over electronic devices such as phones, intercoms, or broadcasts.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

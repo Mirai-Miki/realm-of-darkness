@@ -1,0 +1,78 @@
+---
+slug: v5:power:potence:subtle-hammer
+kind: v5:power
+name: Subtle Hammer
+summary: Execute one unarmed attack or Strength feat per turn as a two-dice minor action and gain bonus dice when bound.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - combat
+  - passive
+sources:
+  - book: Players Guide
+    page: 79
+    pageEnd: 80
+mechanics:
+  discipline: v5:discipline:potence
+  level: 5
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects:
+  - slug: v5:power:potence:subtle-hammer:active
+    name: Subtle Hammer
+    description: Grants +4 or more dice on restricted-movement Strength feats and enables one minor-action unarmed strike or feat per turn.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - potence
+    sourceRef: Players Guide pp79-80
+    modifiers:
+      - kind: roll
+        slug: subtle-hammer-restricted-strength
+        label: Subtle Hammer (Restricted Movement)
+        selectors:
+          - trait:attribute.strength
+        target: pool
+        op: add
+        value: 4
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:potence:subtle-hammer:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power concentrating full bodily strength into tiny gestures like finger flicks or subtle nudges.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Once per turn, perform an unarmed strike or feat of Strength as a two-dice minor action; doing so precludes any additional attacks that turn.
+- This power does not raise maximum strength, only the leverage needed to express it.
+- Gain a bonus of +4 dice (or more, at Storyteller discretion) on Strength feats performed while immobilized or tightly restrained.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

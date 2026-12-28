@@ -1,0 +1,62 @@
+---
+slug: v5:effect:blush-of-life
+kind: rule:effect
+name: Blush of Life
+summary: Rouse the Blood to project mortal warmth, breath, pulse, and skin conductivity for one night.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - blush-of-life
+  - vampiric
+  - masquerade
+sources:
+  - book: Core Book
+    page: 218
+mechanics:
+  topic: gifts-of-the-blood
+  relatedRules:
+    - v5:rule:gifts-of-the-blood
+    - v5:rule:hunger-and-rouse
+effects:
+  - slug: v5:effect:blush-of-life
+    name: Blush of Life
+    description: Grants a temporary living semblance (warmth, heartbeat, breath, and touchscreen use) for one night.
+    category: buff
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: night
+    stacking: refresh
+    stackKey: v5:effect:blush-of-life
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - blush-of-life
+      - vampiric
+    sourceRef: Core Book p218
+    modifiers:
+      - kind: grant
+        slug: blush-of-life-tag
+        grantType: tag
+        target: "self:blush-of-life"
+effectAttachments: []
+---
+
+## Overview
+
+By pushing vitae into dead tissue, a vampire adopts a convincing mortal appearance until the following dawn. Activating this state requires one Rouse Check.
+
+## System
+
+- **Cost:** One Rouse Check (not required for cosmetic semblance at Humanity 9 or higher, or for Thin-Bloods using touchscreens).
+- **Duration:** One night.
+- **Physical signs:** Restores normal skin flush, body warmth, steady breathing, detectable pulse, and sufficient moisture to operate capacitive touchscreens.
+- **Consumption:** Permits keeping food and drink down for roughly one hour without vomiting; without it, non-Thin-Blood vampires must roll Composure + Stamina (Difficulty 3) to reach privacy before retching.
+- **Medical limits:** Fools surface examinations but fails invasive screening such as bloodwork or gut-flora checks.
+- See <RuleLink slug="v5:rule:gifts-of-the-blood" /> and <RuleLink slug="v5:rule:hunger-and-rouse" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

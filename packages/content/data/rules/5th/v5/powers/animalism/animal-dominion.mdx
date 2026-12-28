@@ -1,0 +1,52 @@
+---
+slug: v5:power:animalism:animal-dominion
+kind: v5:power
+name: Animal Dominion
+summary: Compel entire packs, flocks, or herds already in the area to obey coordinated directives.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - animal
+  - command
+sources:
+  - book: Core Book
+    page: 247
+mechanics:
+  discipline: v5:discipline:animalism
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 2
+  dicePools:
+    - attacker:
+        - Charisma
+        - Animalism
+      difficulty: 3
+      note: Difficulty 3 for routine searches up to 5 for suicidal assaults.
+  duration:
+    kind: scene
+    label: One scene or until the task finishes
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power allowing a vampire to bend dozens or hundreds of nearby beasts of one species to execute a single unified command.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Only affects animals already present—it cannot summon new ones—though creatures may be told to report back once done.
+- Difficulty scales with the species and peril, ranging from 3 for fanning out to locate a person to 5 for ordering a fatal charge against a vampire.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

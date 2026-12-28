@@ -1,0 +1,69 @@
+---
+slug: v5:bane:survival-instincts
+kind: v5:bane
+name: Survival Instincts
+summary: Subtract Bane Severity from rolls to resist fear frenzy (minimum one die).
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - variant-bane
+  - gangrel
+sources:
+  - book: Players Guide
+    page: 57
+mechanics:
+  clan: v5:clan:gangrel
+  variant: alternate
+  scalesWithBaneSeverity: true
+  dicePools: []
+effects:
+  - slug: v5:bane:survival-instincts
+    name: Survival Instincts
+    description: Subtract Bane Severity from dice pools resisting fear frenzy (minimum one die).
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+      - variant-bane
+      - gangrel
+    sourceRef: Players Guide p57
+    modifiers:
+      - kind: roll
+        slug: survival-instincts-penalty
+        label: Survival Instincts (Fear Frenzy)
+        selectors:
+          - roll:frenzy
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:bane:survival-instincts
+---
+
+## Overview
+
+An optional alternate Bane for <RuleLink slug={frontmatter.mechanics.clan} /> whose primal preservation drive overrides steadiness when fire, sunlight, or terror strikes.
+
+## System
+
+- Subtract **Bane Severity** dice from any roll made to resist fear frenzy.
+- This penalty cannot reduce the resistance pool below 1 die.
+- Serves as a simpler alternative to <RuleLink slug="v5:bane:bestial-features" /> in hazard-heavy chronicles.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

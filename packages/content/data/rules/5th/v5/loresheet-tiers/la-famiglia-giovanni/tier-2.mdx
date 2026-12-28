@@ -1,0 +1,73 @@
+---
+slug: v5:loresheet-tier:la-famiglia-giovanni:tier-2
+kind: v5:loresheet-tier
+name: Faded Glamor
+summary: Once per session, add one automatic success to a social roll targeting Hecata Kindred, ghouls, or retainers.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - hecata
+  - bloodline
+  - social
+sources:
+  - book: Players Guide
+    page: 227
+mechanics:
+  loresheet: v5:loresheet:la-famiglia-giovanni
+  level: 2
+  dicePools: []
+  duration:
+    kind: session
+    label: Once per session
+effects:
+  - slug: v5:loresheet-tier:la-famiglia-giovanni:tier-2:bonus
+    name: Faded Glamor
+    description: Add 1 automatic success to one social roll against Hecata Kindred, ghouls, or retainers per session.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: uses
+      uses: 1
+      consumeOnSelectors:
+        - category:social
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - hecata
+      - social
+    sourceRef: Players Guide p227
+    modifiers:
+      - kind: roll
+        slug: faded-glamor-auto-success
+        label: Faded Glamor
+        selectors:
+          - category:social
+        target: auto_successes
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:la-famiglia-giovanni:tier-2:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> exploiting lingering deference toward the old ruling name.
+
+## System
+
+- Once per session, score 1 automatic success on a single social test against any Hecata vampire, ghoul, or retainer.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

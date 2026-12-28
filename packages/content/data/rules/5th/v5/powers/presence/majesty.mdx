@@ -1,0 +1,56 @@
+---
+slug: v5:power:presence:majesty
+kind: v5:power
+name: Majesty
+summary: Overwhelm everyone who sees you with radiant or terrifying awe, paralyzing opposition for a scene.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - social
+  - combat
+  - aoe
+sources:
+  - book: Core Book
+    page: 268
+    pageEnd: 269
+mechanics:
+  discipline: v5:discipline:presence
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 2
+  dicePools:
+    - attacker:
+        - Charisma
+        - Presence
+      defender:
+        - Composure
+        - Resolve
+      note: Opposed roll required to act against the user (aside from self-preservation).
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power enveloping the vampire in transcendent splendor or horror so absolute that observers freeze in deference.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Resistance Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Everyone witnessing the user can only gaze in awe or avert their eyes, unable to oppose or even speak against the vampire.
+- To act against the user (other than pure self-preservation), a target must win the listed contest: a win grants 1 turn of freedom plus 1 turn per point of margin.
+- Only a critical win breaks free for the entire scene.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

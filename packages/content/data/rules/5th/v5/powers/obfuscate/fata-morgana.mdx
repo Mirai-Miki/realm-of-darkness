@@ -1,0 +1,65 @@
+---
+slug: v5:power:obfuscate:fata-morgana
+kind: v5:power
+name: Fata Morgana
+summary: Weave elaborate multi-sensory hallucinations witnessed by anyone in line of sight.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - illusion
+sources:
+  - book: Companion
+    page: 26
+  - book: Players Guide
+    page: 77
+mechanics:
+  discipline: v5:discipline:obfuscate
+  level: 3
+  passive: false
+  amalgam:
+    discipline: v5:discipline:presence
+    level: 2
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Obfuscate
+      note: Difficulty is 1 + number of senses simulated, plus scale modifiers (+1 room, +2 house)
+    - attacker:
+        - Intelligence
+        - Awareness
+      defender:
+        - Manipulation
+        - Presence
+      note: Disbelief roll for supernatural targets or suspicious mortals
+  duration:
+    kind: scene
+    label: One scene (or ended early by user)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} crafting vivid, multi-sensory fabrications visible to unlimited witnesses without needing to linger nearby.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Creation Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Disbelief Pool:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Subjects must share mutual line of sight at activation. Images stay distinct from real objects, cannot hide items or block vision completely, deal zero harm, cannot overload senses, and never record on cameras or <RuleLink slug="v5:power:obfuscate:ghost-in-the-machine" />.
+- Direct physical interaction breaks the illusion for everyone; disbelief ends it for that viewer only.
+- Per _Players Guide_, hallucinations depicting Frenzy triggers prompt the usual test at **Difficulty -1**.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,79 @@
+---
+slug: v5:power:blood-sorcery:blood-of-potency
+kind: v5:power
+name: Blood of Potency
+summary: Temporarily thicken your vitae to raise Blood Potency by 1, or 2 on a critical win.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - sorcery
+  - buff
+sources:
+  - book: Core Book
+    page: 273
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Resolve
+        - Blood Sorcery
+      note: "Difficulty equals 2 + current Blood Potency"
+  duration:
+    kind: scene
+    label: One scene or one night
+effects:
+  - slug: v5:power:blood-sorcery:blood-of-potency:active
+    name: Blood of Potency
+    description: Temporarily raises Blood Potency by 1 (apply +2 manually on a critical win), ignoring Generation caps while active.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - blood-sorcery
+    sourceRef: Core Book p273
+    modifiers:
+      - kind: sheet
+        slug: blood-of-potency-bp-bonus
+        label: Blood of Potency
+        target: stat.bloodPotency
+        op: add
+        value: 1
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:blood-sorcery:blood-of-potency:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that briefly concentrates the caster's vitae, pushing Blood Potency above normal Generation ceilings.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Success increases Blood Potency by 1 for the duration; a critical win increases it by 2.
+- The temporary increase may exceed the maximum Blood Potency normally allowed by the caster's Generation.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

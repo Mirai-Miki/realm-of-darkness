@@ -1,0 +1,70 @@
+---
+slug: v5:flaw:sun-faded
+kind: v5:flaw
+name: Sun-Faded
+summary: Direct sunlight blocks all Disciplines and Alchemy; daytime indoor use takes a two-die penalty.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - thin-blood
+sources:
+  - book: Players Guide
+    page: 135
+mechanics:
+  category: flaw
+  group: thin-blood
+  dots:
+    - 1
+  thinBloodOnly: true
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:sun-faded
+    name: Sun-Faded
+    description: Subtract two dice from Discipline and Thin-Blood Alchemy pools while indoors during daylight.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - thin-blood
+    sourceRef: Players Guide p135
+    modifiers:
+      - kind: roll
+        slug: sun-faded-discipline-penalty
+        label: Sun-Faded (Daytime Indoors)
+        selectors:
+          - action:discipline
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:sun-faded
+---
+
+## Overview
+
+A zero-dot <RuleLink slug="v5:clan:thin-blood" /> Flaw (balancing one Thin-Blood Merit) stripping supernatural power under the sun.
+
+## System
+
+- You cannot activate Discipline powers or <RuleLink slug="v5:discipline:thin-blood-alchemy" /> in sunlight, and active effects end immediately upon entering it.
+- Indoors during daylight away from sunlight, Discipline and Alchemy rolls take a **2-die penalty**.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

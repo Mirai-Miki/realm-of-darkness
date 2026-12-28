@@ -1,0 +1,61 @@
+---
+slug: v5:ceremony:summon-spirit
+kind: v5:ceremony
+name: Summon Spirit
+summary: Draw a specific wraith from the Underworld to a fetter's location through a thin veil.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - ceremony
+  - oblivion
+  - necromancy
+  - wraiths
+sources:
+  - book: Players Guide
+    page: 92
+    pageEnd: 93
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 1
+  prerequisitePower: v5:power:oblivion:the-binding-fetter
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    stainOnRouseFailure: true
+    note: Five minutes to cast; rolling 1 or 10 on the Rouse Check inflicts 1 Stain.
+  ingredients:
+    - A fetter belonging to the target wraith
+    - Photograph, likeness, or signed name of the wraith
+    - Caster's vitae
+  dicePools:
+    - attacker:
+        - Resolve
+        - Oblivion
+      difficulty: 2
+      note: Standard Ceremony test (Difficulty = level + 1).
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ceremony requiring <RuleLink slug={frontmatter.mechanics.prerequisitePower} /> that pulls a departed spirit across the Underworld toward one of its anchors.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Ingredients:** A fetter linked to the spirit, a picture or signature identifying it, and the caster's vitae.
+- **Casting:** Drip vitae across the fetter while focusing on the image or signature and speaking the spirit's name. Long Underworld distances may still require multiple nights of travel before the ghost arrives.
+- **Veil Restriction:** The spirit fails to cross if the local veil is impenetrable, and relocating the fetter after casting strips the ghost of passage.
+- **Manifestation:** Arriving wraiths appear only as trembling wall shadows projecting voices in languages they know (typically those from life).
+- **Disposition:** Summoning confers zero obedience. Spirits may be cordial, wary, or hostile if their fetter appears endangered, and depart when the scene ends unless compelled or bound separately.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

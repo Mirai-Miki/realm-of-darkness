@@ -1,0 +1,56 @@
+---
+slug: v5:predator-type:pursuer
+kind: v5:predator-type
+name: Pursuer
+summary: Methodical stalker who profiles overlooked prey and trails them until ready to strike.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - players-guide
+  - stealth
+sources:
+  - book: Players Guide
+    page: 108
+    pageEnd: 109
+mechanics:
+  huntingPool:
+    attacker:
+      - Intelligence
+      - Investigation
+    note: Selecting targets nobody will miss; use Stamina + Stealth for extended urban trailing.
+  disciplineChoices:
+    - v5:discipline:animalism
+    - v5:discipline:auspex
+  specialtyChoices:
+    - Investigation (Profiling)
+    - Stealth (Shadowing)
+  humanityDelta: -1
+  bloodPotencyDelta: 0
+  grantsAdvantages:
+    - slug: v5:merit:bloodhound
+      dots: 1
+    - slug: v5:background:contacts
+      dots: 1
+      note: Discreet nocturnal street watchers who report targets' movements
+  grantsFlaws: []
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Pursuers vet potential victims' daily habits carefully, choosing people unlikely to draw attention or spark alarm if harmed. They draw out the chase across the city, waiting until both craving and dramatic timing peak before moving in.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Humanity:** {frontmatter.mechanics.humanityDelta} dot
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**1 dot**) and <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> (**1 dot**) representing street-level night observers.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,87 @@
+---
+slug: v5:power:oblivion:shadow-cloak
+kind: v5:power
+name: Shadow Cloak
+summary: Passively blend into ambient gloom to gain +2 dice on Stealth and on Intimidation against mortals.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - oblivion
+  - shadow
+  - stealth
+sources:
+  - book: Players Guide
+    page: 85
+    pageEnd: 86
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 1
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects:
+  - slug: v5:power:oblivion:shadow-cloak:bound
+    name: Shadow Cloak
+    description: Grants +2 dice to Stealth tests and +2 dice to Intimidation tests against mortals.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - oblivion
+    sourceRef: Players Guide pp85-86
+    modifiers:
+      - kind: roll
+        slug: shadow-cloak-stealth-bonus
+        label: Shadow Cloak (Stealth)
+        selectors:
+          - trait:skill.stealth
+        target: pool
+        op: add
+        value: 2
+        applicationMode: auto
+        priority: 20
+      - kind: roll
+        slug: shadow-cloak-intimidation-bonus
+        label: Shadow Cloak (Intimidation vs. mortals)
+        selectors:
+          - trait:skill.intimidation
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:oblivion:shadow-cloak:bound
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> passive power that subtly wraps surrounding darkness around the vampire to obscure movement and project dread.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Gain `+2` dice on Stealth pools.
+- Gain `+2` dice on Intimidation pools directed at mortals.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

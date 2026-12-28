@@ -1,0 +1,81 @@
+---
+slug: v5:power:protean:eyes-of-the-beast
+kind: v5:power
+name: Eyes of the Beast
+summary: Grant supernatural night vision piercing all darkness and +2 Intimidation against mortals.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - senses
+  - intimidation
+sources:
+  - book: Core Book
+    page: 269
+mechanics:
+  discipline: v5:discipline:protean
+  level: 1
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: special
+    label: As long as desired
+effects:
+  - slug: v5:power:protean:eyes-of-the-beast:active
+    name: Eyes of the Beast
+    description: Eliminates darkness visibility penalties (including supernatural darkness) and grants +2 dice on Intimidation against mortals.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - protean
+    sourceRef: Core Book p269
+    modifiers:
+      - kind: grant
+        slug: eyes-of-the-beast-darkvision
+        grantType: tag
+        target: self:darkvision
+      - kind: roll
+        slug: eyes-of-the-beast-intimidation
+        label: Eyes of the Beast (vs. Mortals)
+        selectors:
+          - trait:skill.intimidation
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:protean:eyes-of-the-beast:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power igniting an eerie crimson glow in the user's pupils to pierce even total or unnatural blackness.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Activates without a roll and stays active for as long as wished.
+- Disregard all visual penalties from darkness, including supernatural shadows.
+- The visibly inhuman eyes add +2 dice to Intimidation rolls targeting mortals.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

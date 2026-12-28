@@ -1,0 +1,46 @@
+---
+slug: v5:power:presence:melpominee
+kind: v5:power
+name: Melpominee
+summary: Project vocal Presence powers to anyone within earshot without needing direct sight or proximity.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - social
+  - voice
+  - passive
+sources:
+  - book: Players Guide
+    page: 80
+mechanics:
+  discipline: v5:discipline:presence
+  level: 2
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power turning the vampire's unassisted voice into an uncanny siren capable of carrying emotion across a room or out of sight.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Enables delivering <RuleLink slug="v5:power:presence:awe" />, <RuleLink slug="v5:power:presence:daunt" />, <RuleLink slug="v5:power:presence:dread-gaze" />, <RuleLink slug="v5:power:presence:entrancement" />, and <RuleLink slug="v5:power:presence:majesty" /> through voice alone.
+- Line of sight is not required as long as targets can physically hear the user.
+- Does not carry over recordings or electronic transmission (see <RuleLink slug="v5:power:presence:star-magnetism" />).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

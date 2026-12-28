@@ -1,0 +1,43 @@
+---
+slug: v5:bane:doomed
+kind: v5:bane
+name: Doomed
+summary: Sleeping in the same location more than once in seven nights inflicts Aggravated damage on 10s across Bane Severity dice.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - ravnos
+sources:
+  - book: Companion
+    page: 9
+  - book: Players Guide
+    page: 42
+errata:
+  - source: Players Guide
+    page: 42
+    summary: Clarified that the daysleep hazard roll also applies while the Ravnos is in torpor.
+mechanics:
+  clan: v5:clan:ravnos
+  variant: primary
+  scalesWithBaneSeverity: true
+  dicePools: []
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+The solar blaze that consumed the founder of <RuleLink slug={frontmatter.mechanics.clan} /> lingers in their Blood, punishing any vampire who lingers too long in one refuge.
+
+## System
+
+- Each time the character spends the day resting in a site where they already slept within the past seven nights—including while in torpor—roll dice equal to **Bane Severity**.
+- Every `10` rolled deals 1 point of Aggravated damage as internal fire erupts from the vampire's flesh.
+- Unless chronicle scale dictates otherwise, distinct resting sites must sit at least one mile apart; mobile havens are safe so long as they park at least one mile from the previous stop.
+- Characters of this clan may not take the <RuleLink slug="v5:flaw:no-haven" /> Flaw during character creation.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

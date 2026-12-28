@@ -1,0 +1,46 @@
+---
+slug: v5:power:dominate:submerged-directive
+kind: v5:power
+name: Submerged Directive
+summary: Bury a dormant Mesmerize command that awakens only when a specific trigger occurs.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - command
+sources:
+  - book: Core Book
+    page: 257
+mechanics:
+  discipline: v5:discipline:dominate
+  level: 3
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+    note: No additional cost beyond Mesmerize
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive (dormant until triggered)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A passive Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> enhancement that hides a <RuleLink slug="v5:power:dominate:mesmerize" /> directive inside a victim's mind until an exact cue activates it.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Resolve activation using <RuleLink slug="v5:power:dominate:mesmerize" /> rules, often with hidden Storyteller dice so success remains uncertain until the cue happens.
+- Triggers may be a spoken phrase, a calendar date, or encountering a named individual, and buried orders do not expire over time.
+- Each target can hold only one dormant directive from you at once.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

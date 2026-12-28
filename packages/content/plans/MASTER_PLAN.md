@@ -45,25 +45,25 @@ This is the **Level 0 Master Roadmap** governing the architecture, buildout, ver
 
 ### Phase 1 — `@realm/common` DRY Domain Schemas & Source-Agnostic Rule Ports
 
-**Status:** `[ ]` Pending  
+**Status:** `[x]` Complete  
 **Depends On:** Phase 0
 
 **Deliverables:**
 
-- [ ] Add `packages/common/src/dice/dice-pool-spec.definitions.ts` (`DicePoolSpecDataSchema`).
-- [ ] Add V5 domain rule definitions under `packages/common/src/character/5th-edition/v5/`:
+- [x] Add `packages/common/src/dice/dice-pool-spec.definitions.ts` (`DicePoolSpecDataSchema`).
+- [x] Add V5 domain rule definitions under `packages/common/src/character/5th-edition/v5/`:
   - `v5-cost.definitions.ts` (`V5CostDataSchema` with free/rouse/variable/special & Oblivion stain flag)
   - `v5-clan.definitions.ts` (`V5Clan`, `V5Bane`, `V5Compulsion` — handling Caitiff & Thin-Blood cleanly)
   - `v5-discipline.definitions.ts` (`V5Discipline`, `V5Power`, `V5Ritual`, `V5Ceremony`, `V5Formula`)
   - `v5-character-options.definitions.ts` (`V5PredatorType`, `V5Advantage`, `V5Loresheet`, `V5LoresheetTier`)
   - `index.ts` re-exported from `packages/common/src/character/5th-edition/v5.definitions.ts`
-- [ ] Add source-agnostic contracts under `packages/common/src/rules/`:
+- [x] Add source-agnostic contracts under `packages/common/src/rules/`:
   - `rule-primitives.definitions.ts` (`RuleSlugSchema`, `RuleOriginKind`, `SourceCitationSchema`, `ErrataNoteSchema`, `RuleDurationDataSchema`, `BaseRuleDefinitionSchema`)
   - `rule-definition.union.ts` (`RuleDefinitionDataSchema` strict discriminated union)
   - `rule-popover.definitions.ts` (`RulePopoverPayloadSchema`, `RuleCatalogSummarySchema`, `CustomRuleRecordDataSchema`)
   - `rule-provider.interface.ts` (`IRuleDefinitionProvider`, `ICustomRuleDefinitionRepository`)
   - `index.ts` re-exported from `packages/common/src/index.ts`
-- [ ] Unit tests (`packages/common/test/rule-schemas.test.ts`) with **both positive and negative assertions** (wrong primitive types, out-of-range ints, invalid enums, unrecognized keys, Caitiff/Thin-Blood edge cases, Oblivion stain flags).
+- [x] Unit tests (`packages/common/test/rule-schemas.test.ts`) with **both positive and negative assertions** (wrong primitive types, out-of-range ints, invalid enums, unrecognized keys, Caitiff/Thin-Blood edge cases, Oblivion stain flags).
 
 **Exit Gate:** `pnpm --filter @realm/common test`, `pnpm --filter @realm/common build`, `pnpm lint`.
 
@@ -71,21 +71,21 @@ This is the **Level 0 Master Roadmap** governing the architecture, buildout, ver
 
 ### Phase 2 — `@realm/content` Overhaul, Strict Build-Time Compiler & V5 Vertical-Slice Proof
 
-**Status:** `[ ]` Pending  
+**Status:** `[x]` Complete  
 **Depends On:** Phase 1
 
 **Deliverables:**
 
-- [ ] Replace placeholder `packages/content/collections/` layout with clean Astro-unaware `packages/content/data/` (`data/discord/commands/` and `data/rules/`). Remove legacy `.md` clans, typoed banes, extensionless `protean`, missing `oblivion` stubs, and stray `test.mdx`.
-- [ ] Add `unified`, `remark-parse`, `remark-mdx`, `remark-frontmatter`, `remark-gfm`, `remark-stringify` dependencies.
-- [ ] Implement `src/mdx-ast.util.ts` (zero-`eval` AST whitelist validator, `{frontmatter.<path>}` resolver, 6 pure tag renderers, heading-offset helper).
-- [ ] Implement `src/rule-loader.util.ts` (strict YAML 1.2 parse, Zod `strictObject` check, file ↔ slug invariant, cross-reference edition/kind validation, DFS cycle detector).
-- [ ] Implement `src/popover-builder.util.ts` and `src/static-rule.provider.ts` (`StaticRuleDefinitionProvider implements IRuleDefinitionProvider`).
-- [ ] Implement `scripts/compile-content.ts` wired into `pnpm --filter @realm/content build` emitting sharded `dist/generated/{5th,20th,cod,effects,search-index}.json`.
-- [ ] Implement `scripts/audit-originality.ts` (`audit:originality` script checking 12-gram overlap & printed page existence against local `.cache/oracle/db/<edition>.db`).
-- [ ] Update existing `effect-loader.util.ts` / `static-effect.provider.ts` / `command-loader.util.ts` to read cleanly from `data/` while preserving full backwards compatibility.
-- [ ] Author **Stage 0 V5 Vertical-Slice Proof** (12 atomic `.mdx` files listed in [v5/PLAN.md](./v5/PLAN.md)) verified against Oracle + errata.
-- [ ] Add 4-layer Jest suite (`hygiene`, `schemas` incl. negative build-failure fixtures, `graph` incl. cycle/cross-edition rejection, `mdx-ast` placeholder validation).
+- [x] Replace placeholder `packages/content/collections/` layout with clean Astro-unaware `packages/content/data/` (`data/discord/commands/` and `data/rules/`). Remove legacy `.md` clans, typoed banes, extensionless `protean`, missing `oblivion` stubs, and stray `test.mdx`.
+- [x] Add `unified`, `remark-parse`, `remark-mdx`, `remark-frontmatter`, `remark-gfm`, `remark-stringify` dependencies.
+- [x] Implement `src/mdx-ast.util.ts` (zero-`eval` AST whitelist validator, `{frontmatter.<path>}` resolver, 6 pure tag renderers, heading-offset helper).
+- [x] Implement `src/rule-loader.util.ts` (strict YAML 1.2 parse, Zod `strictObject` check, file ↔ slug invariant, cross-reference edition/kind validation, DFS cycle detector).
+- [x] Implement `src/popover-builder.util.ts` and `src/static-rule.provider.ts` (`StaticRuleDefinitionProvider implements IRuleDefinitionProvider`).
+- [x] Implement `scripts/compile-content.ts` wired into `pnpm --filter @realm/content build` emitting sharded `dist/generated/{5th,20th,cod,effects,search-index}.json`.
+- [x] Implement `scripts/audit-originality.ts` (`audit:originality` script checking 12-gram overlap & printed page existence against local `.cache/oracle/db/<edition>.db`).
+- [x] Update existing `effect-loader.util.ts` / `static-effect.provider.ts` / `command-loader.util.ts` to read cleanly from `data/` while preserving full backwards compatibility.
+- [x] Author **Stage 0 V5 Vertical-Slice Proof** (14 atomic Stage 0 V5 `.mdx` files + 3 migrated standalone effects) verified against Oracle + errata.
+- [x] Add 4-layer Jest suite (`hygiene`, `schemas` incl. negative build-failure fixtures, `graph` incl. cycle/cross-edition rejection, `mdx-ast` placeholder validation).
 
 **Exit Gate:** `pnpm --filter @realm/content build`, `pnpm --filter @realm/content test`, `pnpm --filter @realm/content audit:originality`, `pnpm lint`.
 
@@ -93,16 +93,16 @@ This is the **Level 0 Master Roadmap** governing the architecture, buildout, ver
 
 ### Phase 3 — `apps/codex` Decoupled Starlight Integration
 
-**Status:** `[ ]` Pending  
+**Status:** `[x]` Complete  
 **Depends On:** Phase 2
 
 **Deliverables:**
 
-- [ ] Remove Astro's direct glob into `packages/content/collections/mechanics/` from `apps/codex/src/content.config.ts`.
-- [ ] Wire `@realm/content` into `apps/codex` via `<StarlightPage>` generated routes (or a custom Content Layer loader) reading precompiled validated data.
-- [ ] Build curated Starlight hub pages (`apps/codex/src/content/docs/`) and presentation components (`<RuleInline />`, `<RuleAccordionList />`, `<RuleTable />`, `ClanPage`, `DisciplinePage`, `LoresheetPage`, `BanePage`, `PowerPage`).
-- [ ] Add website-level Dark Pack badge & mandatory legal notice inside `apps/codex/src/components/overrides/Footer.astro` (**not** inside `.mdx` files).
-- [ ] Verify Pagefind site search indexes all generated pages cleanly and verify the Stage 0 V5 Vertical Slice visually (Clan inlines Bane/Compulsion, Loresheet inlines 5 atomic Tiers, Discipline shows Power cards).
+- [x] Remove Astro's direct glob into `packages/content/collections/mechanics/` from `apps/codex/src/content.config.ts`.
+- [x] Wire `@realm/content` into `apps/codex` via `<StarlightPage>` generated routes (or a custom Content Layer loader) reading precompiled validated data.
+- [x] Build curated Starlight hub pages (`apps/codex/src/content/docs/`) and presentation components (`<RuleInline />`, `<RuleAccordionList />`, `<RuleTable />`, `ClanPage`, `DisciplinePage`, `LoresheetPage`, `BanePage`, `PowerPage`).
+- [x] Add website-level Dark Pack badge & mandatory legal notice inside `apps/codex/src/components/overrides/Footer.astro` (**not** inside `.mdx` files).
+- [x] Verify Pagefind site search indexes all generated pages cleanly and verify the Stage 0 V5 Vertical Slice visually (Clan inlines Bane/Compulsion, Loresheet inlines 5 atomic Tiers, Discipline shows Power cards).
 
 **Exit Gate:** `pnpm --filter @realm/codex build` + visual manual spot-check via `pnpm --filter @realm/codex dev`.
 
@@ -110,7 +110,7 @@ This is the **Level 0 Master Roadmap** governing the architecture, buildout, ver
 
 ### Phase 4 — Homebrew Database, Core & API Parity
 
-**Status:** `[ ]` Pending  
+**Status:** `[ ]` Pending _(Homebrew DB/Core/API parity was not part of the V5 static/Codex run)_  
 **Depends On:** Phase 2
 
 **Deliverables:**
@@ -127,11 +127,13 @@ This is the **Level 0 Master Roadmap** governing the architecture, buildout, ver
 
 ### Phase 5 — V5 Core + Core Errata 2.0 + Companion + Players Guide Swarm Rollout
 
-**Status:** `[ ]` Pending  
+**Status:** `[x]` Complete  
 **Depends On:** Phase 3 (and Phase 4 recommended for live API popover spot-checks)  
 **Sub-Plan:** [plans/v5/PLAN.md](./v5/PLAN.md) | [plans/v5/TASKS.md](./v5/TASKS.md)
 
 Executes Waves 1 → 2 → 3 using disjoint Swarm workers and Independent Verifier gates between waves.
+
+**Verified Totals:** 686 V5 rule files built (`v5:merit:death-proof` skipped — 1-line stub on PG p. 234 with no rules prose across the 4 included books); 688 total compiled rules (incl. `w5:effect:crinos-form` and `wod20:effect:wound-penalty`); 150 total effects (incl. migrated W5/20th); 1,190 cited pages verified via `audit:originality`; 703 Codex HTML pages built / 702 Pagefind indexed. (`pnpm --filter @realm/core test` static effect dry-run deferred to Phase 4.)
 
 ---
 

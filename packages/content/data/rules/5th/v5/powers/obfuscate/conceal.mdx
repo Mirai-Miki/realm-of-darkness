@@ -1,0 +1,62 @@
+---
+slug: v5:power:obfuscate:conceal
+kind: v5:power
+name: Conceal
+summary: Veil a stationary inanimate object up to a small house so passersby ignore it.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - stealth
+sources:
+  - book: Core Book
+    page: 262
+mechanics:
+  discipline: v5:discipline:obfuscate
+  level: 4
+  passive: false
+  amalgam:
+    discipline: v5:discipline:auspex
+    level: 3
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Obfuscate
+      note: Difficulty 2 (small trinket) to 6 (exposed two-story building)
+    - attacker:
+        - Wits
+        - Auspex
+      defender:
+        - Intelligence
+        - Obfuscate
+      note: Detecting the hidden object with Sense the Unseen
+  duration:
+    kind: night
+    label: One night (+1 night per point of margin)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} nudging minds to overlook touched objects and anyone enclosed within them.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Concealment Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Detection Contest:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Works on static items no larger than a two-story house; self-propelled objects (such as driven vehicles) cannot be hidden.
+- Occupants inside remain veiled from external onlookers until stepping out or colliding with attention, and <RuleLink slug="v5:power:auspex:sense-the-unseen" /> can pierce the veil.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

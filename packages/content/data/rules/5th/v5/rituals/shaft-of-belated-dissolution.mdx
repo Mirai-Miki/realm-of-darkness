@@ -1,0 +1,63 @@
+---
+slug: v5:ritual:shaft-of-belated-dissolution
+kind: v5:ritual
+name: Shaft of Belated Dissolution
+summary: Enchant a runed rowan stake that grants +3 dice to stake and inflicts Final Death immediately on margin 5+ or slowly thereafter.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-5
+  - combat
+sources:
+  - book: Core Book
+    page: 281
+    pageEnd: 282
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 5
+  cost:
+    kind: rouse
+    rouseChecks: 2
+  ingredients:
+    - Stake carved from rowan wood inscribed with baneful runes
+    - Oak-wood fire
+  process: "Soak the inscribed rowan stake in two Rouse Checks of vitae and blacken it in an oak-wood fire for five hours while chanting."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 6
+    - attacker:
+        - Dexterity
+        - Medicine
+      difficulty: 6
+      note: Surgical extraction attempt taking up to four hours (performed by someone else)
+  duration:
+    kind: permanent
+    label: Until the splinter kills its target or is extracted
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> weapon-crafting rite producing the feared hunter's stake rumored to turn vampires straight to dust.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Crafting Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Extraction Test:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Ingredients:** A rune-carved rowan stake and an oak-wood fire.
+- **Process:** {frontmatter.mechanics.process}
+- Anyone wielding the finished stake gains three bonus dice on attempts to stake a vampire (melee, ranged, or against a sleeper).
+- **Margin 5+:** Immediately reduces the victim to ash in one turn.
+- **Lower Margin Hit:** The tip snaps inside the wound and creeps toward the heart over hours or nights, guaranteeing Final Death unless amputated (before reaching the torso) or surgically removed by another person.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

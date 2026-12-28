@@ -1,0 +1,46 @@
+---
+slug: v5:power:celerity:blurred-momentum
+kind: v5:power
+name: Blurred Momentum
+summary: Vibrate with jittering speed so any attack rolling fewer successes than your Celerity automatically misses.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+sources:
+  - book: Players Guide
+    page: 72
+mechanics:
+  discipline: v5:discipline:celerity
+  level: 4
+  passive: false
+  prerequisites: []
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: One Rouse Check to activate plus one additional Rouse Check each turn it stays active.
+  dicePools: []
+  duration:
+    kind: special
+    label: Until the user lets it lapse
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that turns the vampire's silhouette into an erratic blur, defeating even unseen or unblockable strikes.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Any attack scoring fewer successes than the user's <RuleLink slug={frontmatter.mechanics.discipline} /> rating automatically misses, regardless of dodge rolls.
+- Applies even against surprise assaults or powers that forbid defense such as <RuleLink slug="v5:power:celerity:lightning-strike" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

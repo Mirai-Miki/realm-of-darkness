@@ -1,0 +1,49 @@
+---
+slug: v5:formula:haze
+kind: v5:formula
+name: Haze
+summary: Shroud the alchemist in drifting mist that obscures identity and hinders incoming ranged fire.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - concealment
+sources:
+  - book: Core Book
+    page: 285
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 1
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: "Spend 1 extra Rouse Check to expand the shroud around up to five people"
+  ingredients:
+    - "Alchemist's Blood"
+    - "Phlegmatic human blood"
+    - "Dry ice, cigar smoke, or vehicle exhaust"
+  dicePools: []
+  duration:
+    kind: scene
+    label: "One scene or until dismissed"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that cloaks the user in a mobile vapor haze, blurring their outline and concealing facial features.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Observers suffer a −2 dice penalty to recognize the shrouded alchemist or land ranged attacks against them.
+- Paying a second Rouse Check widens the vapor field to cover a group of up to five individuals moving together.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

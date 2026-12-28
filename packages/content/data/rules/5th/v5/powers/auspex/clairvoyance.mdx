@@ -1,0 +1,52 @@
+---
+slug: v5:power:auspex:clairvoyance
+kind: v5:power
+name: Clairvoyance
+summary: Enter a trance to gather broad intelligence across a city block or monitor ongoing events within the area.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - perception
+  - investigation
+sources:
+  - book: Core Book
+    page: 251
+mechanics:
+  discipline: v5:discipline:auspex
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Auspex
+      note: Difficulty 3 for a familiar home up to 7+ for unfamiliar hostile blocks; add base Haven rating in bonus dice when used on one's own haven.
+  duration:
+    kind: special
+    label: Minutes (gathering) up to one night (monitoring)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that expands awareness across a neighborhood-sized span, condensing hours of street scouting into minutes.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Add base Haven dots to the roll when reading the user's own haven; unfamiliar or tight-security zones raise Difficulty sharply.
+- Each margin point buys one question about movements, rumors, overheard remarks, or major shocks (heavily hidden secrets may cost multiple points), and a critical unveils a major secret if one exists.
+- Ongoing surveillance requires remaining inside the area for the duration.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

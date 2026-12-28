@@ -1,0 +1,53 @@
+---
+slug: v5:power:protean:mist-form
+kind: v5:power
+name: Mist Form
+summary: Dissolve into an intangible cloud immune to mundane harm that drifts through cracks and pipes.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - shapeshifting
+  - defense
+sources:
+  - book: Core Book
+    page: 271
+errata:
+  - source: Core Errata V5 2.0
+    page: 4
+    summary: Added missing Level 5 header immediately before Mist Form.
+mechanics:
+  discipline: v5:discipline:protean
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: One to three Rouse Checks; each extra check speeds the three-turn shift by one turn.
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene unless ended voluntarily sooner
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power dispersing the vampire into a drifting vapor immune to physical weapons and ordinary winds.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- No roll is needed. Shifting requires 3 turns at base cost, reduced by 1 turn per additional Rouse Check (up to 3 total checks).
+- Drift at walking pace through pipes, keyholes, and narrow gaps while retaining normal mystical perception of the surroundings.
+- Cannot speak or establish eye contact; only non-physical Disciplines work (Storyteller discretion).
+- Vulnerable solely to sunlight, fire, and immaterial supernatural attacks.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

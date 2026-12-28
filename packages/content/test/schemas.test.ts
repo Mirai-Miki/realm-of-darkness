@@ -7,7 +7,7 @@ import {
 } from "../src";
 
 describe("Discord Command MDX SSOT Loader (@realm/content)", () => {
-  it("should load and validate the /character command manifest from collections/documentation/discord/commands/character.mdx", () => {
+  it("should load and validate the /character command manifest from data/discord/commands/character.mdx", () => {
     const manifest = getDiscordCommandManifest("character");
 
     expect(manifest.name).toBe("character");

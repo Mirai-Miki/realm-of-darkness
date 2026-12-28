@@ -1,0 +1,57 @@
+---
+slug: v5:power:dominate:implant-suggestion
+kind: v5:power
+name: Implant Suggestion
+summary: Temporarily reshape a subject's desires, attitudes, or convictions for a scene.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - social
+sources:
+  - book: Players Guide
+    page: 74
+mechanics:
+  discipline: v5:discipline:dominate
+  level: 4
+  passive: false
+  amalgam:
+    discipline: v5:discipline:presence
+    level: 1
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Dominate
+      defender:
+        - Composure
+        - Resolve
+      note: Required against prepared mortals, vampires, or drastic shifts to core beliefs
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} that redirects a target's genuine inclinations and opinions rather than issuing robotic orders.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Unprepared mortals accept mild or moderate shifts without rolling; prepared targets, Kindred, and reversals of foundational beliefs trigger the contest.
+- Once the scene finishes, the altered preference fades and normal judgment returns.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

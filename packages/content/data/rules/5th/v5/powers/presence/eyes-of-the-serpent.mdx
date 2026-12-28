@@ -1,0 +1,58 @@
+---
+slug: v5:power:presence:eyes-of-the-serpent
+kind: v5:power
+name: Eyes of the Serpent
+summary: Lock a single target's gaze to immobilize them while maintaining eye contact.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - social
+  - amalgam
+  - control
+sources:
+  - book: Players Guide
+    page: 80
+mechanics:
+  discipline: v5:discipline:presence
+  level: 1
+  passive: false
+  amalgam:
+    discipline: v5:discipline:protean
+    level: 1
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools:
+    - attacker:
+        - Charisma
+        - Presence
+      defender:
+        - Wits
+        - Composure
+      note: Required to immobilize another vampire; mortals are held automatically upon eye contact.
+  duration:
+    kind: scene
+    label: Until eye contact is broken or the scene ends
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} that narrows the pupils into reptilian slits to root a single viewer in place.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Amalgam:** <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Affects one victim at a time. Mortals caught in eye contact freeze automatically, able to speak quietly but not shout.
+- Paralysis breaks immediately if the victim takes damage, is pulled away, or eye contact ends.
+- Vampires resist with the listed contest; an affected vampire may spend 1 Willpower on any subsequent turn to break free.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

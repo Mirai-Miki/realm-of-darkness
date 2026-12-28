@@ -1,0 +1,59 @@
+---
+slug: v5:ritual:guided-memory
+kind: v5:ritual
+name: Guided Memory
+summary: Drink a willing vampire's vitae to share a guided Memoriam that can temporarily unlock a Level 1–3 power or 1–3 dot Merit.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-4
+  - utility
+sources:
+  - book: Players Guide
+    page: 101
+    pageEnd: 102
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 4
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: The willing blood donor performs the required Rouse Check (treated as a deep drink)
+  ingredients:
+    - Vitae donated by another willing vampire
+    - Dried rosemary
+    - Fresh poppies or forget-me-nots
+  process: "Incinerate the rosemary and blossoms, stir their ashes into the donated vitae, and drink it to enter the donor's guided Memoriam."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 5
+  duration:
+    kind: session
+    label: Until end of session (or next session if completed at session end)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> mnemonic rite that lets participants relive a donor vampire's past—even memories predating their own Embrace—to borrow forgotten strengths briefly.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** Another vampire's willing vitae, dried rosemary, and fresh poppies or forget-me-nots.
+- **Process:** {frontmatter.mechanics.process}
+- Follow standard Memoriam rules with the donor present as a disembodied guide. Memory-age dice penalties apply (`-1` during/after own mortal life, `-2` under a century prior, `-4` one to two centuries prior, `-6` three+ centuries prior), usually eased by the deep-drink bonus.
+- Pick a Memoriam goal or spend successes to unlock a temporary gift: 1 success (Level 1 power or 1-dot Merit), 2 successes (Level 2 power or 2-dot Merit), or 3 successes (Level 3 power or 3-dot Merit). Storyteller adjudicates exact grants.
+- Borrowed powers still require meeting the base Discipline rating, ignore per-Discipline power limits, and cannot serve as prerequisites (except forming an Amalgam when the other prerequisite is already known). Merit dots cannot be split or stacked onto existing Merits.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

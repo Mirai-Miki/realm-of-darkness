@@ -1,0 +1,77 @@
+---
+slug: v5:power:fortitude:fortify-the-inner-facade
+kind: v5:power
+name: Fortify the Inner Facade
+summary: Blank your thoughts and aura to impede Auspex reading and telepathic intrusion.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+sources:
+  - book: Core Book
+    page: 259
+mechanics:
+  discipline: v5:discipline:fortitude
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:fortitude:fortify-the-inner-facade:active
+    name: Fortify the Inner Facade
+    description: Adds Fortitude rating to rolls resisting mind- or aura-reading powers (or raises Difficulty by half Fortitude, round up).
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - fortitude
+    sourceRef: Core Book p259
+    modifiers:
+      - kind: roll
+        slug: fortify-inner-facade-resist
+        label: Fortify the Inner Facade
+        selectors:
+          - action:resist
+          - action:resistance
+        target: pool
+        op: add
+        value: "@sheet.disciplines.fortitude.rating"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:fortitude:fortify-the-inner-facade:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power smoothing emotional residue and surface thoughts into an unreadable void.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Add half your <RuleLink slug={frontmatter.mechanics.discipline} /> rating (rounded up) to the Difficulty of uncontested <RuleLink slug="v5:power:auspex:scry-the-soul" />, <RuleLink slug="v5:power:auspex:telepathy" />, and comparable mind-reading powers targeting you.
+- Whenever a resistance contest is permitted, add your full <RuleLink slug={frontmatter.mechanics.discipline} /> rating to your defense dice instead.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

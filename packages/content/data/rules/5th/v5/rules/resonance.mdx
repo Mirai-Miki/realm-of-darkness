@@ -1,0 +1,68 @@
+---
+slug: v5:rule:resonance
+kind: rule:system
+name: Resonance and Dyscrasias
+summary: The four classical humors, fleeting/intense/acute temperaments, Discipline pairings, Dyscrasia benefits, random rolls, and XP gating.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - core-rules
+  - resonance
+  - dyscrasia
+  - feeding
+sources:
+  - book: Core Book
+    page: 226
+    pageEnd: 231
+mechanics:
+  topic: resonance
+  dicePools:
+    - attacker:
+        - Resolve
+        - Insight
+      note: Read a potential vessel's emotional Resonance after stalking or conversing for a scene.
+  relatedRules:
+    - v5:effect:intense-temperament
+    - v5:rule:slaking-hunger
+    - v5:rule:experience-and-improvement
+    - v5:rule:discipline-rules
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Resonance captures the emotional flavor surging inside a mortal's blood. Framed around the four classical humors (plus animal blood), stronger temperaments grant temporary Discipline bonuses, Dyscrasias, and narrative justification for learning Disciplines.
+
+## System
+
+### Humor and Discipline Pairings
+
+| Resonance       | Associated Disciplines  | Emotional Tone                           |
+| :-------------- | :---------------------- | :--------------------------------------- |
+| **Choleric**    | Celerity, Potence       | Angry, driven, passionate, envious       |
+| **Melancholic** | Fortitude, Obfuscate    | Sad, fearful, brooding, grounded         |
+| **Phlegmatic**  | Auspex, Dominate        | Calm, apathetic, controlled, sentimental |
+| **Sanguine**    | Blood Sorcery, Presence | Enthusiastic, euphoric, addicted, active |
+| **Animal**      | Animalism, Protean      | Primal instinct (no Dyscrasias)          |
+
+### Temperament Tiers
+
+- **Fleeting:** Brief emotional state; no bonus die (still flavors Thin-Blood Alchemy and justifies XP purchases).
+- **Intense:** Grants **<RuleLink slug="v5:effect:intense-temperament" />** (+1 die to matching Discipline pools) until the next feeding or Hunger 5.
+- **Acute (Dyscrasia):** Grants the Intense bonus plus a specialized Dyscrasia effect (typically gained by draining the vessel or feeding over three nights; lasts until next feeding or Hunger 5).
+
+### Random Determination
+
+Roll **d10** for temperament: `1–5` negligible, `6–8` fleeting, `9–10` intense (roll again: `1–8` intense, `9–10` acute/Dyscrasia). When present, roll **d10** for humor: `1–3` Phlegmatic, `4–6` Melancholic, `7–8` Choleric, `9–10` Sanguine.
+
+### Resonance and Experience
+
+- Advancing a Discipline normally demands feeding on blood of the matching humor (higher ratings often requiring intense or acute blood).
+- Unlocking a new out-of-clan Discipline additionally requires tasting vitae from a vampire who knows it.
+- See <RuleLink slug="v5:rule:slaking-hunger" /> and <RuleLink slug="v5:rule:discipline-rules" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

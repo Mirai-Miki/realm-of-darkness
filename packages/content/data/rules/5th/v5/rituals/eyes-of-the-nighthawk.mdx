@@ -1,0 +1,55 @@
+---
+slug: v5:ritual:eyes-of-the-nighthawk
+kind: v5:ritual
+name: Eyes of the Nighthawk
+summary: Possess a carnivorous bird at unlimited range to guide its flight, share its sight, and channel non-physical Disciplines.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-4
+  - scouting
+sources:
+  - book: Core Book
+    page: 279
+    pageEnd: 280
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 4
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - Eyes harvested from the possessed carnivorous bird at ritual end
+  process: "Feed the caster's vitae to a carnivorous bird (such as a raven, crow, or raptor) and sink into a guiding trance."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 5
+  duration:
+    kind: night
+    label: One night (pluck bird's eyes at end or suffer three nights of blindness)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> scouting rite akin to <RuleLink slug="v5:discipline:animalism" />, enabling distant aerial surveillance through a bird of prey or corvid (non-carnivorous species fail).
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** The bird's eyes, extracted once the rite finishes.
+- **Process:** {frontmatter.mechanics.process}
+- On a win, the vampire steers the bird across unlimited distance and sees through it, usable to project most non-physical Disciplines (including <RuleLink slug="v5:discipline:dominate" /> when paired with <RuleLink slug="v5:power:auspex:telepathy" /> or similar non-verbal links).
+- **Critical Win:** Allows fine manipulations such as carrying small items or nudging dials and keys. Failing to remove the bird's eyes at night's end blinds the caster for three nights.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

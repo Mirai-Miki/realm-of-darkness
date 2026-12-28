@@ -1,0 +1,69 @@
+---
+slug: v5:flaw:twilight-presence
+kind: v5:flaw
+name: Twilight Presence
+summary: Lose one die on Social pools involving anyone other than thin-bloods.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - thin-blood
+sources:
+  - book: Players Guide
+    page: 135
+mechanics:
+  category: flaw
+  group: thin-blood
+  dots:
+    - 1
+  thinBloodOnly: true
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:twilight-presence
+    name: Twilight Presence
+    description: Subtract one die from Social pools with mortals or full-blooded vampires.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - thin-blood
+    sourceRef: Players Guide p135
+    modifiers:
+      - kind: roll
+        slug: twilight-presence-social-penalty
+        label: Twilight Presence
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:twilight-presence
+---
+
+## Overview
+
+A zero-dot <RuleLink slug="v5:clan:thin-blood" /> Flaw (balancing one Thin-Blood Merit) making you subtly grating to mortals and full Kindred alike.
+
+## System
+
+- Subtract **1 die** from Social pools targeting anyone who is not a <RuleLink slug="v5:clan:thin-blood" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

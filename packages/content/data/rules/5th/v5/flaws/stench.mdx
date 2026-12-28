@@ -1,0 +1,81 @@
+---
+slug: v5:flaw:stench
+kind: v5:flaw
+name: Stench
+summary: Lose one die on seduction-like Social pools and two dice on Stealth vs smelling foes unless upwind.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - looks
+sources:
+  - book: Players Guide
+    page: 120
+mechanics:
+  category: flaw
+  group: looks
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:stench
+    name: Stench
+    description: Subtract one die from seduction or similar Social tests and two dice from Stealth against targets that can smell you.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - looks
+    sourceRef: Players Guide p120
+    modifiers:
+      - kind: roll
+        slug: stench-social-penalty
+        label: Stench (Social)
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+      - kind: roll
+        slug: stench-stealth-penalty
+        label: Stench (Stealth)
+        selectors:
+          - trait:skill.stealth
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:stench
+---
+
+## Overview
+
+An unnatural reek of graves and corruption clings to you strongly enough to bother even <RuleLink slug="v5:clan:nosferatu" />.
+
+## System
+
+- Subtract **1 die** from seduction and comparable intimacy-focused Social pools.
+- Subtract **2 dice** from **Stealth** pools against creatures capable of smell unless wind keeps your scent away.
+- Perfumes or sprays offer only clumsy partial relief and can draw awkward notice.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

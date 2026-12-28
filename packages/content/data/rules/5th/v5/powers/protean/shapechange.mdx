@@ -1,0 +1,47 @@
+---
+slug: v5:power:protean:shapechange
+kind: v5:power
+name: Shapechange
+summary: Transform into a single chosen animal form roughly matching your original body mass.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - shapeshifting
+sources:
+  - book: Core Book
+    page: 270
+    pageEnd: 271
+mechanics:
+  discipline: v5:discipline:protean
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene unless ended voluntarily sooner
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power reshaping the vampire into a single signature predator of similar weight—such as a wolf, big cat, or giant serpent—indistinguishable from a peak mundane beast.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- No roll is needed; shifting takes one full turn during which no other action may be performed.
+- Adopt the chosen animal's Physical Attributes, senses, native Skills, and natural limits on speech and manipulation.
+- Mental and physical Disciplines (Animalism, Auspex, Celerity, Fortitude, Potence, Protean) generally remain usable; Dominate, Obfuscate, and Presence are constrained by anatomy, and Blood Sorcery cannot be used.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

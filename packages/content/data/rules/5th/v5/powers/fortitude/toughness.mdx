@@ -1,0 +1,71 @@
+---
+slug: v5:power:fortitude:toughness
+kind: v5:power
+name: Toughness
+summary: Subtract Fortitude rating from incoming Superficial damage before halving.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+sources:
+  - book: Core Book
+    page: 258
+mechanics:
+  discipline: v5:discipline:fortitude
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:fortitude:toughness:active
+    name: Toughness
+    description: Reduces incoming Superficial damage by Fortitude rating before halving (minimum 1).
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - fortitude
+    sourceRef: Core Book p258
+    modifiers:
+      - kind: grant
+        slug: toughness-active-tag
+        grantType: tag
+        target: self:power:toughness
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:fortitude:toughness:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power dulling blows, bullets, and routine violence over an entire conflict.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Reduce every instance of incoming Superficial damage by your <RuleLink slug={frontmatter.mechanics.discipline} /> rating before halving it, to a minimum of 1 damage.
+- Provides no shield against Aggravated damage or clan banes.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

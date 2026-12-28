@@ -1,0 +1,68 @@
+---
+slug: v5:power:fortitude:valeren
+kind: v5:power
+name: Valeren
+summary: Project your vitae outward to mend superficial or aggravated injuries on another vampire.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - amalgam
+  - healing
+sources:
+  - book: Companion
+    page: 25
+  - book: Players Guide
+    page: 75
+errata:
+  - source: Players Guide
+    page: 75
+    summary: Promoted from Level 2 (Companion p. 25) to Level 3.
+mechanics:
+  discipline: v5:discipline:fortitude
+  level: 3
+  passive: false
+  amalgam:
+    discipline: v5:discipline:auspex
+    level: 1
+  prerequisites: []
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: One Rouse Check; extra patients in the same night inflict Superficial Health damage on the healer
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Fortitude
+      difficulty: 2
+      note: Difficulty drops to 0 if performed over an entire scene
+  duration:
+    kind: instant
+    label: Instant (one turn, or one scene for Difficulty 0)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} channeling restorative blood strength into another Kindred's wounds.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Mends Superficial Health damage equal to the roll's margin, or **1 Aggravated Health damage** per 3 successes in the margin.
+- Taking a full scene lowers Difficulty to 0; using it rapidly occupies one turn.
+- Works exclusively on vampires other than yourself, and only once per recipient each night. Healing additional Kindred the same night deals Superficial Health damage equal to half the margin to you each time.
+
+<Callout type="note" title="Players Guide Level Update">
+  Originally published at Level 2 in *Companion* (p. 25), *Players Guide* (p.
+  75) raises this power to Level {frontmatter.mechanics.level}.
+</Callout>
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

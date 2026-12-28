@@ -1,0 +1,55 @@
+---
+slug: v5:power:animalism:bond-famulus
+kind: v5:power
+name: Bond Famulus
+summary: Forge a Blood Bond with a vertebrate animal to create a loyal, ageless famulus servant.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - animal
+sources:
+  - book: Core Book
+    page: 245
+mechanics:
+  discipline: v5:discipline:animalism
+  level: 1
+  passive: false
+  prerequisites: []
+  cost:
+    kind: special
+    rouseChecks: 1
+    note: Feed Blood on three separate nights, making one Rouse Check each night; starting characters begin with a bound famulus.
+  dicePools:
+    - attacker:
+        - Charisma
+        - Animal Ken
+      difficulty: 2
+      note: Simple commands; higher Difficulty for complex tasks.
+  duration:
+    kind: permanent
+    label: Permanent until the famulus dies
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that binds a single vertebrate animal through Blood into an enduring servant known as a famulus.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- A vampire may maintain only one famulus at a time, though a replacement may be bound if the current creature dies; steady access to vitae halts its aging.
+- The creature obeys basic spoken orders (raising the Difficulty for intricate requests) and fights to protect itself or its master, though it resists unnatural risks without further compulsion.
+- <RuleLink slug="v5:power:animalism:feral-whispers" /> and
+  <RuleLink slug="v5:power:animalism:subsume-the-spirit" /> cost no Rouse Check
+  when targeting the famulus.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

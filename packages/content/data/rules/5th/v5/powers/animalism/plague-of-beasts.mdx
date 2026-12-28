@@ -1,0 +1,54 @@
+---
+slug: v5:power:animalism:plague-of-beasts
+kind: v5:power
+name: Plague of Beasts
+summary: Mark a target so local wildlife harasses them all night, penalizing non-combat Skills and easing pursuit.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - animal
+  - debuff
+sources:
+  - book: Players Guide
+    page: 69
+mechanics:
+  discipline: v5:discipline:animalism
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Animalism
+      defender:
+        - Composure
+        - Animal Ken
+  duration:
+    kind: night
+    label: One night
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that draws neighborhood animals and pests to hound a visible victim for the entire night.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- On a victory, beasts flock to pester the victim until dawn unless the victim completely seals themselves away from wildlife.
+- The victim takes a dice penalty equal to the win margin on Skill pools outside physical conflict, since animals scatter during open violence before returning afterward.
+- Pursuers tracking the victim gain a bonus equal to that same margin.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,55 @@
+---
+slug: v5:ritual:clinging-of-the-insect
+kind: v5:ritual
+name: Clinging of the Insect
+summary: Consume crushed spider mixed with own vitae to climb vertical walls and ceilings at half speed.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-1
+  - movement
+sources:
+  - book: Core Book
+    page: 276
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 1
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: Drinking the mixed vial does not refund any Hunger gained
+  ingredients:
+    - One living spider
+  process: "Collect the caster's vitae in a vial, crush the spider into the blood, stir thoroughly, and drink it."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 2
+  duration:
+    kind: scene
+    label: One scene (one night on a critical win)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ritual enabling the sorcerer to crawl across sheer surfaces and ceilings like an arachnid.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** One living spider.
+- **Process:** {frontmatter.mechanics.process}
+- Only the caster benefits from the draught; another drinker gains nothing.
+- Maintaining adhesion requires both hands and both feet against the surface, cutting movement speed roughly in half.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

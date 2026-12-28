@@ -1,0 +1,84 @@
+---
+slug: v5:merit:remarkable-feature
+kind: v5:merit
+name: Remarkable Feature
+summary: Gain +2 Social dice with strangers, but take −1 die on disguise checks.
+edition: 5th
+splats:
+  - vampire5th
+  - ghoul5th
+  - human5th
+tags:
+  - merit
+  - looks
+sources:
+  - book: Players Guide
+    page: 118
+mechanics:
+  category: merit
+  group: looks
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:merit:remarkable-feature
+    name: Remarkable Feature
+    description: Striking trait gives +2 dice on Social tests with strangers and -1 die to disguise attempts.
+    category: merit
+    splats:
+      - vampire5th
+      - ghoul5th
+      - human5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - merit
+      - looks
+    sourceRef: Players Guide p118
+    modifiers:
+      - kind: roll
+        slug: remarkable-feature-social
+        label: Remarkable Feature (Strangers)
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+      - kind: roll
+        slug: remarkable-feature-disguise
+        label: Remarkable Feature (Disguise)
+        selectors:
+          - trait:skill.subterfuge
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:merit:remarkable-feature
+---
+
+## Overview
+
+An unforgettable physical trait—such as striking irises or rare coloring—draws immediate fascination from newcomers.
+
+## System
+
+- Add **+2 dice** to Social exchanges with strangers; the effect fades once people grow accustomed to it.
+- Suffer a **−1 die penalty** when attempting to disguise yourself.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

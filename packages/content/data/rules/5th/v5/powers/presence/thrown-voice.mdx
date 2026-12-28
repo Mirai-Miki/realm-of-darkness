@@ -1,0 +1,51 @@
+---
+slug: v5:power:presence:thrown-voice
+kind: v5:power
+name: Thrown Voice
+summary: Project your voice—and compatible vocal powers—from any visible spot, or leave it anchored there.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - social
+  - amalgam
+  - voice
+sources:
+  - book: Players Guide
+    page: 80
+mechanics:
+  discipline: v5:discipline:presence
+  level: 3
+  passive: false
+  amalgam:
+    discipline: v5:discipline:auspex
+    level: 1
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} casting the user's voice from a chosen point in sight, from hush to bellow.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Amalgam:** <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Requires no activation roll beyond the Rouse Check.
+- Sound originates from the designated visible spot and can linger in place to beckon or frighten passersby.
+- Pairing this effect with <RuleLink slug="v5:power:presence:melpominee" /> or <RuleLink slug="v5:power:presence:irresistible-voice" /> still requires those powers' normal rolls.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

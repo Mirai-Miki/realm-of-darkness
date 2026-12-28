@@ -1,0 +1,43 @@
+---
+slug: v5:loresheet-tier:the-gorgons:tier-5
+kind: v5:loresheet-tier
+name: Medusa's Gaze
+summary: Once per session after winning Intimidation or conflict, lock losers out of the next turn (or for a scene outside combat).
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - hecata
+  - bloodline
+  - combat
+sources:
+  - book: Players Guide
+    page: 228
+mechanics:
+  loresheet: v5:loresheet:the-gorgons
+  level: 5
+  dicePools:
+    - attacker:
+        - Willpower
+      difficulty: 5
+      note: Target resists non-combat paralysis for a scene.
+  duration:
+    kind: session
+    label: Once per session
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> unlocking a petrifying glare feared in bloodline rumor.
+
+## System
+
+- Once per session, immediately after winning an **Intimidation** roll or conflict test, affected losers cannot act during the next conflict turn.
+- Outside combat, they remain frozen for the entire scene unless they pass a <DicePool pool={frontmatter.mechanics.dicePools[0]} /> roll.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

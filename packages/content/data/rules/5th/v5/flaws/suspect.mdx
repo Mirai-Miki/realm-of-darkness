@@ -1,0 +1,76 @@
+---
+slug: v5:flaw:suspect
+kind: v5:flaw
+name: Suspect
+summary: Distrust inside a vampire sect inflicts a two-die penalty on Social tests with that faction.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - background
+  - status
+sources:
+  - book: Core Book
+    page: 194
+errata:
+  - source: Core Errata V5 2.0
+    page: 2
+    summary: Renamed the one-dot Status Flaw from 'Notorious' to 'Suspect'.
+mechanics:
+  category: flaw
+  group: status
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:suspect
+    name: Suspect
+    description: Subtract two dice from Social tests involving the sect that distrusts you.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - status
+    sourceRef: Core Book p194; Core Errata V5 2.0 p2
+    modifiers:
+      - kind: roll
+        slug: suspect-social-penalty
+        label: Suspect
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:suspect
+---
+
+## Overview
+
+Broken promises, dodged debts, or clanless status have tarnished your standing with a local Kindred sect (originally printed as _Notorious_).
+
+## System
+
+- Subtract **2 dice** from all Social pools dealing with the offended sect until you make formal amends.
+- <RuleLink slug="v5:clan:caitiff" /> characters start play with this Flaw and
+  may not buy positive <RuleLink slug="v5:background:status" /> at creation.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

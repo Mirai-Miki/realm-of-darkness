@@ -1,0 +1,141 @@
+---
+import type { RuleDefinitionEntry } from "@realm/common";
+import {
+  formatLabel,
+  formatSource,
+  getRuleKindLabel,
+  ruleSlugToPath,
+} from "../../lib/rules";
+
+/**
+ * Props for rendering a compact directory table of rule definitions.
+ */
+interface Props {
+  /** Rule entries to tabulate. */
+  entries: RuleDefinitionEntry[];
+  /** Message displayed when the table has zero entries. */
+  emptyMessage?: string;
+  /** Optional header label for the middle metadata column (default: `Type`). */
+  metaLabel?: string;
+}
+
+const {
+  entries,
+  emptyMessage = "No entries have been authored for this section yet.",
+  metaLabel = "Type",
+} = Astro.props;
+
+/** Formats a succinct secondary cell summarizing each rule kind. */
+function formatMetaColumn(entry: RuleDefinitionEntry): string {
+  const { definition } = entry;
+  switch (definition.kind) {
+    case "v5:clan":
+      return formatLabel(definition.mechanics.classification);
+    case "v5:bane":
+      return formatLabel(definition.mechanics.variant);
+    case "v5:compulsion":
+      return formatLabel(definition.mechanics.scope);
+    case "v5:discipline":
+      return formatLabel(definition.mechanics.category);
+    case "v5:power":
+    case "v5:ritual":
+    case "v5:ceremony":
+    case "v5:formula":
+    case "v5:loresheet-tier":
+      return `Level ${definition.mechanics.level}`;
+    case "v5:merit":
+    case "v5:flaw":
+    case "v5:background":
+      return `Dots: ${definition.mechanics.dots.join(", ")}`;
+    case "v5:loresheet":
+      return `${definition.mechanics.tiers.length} tiers`;
+    default:
+      return getRuleKindLabel(definition.kind);
+  }
+}
+---
+
+{
+  entries.length === 0 ? (
+    <p class="rod-empty-table">{emptyMessage}</p>
+  ) : (
+    <div class="rod-table-wrap">
+      <table class="rod-rule-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>{metaLabel}</th>
+            <th>Summary</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {entries.map((entry) => (
+            <tr>
+              <td>
+                <a href={ruleSlugToPath(entry.definition.slug)}>
+                  {entry.definition.name}
+                </a>
+              </td>
+              <td>{formatMetaColumn(entry)}</td>
+              <td>{entry.definition.summary}</td>
+              <td class="rod-rule-table__source">
+                {entry.definition.sources[0]
+                  ? formatSource(entry.definition.sources[0])
+                  : "—"}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+<style>
+  .rod-table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+
+  .rod-rule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--sl-text-sm);
+  }
+
+  .rod-rule-table th,
+  .rod-rule-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+
+  .rod-rule-table th {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  .rod-rule-table td a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .rod-rule-table td a:hover {
+    text-decoration: underline;
+  }
+
+  .rod-rule-table__source {
+    white-space: nowrap;
+    color: var(--sl-color-gray-3);
+  }
+
+  .rod-empty-table {
+    padding: 1rem 1.25rem;
+    border: 1px dashed var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    color: var(--sl-color-gray-3);
+    font-style: italic;
+  }
+</style>

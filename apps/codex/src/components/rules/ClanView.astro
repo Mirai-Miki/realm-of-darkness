@@ -1,0 +1,215 @@
+---
+import type { RuleDefinitionEntry } from "@realm/common";
+import {
+  formatLabel,
+  getRuleEntries,
+  getRuleEntry,
+  ruleSlugToPath,
+} from "../../lib/rules";
+import RuleBody from "./RuleBody.astro";
+import RuleInline from "./RuleInline.astro";
+
+/**
+ * Props for rendering a V5 Clan page with inlined Banes, Compulsion, and Discipline links.
+ */
+interface Props {
+  /** Validated `v5:clan` rule entry. */
+  entry: RuleDefinitionEntry;
+}
+
+const { entry } = Astro.props;
+if (entry.definition.kind !== "v5:clan") {
+  throw new Error(`ClanView expected kind "v5:clan", got ${entry.definition.kind}`);
+}
+
+const { definition, bodyMarkdown } = entry;
+const { mechanics } = definition;
+
+const primaryBane = mechanics.primaryBane
+  ? await getRuleEntry(mechanics.primaryBane)
+  : null;
+const variantBanes = await getRuleEntries(mechanics.variantBanes);
+const compulsion = mechanics.compulsion
+  ? await getRuleEntry(mechanics.compulsion)
+  : null;
+const disciplines = await getRuleEntries(mechanics.disciplines);
+---
+
+<div class="rod-clan-view">
+  <p class="rod-lead">{definition.summary}</p>
+
+  <dl class="rod-meta-grid">
+    <div>
+      <dt>Classification</dt>
+      <dd>{formatLabel(mechanics.classification)}</dd>
+    </div>
+    {
+      mechanics.nicknames.length > 0 && (
+        <div>
+          <dt>Nicknames</dt>
+          <dd>{mechanics.nicknames.join(", ")}</dd>
+        </div>
+      )
+    }
+    {
+      mechanics.xpMultiplierOverride !== undefined && (
+        <div>
+          <dt>Discipline XP Multiplier</dt>
+          <dd>{mechanics.xpMultiplierOverride}×</dd>
+        </div>
+      )
+    }
+    <div>
+      <dt>In-Clan Disciplines</dt>
+      <dd>
+        {
+          disciplines.length > 0 ? (
+            <span class="rod-inline-links">
+              {disciplines.map((disc, idx) => (
+                <>
+                  <a href={ruleSlugToPath(disc.definition.slug)}>
+                    {disc.definition.name}
+                  </a>
+                  {idx < disciplines.length - 1 && <span>, </span>}
+                </>
+              ))}
+            </span>
+          ) : (
+            <span>None</span>
+          )
+        }
+      </dd>
+    </div>
+  </dl>
+
+  <RuleBody markdown={bodyMarkdown} />
+
+  {
+    primaryBane && (
+      <section class="rod-child-section">
+        <h2 id="clan-bane">Clan Bane</h2>
+        <RuleInline
+          entry={primaryBane}
+          badge="Primary Bane"
+          headingLevel={3}
+          headingOffset={2}
+        />
+      </section>
+    )
+  }
+
+  {
+    variantBanes.length > 0 && (
+      <section class="rod-child-section">
+        <h2 id="alternate-banes">Alternate Banes</h2>
+        {variantBanes.map((bane) => (
+          <RuleInline
+            entry={bane}
+            badge="Alternate Bane"
+            headingLevel={3}
+            headingOffset={2}
+          />
+        ))}
+      </section>
+    )
+  }
+
+  {
+    compulsion && (
+      <section class="rod-child-section">
+        <h2 id="clan-compulsion">Clan Compulsion</h2>
+        <RuleInline
+          entry={compulsion}
+          badge="Compulsion"
+          headingLevel={3}
+          headingOffset={2}
+        />
+      </section>
+    )
+  }
+
+  {
+    disciplines.length > 0 && (
+      <section class="rod-child-section">
+        <h2 id="discipline-cards">In-Clan Disciplines</h2>
+        <div class="rod-card-grid">
+          {disciplines.map((disc) => (
+            <a class="rod-link-card" href={ruleSlugToPath(disc.definition.slug)}>
+              <strong>{disc.definition.name}</strong>
+              <span>{disc.definition.summary}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</div>
+
+<style>
+  .rod-lead {
+    font-size: var(--sl-text-lg);
+    color: var(--sl-color-gray-2);
+    margin-top: 0;
+  }
+
+  .rod-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.75rem 1.25rem;
+    padding: 0.9rem 1.1rem;
+    margin: 1rem 0 1.5rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+  }
+
+  .rod-meta-grid dt {
+    font-size: var(--sl-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sl-color-gray-3);
+    margin-bottom: 0.2rem;
+  }
+
+  .rod-meta-grid dd {
+    margin: 0;
+    color: var(--sl-color-white);
+    font-weight: 500;
+  }
+
+  .rod-child-section {
+    margin-top: 2rem;
+  }
+
+  .rod-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.75rem;
+  }
+
+  .rod-link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    text-decoration: none;
+    color: var(--sl-color-gray-2);
+  }
+
+  .rod-link-card:hover {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-white);
+  }
+
+  .rod-link-card strong {
+    color: var(--sl-color-white);
+  }
+
+  .rod-link-card span {
+    font-size: var(--sl-text-sm);
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+slug: v5:flaw:living-in-the-past
+kind: v5:flaw
+name: Living in the Past
+summary: Outdated Convictions impose a one-die Social penalty when dealing with modern peers.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - archaic
+sources:
+  - book: Core Book
+    page: 180
+mechanics:
+  category: flaw
+  group: archaic
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:living-in-the-past
+    name: Living in the Past
+    description: Subtract one die from Social tests involving outdated Convictions, except with elders who share or respect them.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - archaic
+    sourceRef: Core Book p180
+    modifiers:
+      - kind: roll
+        slug: living-in-the-past-penalty
+        label: Living in the Past
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:living-in-the-past
+---
+
+## Overview
+
+Reserved for ancillae or older vampires clinging to bygone moral codes that alienate younger generations.
+
+## System
+
+- Hold at least one antiquated Conviction that preserves Humanity yet offends modern sensibilities.
+- Subtract **1 die** from Social pools where those beliefs surface, except when interacting with vampires as old or older who might respect them.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,67 @@
+---
+slug: v5:loresheet-tier:children-of-tenochtitlan:tier-2
+kind: v5:loresheet-tier
+name: Ghostly Instincts
+summary: Add two dice to Oblivion Ceremony rolls that summon, control, or destroy ghosts.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - hecata
+  - bloodline
+  - oblivion
+sources:
+  - book: Players Guide
+    page: 224
+mechanics:
+  loresheet: v5:loresheet:children-of-tenochtitlan
+  level: 2
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:children-of-tenochtitlan:tier-2:bonus
+    name: Ghostly Instincts
+    description: Add 2 dice to Oblivion Ceremony rolls summoning, controlling, or destroying ghosts.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - hecata
+      - oblivion
+    sourceRef: Players Guide p224
+    modifiers:
+      - kind: roll
+        slug: ghostly-instincts-ceremony-bonus
+        label: Ghostly Instincts
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:children-of-tenochtitlan:tier-2:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> passing down ancient Tenochtitlan death-magic refinements.
+
+## System
+
+- Gain +2 bonus dice on any **Oblivion Ceremony** roll focused on summoning, commanding, or destroying spirits of the dead.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

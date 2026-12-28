@@ -1,0 +1,69 @@
+---
+slug: v5:bane:fractured-perspective
+kind: v5:bane
+name: Fractured Perspective
+summary: After a Bestial Failure or Compulsion, subtract Bane Severity from one chosen Attribute category for the scene.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - malkavian
+sources:
+  - book: Core Book
+    page: 79
+mechanics:
+  clan: v5:clan:malkavian
+  variant: primary
+  scalesWithBaneSeverity: true
+  dicePools: []
+effects:
+  - slug: v5:bane:fractured-perspective
+    name: Fractured Perspective
+    description: Subtract Bane Severity from one chosen pool category (Physical, Social, or Mental) for the scene after a Bestial Failure or Compulsion.
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+      - malkavian
+    sourceRef: Core Book p79
+    modifiers:
+      - kind: roll
+        slug: fractured-perspective-penalty
+        label: Fractured Perspective
+        selectors:
+          - category:physical
+          - category:social
+          - category:mental
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:bane:fractured-perspective
+---
+
+## Overview
+
+Every <RuleLink slug={frontmatter.mechanics.clan} /> carries a fractured mind whose distortions spike violently when the Beast slips past their control.
+
+## System
+
+- During character creation, work with the Storyteller to define the character's affliction and pick one pool category—Physical, Social, or Mental—that suffers when it flares.
+- Whenever the vampire incurs a Bestial Failure or a Compulsion, subtract **Bane Severity** dice from all pools in that chosen category for the rest of the scene.
+- This penalty stacks with any dice penalty imposed by the active Compulsion itself.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

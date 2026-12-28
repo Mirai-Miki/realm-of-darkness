@@ -1,0 +1,57 @@
+---
+slug: v5:rule:frenzy
+kind: rule:system
+name: Frenzy
+summary: Resisting fury, hunger, and terror (Rötschreck) frenzies, Riding the Wave, sample trigger Difficulties, and active frenzy rules.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - core-rules
+  - frenzy
+  - rotschreck
+sources:
+  - book: Core Book
+    page: 219
+    pageEnd: 220
+mechanics:
+  topic: frenzy
+  dicePools:
+    - attacker:
+        - Willpower (undamaged)
+        - floor(Humanity / 3)
+      note: Resist fury, hunger, or terror frenzy; success spends 1 turn suppressing, critical avoids losing the turn.
+  relatedRules:
+    - v5:effect:frenzy-active
+    - v5:rule:humanity-and-remorse
+    - v5:rule:hunger-and-rouse
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+When rage, starvation, or existential danger snap a vampire's restraint, the Beast seizes control until the provocation ends or the scene closes.
+
+## System
+
+### Resistance and Riding the Wave
+
+- **Resistance pool:** Current undamaged Willpower + `floor(Humanity / 3)` dice.
+- **Outcomes:** Normal win resists but spends one turn holding the Beast down; critical win resists without losing a turn; failure surrenders control to the Storyteller.
+- **Riding the Wave:** Voluntarily accept frenzy without rolling to retain player agency over portraying the Beast's fury, hunger, or flight.
+- **Active effects:** See <RuleLink slug="v5:effect:frenzy-active" /> (ignore Health penalties short of mutilation, physical Disciplines only, +3 dice to resist mental Disciplines, 1 WP buys 1 turn of control but no re-rolls, immune to Compulsions and further frenzy triggers).
+
+### Frenzy Types and Sample Difficulties
+
+| Type                      | End Condition                                                   | Sample Triggers (Difficulty)                                                                                                          |
+| :------------------------ | :-------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| **Fury**                  | Provocation destroyed, then Willpower Diff 3 (5 if foes remain) | Friend killed (2), physical harassment (2), inferior's insult (2), public humiliation (2), Touchstone hurt (3), Touchstone killed (4) |
+| **Hunger**                | Hunger reduced to 1 or below                                    | Open wound/scent at Hunger 4+ (2), tasting blood at Hunger 4+ (3), failing Rouse Check at Hunger 5 (4)                                |
+| **Terror** (_Rötschreck_) | Danger no longer perceived or scene ends                        | Bonfire (2), being burned (2), burning building (3), obscured sunlight (3), direct sunlight (4)                                       |
+
+- See <RuleLink slug="v5:rule:humanity-and-remorse" /> and <RuleLink slug="v5:rule:bane-fire-sunlight-stakes" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

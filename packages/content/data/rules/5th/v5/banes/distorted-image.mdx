@@ -1,0 +1,71 @@
+---
+slug: v5:bane:distorted-image
+kind: v5:bane
+name: Distorted Image
+summary: Reflections and recordings visibly warp, modern comms require Technology tests, and evading electronic detectors takes -Bane Severity.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - lasombra
+sources:
+  - book: Players Guide
+    page: 29
+mechanics:
+  clan: v5:clan:lasombra
+  variant: primary
+  scalesWithBaneSeverity: true
+  dicePools:
+    - attacker:
+        - Technology
+      note: Using modern voice/communication tech at Difficulty 2 + Bane Severity
+effects:
+  - slug: v5:bane:distorted-image
+    name: Distorted Image
+    description: Subtract Bane Severity when attempting to evade electronic vampire detection systems.
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+      - lasombra
+    sourceRef: Players Guide p29
+    modifiers:
+      - kind: roll
+        slug: distorted-image-penalty
+        label: Distorted Image (Electronic Detection)
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:bane:distorted-image
+---
+
+## Overview
+
+Mirror surfaces, lenses, and microphones recoil from the unnatural presence of <RuleLink slug={frontmatter.mechanics.clan} />, leaving unmistakable distortions in their image and voice.
+
+## System
+
+- Observers who view a reflection, live feed, or recording immediately recognize the vampire's nature if they know the signs; uninformed witnesses notice something is off but typically blame bad optics or glitches.
+- Distortion does not reliably conceal the character's identity on surveillance.
+- Operating modern communications—even placing a routine phone call—requires a Technology roll against Difficulty `2 + Bane Severity`.
+- Rolls to evade electronic systems designed to detect vampires suffer a penalty equal to **Bane Severity**.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

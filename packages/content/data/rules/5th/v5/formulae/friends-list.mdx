@@ -1,0 +1,53 @@
+---
+slug: v5:formula:friends-list
+kind: v5:formula
+name: Friends List
+summary: Perceive faint silver threads linking mortals to Kindred with whom they share ties.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - investigation
+sources:
+  - book: Players Guide
+    page: 104
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 2
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "Alchemist's Blood"
+    - "Phlegmatic human blood"
+    - "Nocturnal bird eyes (owl or whippoorwill)"
+    - "Silver thread"
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Thin-Blood Alchemy
+      note: "1 success reveals close ties (e.g., ghoul); up to 5 reveals distant contacts"
+  duration:
+    kind: scene
+    label: "One scene"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that reveals thin silver filaments connecting mortal subjects to associated vampires.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Roll <DicePool pool={frontmatter.mechanics.dicePools[0]} /> to spot any thread running from the mortal toward a vampire (nothing appears if none exists). Distant Kindred can be tracked by following the strand.
+- Stronger ties require fewer successes—ghouls show at 1 success, whereas casual contacts may need 5. Multiple bonds surface strongest first until enough successes uncover the rest.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

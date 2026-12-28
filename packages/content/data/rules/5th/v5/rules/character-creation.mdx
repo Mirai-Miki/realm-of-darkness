@@ -1,0 +1,68 @@
+---
+slug: v5:rule:character-creation
+kind: rule:system
+name: Character Creation
+summary: Step-by-step V5 vampire creation including Attribute and Skill spreads, Disciplines, Predator Types, Advantages, and Sea of Time.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - core-rules
+  - character-creation
+sources:
+  - book: Core Book
+    page: 135
+    pageEnd: 137
+  - book: Core Book
+    page: 144
+  - book: Core Book
+    page: 151
+  - book: Core Errata V5 2.0
+    page: 1
+    note: Corrected Attribute spread (three at 3, four at 2) and in-play Loresheet purchases
+errata:
+  - source: Core Errata V5 2.0
+    page: 1
+    summary: Fixes the Attribute prose typo on p. 144 to three Attributes at 3 dots and four Attributes at 2 dots, and allows purchasing additional Loresheets during gameplay at Storyteller discretion.
+mechanics:
+  topic: character-creation
+  dicePools: []
+  relatedRules:
+    - v5:rule:experience-and-improvement
+    - v5:rule:convictions-and-touchstones
+    - v5:rule:generation
+    - v5:rule:coterie-and-domain
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+V5 character creation builds a character from mortal life through Embrace, pairing mechanical dot spreads with a shared Relationship Map, Predator Type, and coterie tier.
+
+## System
+
+1. **Concept, Clan & Sire:** Define mortal background, clan (or Caitiff/Thin-Blood), and place the sire and key sect figures on the Relationship Map.
+2. **Attributes (Errata):** Assign `4` (one Attribute), `3` (**three** Attributes), `2` (**four** Attributes), and `1` (one Attribute). Derive **Health** (`Stamina + 3`) and **Willpower** (`Composure + Resolve`).
+3. **Skills:** Pick one distribution:
+   - _Jack of All Trades:_ one at 3, eight at 2, ten at 1.
+   - _Balanced:_ three at 3, five at 2, seven at 1.
+   - _Specialist:_ one at 4, three at 3, three at 2, three at 1.
+   - Grant free Specialties to Academics, Craft, Performance, and Science (if rated 1+), plus one extra free Specialty.
+4. **Disciplines:** Allocate 2 dots in one clan Discipline and 1 dot in another (Caitiff pick any two; Thin-Bloods begin with none).
+5. **Predator Type:** Select one Predator Type for a Specialty, +1 Discipline dot (normally outside Thin-Blood restrictions), and linked Advantages or Flaws.
+6. **Advantages & Flaws:** Spend 7 Advantage dots and take 2 Flaw dots beyond Predator Type grants. Thin-Bloods must select 1–3 Thin-Blood Merits balanced by an equal number of Thin-Blood Flaws. Additional Loresheets may be bought during play with Storyteller permission.
+7. **Convictions, Touchstones & Humanity:** Choose 1–3 Convictions, create one living mortal Touchstone per Conviction, and set starting Humanity to 7.
+8. **Sea of Time (Age Tier):**
+
+| Tier     | Embrace Era           | Generation / BP                  | Starting Adjustments                         |
+| :------- | :-------------------- | :------------------------------- | :------------------------------------------- |
+| Childer  | Within 15 years       | 14–16th (BP 0) or 12–13th (BP 1) | Base creation only                           |
+| Neonates | 1940 to ~10 years ago | 12–13th (BP 1)                   | +15 XP                                       |
+| Ancillae | 1780–1940             | 10–11th (BP 2)                   | +2 Advantages, +2 Flaws, −1 Humanity, +35 XP |
+
+- See <RuleLink slug="v5:rule:experience-and-improvement" /> and <RuleLink slug="v5:rule:coterie-and-domain" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

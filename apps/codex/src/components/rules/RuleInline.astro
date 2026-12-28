@@ -1,0 +1,140 @@
+---
+import type { RuleDefinitionEntry } from "@realm/common";
+import { formatDots, formatSource, ruleSlugToPath } from "../../lib/rules";
+import RuleBody from "./RuleBody.astro";
+
+/**
+ * Props for inlining a child rule entry inside a parent page or hub view.
+ */
+interface Props {
+  /** Validated rule entry fetched from `@realm/content`. */
+  entry: RuleDefinitionEntry;
+  /** Heading level offset applied to headings within the inlined Markdown body. */
+  headingOffset?: number;
+  /** Optional badge label rendered beside the title (e.g. `Primary Bane`, `•••`). */
+  badge?: string;
+  /** Whether to render the heading as an `<h3>` (default) or `<h4>`. */
+  headingLevel?: 3 | 4;
+}
+
+const {
+  entry,
+  headingOffset = headingLevel === 4 ? 2 : 1,
+  badge,
+  headingLevel = 3,
+} = Astro.props;
+
+const { definition, bodyMarkdown } = entry;
+const href = ruleSlugToPath(definition.slug);
+const HeadingTag = headingLevel === 4 ? "h4" : "h3";
+const primarySource = definition.sources[0];
+
+const derivedBadge =
+  badge ??
+  (definition.kind === "v5:loresheet-tier"
+    ? formatDots(definition.mechanics.level)
+    : undefined);
+---
+
+<article class="rod-rule-inline" id={definition.slug.replaceAll(":", "-")}>
+  <header class="rod-rule-inline__header">
+    <div class="rod-rule-inline__title-row">
+      <HeadingTag class="rod-rule-inline__title">
+        <a href={href}>{definition.name}</a>
+      </HeadingTag>
+      {derivedBadge && <span class="rod-rule-badge">{derivedBadge}</span>}
+    </div>
+    <p class="rod-rule-inline__summary">{definition.summary}</p>
+    <div class="rod-rule-inline__meta">
+      {primarySource && <span>{formatSource(primarySource)}</span>}
+      <a class="rod-rule-inline__link" href={href}>View standalone page →</a>
+    </div>
+  </header>
+  <div class="rod-rule-inline__body">
+    <RuleBody markdown={bodyMarkdown} headingOffset={headingOffset} />
+  </div>
+</article>
+
+<style>
+  .rod-rule-inline {
+    margin: 1.25rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+  }
+
+  .rod-rule-inline__header {
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--sl-color-hairline-light);
+  }
+
+  .rod-rule-inline__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .rod-rule-inline__title {
+    margin: 0 !important;
+    font-size: var(--sl-text-h4);
+  }
+
+  .rod-rule-inline__title a {
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+
+  .rod-rule-inline__title a:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+  }
+
+  .rod-rule-badge {
+    display: inline-block;
+    padding: 0.12rem 0.5rem;
+    border: 1px solid var(--sl-color-accent);
+    border-radius: 999px;
+    color: var(--sl-color-text-accent);
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .rod-rule-inline__summary {
+    margin: 0.35rem 0 0;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+
+  .rod-rule-inline__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+
+  .rod-rule-inline__link {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .rod-rule-inline__link:hover {
+    text-decoration: underline;
+  }
+
+  .rod-rule-inline__body :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .rod-rule-inline__body :global(:last-child) {
+    margin-bottom: 0;
+  }
+</style>

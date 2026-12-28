@@ -1,0 +1,78 @@
+---
+slug: v5:loresheet-tier:ambrus-maropis:tier-4
+kind: v5:loresheet-tier
+name: Back Door Panopticon
+summary: Once per story, access stolen surveillance tools for two automatic successes on an Investigation roll tracking digital or phone activity.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - technology
+  - investigation
+sources:
+  - book: Core Book
+    page: 402
+  - book: Core Errata V5 2.0
+    page: 5
+errata:
+  - source: Core Errata V5 2.0
+    page: 5
+    summary: Integrated into Core Book p. 402 from PDF-only bonus text.
+mechanics:
+  loresheet: v5:loresheet:ambrus-maropis
+  level: 4
+  dicePools: []
+  duration:
+    kind: story
+    label: Once per story
+effects:
+  - slug: v5:loresheet-tier:ambrus-maropis:tier-4:bonus
+    name: Back Door Panopticon
+    description: Gain 2 automatic successes on one Investigation test covering digital or phone activity.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: uses
+      uses: 1
+      consumeOnSelectors:
+        - trait:skill.investigation
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - investigation
+    sourceRef: Core Book p402
+    modifiers:
+      - kind: roll
+        slug: back-door-panopticon-auto-successes
+        label: Back Door Panopticon
+        selectors:
+          - trait:skill.investigation
+        target: auto_successes
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:ambrus-maropis:tier-4:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> providing illicit entry into state-grade mass surveillance networks.
+
+## System
+
+- Once per story (to avoid detection), log into the back door to scan calls, messages, and online traffic for names or keywords.
+- Gain 2 automatic successes on one **Investigation** test covering a subject's cellular or internet footprint.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

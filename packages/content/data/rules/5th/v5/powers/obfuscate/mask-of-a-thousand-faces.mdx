@@ -1,0 +1,46 @@
+---
+slug: v5:power:obfuscate:mask-of-a-thousand-faces
+kind: v5:power
+name: Mask of a Thousand Faces
+summary: Disguise yourself as an unremarkable stranger expected within the local setting.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - disguise
+sources:
+  - book: Core Book
+    page: 262
+mechanics:
+  discipline: v5:discipline:obfuscate
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power replacing your true face with a bland, context-appropriate persona you can converse through freely.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Succeeds automatically with no roll; observers perceive an ordinary stranger matching your general height, build, and clothing style suited to the location.
+- Fails to fool guards who expect zero outsiders, and supplies no forged documents or credentials.
+- Piercing requires <RuleLink slug="v5:power:auspex:sense-the-unseen" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

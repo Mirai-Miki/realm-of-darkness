@@ -1,0 +1,66 @@
+---
+slug: v5:loresheet-tier:the-week-of-nightmares:tier-1
+kind: v5:loresheet-tier
+name: Oral History
+summary: Add three dice to Performance tests when recounting the Week of Nightmares.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - ravnos
+  - performance
+sources:
+  - book: Core Book
+    page: 395
+mechanics:
+  loresheet: v5:loresheet:the-week-of-nightmares
+  level: 1
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:the-week-of-nightmares:tier-1:bonus
+    name: Oral History
+    description: Add three dice to Performance tests when telling the story of the Week of Nightmares.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - ravnos
+      - performance
+    sourceRef: Core Book p395
+    modifiers:
+      - kind: roll
+        slug: oral-history-performance
+        label: Oral History
+        selectors:
+          - trait:skill.performance
+        target: pool
+        op: add
+        value: 3
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:the-week-of-nightmares:tier-1:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> drawing Elysium audiences eager for a polished chronicle of disaster.
+
+## System
+
+- Add **3 bonus dice** to Performance rolls made to narrate the tale of the Week of Nightmares.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,80 @@
+---
+slug: v5:compulsion:delusion
+kind: v5:compulsion
+name: Delusion
+summary: Experience warped perceptions for one scene, penalizing Dexterity, Manipulation, Composure, Wits, and terror frenzy resistance by two dice.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - clan-compulsion
+  - malkavian
+sources:
+  - book: Core Book
+    page: 210
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: clan
+  clan: v5:clan:malkavian
+  compulsionKey: Delusion
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:delusion
+    name: Delusion
+    description: Subtract two dice from Dexterity, Manipulation, Composure, Wits, and terror frenzy resistance rolls for one scene.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - malkavian
+    sourceRef: Core Book p210
+    modifiers:
+      - kind: roll
+        slug: delusion-penalty
+        label: Delusion
+        selectors:
+          - trait:attribute.dexterity
+          - trait:attribute.manipulation
+          - trait:attribute.composure
+          - trait:attribute.wits
+          - roll:frenzy
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:delusion
+---
+
+## Overview
+
+The Clan Compulsion of <RuleLink slug={frontmatter.mechanics.clan} /> floods the vampire's awareness with Hunger-driven visions—indistinguishable between uncanny insight and pure hallucination—distorting their sense of reality.
+
+## System
+
+- For one scene, subtract {frontmatter.mechanics.penaltyDice} dice from any pool involving Dexterity, Manipulation, Composure, or Wits.
+- The same {frontmatter.mechanics.penaltyDice}-die penalty applies to rolls resisting terror frenzy (leave unchecked for non-terror frenzy rolls).
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

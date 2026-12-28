@@ -1,0 +1,73 @@
+---
+slug: v5:loresheet-tier:descendant-of-xaviar:tier-4
+kind: v5:loresheet-tier
+name: Monstrous Bat
+summary: Once per story under the right moon, become a human-bat hybrid (+1 to all Physical Attributes, gliding, +1 Aggravated bite).
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - gangrel
+  - protean
+sources:
+  - book: Core Book
+    page: 406
+  - book: Core Errata V5 2.0
+    page: 5
+errata:
+  - source: Core Errata V5 2.0
+    page: 5
+    summary: Integrated into Core Book p. 406 from PDF-only bonus text.
+mechanics:
+  loresheet: v5:loresheet:descendant-of-xaviar
+  level: 4
+  dicePools: []
+  duration:
+    kind: story
+    label: Once per story
+effects:
+  - slug: v5:loresheet-tier:descendant-of-xaviar:tier-4:active
+    name: Monstrous Bat
+    description: Gain +1 to all Physical Attributes while in hybrid bat form.
+    category: form
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - gangrel
+      - form
+    sourceRef: Core Book p406
+    modifiers:
+      - kind: sheet
+        slug: monstrous-bat-physical-bonus
+        label: Monstrous Bat
+        target: attribute.physical
+        op: add
+        value: 1
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:descendant-of-xaviar:tier-4:active
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> echoing the terrifying hybrid shape Xaviar assumed after his ordeal.
+
+## System
+
+- Once per story when lunar conditions align, transform into a man-sized winged bat hybrid.
+- Gain +1 dot to **Strength**, **Dexterity**, and **Stamina**, the ability to glide safely from any height, and +1 Aggravated damage on bite attacks against mortals and Kindred alike.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,67 @@
+---
+slug: v5:power:auspex:unburdening-the-bestial-soul
+kind: v5:power
+name: Unburdening the Bestial Soul
+summary: Scrub Stains or shield a lower-Humanity vampire from future Stains, temporarily opening their mind to automatic Dominate.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - humanity
+sources:
+  - book: Players Guide
+    page: 71
+    pageEnd: 72
+  - book: Companion
+    page: 24
+    note: Originally listed Obeah as its prerequisite before the Players Guide rename to Panacea.
+errata:
+  - source: Players Guide
+    page: 71
+    summary: Updated prerequisite from Obeah (Companion p. 24) to Panacea.
+mechanics:
+  discipline: v5:discipline:auspex
+  level: 5
+  passive: false
+  amalgam:
+    discipline: v5:discipline:dominate
+    level: 3
+  prerequisites:
+    - v5:power:auspex:panacea
+  cost:
+    kind: rouse
+    rouseChecks: 2
+    note: User also gains 1 Stain upon activation.
+  dicePools:
+    - attacker:
+        - Composure
+        - Auspex
+      defender:
+        - Humanity
+  duration:
+    kind: session
+    label: One session
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power (Amalgam: <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}) that shares moral calm with a repentant Kindred at the cost of temporarily entangling their will with the user's.
+
+## System
+
+- **Prerequisite:** <RuleLink slug={frontmatter.mechanics.prerequisites[0]} />
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Spend a secluded scene with a vampire whose Humanity does not exceed the user's (otherwise the attempt automatically fails).
+- Each margin point erases 1 current Stain or creates a shield canceling 1 future Stain during the session; a critical win may instead restore 1 permanent Humanity point (once ever per recipient).
+- Until the session ends, unused shields vanish on expiry (removed Stains and gained Humanity stay), and any Dominate power the user directs at the target automatically succeeds without eye contact.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

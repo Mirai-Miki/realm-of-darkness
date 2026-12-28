@@ -1,0 +1,56 @@
+---
+slug: v5:power:oblivion:skuld-fulfilled
+kind: v5:power
+name: Skuld Fulfilled
+summary: Reawaken past illnesses or injuries in a living target or strip a ghoul's vitae and agelessness remotely.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - oblivion
+  - necromancy
+  - offense
+sources:
+  - book: Players Guide
+    page: 91
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 2
+    stainOnRouseFailure: true
+  dicePools:
+    - attacker:
+        - Stamina
+        - Oblivion
+      defender:
+        - Stamina
+        - Stamina
+      note: Target resists with double Stamina (Fortitude allows Stamina + Fortitude)
+  duration:
+    kind: special
+    label: Variable (depends on whether the condition is treatable)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that forces old maladies, healed breaks, or suppressed mortality back onto a mortal or ghoul from afar, leaving vampires unaffected.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Coat both palms and face in vitae while picturing the target (no touch needed). Winning brings back a severe past ailment or injury — including one inflicted by <RuleLink slug="v5:power:oblivion:necrotic-plague" /> — immediately.
+- Against a ghoul, the power strips all vitae and revokes anti-aging protection, often killing ancient retainers instantly; a critical win can stop any victim's heart outright.
+- A total failure leaves that target permanently immune to further uses by the same caster. Rolling `1` or `10` on either Rouse Check inflicts 1 Stain.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

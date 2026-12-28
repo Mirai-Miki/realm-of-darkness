@@ -1,0 +1,73 @@
+---
+slug: v5:bane:asceticism
+kind: v5:bane
+name: Asceticism
+summary: Subtract Bane Severity from Discipline dice pools while Hunger is below 3; retains the third eye.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - variant-bane
+  - salubri
+sources:
+  - book: Players Guide
+    page: 58
+mechanics:
+  clan: v5:clan:salubri
+  variant: alternate
+  scalesWithBaneSeverity: true
+  dicePools: []
+effects:
+  - slug: v5:bane:asceticism
+    name: Asceticism
+    description: Subtract Bane Severity from Discipline dice pools whenever Hunger is below 3.
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+      - variant-bane
+      - salubri
+    sourceRef: Players Guide p58
+    modifiers:
+      - kind: roll
+        slug: asceticism-discipline-penalty
+        label: Asceticism (Low Hunger)
+        selectors:
+          - action:discipline
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: auto
+        priority: 20
+        predicate:
+          - lt:
+              - "@stat.hunger"
+              - 3
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:bane:asceticism
+---
+
+## Overview
+
+An optional alternate Bane for <RuleLink slug={frontmatter.mechanics.clan} /> whose Blood grows sluggish when sated, requiring near-starvation to channel Disciplines freely.
+
+## System
+
+- While the character's Hunger rating is below 3, subtract **Bane Severity** dice from all Discipline dice pools.
+- This variant does **not** remove the weeping third eye described in <RuleLink slug="v5:bane:hunted" />.
+- Fits chronicles where making the clan universally hunted is inconvenient or out of focus.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

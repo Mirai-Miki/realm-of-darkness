@@ -1,0 +1,49 @@
+---
+slug: v5:power:fortitude:invigorating-vitae
+kind: v5:power
+name: Invigorating Vitae
+summary: Triple the Aggravated Health restored when feeding your blood to mortals.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - amalgam
+  - healing
+sources:
+  - book: Players Guide
+    page: 75
+mechanics:
+  discipline: v5:discipline:fortitude
+  level: 2
+  passive: true
+  amalgam:
+    discipline: v5:discipline:auspex
+    level: 1
+  prerequisites: []
+  cost:
+    kind: free
+    note: Standard Rouse Checks for giving Blood
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A passive Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} enriching your vitae so it rapidly mends living bodies.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Each Rouse Check of vitae given to heal a living creature mends **3 levels of Aggravated Health damage** instead of 1.
+- Standard consequences of drinking Kindred blood—such as ghouling and Blood Bond progress—still apply normally.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

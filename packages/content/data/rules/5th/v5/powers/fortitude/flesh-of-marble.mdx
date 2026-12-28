@@ -1,0 +1,73 @@
+---
+slug: v5:power:fortitude:flesh-of-marble
+kind: v5:power
+name: Flesh of Marble
+summary: Harden skin to ignore the first non-critical physical damage source each turn.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+sources:
+  - book: Core Book
+    page: 259
+    pageEnd: 260
+mechanics:
+  discipline: v5:discipline:fortitude
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 2
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:fortitude:flesh-of-marble:active
+    name: Flesh of Marble
+    description: Ignores the first physical damage source each turn (including fire, excluding sunlight and critical hits).
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - fortitude
+    sourceRef: Core Book p259
+    modifiers:
+      - kind: grant
+        slug: flesh-of-marble-active-tag
+        grantType: tag
+        target: self:power:flesh-of-marble
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:fortitude:flesh-of-marble:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power lending skin a supple stone sheen that deflects even catastrophic strikes momentarily.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Ignore the initial source of physical harm suffered each turn—including flame, though never sunlight.
+- If turn timing is ambiguous, the Storyteller chooses narratively or negates the single largest damage instance that turn.
+- A critical win on the attacker's roll bypasses this protection entirely.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

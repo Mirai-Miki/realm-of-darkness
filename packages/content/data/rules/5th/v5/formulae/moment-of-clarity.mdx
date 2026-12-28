@@ -1,0 +1,86 @@
+---
+slug: v5:formula:moment-of-clarity
+kind: v5:formula
+name: Moment of Clarity
+summary: Temporarily quiet the Beast to sharpen Mental, Discipline, and resistance pools while blocking Messy Criticals and frenzy.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - buff
+  - mental
+sources:
+  - book: Players Guide
+    page: 106
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 5
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "Alchemist's Blood"
+    - "Phlegmatic human blood"
+    - "Cadmium"
+    - "Nootropics"
+    - "Ash from burned pages of a cherished text"
+  dicePools: []
+  duration:
+    kind: scene
+    label: "One scene"
+effects:
+  - slug: v5:formula:moment-of-clarity:active
+    name: Moment of Clarity
+    description: Adds 4 dice to Mental pools, Discipline Skill pools, and Mental resistance rolls against Dominate, Animalism, Presence, Auspex, and their amalgams; blocks Messy Criticals and frenzy.
+    category: buff
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - formula
+      - thin-blood-alchemy
+      - clarity
+    sourceRef: "Players Guide p. 106"
+    modifiers:
+      - kind: roll
+        slug: moment-of-clarity-mental-bonus
+        label: Moment of Clarity
+        selectors:
+          - category:mental
+          - action:discipline
+          - action:mental-resistance
+        target: pool
+        op: add
+        value: 4
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:formula:moment-of-clarity:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that stills vampiric impulses for a scene, channeling cold precision into intellect and supernatural focus.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Gain +4 dice on Mental or Discipline Skill pools, as well as Mental resistance tests opposing Dominate, Animalism, Presence, Auspex, and their amalgams.
+- Throughout the scene, the alchemist is completely immune to Messy Criticals and—if normally vulnerable—frenzy.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

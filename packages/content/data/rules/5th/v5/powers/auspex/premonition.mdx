@@ -1,0 +1,50 @@
+---
+slug: v5:power:auspex:premonition
+kind: v5:power
+name: Premonition
+summary: Receive spontaneous flashes of warning or insight, or spend a Rouse Check to provoke a vision about a subject.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - foresight
+sources:
+  - book: Core Book
+    page: 249
+mechanics:
+  discipline: v5:discipline:auspex
+  level: 2
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+    note: Passive visions are free; actively triggering a vision costs one Rouse Check.
+  dicePools:
+    - attacker:
+        - Resolve
+        - Auspex
+      note: Rolled when actively focusing on a subject to force a vision.
+  duration:
+    kind: permanent
+    label: Passive
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power granting vague but timely hunches, brief images, or sudden alerts about hidden perils and overlooked clues.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Passively, the Storyteller may deliver one sudden hint per scene (recommended table limit even with multiple Auspex users) to avert traps or surface missed leads.
+- Actively, the vampire concentrates on a subject, makes one Rouse Check, and rolls to gauge the depth of insight received from total successes.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

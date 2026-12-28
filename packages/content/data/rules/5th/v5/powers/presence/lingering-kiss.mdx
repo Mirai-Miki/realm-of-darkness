@@ -1,0 +1,83 @@
+---
+slug: v5:power:presence:lingering-kiss
+kind: v5:power
+name: Lingering Kiss
+summary: Empower a fed-upon victim's Social Attribute for one night, followed by Presence nights of addictive withdrawal.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - social
+  - feeding
+sources:
+  - book: Core Book
+    page: 267
+  - book: Companion
+    page: 62
+errata:
+  - source: Core Errata V5 2.0
+    page: 3
+    summary: Superseded intermediate revision (pp. 3–4) allowing the bonus on any Physical, Social, or Mental category with weekly Willpower resistance.
+  - source: Companion
+    page: 62
+    summary: Authoritative final revision limiting the bonus to ceil(Presence/2) on one Social Attribute for one night, followed by withdrawal penalties for Presence nights (ignoring 1 scene per Willpower spent). Blood Bound users cannot target vampires, and Unbondable vampires cannot learn it.
+mechanics:
+  discipline: v5:discipline:presence
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: special
+    label: Presence nights (1 night bonus, then withdrawal)
+effects:
+  - slug: v5:power:presence:lingering-kiss:active
+    name: Lingering Kiss
+    description: Tracks the empowered-then-withdrawal addiction applied to a victim fed upon using Lingering Kiss.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: night
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - presence
+      - condition
+    sourceRef: Companion p62
+    modifiers:
+      - kind: grant
+        slug: lingering-kiss-condition-tag
+        grantType: tag
+        target: condition:lingering-kiss
+effectAttachments:
+  - binding: on_activate
+    target: other
+    definitionRef:
+      source: content
+      refId: v5:power:presence:lingering-kiss:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power leaving feedings unbearably intoxicating, briefly enhancing victims before hooking them on craving and withdrawal.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- May be invoked during any feeding that slakes at least 1 Hunger.
+- The victim adds half the user's <RuleLink slug={frontmatter.mechanics.discipline} /> rating (rounded up) to one chosen Social Attribute for 1 night.
+- When that night ends, withdrawal imposes an equal dice penalty on every action not aimed at obtaining another fix; spending 1 Willpower ignores the penalty for one scene.
+- Withdrawal clears after nights equal to the user's <RuleLink slug={frontmatter.mechanics.discipline} /> rating.
+- A Blood Bound vampire can only use this power on mortals, never other vampires. Vampires bearing the Unbondable Merit cannot acquire this power.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

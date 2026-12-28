@@ -1,0 +1,77 @@
+---
+slug: v5:compulsion:ruthlessness
+kind: v5:compulsion
+name: Ruthlessness
+summary: After failing the next action, take a two-dice penalty on all rolls until succeeding at that same action or the scene ends.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - clan-compulsion
+  - lasombra
+sources:
+  - book: Players Guide
+    page: 30
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: clan
+  clan: v5:clan:lasombra
+  compulsionKey: Ruthlessness
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:ruthlessness
+    name: Ruthlessness
+    description: After failing any action, subtract two dice from all rolls—including retries—until that same action succeeds or the scene ends.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - lasombra
+    sourceRef: Players Guide p30
+    modifiers:
+      - kind: roll
+        slug: ruthlessness-penalty
+        label: Ruthlessness
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:ruthlessness
+---
+
+## Overview
+
+The Clan Compulsion of <RuleLink slug={frontmatter.mechanics.clan} /> twists wounded pride into unforgiving resolve, treating any setback as intolerable weakness that demands victory at any price.
+
+## System
+
+- The next time the vampire fails an action, apply a {frontmatter.mechanics.penaltyDice}-die penalty to every roll they make afterward.
+- That penalty applies to retries of the failed action itself as well as all unrelated tests.
+- Clears only when a later attempt at the triggering action succeeds or the scene concludes.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

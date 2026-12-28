@@ -1,0 +1,67 @@
+---
+slug: v5:loresheet-tier:golconda:tier-2
+kind: v5:loresheet-tier
+name: The One True Way
+summary: Once per story, add three dice to a Social test concerning Golconda using this cynical treatise.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - golconda
+  - social
+sources:
+  - book: Core Book
+    page: 389
+mechanics:
+  loresheet: v5:loresheet:golconda
+  level: 2
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:golconda:tier-2:bonus
+    name: The One True Way
+    description: Once per story, add three dice to any Social test involving the nature of Golconda.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - golconda
+      - social
+    sourceRef: Core Book p389
+    modifiers:
+      - kind: roll
+        slug: one-true-way-social
+        label: The One True Way
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: 3
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:golconda:tier-2:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> centering on the Master of Ravens' controversial pamphlet.
+
+## System
+
+- Possess a copy of _One True Way_, framing Golconda as apex-predator perfection rather than saintly redemption.
+- Once per story, add **3 bonus dice** to a Social roll addressing Golconda's true nature.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

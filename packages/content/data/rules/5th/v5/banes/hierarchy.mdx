@@ -1,0 +1,69 @@
+---
+slug: v5:bane:hierarchy
+kind: v5:bane
+name: Hierarchy
+summary: Take -Bane Severity on Disciplines targeting lower-generation Kindred and spend Bane Severity Willpower to attack them directly.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - variant-bane
+  - ventrue
+sources:
+  - book: Players Guide
+    page: 59
+mechanics:
+  clan: v5:clan:ventrue
+  variant: alternate
+  scalesWithBaneSeverity: true
+  dicePools: []
+effects:
+  - slug: v5:bane:hierarchy
+    name: Hierarchy
+    description: Subtract Bane Severity from Discipline dice pools targeting a vampire of lower generation.
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+      - variant-bane
+      - ventrue
+    sourceRef: Players Guide p59
+    modifiers:
+      - kind: roll
+        slug: hierarchy-discipline-penalty
+        label: Hierarchy (Lower Generation)
+        selectors:
+          - action:discipline
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:bane:hierarchy
+---
+
+## Overview
+
+An optional alternate Bane for <RuleLink slug={frontmatter.mechanics.clan} /> that reinforces feudal instincts, forcing them to strain whenever defying vampires of thicker, older Blood.
+
+## System
+
+- Subtract **Bane Severity** dice from any Discipline pool directed against a Kindred of lower generation.
+- Directly attacking a lower-generation vampire requires spending Willpower equal to **Bane Severity**.
+- Serves as an alternative to <RuleLink slug="v5:bane:rarefied-tastes" /> in chronicles where feeding plays a smaller role.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,67 @@
+---
+slug: v5:loresheet-tier:the-trinity:tier-2
+kind: v5:loresheet-tier
+name: Antonius' Architecture
+summary: Add two dice to domain-government Politics tests and pacify one court dispute per story.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - constantinople
+  - politics
+sources:
+  - book: Core Book
+    page: 393
+mechanics:
+  loresheet: v5:loresheet:the-trinity
+  level: 2
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:the-trinity:tier-2:bonus
+    name: Antonius' Architecture
+    description: Add two dice to Politics tests concerning domain government.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - constantinople
+      - politics
+    sourceRef: Core Book p393
+    modifiers:
+      - kind: roll
+        slug: antonius-architecture-politics
+        label: Antonius' Architecture
+        selectors:
+          - trait:skill.politics
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:the-trinity:tier-2:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> studying the civic design credited with inspiring Primogen councils.
+
+## System
+
+- Add **2 dice** to Politics rolls addressing domain governance.
+- Once per story, step in to soothe a heated court debate and halt violence through decisive words or conduct.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,18 @@
+---
+title: V5 Blood Sorcery Rituals
+description: Directory of V5 Blood Sorcery rituals.
+---
+
+import { RuleKind } from "@realm/common";
+import RuleTable from "../../../../components/rules/RuleTable.astro";
+import { getV5Rules } from "../../../../lib/rules";
+
+export const rituals = await getV5Rules(RuleKind.V5Ritual);
+
+Rituals extend Blood Sorcery beyond immediate powers through preparation, ingredients, and deliberate casting.
+
+<RuleTable
+  entries={rituals}
+  metaLabel="Level"
+  emptyMessage="No V5 rituals have been compiled yet — upcoming content waves will populate this directory automatically."
+/>

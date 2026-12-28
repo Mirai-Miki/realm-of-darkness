@@ -1,0 +1,76 @@
+---
+slug: v5:compulsion:perfectionism
+kind: v5:compulsion
+name: Perfectionism
+summary: Suffer a two-dice penalty to all pools until scoring a critical win on a Skill roll or the scene ends; repeated attempts reduce the penalty.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - clan-compulsion
+  - tremere
+sources:
+  - book: Core Book
+    page: 210
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: clan
+  clan: v5:clan:tremere
+  compulsionKey: Perfectionism
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:perfectionism
+    name: Perfectionism
+    description: Subtract two dice from all pools until scoring a critical win on a Skill roll or scene end (-1 on first repeat, 0 on second repeat).
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - tremere
+    sourceRef: Core Book p210
+    modifiers:
+      - kind: roll
+        slug: perfectionism-penalty
+        label: Perfectionism
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:perfectionism
+---
+
+## Overview
+
+The Clan Compulsion of <RuleLink slug={frontmatter.mechanics.clan} /> turns routine effort into rigid self-critique, compelling the vampire to redo tasks obsessively in pursuit of flawlessness.
+
+## System
+
+- Subtract {frontmatter.mechanics.penaltyDice} dice from all dice pools until the vampire achieves a critical win on a Skill roll or the scene concludes.
+- Repeating the same action reduces the penalty to 1 die on the first retry and eliminates it on the second retry.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

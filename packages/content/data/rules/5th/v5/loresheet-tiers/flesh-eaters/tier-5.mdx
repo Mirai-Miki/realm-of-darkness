@@ -1,0 +1,68 @@
+---
+slug: v5:loresheet-tier:flesh-eaters:tier-5
+kind: v5:loresheet-tier
+name: Monstrous Bite
+summary: Bites suffer no called-shot penalty and deal 3 Aggravated damage; gain +1 success on all Intimidation rolls.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - hecata
+  - bloodline
+  - combat
+sources:
+  - book: Players Guide
+    page: 225
+mechanics:
+  loresheet: v5:loresheet:flesh-eaters
+  level: 5
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:flesh-eaters:tier-5:bonus
+    name: Monstrous Bite
+    description: Gain 1 automatic success on all Intimidation rolls.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - hecata
+      - combat
+    sourceRef: Players Guide p225
+    modifiers:
+      - kind: roll
+        slug: monstrous-bite-intimidation-auto-success
+        label: Monstrous Bite
+        selectors:
+          - trait:skill.intimidation
+        target: auto_successes
+        op: add
+        value: 1
+        applicationMode: auto
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:flesh-eaters:tier-5:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> warping your jaws into splayed, dagger-like fangs when feeding or striking.
+
+## System
+
+- Bite attacks ignore the usual called-shot penalty and inflict 3 Aggravated damage instead of 2.
+- Gain +1 automatic success on every **Intimidation** roll.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

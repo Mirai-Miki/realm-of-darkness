@@ -1,0 +1,60 @@
+---
+slug: v5:ritual:firewalker
+kind: v5:ritual
+name: Firewalker
+summary: Sacrifice and burn a fingertip with vitae inside a golden vessel to halve all fire damage for the rest of the night.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-3
+  - defense
+sources:
+  - book: Core Book
+    page: 279
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 3
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - A fingertip severed from the caster
+  process: "Cut off one fingertip (Stamina + Resolve, Difficulty 3) and burn it with vitae inside a golden chalice or bowl until blue flame consumes both."
+  dicePools:
+    - attacker:
+        - Stamina
+        - Resolve
+      difficulty: 3
+      note: Required to sever the fingertip
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 4
+  duration:
+    kind: night
+    label: Remainder of the night
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> protective rite that grants temporary resilience against flame through painful self-mutilation.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Severing Test:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Casting Roll:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Ingredients:** One fingertip belonging to the caster.
+- **Process:** {frontmatter.mechanics.process}
+- On a win, fire damage is halved for the remainder of the night.
+- The caster may bestow this protection on allies, provided every sacrificed fingertip comes from the caster. Severed tips deal no Health damage and regrow during day-sleep.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

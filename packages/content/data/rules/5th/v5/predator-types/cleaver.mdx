@@ -1,0 +1,58 @@
+---
+slug: v5:predator-type:cleaver
+kind: v5:predator-type
+name: Cleaver
+summary: Secretive feeder who drinks from mortal relatives or close friends while sustaining domestic ties.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - core
+  - social
+sources:
+  - book: Core Book
+    page: 176
+    pageEnd: 177
+  - book: Core Book
+    page: 307
+    note: Hunting pool
+mechanics:
+  huntingPool:
+    attacker:
+      - Manipulation
+      - Subterfuge
+  disciplineChoices:
+    - v5:discipline:dominate
+    - v5:discipline:animalism
+  specialtyChoices:
+    - Persuasion (Gaslighting)
+    - Subterfuge (Coverups)
+  humanityDelta: 0
+  bloodPotencyDelta: 0
+  grantsAdvantages:
+    - slug: v5:background:herd
+      dots: 2
+  grantsFlaws:
+    - slug: v5:flaw:dark-secret
+      dots: 1
+      note: Cleaver (hidden mortal family ties)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Cleavers draw blood secretly from human kin or longtime friends whose households they refuse to abandon, going to elaborate lengths to conceal their undeath and preserve domestic routines. The Camarilla bans keeping mortal families this way, viewing Cleavers as acute Masquerade liabilities.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**2 dots**) and record those mortal relatives on the Relationship Map.
+- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**1 dot**, Cleaver).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

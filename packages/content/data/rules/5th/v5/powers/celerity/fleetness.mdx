@@ -1,0 +1,78 @@
+---
+slug: v5:power:celerity:fleetness
+kind: v5:power
+name: Fleetness
+summary: Add Celerity rating to non-combat Dexterity tests and once-per-turn dodge pools.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+sources:
+  - book: Core Book
+    page: 253
+mechanics:
+  discipline: v5:discipline:celerity
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:celerity:fleetness:active
+    name: Fleetness
+    description: Adds Celerity rating to non-combat Dexterity rolls and once-per-turn Dexterity + Athletics dodge pools.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - celerity
+    sourceRef: Core Book p253
+    modifiers:
+      - kind: roll
+        slug: fleetness-dex-bonus
+        label: Fleetness
+        selectors:
+          - trait:attribute.dexterity
+          - action:dodge
+        target: pool
+        op: add
+        value: "@sheet.disciplines.celerity.rating"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:celerity:fleetness:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power granting sustained agility and sharp defensive reflexes for rapid, fluid motion.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Add the character's <RuleLink slug={frontmatter.mechanics.discipline} /> rating to dice pools for non-combat Dexterity tests.
+- Once per turn, the character may also add that rating when defending with Dexterity + Athletics.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

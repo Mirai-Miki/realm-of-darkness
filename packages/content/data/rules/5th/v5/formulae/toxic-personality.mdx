@@ -1,0 +1,68 @@
+---
+slug: v5:formula:toxic-personality
+kind: v5:formula
+name: Toxic Personality
+summary: Exude virulent self-immune acid that melts matter on touch and can be spat as an attack.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - combat
+sources:
+  - book: Players Guide
+    page: 105
+    pageEnd: 106
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 4
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: "Pay a second Rouse Check to vomit caustic bile as a melee or ranged attack"
+  ingredients:
+    - "Alchemist's Blood"
+    - "Choleric human blood"
+    - "Potash or lye"
+    - "Animal spleen"
+    - "Cheesecloth"
+    - "Iodine"
+  dicePools:
+    - attacker:
+        - Strength
+        - Thin-Blood Alchemy
+      defender:
+        - Dexterity
+        - Athletics
+      note: "Close-range projectile bile attack"
+    - attacker:
+        - Dexterity
+        - Thin-Blood Alchemy
+      defender:
+        - Dexterity
+        - Athletics
+      note: "Ranged spitting bile attack"
+  duration:
+    kind: scene
+    label: "One scene"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that turns sweat and saliva into hyper-corrosive acid harmless to the user while rapidly dissolving flesh, wood, and steel.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Contact eats through mundane substances in seconds (stronger than Corrosive Vitae) and grants +2 damage to Brawl strikes. The user directs secretion to spare their own attire.
+- **Projectile Bile:** Spending a second Rouse Check lets the user vomit acid in melee (<DicePool pool={frontmatter.mechanics.dicePools[0]} />) or spit at range (<DicePool pool={frontmatter.mechanics.dicePools[1]} />), dealing `margin + 3` Superficial Health damage (Aggravated to mortals).
+- **Storage Hazard:** _Athanor Corporis_ or _Calcinatio_ holders appear gaunt and vein-bruised after 1 week, and an untapped _Calcinatio_ vessel dissolves after 1 month. _Fixatio_ containers disintegrate in `Thin-Blood Alchemy + 4` weeks.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

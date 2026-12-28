@@ -1,0 +1,72 @@
+---
+slug: v5:flaw:dead-flesh
+kind: v5:flaw
+name: Dead Flesh
+summary: Constant putrefaction exposes you medically and subtracts one die from face-to-face mortal Social pools.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - thin-blood
+sources:
+  - book: Core Book
+    page: 183
+mechanics:
+  category: flaw
+  group: thin-blood
+  dots:
+    - 1
+  thinBloodOnly: true
+  repeatable: false
+  mutuallyExclusiveWith:
+    - v5:merit:lifelike
+  dicePools: []
+effects:
+  - slug: v5:flaw:dead-flesh
+    name: Dead Flesh
+    description: Subtract one die from face-to-face Social tests with mortals.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - thin-blood
+    sourceRef: Core Book p183
+    modifiers:
+      - kind: roll
+        slug: dead-flesh-social-penalty
+        label: Dead Flesh
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:dead-flesh
+---
+
+## Overview
+
+A zero-dot <RuleLink slug="v5:clan:thin-blood" /> Flaw (balancing one Thin-Blood Merit) causing pale, greenish decay and a faint odor of rot.
+
+## System
+
+- Subtract **1 die** from any face-to-face Social test with a mortal.
+- Medical exams immediately flag you as deceased.
+- Cannot be paired with <RuleLink slug="v5:merit:lifelike" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

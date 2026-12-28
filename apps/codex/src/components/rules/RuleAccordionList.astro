@@ -1,0 +1,196 @@
+---
+import type { RuleDefinitionEntry } from "@realm/common";
+import {
+  formatCost,
+  formatDots,
+  formatLabel,
+  getRuleKindLabel,
+  ruleSlugToPath,
+} from "../../lib/rules";
+import RuleBody from "./RuleBody.astro";
+
+/**
+ * Props for rendering an expandable `<details>` accordion list of rule entries.
+ */
+interface Props {
+  /** Rule entries to display inside expandable disclosures. */
+  entries: RuleDefinitionEntry[];
+  /** Message rendered when no entries exist yet in the current compilation wave. */
+  emptyMessage?: string;
+  /** Whether accordions start expanded. */
+  openByDefault?: boolean;
+  /** Heading level offset applied inside expanded rule bodies. */
+  headingOffset?: number;
+}
+
+const {
+  entries,
+  emptyMessage = "No entries have been authored for this section yet.",
+  openByDefault = false,
+  headingOffset = 1,
+} = Astro.props;
+
+/** Builds compact metadata chip text for each entry kind. */
+function buildMetaChips(entry: RuleDefinitionEntry): string[] {
+  const { definition } = entry;
+  const chips: string[] = [];
+
+  if (definition.kind === "v5:bane") {
+    chips.push(formatLabel(definition.mechanics.variant));
+    if (definition.mechanics.scalesWithBaneSeverity) {
+      chips.push("Scales w/ Bane Severity");
+    }
+  } else if (definition.kind === "v5:power") {
+    chips.push(`Level ${definition.mechanics.level}`);
+    chips.push(formatCost(definition.mechanics.cost));
+  } else if (definition.kind === "v5:loresheet-tier") {
+    chips.push(formatDots(definition.mechanics.level));
+  } else if (
+    definition.kind === "v5:ritual" ||
+    definition.kind === "v5:ceremony" ||
+    definition.kind === "v5:formula"
+  ) {
+    chips.push(`Level ${definition.mechanics.level}`);
+    chips.push(formatCost(definition.mechanics.cost));
+  } else {
+    chips.push(getRuleKindLabel(definition.kind));
+  }
+
+  return chips;
+}
+---
+
+{
+  entries.length === 0 ? (
+    <p class="rod-empty-state">{emptyMessage}</p>
+  ) : (
+    <div class="rod-accordion-list not-content">
+      {entries.map((entry) => {
+        const href = ruleSlugToPath(entry.definition.slug);
+        const chips = buildMetaChips(entry);
+        return (
+          <details class="rod-accordion" open={openByDefault}>
+            <summary class="rod-accordion__summary">
+              <span class="rod-accordion__heading">
+                <strong class="rod-accordion__name">
+                  {entry.definition.name}
+                </strong>
+                <span class="rod-accordion__chips">
+                  {chips.map((chip) => (
+                    <span class="rod-accordion__chip">{chip}</span>
+                  ))}
+                </span>
+              </span>
+              <span class="rod-accordion__desc">
+                {entry.definition.summary}
+              </span>
+            </summary>
+            <div class="rod-accordion__content sl-markdown-content">
+              <RuleBody
+                markdown={entry.bodyMarkdown}
+                headingOffset={headingOffset}
+              />
+              <p class="rod-accordion__footer">
+                <a href={href}>Open full {entry.definition.name} page →</a>
+              </p>
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  )
+}
+
+<style>
+  .rod-accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+
+  .rod-accordion {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    overflow: hidden;
+  }
+
+  .rod-accordion[open] {
+    border-color: var(--sl-color-gray-4);
+  }
+
+  .rod-accordion__summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .rod-accordion__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .rod-accordion__summary:hover {
+    background: var(--sl-color-gray-6);
+  }
+
+  .rod-accordion__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .rod-accordion__name {
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-base);
+  }
+
+  .rod-accordion__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .rod-accordion__chip {
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 999px;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-xs);
+    line-height: 1.4;
+  }
+
+  .rod-accordion__desc {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+
+  .rod-accordion__content {
+    padding: 0.85rem 1rem 1rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+    background: var(--sl-color-bg);
+  }
+
+  .rod-accordion__content :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .rod-accordion__footer {
+    margin: 0.85rem 0 0;
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+  }
+
+  .rod-empty-state {
+    padding: 1rem 1.25rem;
+    border: 1px dashed var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    color: var(--sl-color-gray-3);
+    font-style: italic;
+  }
+</style>

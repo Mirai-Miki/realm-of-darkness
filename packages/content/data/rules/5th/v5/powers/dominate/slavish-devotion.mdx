@@ -1,0 +1,48 @@
+---
+slug: v5:power:dominate:slavish-devotion
+kind: v5:power
+name: Slavish Devotion
+summary: Shield subjects under your Dominate from rival vampires attempting mental control.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - defense
+sources:
+  - book: Players Guide
+    page: 73
+mechanics:
+  discipline: v5:discipline:dominate
+  level: 1
+  passive: true
+  amalgam:
+    discipline: v5:discipline:fortitude
+    level: 1
+  prerequisites: []
+  cost:
+    kind: free
+    note: No additional cost
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A passive Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} that hardens enthralled minds against rival Kindred interference.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Whenever another vampire tries to use <RuleLink slug={frontmatter.mechanics.discipline} /> on a target currently affected by yours, that rival subtracts your <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> rating from their dice pool.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

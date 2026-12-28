@@ -1,0 +1,52 @@
+---
+slug: v5:power:potence:uncanny-grip
+kind: v5:power
+name: Uncanny Grip
+summary: Crush fingers and toes into surfaces to automatically climb or cling to walls and ceilings.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - mobility
+sources:
+  - book: Core Book
+    page: 265
+mechanics:
+  discipline: v5:discipline:potence
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Investigation
+      difficulty: 2
+      note: Detect telltale damage left in climbed non-glass surfaces.
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power driving bare extremities directly into solid material to scale or hang from vertical and inverted surfaces.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Automatically succeed on Skill tests to climb non-metallic surfaces (soft metals like copper or bronze are Storyteller-gated).
+- Fragile glass panes may shatter under the force, while heavier architectural glass may hold.
+- The user can hang from a wall or ceiling for the duration; hanging by feet requires going barefoot.
+- Leftover fractures and impressions are noticed with Intelligence + Investigation (Difficulty 2), or automatically on glass.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

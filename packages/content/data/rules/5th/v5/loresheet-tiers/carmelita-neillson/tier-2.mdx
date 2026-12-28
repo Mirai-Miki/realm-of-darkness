@@ -1,0 +1,49 @@
+---
+slug: v5:loresheet-tier:carmelita-neillson:tier-2
+kind: v5:loresheet-tier
+name: The Art of Will
+summary: Once per session, meditate on an entrusted relic (Resolve + Academics, Difficulty 5) to wake with +1 Willpower.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - willpower
+  - lore
+sources:
+  - book: Core Book
+    page: 403
+  - book: Core Errata V5 2.0
+    page: 5
+errata:
+  - source: Core Errata V5 2.0
+    page: 5
+    summary: Integrated into Core Book p. 403 from PDF-only bonus text.
+mechanics:
+  loresheet: v5:loresheet:carmelita-neillson
+  level: 2
+  dicePools:
+    - attacker:
+        - Resolve
+        - Academics
+      difficulty: 5
+      note: One hour of pre-rest meditation on the entrusted relic.
+  duration:
+    kind: session
+    label: Once per session
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> representing a captivating artifact placed in your care by Dr. Neillson.
+
+## System
+
+- Once per session, spend one hour before daysleep contemplating the relic and roll <DicePool pool={frontmatter.mechanics.dicePools[0]} />.
+- On a success, awaken that night with 1 bonus point of Willpower.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

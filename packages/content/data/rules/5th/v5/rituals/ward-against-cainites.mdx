@@ -1,0 +1,65 @@
+---
+slug: v5:ritual:ward-against-cainites
+kind: v5:ritual
+name: Ward Against Cainites
+summary: Inscribe an invisible glyph on an object up to one meter across that burns and repels every vampire except the caster.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-4
+  - ward
+sources:
+  - book: Core Book
+    page: 280
+  - book: Core Book
+    page: 275
+    note: Standard Ward rules
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 4
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - Warm ash gathered from a still-burning fire
+    - "Caster's Blood"
+  process: "Collect warm ash (risking terror frenzy; failing prevents casting that night), mix with vitae, trace a glyph up to one meter wide, and wipe dry."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 5
+      note: Rolled when another vampire first touches the warded surface
+    - attacker:
+        - Stamina
+        - Resolve
+      difficulty: 4
+      note: Trespasser repeat-touch test after spending 1 Willpower (Difficulty 7 if critical Ward)
+  duration:
+    kind: special
+    label: Until the warded object is destroyed (trespasser cannot break it)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> Ward guarding an item against all vampires other than its creator under the standard Ward rules on page 275.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Trigger Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Repeat Touch:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Ingredients:** Warm ash taken from a live fire, blended with vitae.
+- **Process:** {frontmatter.mechanics.process}
+- Gathering the ash risks terror frenzy; succumbing blocks the caster from inscribing the Ward that night. Touching the item deals 1 Aggravated Health damage on a win (3 on a critical win).
+- Inspecting with <RuleLink slug="v5:discipline:auspex" /> reveals the creator's name on a contested Intelligence + Auspex vs. Intelligence + Blood Sorcery win.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

@@ -1,0 +1,56 @@
+---
+slug: v5:power:potence:earthshock
+kind: v5:power
+name: Earthshock
+summary: Strike the ground once per scene to knock back or topple everyone within five meters.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - combat
+  - aoe
+sources:
+  - book: Core Book
+    page: 265
+mechanics:
+  discipline: v5:discipline:potence
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 2
+  dicePools:
+    - attacker:
+        - Dexterity
+        - Athletics
+      difficulty: 3
+      note: Resisting roll for anyone within 5 meters of the impact point.
+  duration:
+    kind: instant
+    label: One use
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power releasing a concussive tremor through the floor that destabilizes bystanders and wrecks surroundings.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Usable at most once per scene; no attack roll is needed to strike the ground.
+- Anyone within 5 meters rolls Dexterity + Athletics (Difficulty 3); warned allies shift their outcome one step higher:
+  - **Critical Win:** No effect.
+  - **Win:** Staggered and loses their current action.
+  - **Failure:** Knocked prone, loses their current action, and must spend a turn standing up.
+- Inflicts heavy structural fallout—cracking earth, shattering interior fixtures, and potentially collapsing upper floors beneath the blast radius.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

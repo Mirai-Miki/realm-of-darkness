@@ -1,0 +1,74 @@
+---
+slug: v5:flaw:bond-junkie
+kind: v5:flaw
+name: Bond Junkie
+summary: Take a one-die penalty when resisting or acting against a Blood Bond.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - bonding
+sources:
+  - book: Core Book
+    page: 181
+errata:
+  - source: Core Errata V5 2.0
+    page: 1
+    summary: Clarified the Mawla example text by removing the stray 'two-dot' label from Bond Junkie; it remains a one-dot Flaw.
+mechanics:
+  category: flaw
+  group: bonding
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:bond-junkie
+    name: Bond Junkie
+    description: Subtract one die from pools attempting to defy or resist an active Blood Bond.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - bonding
+    sourceRef: Core Book p181
+    modifiers:
+      - kind: roll
+        slug: bond-junkie-penalty
+        label: Bond Junkie
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:bond-junkie
+---
+
+## Overview
+
+Once enthralled by another's vitae, the vampire savors the devotion and struggles even harder to pull away.
+
+## System
+
+- Subtract **1 die** from dice pools made to act contrary to a Blood Bond.
+- May be combined with other bonding Traits, such as <RuleLink slug="v5:merit:short-bond" /> or <RuleLink slug="v5:flaw:long-bond" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,59 @@
+---
+slug: v5:ceremony:the-gift-of-false-life
+kind: v5:ceremony
+name: The Gift of False Life
+summary: Animate one or more corpses to carry out a single simple, repetitive instruction.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - ceremony
+  - oblivion
+  - necromancy
+  - corpses
+sources:
+  - book: Players Guide
+    page: 92
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 1
+  prerequisitePower: v5:power:oblivion:ashes-to-ashes
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    stainOnRouseFailure: true
+    note: Five minutes to cast; rolling 1 or 10 on the Rouse Check inflicts 1 Stain.
+  ingredients:
+    - One or more human corpses
+    - Small mixture of blood, phlegm, and bile
+  dicePools:
+    - attacker:
+        - Resolve
+        - Oblivion
+      difficulty: 2
+      note: Standard Ceremony test (Difficulty = level + 1); critical doubles maximum corpses raised.
+  duration:
+    kind: special
+    label: Until destroyed or task finished
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ceremony requiring <RuleLink slug={frontmatter.mechanics.prerequisitePower} /> that imbues dead flesh with brief, unthinking locomotion to perform menial labor.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Ingredients:** Prepare at least one human body plus a small blend of blood, phlegm, and bile, anointing the remains during the rite.
+- **Effect:** A win raises up to the caster's Oblivion rating in corpses (capped at the bodies prepared). A critical win doubles that maximum.
+- **Orders:** Each corpse executes only one straightforward command within its physical limits (such as guarding a doorway, carrying boxes, or pacing a wall). It cannot evaluate conditions or handle complex tasks, though pointing designates a specific target.
+- **Persistence:** Animation stops once the chore ends or the body breaks down. Corpse minions never defend themselves and continue rotting naturally (taking at least 1 Superficial Health damage daily).
+- **Stat Block — Mindless Corpse:** Physical 2, Social 0, Mental 0; Health 4, Willpower 0; Intimidation 4; General Difficulties 2/1. Takes vampire-style damage without sunlight vulnerability, cannot heal, ignores mental manipulation and outside interference, and counts toward Teamwork on simple chores without Skills.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

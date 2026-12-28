@@ -1,0 +1,51 @@
+---
+slug: v5:power:animalism:coax-the-bestial-temper
+kind: v5:power
+name: Coax the Bestial Temper
+summary: Raise or lower frenzy resistance Difficulty for all other vampires within earshot by humming or growling softly.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - frenzy
+  - area
+sources:
+  - book: Players Guide
+    page: 70
+mechanics:
+  discipline: v5:discipline:animalism
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Animalism
+      difficulty: 3
+  duration:
+    kind: concentration
+    label: As long as the user keeps humming
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that uses quiet vocalizations to inflame or soothe the Beasts of every other Kindred able to hear it.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Choose whether to calm or provoke before rolling against Difficulty 3; each point of margin shifts frenzy resistance Difficulty by 1 down or up for all other vampires within earshot.
+- When calming, Kindred already in frenzy immediately receive a fresh resistance check and exit frenzy on a success.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

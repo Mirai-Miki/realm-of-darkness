@@ -1,0 +1,71 @@
+---
+slug: v5:flaw:crones-curse
+kind: v5:flaw
+name: Crone's Curse
+summary: Accelerated aging leaves you visibly older and removes one box from your Health tracker.
+edition: 5th
+splats:
+  - ghoul5th
+tags:
+  - flaw
+  - ghoul
+sources:
+  - book: Companion
+    page: 60
+  - book: Players Guide
+    page: 142
+mechanics:
+  category: flaw
+  group: ghoul
+  dots:
+    - 2
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:crones-curse
+    name: Crone's Curse
+    description: Reduces maximum Health tracker boxes by one.
+    category: flaw
+    splats:
+      - ghoul5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - ghoul
+    sourceRef: Players Guide p142
+    modifiers:
+      - kind: sheet
+        slug: crones-curse-health-penalty
+        label: Crone's Curse
+        target: tracker.health.max
+        op: add
+        value: -1
+        overflowPolicy: keep
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:crones-curse
+---
+
+## Overview
+
+Ghoul-only Flaw where tasting vitae paradoxically withered your frame instead of preserving youth.
+
+## System
+
+- You look at least **ten years older** than your true age.
+- Reduce your **Health tracker** maximum by **1 box**.
+- Receiving the Embrace normally removes this Flaw, unless the Storyteller rules your own frail nature caused it.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,56 @@
+---
+slug: v5:ritual:deflection-of-wooden-doom
+kind: v5:ritual
+name: Deflection of Wooden Doom
+summary: Shatter the first wooden stake driven toward the vampire's heart, blinding the attacker on a critical win.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-3
+  - defense
+sources:
+  - book: Core Book
+    page: 278
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 3
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - Wood splinters or shavings
+  process: "Mix shavings with vitae, trace a circle around oneself, meditate inside for an hour, then place one splinter beneath the tongue."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 4
+      note: Rolled only when a genuine staking attempt occurs
+  duration:
+    kind: night
+    label: Remainder of the night or until the splinter is removed
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ward ritual that turns a vampire's chest into an automatic trap for incoming wooden stakes.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** Wood splinters or shavings.
+- **Process:** {frontmatter.mechanics.process}
+- Only real attempts to impale the heart trigger the roll; merely pressing wood against the chest does nothing.
+- **Win:** The stake bursts apart against the caster's skin before piercing.
+- **Critical Win:** Flying splinters also blind the attacker for two turns.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

@@ -1,0 +1,65 @@
+---
+slug: v5:predator-type:trapdoor
+kind: v5:predator-type
+name: Trapdoor
+summary: Ambush predator who maintains a tailored lair or venue to draw victims inside.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - players-guide
+  - haven
+sources:
+  - book: Players Guide
+    page: 109
+mechanics:
+  huntingPool:
+    attacker:
+      - Charisma or Dexterity
+      - Stealth
+    note: Use Charisma + Stealth for lured guests expecting entertainment, or Dexterity + Stealth for trespassers. Navigating your own lair adds Haven dots to Wits + Awareness.
+  disciplineChoices:
+    - v5:discipline:protean
+    - v5:discipline:obfuscate
+  specialtyChoices:
+    - Persuasion (Marketing)
+    - Stealth (Ambushes or Traps)
+  humanityDelta: 0
+  bloodPotencyDelta: 0
+  grantsAdvantages:
+    - slug: v5:background:haven
+      dots: 1
+      note: Base Haven dot (eligible for a second dot below)
+    - slug: v5:background:retainers
+      dots: 1
+      note: "Choice: Take 1 dot in Retainers, Herd, or a second Haven dot"
+    - slug: v5:background:herd
+      dots: 1
+      note: "Choice: Take 1 dot in Retainers, Herd, or a second Haven dot"
+  grantsFlaws:
+    - slug: v5:flaw:creepy
+      dots: 1
+      note: "Option A: Creepy (choose Creepy or Haunted)"
+    - slug: v5:flaw:haunted
+      dots: 1
+      note: "Option B: Haunted (choose Haunted or Creepy)"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Trapdoors wait inside a curated hunting ground—an underground fight pit, haunted attraction, bathhouse, or maze-like ruin—where curiosity or vice delivers prey directly to their doorstep.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**1 dot**), plus **1 additional dot** in <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> (a barker or handler), <RuleLink slug={frontmatter.mechanics.grantsAdvantages[2].slug} /> (regular visitors), or a second dot of <RuleLink slug="v5:background:haven" />.
+- **Flaw (choose one):** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**1 dot**) or <RuleLink slug={frontmatter.mechanics.grantsFlaws[1].slug} /> (**1 dot**).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,69 @@
+---
+slug: v5:loresheet-tier:the-circulatory-system:tier-2
+kind: v5:loresheet-tier
+name: Little Black Book
+summary: Add one die to relevant vintage-tracking tests and halve research time for 2–3 dot Alchemy formulae.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - resonance
+  - alchemy
+sources:
+  - book: Core Book
+    page: 386
+mechanics:
+  loresheet: v5:loresheet:the-circulatory-system
+  level: 2
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:the-circulatory-system:tier-2:bonus
+    name: Little Black Book
+    description: Add one die to Investigation, Alchemy, Medicine, or Science tests tracking or testing a blood vintage.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - resonance
+      - alchemy
+    sourceRef: Core Book p386
+    modifiers:
+      - kind: roll
+        slug: little-black-book-vintage
+        label: Little Black Book
+        selectors:
+          - trait:skill.investigation
+          - trait:skill.medicine
+          - trait:skill.science
+        target: pool
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:the-circulatory-system:tier-2:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> equipping you with compiled notes on extraordinary mortal bloodlines.
+
+## System
+
+- Add **1 die** to Investigation, Alchemy, Medicine, or Science tests made to locate or analyze a specific blood vintage (subject to Storyteller accuracy limits).
+- Halve the research time required to develop a new 2-dot or 3-dot Thin-Blood Alchemy formula.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

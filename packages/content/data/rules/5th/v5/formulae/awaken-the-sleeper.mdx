@@ -1,0 +1,61 @@
+---
+slug: v5:formula:awaken-the-sleeper
+kind: v5:formula
+name: Awaken the Sleeper
+summary: Brew a potent elixir mixed with human blood to rouse a torpid vampire from slumber.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - utility
+  - torpor
+sources:
+  - book: Core Book
+    page: 287
+  - book: Core Errata V5 2.0
+    page: 5
+    note: "Fixed distillation example arithmetic from (5 - 3 = 2) to (5 - 2 = 3)"
+errata:
+  - source: Core Errata V5 2.0
+    page: 5
+    summary: "Corrected the Core Book p. 287 example so 5 distillation successes awaken a torpid vampire up to Blood Potency 3 (5 - 2 = 3, rather than 5 - 3 = 2)."
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 5
+  cost:
+    kind: free
+    note: "Distillation cost only; Athanor Corporis/Calcinatio vessels may be tapped repeatedly without re-distilling"
+  ingredients:
+    - "Alchemist's Blood"
+    - "Choleric or sanguine human blood"
+    - "Adrenaline"
+    - "Ammonium carbonate"
+    - "Hartshorn"
+    - "Caffeine or benzedrine"
+    - "Melatonin"
+  dicePools: []
+  duration:
+    kind: instant
+    label: "Instant upon feeding"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that yields a stimulant tincture capable of breaking vampiric Torpor when blended into mortal blood.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Once stirred into human blood and administered, the dose rouses a sleeping vampire whose Blood Potency does not exceed `distillation successes − 2` (for example, 5 successes wake up to Blood Potency 3).
+- **Athanor Corporis:** Draw from your own vein once per night without repeating distillation until the next feeding or Hunger 5.
+- **Calcinatio:** Surviving vessels may be tapped weekly (or fed straight to the sleeper) without re-distilling; each extraction deals 5 Aggravated Health damage to the vessel.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

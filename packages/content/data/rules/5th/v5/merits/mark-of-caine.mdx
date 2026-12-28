@@ -1,0 +1,73 @@
+---
+slug: v5:merit:mark-of-caine
+kind: v5:merit
+name: Mark of Caine
+summary: +2 dice intimidating Caine-myth believers; diablerists cannot add Blood Potency.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - merit
+  - caitiff
+  - social
+sources:
+  - book: Players Guide
+    page: 126
+mechanics:
+  category: merit
+  group: caitiff
+  dots:
+    - 2
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:merit:mark-of-caine
+    name: Mark of Caine
+    description: Add two dice when intimidating vampires who follow the myth of Caine.
+    category: merit
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - merit
+      - caitiff
+      - social
+    sourceRef: Players Guide p126
+    modifiers:
+      - kind: roll
+        slug: mark-of-caine-intimidate
+        label: Mark of Caine (Intimidate Kindred)
+        selectors:
+          - trait:skill.intimidation
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:merit:mark-of-caine
+---
+
+## Overview
+
+A mysterious physical or spiritual brand inspires superstition and unease among Kindred who revere or fear Caine.
+
+## System
+
+- **Caitiff only.** Add **+2 dice** when intimidating, pressuring, or cowing vampires who subscribe to Caine lore.
+- Anyone attempting diablerie on this character **cannot add Blood Potency** to the contest, and any failure counts as a **Bestial Failure**.
+- Devout Noddists may take an unwelcome interest in the bearer.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

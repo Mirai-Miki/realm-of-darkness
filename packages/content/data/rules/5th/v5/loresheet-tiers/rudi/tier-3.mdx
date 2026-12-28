@@ -1,0 +1,72 @@
+---
+slug: v5:loresheet-tier:rudi:tier-3
+kind: v5:loresheet-tier
+name: Gangrel Advocate
+summary: Add one die to Social tests with Gangrel and broker Gangrel–Camarilla truce talks.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - gangrel
+  - social
+  - politics
+sources:
+  - book: Core Book
+    page: 396
+mechanics:
+  loresheet: v5:loresheet:rudi
+  level: 3
+  dicePools:
+    - attacker:
+        - Charisma
+        - Politics
+      note: Arrange discreet truce talks between Gangrel and Camarilla envoys (ST sets Difficulty).
+effects:
+  - slug: v5:loresheet-tier:rudi:tier-3:bonus
+    name: Gangrel Advocate
+    description: Add one die to Social tests involving Gangrel.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - gangrel
+      - social
+    sourceRef: Core Book p396
+    modifiers:
+      - kind: roll
+        slug: gangrel-advocate-social
+        label: Gangrel Advocate
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:rudi:tier-3:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> casting you as an unofficial local voice for Gangrel rights.
+
+## System
+
+- Add **1 die** to Social rolls involving Gangrel, though rivals may also blame you for others' misdeeds.
+- With a successful **Charisma + Politics** roll (Storyteller sets Difficulty), convene discreet truce talks between Gangrel and Camarilla envoys.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

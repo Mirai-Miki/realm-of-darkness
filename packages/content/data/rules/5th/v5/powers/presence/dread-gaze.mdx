@@ -1,0 +1,57 @@
+---
+slug: v5:power:presence:dread-gaze
+kind: v5:power
+name: Dread Gaze
+summary: Flash predatory horror at one target to make mortals flee or force vampires to yield or test terror frenzy.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - social
+  - combat
+  - fear
+sources:
+  - book: Core Book
+    page: 267
+    pageEnd: 268
+mechanics:
+  discipline: v5:discipline:presence
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Charisma
+        - Presence
+      defender:
+        - Composure
+        - Resolve
+      note: Targets a single victim; usable during combat.
+  duration:
+    kind: turn
+    label: One turn
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power briefly unleashing the Beast's visage to break a single opponent's nerve.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Compare the contested outcome:
+  - **Failure:** Mortals retreat and act only in defense for one turn. Vampires shrug it off.
+  - **Win:** Mortals flee in panic. Vampires can only defend for one turn unless spending Willpower equal to the margin (minimum 1).
+  - **Critical Win:** Mortals collapse frozen in place. Vampires must test terror frenzy (Difficulty 3), and remain impaired even if they succeed.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

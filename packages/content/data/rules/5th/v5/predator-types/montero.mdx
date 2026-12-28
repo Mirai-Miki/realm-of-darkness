@@ -1,0 +1,52 @@
+---
+slug: v5:predator-type:montero
+kind: v5:predator-type
+name: Montero
+summary: Coordinated hunter who deploys retainers to funnel prey straight into an ambush.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - players-guide
+  - stealth
+sources:
+  - book: Players Guide
+    page: 108
+mechanics:
+  huntingPool:
+    attacker:
+      - Intelligence
+      - Stealth
+    note: Coordinating the drive with retainers; use Resolve + Stealth when waiting for cornered prey to arrive.
+  disciplineChoices:
+    - v5:discipline:dominate
+    - v5:discipline:obfuscate
+  specialtyChoices:
+    - Leadership (Hunting Pack)
+    - Stealth (Stakeout)
+  humanityDelta: -1
+  bloodPotencyDelta: 0
+  grantsAdvantages:
+    - slug: v5:background:retainers
+      dots: 2
+  grantsFlaws: []
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Echoing medieval Iberian game drives, Monteros organize loyal servants to flush targets toward a waiting killing point—through elaborate scams, street kettling, staged crowds, bureaucratic detours, or coordinated pursuits.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Humanity:** {frontmatter.mechanics.humanityDelta} dot
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**2 dots**).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

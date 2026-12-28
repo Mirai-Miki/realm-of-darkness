@@ -1,0 +1,55 @@
+---
+slug: v5:power:obfuscate:mind-masque
+kind: v5:power
+name: Mind Masque
+summary: Fabricate a false mental and emotional facade to deceive aura or thought readers.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - defense
+sources:
+  - book: Players Guide
+    page: 78
+    pageEnd: 79
+mechanics:
+  discipline: v5:discipline:obfuscate
+  level: 3
+  passive: false
+  amalgam:
+    discipline: v5:discipline:dominate
+    level: 2
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Obfuscate
+      note: Difficulty 1 (simple emotion mask) to 3+ (intricate false persona and memories)
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} projecting curated fake thoughts and feelings toward supernatural probes.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Add your roll's margin directly to the Difficulty of any power attempting to inspect your aura, emotions, or thoughts.
+- Readers who meet the normal Difficulty but miss the raised threshold detect only the fabricated persona with zero clue of deception; failing the base threshold reveals nothing as usual.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

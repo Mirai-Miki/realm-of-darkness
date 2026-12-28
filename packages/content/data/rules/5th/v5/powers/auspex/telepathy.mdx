@@ -1,0 +1,54 @@
+---
+slug: v5:power:auspex:telepathy
+kind: v5:power
+name: Telepathy
+summary: Project thoughts silently or probe the surface thoughts and memories of subjects within line of sight.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - telepathy
+sources:
+  - book: Core Book
+    page: 252
+mechanics:
+  discipline: v5:discipline:auspex
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: Spend 1 additional Willpower before rolling to read a non-consenting vampire's mind.
+  dicePools:
+    - attacker:
+        - Resolve
+        - Auspex
+      defender:
+        - Wits
+        - Subterfuge
+      note: Needed only when reading an unwilling subject; requires eye contact.
+  duration:
+    kind: special
+    label: About one minute (or one scene on consenting subjects)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power granting direct thought transmission and invasive mind-reading within line of sight.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Broadcasting thoughts to any visible mortal or vampire needs no roll; reading a consenting target also skips the contest and lasts a full scene.
+- Reading an unwilling target requires eye contact (plus 1 Willpower if the target is a vampire); a win exposes surface imagery, extra margin digs into deeper memories, and a critical reveals clear current thoughts and intent.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

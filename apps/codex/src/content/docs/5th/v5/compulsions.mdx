@@ -1,0 +1,29 @@
+---
+title: V5 Compulsions
+description: Directory of universal and clan-specific V5 compulsions.
+---
+
+import { RuleKind } from "@realm/common";
+import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
+import RuleTable from "../../../../components/rules/RuleTable.astro";
+import { getV5Rules } from "../../../../lib/rules";
+
+export const compulsions = await getV5Rules(RuleKind.V5Compulsion);
+
+Compulsions seize control of a vampire's instincts after a Bestial Failure.
+
+## Directory
+
+<RuleTable
+  entries={compulsions}
+  metaLabel="Scope"
+  emptyMessage="No V5 compulsions have been compiled yet."
+/>
+
+## Quick Reference
+
+<RuleAccordionList
+  entries={compulsions}
+  openByDefault={compulsions.length <= 3}
+  emptyMessage="No V5 compulsions have been compiled yet."
+/>

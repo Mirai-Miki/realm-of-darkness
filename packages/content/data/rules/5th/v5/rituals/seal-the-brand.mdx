@@ -1,0 +1,55 @@
+---
+slug: v5:ritual:seal-the-brand
+kind: v5:ritual
+name: Seal the Brand
+summary: Pour molten silver over a tattoo, brand, or body modification to make it permanently resistant to daytime healing.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-1
+  - utility
+sources:
+  - book: Players Guide
+    page: 99
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 1
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: Target also takes 1 Superficial Health damage from the molten silver
+  ingredients:
+    - Molten silver
+  process: "Pour molten silver directly across the target's tattoo, brand, or body modification while performing the rite."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 2
+  duration:
+    kind: permanent
+    label: Permanent
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ritual that locks chosen marks into undead flesh so day-sleep no longer erases them.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** Molten silver.
+- **Process:** {frontmatter.mechanics.process}
+- Applying the silver inflicts one point of Superficial Health damage, which mends normally.
+- On a win, the modification becomes an indelible feature of the target's body that no ordinary effect can strip away.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

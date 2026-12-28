@@ -1,0 +1,91 @@
+---
+slug: v5:power:oblivion:the-binding-fetter
+kind: v5:power
+name: The Binding Fetter
+summary: Detect ghostly fetters through eerie sensory auras at the cost of distracted awareness.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - oblivion
+  - necromancy
+  - investigation
+sources:
+  - book: Players Guide
+    page: 85
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 1
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools:
+    - attacker:
+        - Wits
+        - Oblivion
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:oblivion:the-binding-fetter:active
+    name: The Binding Fetter
+    description: Imposes a -2 penalty to Dexterity and Wits dice pools while attuned to ghostly fetter auras.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - oblivion
+    sourceRef: Players Guide p85
+    modifiers:
+      - kind: roll
+        slug: binding-fetter-dex-penalty
+        label: The Binding Fetter
+        selectors:
+          - trait:attribute.dexterity
+        target: pool
+        op: add
+        value: -2
+        applicationMode: auto
+        priority: 20
+      - kind: roll
+        slug: binding-fetter-wits-penalty
+        label: The Binding Fetter
+        selectors:
+          - trait:attribute.wits
+        target: pool
+        op: add
+        value: -2
+        applicationMode: auto
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:oblivion:the-binding-fetter:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that attunes the user's senses to objects, places, or people anchoring restless spirits to the living world.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Fetters reveal themselves through vivid glows, signs of rot, or evocative scents linked to the bound spirit.
+- Staying focused on these spectral echoes distracts the caster, imposing `-2` dice on Dexterity and Wits tests until the effect ends.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

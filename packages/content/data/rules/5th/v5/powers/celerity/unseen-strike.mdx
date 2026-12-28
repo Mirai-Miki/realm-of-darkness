@@ -1,0 +1,60 @@
+---
+slug: v5:power:celerity:unseen-strike
+kind: v5:power
+name: Unseen Strike
+summary: Vanish from sight and Blink into an immediate surprise attack at Difficulty 1 unless the foe detects the strike.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - amalgam
+  - combat
+  - stealth
+sources:
+  - book: Players Guide
+    page: 73
+mechanics:
+  discipline: v5:discipline:celerity
+  level: 4
+  passive: false
+  amalgam:
+    discipline: v5:discipline:obfuscate
+    level: 4
+  prerequisites:
+    - v5:power:celerity:blink
+  cost:
+    kind: rouse
+    rouseChecks: 2
+  dicePools:
+    - attacker:
+        - Dexterity
+        - Celerity
+      defender:
+        - Wits
+        - Awareness
+  duration:
+    kind: turn
+    label: One turn
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power (Amalgam: <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}) fusing vanishing stealth with <RuleLink slug={frontmatter.mechanics.prerequisites[0]} /> to strike from nowhere.
+
+## System
+
+- **Prerequisite:** <RuleLink slug={frontmatter.mechanics.prerequisites[0]} />
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Uses <RuleLink slug="v5:power:celerity:blink" /> movement limits; onlookers see the vampire simply disappear.
+- On a win, the target is caught completely flat-footed: they cannot defend and the strike resolves at Difficulty 1 (surprise attack rules).
+- On a failure, the attack still lands as a normal Blink-assisted strike rather than a surprise blow.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -45,7 +45,7 @@ export function extractMdxFrontmatter(
  * Resolves the absolute directory path containing Discord command MDX documentation files.
  *
  * @param customDir - Optional override directory path
- * @returns Absolute path to `collections/documentation/discord/commands`
+ * @returns Absolute path to `data/discord/commands`
  */
 function resolveDiscordCommandsDir(customDir?: string): string {
   if (customDir) {
@@ -54,19 +54,13 @@ function resolveDiscordCommandsDir(customDir?: string): string {
 
   // Locate relative to this module (works in both src/ and dist/)
   const currentDir = dirname(fileURLToPath(import.meta.url));
-  const candidateFromSrc = join(
-    currentDir,
-    "../collections/documentation/discord/commands"
-  );
+  const candidateFromSrc = join(currentDir, "../data/discord/commands");
 
   if (existsSync(candidateFromSrc)) {
     return candidateFromSrc;
   }
 
-  const candidateFromDist = join(
-    currentDir,
-    "../../collections/documentation/discord/commands"
-  );
+  const candidateFromDist = join(currentDir, "../../data/discord/commands");
 
   return candidateFromDist;
 }
@@ -108,7 +102,7 @@ export function parseCommandMdx(
 
 /**
  * Loads and validates a specific Discord command manifest by command name from the
- * `collections/documentation/discord/commands` MDX Single Source of Truth directory.
+ * `data/discord/commands` MDX Single Source of Truth directory.
  *
  * @param commandName - Name of the command (e.g. `"character"`)
  * @param customDir - Optional custom directory override for testing

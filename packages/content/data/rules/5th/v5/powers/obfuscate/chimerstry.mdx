@@ -1,0 +1,61 @@
+---
+slug: v5:power:obfuscate:chimerstry
+kind: v5:power
+name: Chimerstry
+summary: Project a fleeting single-sense hallucination to distract foes and disrupt actions.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - illusion
+sources:
+  - book: Companion
+    page: 25
+    pageEnd: 26
+  - book: Players Guide
+    page: 76
+    pageEnd: 77
+mechanics:
+  discipline: v5:discipline:obfuscate
+  level: 2
+  passive: false
+  amalgam:
+    discipline: v5:discipline:presence
+    level: 1
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Obfuscate
+      defender:
+        - Composure
+        - Wits
+  duration:
+    kind: turn
+    label: One turn
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} generating a sudden, single-sense phantom—a glimpse, whisper, or phantom touch—too brief for complex detail.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Unprepared observers within sight or sensory reach lose **2 dice** on their next action; those who fail the resistance roll also forfeit their next active turn (defending at -2 dice).
+- Per _Players Guide_, this power works during active combat or tense physical conflicts, though each target can be affected only once per conflict.
+- Illusions cannot be captured on film or transmitted via <RuleLink slug="v5:power:obfuscate:ghost-in-the-machine" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

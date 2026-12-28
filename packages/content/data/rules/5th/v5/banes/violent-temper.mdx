@@ -1,0 +1,67 @@
+---
+slug: v5:bane:violent-temper
+kind: v5:bane
+name: Violent Temper
+summary: Subtract Bane Severity from rolls to resist fury frenzy (minimum one die).
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - brujah
+sources:
+  - book: Core Book
+    page: 67
+mechanics:
+  clan: v5:clan:brujah
+  variant: primary
+  scalesWithBaneSeverity: true
+  dicePools: []
+effects:
+  - slug: v5:bane:violent-temper
+    name: Violent Temper
+    description: Subtract Bane Severity from dice pools resisting fury frenzy (minimum one die).
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+      - brujah
+    sourceRef: Core Book p67
+    modifiers:
+      - kind: roll
+        slug: violent-temper-penalty
+        label: Violent Temper (Fury Frenzy)
+        selectors:
+          - roll:frenzy
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:bane:violent-temper
+---
+
+## Overview
+
+A volatile wrath simmers beneath the surface of <RuleLink slug={frontmatter.mechanics.clan} />, pushing them toward explosive anger over even minor slights.
+
+## System
+
+- Subtract **Bane Severity** dice from any roll made to resist fury frenzy.
+- This penalty never reduces the frenzy resistance pool below 1 die.
+- Fear and Hunger frenzies remain unaffected by this Bane.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

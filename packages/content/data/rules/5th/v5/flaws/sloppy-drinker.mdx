@@ -1,0 +1,43 @@
+---
+slug: v5:flaw:sloppy-drinker
+kind: v5:flaw
+name: Sloppy Drinker
+summary: Roll Dexterity + Medicine (Difficulty = Hunger slaked) after feeding or leave ragged wounds.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - thin-blood
+sources:
+  - book: Players Guide
+    page: 135
+mechanics:
+  category: flaw
+  group: thin-blood
+  dots:
+    - 1
+  thinBloodOnly: true
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools:
+    - attacker:
+        - Dexterity
+        - Medicine
+      note: Difficulty equals Hunger slaked; failure leaves dangerous, Masquerade-threatening wounds.
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A zero-dot <RuleLink slug="v5:clan:thin-blood" /> Flaw (balancing one Thin-Blood Merit) leaving your feeding messy and hard to conceal.
+
+## System
+
+- When feeding, test <DicePool pool={frontmatter.mechanics.dicePools[0]} /> against a **Difficulty equal to Hunger slaked** to seal the bite cleanly.
+- Failure tears the wound open, risking fatal bleeding and a Masquerade breach.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

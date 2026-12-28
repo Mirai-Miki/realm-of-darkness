@@ -1,0 +1,65 @@
+---
+slug: v5:ritual:ward-against-ghouls
+kind: v5:ritual
+name: Ward Against Ghouls
+summary: Inscribe an invisible glyph on an object up to one meter across that burns and repels ghouls who touch it.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-1
+  - ward
+sources:
+  - book: Core Book
+    page: 277
+  - book: Core Book
+    page: 275
+    note: Standard Ward rules
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 1
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "Caster's Blood only"
+  process: "Pour vitae over an object up to one meter across, trace the sigil with a bare finger, then wipe the blood away so the glyph turns invisible."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 2
+      note: Rolled when a ghoul first touches the warded surface
+    - attacker:
+        - Stamina
+        - Resolve
+      difficulty: 4
+      note: Trespasser repeat-touch test after spending 1 Willpower (Difficulty 7 if critical Ward)
+  duration:
+    kind: special
+    label: Until the warded object is destroyed (trespasser cannot break it)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> Ward keyed against ghouls, using the standard Ward rules on page 275.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Trigger Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Repeat Touch:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Ingredients:** Only the caster's vitae is required.
+- **Process:** {frontmatter.mechanics.process}
+- Triggers only on voluntary contact (gloves offer no shielding). On a win, the ghoul suffers 1 Aggravated Health damage (3 on a critical win); the initial roll applies to subsequent trespassers.
+- <RuleLink slug="v5:power:auspex:sense-the-unseen" /> spots the glyph on a
+  contested Intelligence + Auspex vs. Intelligence + Blood Sorcery roll.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

@@ -1,0 +1,18 @@
+---
+title: V5 Loresheets
+description: Directory of V5 loresheets and their five atomic tier levels.
+---
+
+import { RuleKind } from "@realm/common";
+import RuleTable from "../../../../components/rules/RuleTable.astro";
+import { getV5Rules } from "../../../../lib/rules";
+
+export const loresheets = await getV5Rules(RuleKind.V5Loresheet);
+
+Select a Loresheet to view its overview alongside all five atomic tier entries (• through •••••).
+
+<RuleTable
+  entries={loresheets}
+  metaLabel="Tiers"
+  emptyMessage="No V5 loresheets have been compiled yet."
+/>

@@ -11,19 +11,27 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && tsup",
+    "build": "tsx scripts/compile-content.ts && tsc -p tsconfig.build.json && tsup",
+    "audit:originality": "tsx scripts/audit-originality.ts",
     "clean": "rimraf dist .turbo",
     "lint": "eslint src --ext .ts",
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "test:watch": "jest --watch"
   },
-
   "dependencies": {
     "@realm/common": "workspace:*",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx": "^3.1.1",
+    "remark-parse": "^11.0.0",
+    "remark-stringify": "^11.0.0",
     "tsup": "^8.5.1",
+    "unified": "^11.0.5",
     "yaml": "^2.8.2",
     "zod": "catalog:"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
   }
 }
-

@@ -1,0 +1,59 @@
+---
+slug: v5:formula:airborne-momentum
+kind: v5:formula
+name: Airborne Momentum
+summary: Lift the alchemist into free flight or hovering across any direction for a full scene.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - mobility
+sources:
+  - book: Core Book
+    page: 287
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 4
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "Alchemist's Blood"
+    - "Choleric human blood"
+    - "Sanguine human blood"
+    - "Champagne"
+    - "Bird blood"
+    - "Helium"
+    - "Scopolamine or belladonna extract"
+  dicePools:
+    - attacker:
+        - Strength
+        - Thin-Blood Alchemy
+      defender:
+        - Strength
+        - Athletics
+      note: "Hauling an unwilling target skyward or resisting being grounded"
+  duration:
+    kind: scene
+    label: "One scene"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula enabling solo levitation and agile flight in any axis, though hauling heavy loads slows travel.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Only the alchemist flies, hovering or moving roughly at running pace; carrying roughly human-sized weight lowers speed to a walk.
+- Snatching an unwilling foe into the air or resisting someone trying to drag the flier down uses <DicePool pool={frontmatter.mechanics.dicePools[0]} />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

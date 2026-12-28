@@ -25,6 +25,7 @@ export { RealmError, UserError } from "./error.definitions";
 // Exports
 export * from "./primitives";
 export * from "./effects";
+export * from "./rules";
 export * from "./character";
 export * from "./dice";
 export * from "./logger";

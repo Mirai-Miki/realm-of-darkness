@@ -1,0 +1,58 @@
+---
+slug: v5:ritual:craft-bloodstone
+kind: v5:ritual
+name: Craft Bloodstone
+summary: Attune a small iron pebble or magnet over three nights so the caster always senses its direction and rough distance.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-1
+  - tracking
+sources:
+  - book: Core Book
+    page: 276
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 1
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: Caster spills vitae into the blood-filled bowl during the three-night preparation
+  ingredients:
+    - Iron ore pebble or small magnet
+    - One liter of blood from any source
+    - Silver bowl
+  process: "Add the caster's vitae to the blood inside the silver bowl and chant for one hour across three consecutive nights until the stone drains the pigment."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 2
+      note: Rolled upon finishing the third night's chant
+  duration:
+    kind: special
+    label: One week or until the stone is destroyed
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ritual that creates a sympathetic tracking talisman favored by Kindred who avoid electronic surveillance.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** An iron ore pebble or small magnet, one liter of blood from any creature, and a silver bowl.
+- **Process:** {frontmatter.mechanics.process}
+- When complete, the liquid turns translucent and the caster feels an unerring sense of direction and general distance toward the stone.
+- A sorcerer may maintain a maximum number of active Bloodstones equal to their Resolve rating.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

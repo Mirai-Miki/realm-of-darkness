@@ -1,0 +1,77 @@
+---
+slug: v5:power:protean:feral-weapons
+kind: v5:power
+name: Feral Weapons
+summary: Grow +2 light piercing natural weapons whose Superficial damage is unhalved and ignore bite called-shot penalties.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - combat
+sources:
+  - book: Core Book
+    page: 270
+errata:
+  - source: Core Errata V5 2.0
+    page: 4
+    summary: Rewrote natural weapon rules to treat chosen natural weapons as light piercing Brawl weapons (+2 damage), keep vampiric bites at a flat 2 Aggravated without the called-shot penalty, and leave Superficial damage unhalved.
+mechanics:
+  discipline: v5:discipline:protean
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:protean:feral-weapons:active
+    name: Feral Weapons
+    description: Turns chosen natural weapons into light piercing Brawl weapons (+2 damage), removes the bite called-shot penalty, and prevents halving natural-weapon Superficial damage.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - protean
+    sourceRef: Core Book p270; CE p4
+    modifiers:
+      - kind: grant
+        slug: feral-weapons-tag
+        grantType: tag
+        target: power:protean:feral-weapons
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:protean:feral-weapons:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power lengthening nails into brutal talons or fangs into elongated blades for close-quarters carnage.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Activates without a Skill roll.
+- The vampire's chosen natural weapon counts as a light piercing Brawl weapon with +2 damage.
+- Vampiric Bite Attacks continue dealing a flat 2 Aggravated Health damage regardless of margin, but no longer suffer the called-shot penalty.
+- Superficial damage dealt by the user's natural weapons is not halved while this power remains active.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

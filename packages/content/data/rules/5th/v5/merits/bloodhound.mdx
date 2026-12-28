@@ -1,0 +1,45 @@
+---
+slug: v5:merit:bloodhound
+kind: v5:merit
+name: Bloodhound
+summary: Identify a mortal's blood Resonance by scent without feeding.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - merit
+  - feeding
+sources:
+  - book: Core Book
+    page: 182
+mechanics:
+  category: merit
+  group: feeding
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools:
+    - attacker:
+        - Resolve
+        - Awareness
+      difficulty: 3
+      note: Adjusted for distance, perfume, or intimate proximity.
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+An acute predatory sense lets the vampire read a mortal's blood Resonance by smell alone.
+
+## System
+
+- Requires standing close enough to catch the target's scent.
+- Roll <DicePool pool={frontmatter.mechanics.dicePools[0]} /> to discern the subject's current Resonance without tasting their blood.
+- Distance or strong fragrances raise the Difficulty, while close contact lowers it.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

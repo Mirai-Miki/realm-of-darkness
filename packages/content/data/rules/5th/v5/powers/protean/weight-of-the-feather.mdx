@@ -1,0 +1,78 @@
+---
+slug: v5:power:protean:weight-of-the-feather
+kind: v5:power
+name: Weight of the Feather
+summary: Become nearly weightless to ignore fall or collision damage and avoid pressure sensors.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - utility
+  - defense
+sources:
+  - book: Core Book
+    page: 269
+    pageEnd: 270
+mechanics:
+  discipline: v5:discipline:protean
+  level: 1
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools:
+    - attacker:
+        - Wits
+        - Survival
+      difficulty: 3
+      note: Only required when activating reactively, such as during an unexpected fall.
+  duration:
+    kind: special
+    label: As long as desired
+effects:
+  - slug: v5:power:protean:weight-of-the-feather:active
+    name: Weight of the Feather
+    description: Grants immunity to damage from falls, collisions, and throws, and avoids pressure-triggered devices.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - protean
+    sourceRef: Core Book pp269-270
+    modifiers:
+      - kind: grant
+        slug: weight-of-the-feather-tag
+        grantType: tag
+        target: power:protean:weight-of-the-feather
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:protean:weight-of-the-feather:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power slashing effective mass so the vampire drifts lightly down drops and treads across hair-trigger floors.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Reactive Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Activates automatically when given time to prepare; sudden defensive use requires the listed Wits + Survival test (Difficulty 3).
+- While active, take no damage from falls, collisions, or being thrown, and avoid tripping pressure-based sensors (Storyteller discretion).
+- Does not increase jumping distance, since effective force scales down alongside mass.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

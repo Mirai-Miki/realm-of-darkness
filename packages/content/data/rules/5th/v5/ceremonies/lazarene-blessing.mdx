@@ -1,0 +1,62 @@
+---
+slug: v5:ceremony:lazarene-blessing
+kind: v5:ceremony
+name: Lazarene Blessing
+summary: Seat a willing wraith inside a freshly slain mortal corpse as an indefinite semi-living host.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - ceremony
+  - oblivion
+  - necromancy
+  - wraiths
+  - possession
+sources:
+  - book: Players Guide
+    page: 97
+    pageEnd: 98
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 5
+  prerequisitePower: v5:power:oblivion:skuld-fulfilled
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    stainOnRouseFailure: true
+    note: Twenty-five minutes to cast; rolling 1 or 10 on the Rouse Check inflicts 1 Stain. Murdering the sacrifice (or taking a murdered heart) may incur Stains per chronicle Tenets.
+  ingredients:
+    - One mortal sacrifice (freshly dead or dying host)
+    - Burning incense
+    - Heart harvested from any mammal
+    - Powdered silver
+  dicePools:
+    - attacker:
+        - Resolve
+        - Oblivion
+      difficulty: 6
+      note: Standard Ceremony test (Difficulty = level + 1).
+  duration:
+    kind: permanent
+    label: Indefinite until the host dies again or the wraith is exorcized
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ceremony requiring <RuleLink slug={frontmatter.mechanics.prerequisitePower} /> that grants a willing spirit permanent residency inside a newly deceased vessel.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Procedure:** Burn incense, slay the mortal sacrifice, extract its heart and drop in any mammalian heart (stitching unnecessary), dust powdered silver across the corpse's open eyes, and invite a present wraith to occupy the body. Assess Stains for the sacrifice (and for murdering the heart donor, if applicable).
+- **Willingness:** A ghost cannot be coerced into accepting a vessel, though few decline the chance to inhabit mortal flesh again.
+- **Revived Host:** Upon a successful roll, the body awakens retaining its fatal wounds, clears 1 point of Health damage immediately, and gradually recovers the rest at vampiric healing speed without gaining extra resistances. The vessel keeps its former Physical Attributes, Advantages, and ghoul Disciplines, while adopting the wraith's Mental and Social Attributes, Skills, and morality score.
+- **Termination:** The possession endures indefinitely until the host suffers death again or an exorcism expels the spirit.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

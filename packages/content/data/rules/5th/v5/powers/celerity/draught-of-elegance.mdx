@@ -1,0 +1,45 @@
+---
+slug: v5:power:celerity:draught-of-elegance
+kind: v5:power
+name: Draught of Elegance
+summary: Infuse Blood so drinkers temporarily gain half the donor's Celerity rating and matching non-Amalgam powers.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - sharing
+sources:
+  - book: Core Book
+    page: 254
+mechanics:
+  discipline: v5:discipline:celerity
+  level: 4
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: night
+    label: One night (vampires until next feeding or Hunger 5)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that charges the vampire's vitae with blinding speed, granting a fraction of that grace to anyone willing to drink.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Anyone drinking one Rouse Check's worth of vitae directly from the user gains temporary Celerity equal to half the donor's dots (rounded down), plus the donor's non-Amalgam powers up to that level.
+- Drinking risks starting a Blood Bond unless the recipient is already bound or immune.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

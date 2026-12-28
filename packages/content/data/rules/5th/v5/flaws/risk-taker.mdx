@@ -1,0 +1,70 @@
+---
+slug: v5:flaw:risk-taker
+kind: v5:flaw
+name: Risk-Taker
+summary: Take a two-die penalty on all actions after refusing a novel, risky temptation until the scene ends.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - other
+sources:
+  - book: Players Guide
+    page: 121
+mechanics:
+  category: flaw
+  group: other
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:risk-taker
+    name: Risk-Taker
+    description: Subtract two dice from all actions while resisting an untried risky temptation until indulging or ending the scene.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - other
+    sourceRef: Players Guide p121
+    modifiers:
+      - kind: roll
+        slug: risk-taker-penalty
+        label: Risk-Taker
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:risk-taker
+---
+
+## Overview
+
+Compelled to sample every thrilling edge, you lose focus whenever a hazardous first-time indulgence beckons.
+
+## System
+
+- When presented with a dangerous new experience you have never tried, take **-2 dice** to all actions until you either give in or the scene concludes.
+- This Flaw never forces plainly suicidal choices, though your judgment regarding long-term fallout may still falter.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

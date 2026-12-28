@@ -1,0 +1,46 @@
+---
+slug: v5:power:potence:wrecker
+kind: v5:power
+name: Wrecker
+summary: Double Potence rating when applying Prowess to smash or destroy inanimate objects.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - destruction
+sources:
+  - book: Players Guide
+    page: 79
+mechanics:
+  discipline: v5:discipline:potence
+  level: 3
+  passive: false
+  prerequisites:
+    - v5:power:potence:prowess
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: special
+    label: As Prowess
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power channeling deliberate, ruinous force into static structures, vehicles, and barriers.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Prerequisite:** <RuleLink slug={frontmatter.mechanics.prerequisites[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- When using <RuleLink slug={frontmatter.mechanics.prerequisites[0]} /> on Strength feats aimed at damaging or demolishing inanimate objects, count the user's <RuleLink slug={frontmatter.mechanics.discipline} /> rating twice.
+- The wind-up required prevents this enhancement from being used in combat.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

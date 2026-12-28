@@ -1,0 +1,66 @@
+---
+slug: v5:bane:abhors-the-light
+kind: v5:bane
+name: Abhors the Light
+summary: Subtract Bane Severity from all pools in direct bright light and add Bane Severity to sunlight Aggravated damage.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - the-ministry
+sources:
+  - book: Players Guide
+    page: 36
+mechanics:
+  clan: v5:clan:the-ministry
+  variant: primary
+  scalesWithBaneSeverity: true
+  dicePools: []
+effects:
+  - slug: v5:bane:abhors-the-light
+    name: Abhors the Light
+    description: Subtract Bane Severity from all dice pools while exposed to direct bright light.
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+      - the-ministry
+    sourceRef: Players Guide p36
+    modifiers:
+      - kind: roll
+        slug: abhors-the-light-penalty
+        label: Abhors the Light
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:bane:abhors-the-light
+---
+
+## Overview
+
+The vitae of <RuleLink slug={frontmatter.mechanics.clan} /> instinctively shrinks from harsh glare, leaving them disoriented and painfully vulnerable beneath direct light.
+
+## System
+
+- While exposed to direct bright illumination—whether natural or artificial—subtract **Bane Severity** dice from all dice pools.
+- Whenever the vampire suffers Aggravated damage from sunlight, increase that damage by **Bane Severity**.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

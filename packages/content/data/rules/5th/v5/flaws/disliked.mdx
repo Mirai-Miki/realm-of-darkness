@@ -1,0 +1,74 @@
+---
+slug: v5:flaw:disliked
+kind: v5:flaw
+name: Disliked
+summary: General hostility across the city subtracts one die from most Social pools.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - background
+  - influence
+sources:
+  - book: Core Book
+    page: 187
+    pageEnd: 188
+  - book: Players Guide
+    page: 114
+mechanics:
+  category: flaw
+  group: influence
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:disliked
+    name: Disliked
+    description: Subtract one die from Social tests with local groups outside explicitly loyal supporters.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - influence
+    sourceRef: Core Book pp187-188
+    modifiers:
+      - kind: roll
+        slug: disliked-social-penalty
+        label: Disliked
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:disliked
+---
+
+## Overview
+
+Rather than drawing a single bloodthirsty faction, your reputation irritates almost everyone across town.
+
+## System
+
+- Subtract **1 die** from Social pools involving local groups other than your loyal Contacts, Allies, or devoted followers.
+- May coexist with <RuleLink slug="v5:background:influence" />, forcing begrudging cooperation from officials who still resent you.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

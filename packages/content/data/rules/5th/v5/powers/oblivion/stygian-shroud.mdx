@@ -1,0 +1,48 @@
+---
+slug: v5:power:oblivion:stygian-shroud
+kind: v5:power
+name: Stygian Shroud
+summary: Blanket an area in suffocating shadow that penalizes others by -3 dice and damages mortals each turn.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - oblivion
+  - shadow
+  - offense
+sources:
+  - book: Players Guide
+    page: 90
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 4
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    stainOnRouseFailure: true
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that floods a wide zone with sound-damping, choking darkness that blinds foes while leeching warmth from mortals.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Spend one turn concentrating to expand darkness in a radius of twice Oblivion in yards/meters, centered on the caster or a visible point.
+- Anyone inside except the caster who cannot pierce supernatural darkness suffers `-3` dice on all rolls.
+- Mortals remaining inside take 1 Superficial Health damage per turn from suffocation. Rolling `1` or `10` on the Rouse Check inflicts 1 Stain.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

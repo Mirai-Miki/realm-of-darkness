@@ -1,0 +1,56 @@
+---
+slug: v5:power:oblivion:passion-feast
+kind: v5:power
+name: Passion Feast
+summary: Passively feed on the passions of nearby wraiths to slake Hunger without blood.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - oblivion
+  - necromancy
+  - feeding
+sources:
+  - book: Players Guide
+    page: 88
+    pageEnd: 89
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 3
+  passive: true
+  amalgam:
+    discipline: v5:discipline:fortitude
+    level: 2
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools:
+    - attacker:
+        - Resolve
+        - Oblivion
+      defender:
+        - Resolve
+        - Composure
+  duration:
+    kind: permanent
+    label: Passive
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> Amalgam passive power (<RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}) enabling a vampire to siphon spiritual passion directly from nearby wraiths to stave off Hunger.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- While within three yards/meters of a wraith, win the contest to inflict 1 Aggravated Willpower damage on the spirit and reduce the vampire's Hunger by 1.
+- Feeding this way may warrant a Stain per Storyteller discretion; exhausting all of a wraith's passions (rarely five or more) risks turning it into a murderous spectre.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

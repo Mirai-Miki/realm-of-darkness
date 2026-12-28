@@ -1,0 +1,76 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import type { RuleDefinitionEntry } from "@realm/common";
+import AtomicRuleView from "../../../components/rules/AtomicRuleView.astro";
+import ClanView from "../../../components/rules/ClanView.astro";
+import DisciplineView from "../../../components/rules/DisciplineView.astro";
+import LoresheetView from "../../../components/rules/LoresheetView.astro";
+import { extractMarkdownHeadings, type MarkdownHeading } from "../../../lib/markdown";
+import {
+  getV5Rules,
+  ruleSlugToV5RouteParam,
+} from "../../../lib/rules";
+
+export async function getStaticPaths() {
+  const entries = await getV5Rules();
+  return entries.map((entry) => ({
+    params: { slug: ruleSlugToV5RouteParam(entry.definition.slug) },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: RuleDefinitionEntry;
+}
+
+const { entry } = Astro.props;
+const { definition, bodyMarkdown } = entry;
+
+// Build TOC headings combining the rendered Markdown body and appended view sections.
+const headings: MarkdownHeading[] = [...extractMarkdownHeadings(bodyMarkdown)];
+if (definition.kind === "v5:clan") {
+  if (definition.mechanics.primaryBane) {
+    headings.push({ depth: 2, slug: "clan-bane", text: "Clan Bane" });
+  }
+  if (definition.mechanics.variantBanes.length > 0) {
+    headings.push({ depth: 2, slug: "alternate-banes", text: "Alternate Banes" });
+  }
+  if (definition.mechanics.compulsion) {
+    headings.push({ depth: 2, slug: "clan-compulsion", text: "Clan Compulsion" });
+  }
+  if (definition.mechanics.disciplines.length > 0) {
+    headings.push({
+      depth: 2,
+      slug: "discipline-cards",
+      text: "In-Clan Disciplines",
+    });
+  }
+} else if (definition.kind === "v5:discipline") {
+  headings.push({ depth: 2, slug: "powers", text: "Powers" });
+} else if (definition.kind === "v5:loresheet") {
+  headings.push({ depth: 2, slug: "loresheet-tiers", text: "Loresheet Tiers" });
+} else {
+  if (definition.errata && definition.errata.length > 0) {
+    headings.push({ depth: 2, slug: "errata", text: "Errata & Revisions" });
+  }
+  headings.push({ depth: 2, slug: "related-rules", text: "Related Entries" });
+}
+---
+
+<StarlightPage
+  frontmatter={{
+    title: definition.name,
+    description: definition.summary,
+  }}
+  hasSidebar={true}
+  headings={headings}
+>
+  {definition.kind === "v5:clan" && <ClanView entry={entry} />}
+  {definition.kind === "v5:discipline" && <DisciplineView entry={entry} />}
+  {definition.kind === "v5:loresheet" && <LoresheetView entry={entry} />}
+  {
+    definition.kind !== "v5:clan" &&
+      definition.kind !== "v5:discipline" &&
+      definition.kind !== "v5:loresheet" && <AtomicRuleView entry={entry} />
+  }
+</StarlightPage>

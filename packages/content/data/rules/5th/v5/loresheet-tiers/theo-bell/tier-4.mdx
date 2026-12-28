@@ -1,0 +1,66 @@
+---
+slug: v5:loresheet-tier:theo-bell:tier-4
+kind: v5:loresheet-tier
+name: True Anarch
+summary: Gain two automatic successes on Investigation rolls tracking defectors who joined the Anarch Movement.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - anarch
+  - investigation
+sources:
+  - book: Core Book
+    page: 383
+mechanics:
+  loresheet: v5:loresheet:theo-bell
+  level: 4
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:theo-bell:tier-4:bonus
+    name: True Anarch
+    description: Gain two automatic successes on Investigation tests concerning vampires who defected to the Anarchs.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - anarch
+      - investigation
+    sourceRef: Core Book p383
+    modifiers:
+      - kind: roll
+        slug: true-anarch-investigation
+        label: True Anarch
+        selectors:
+          - trait:skill.investigation
+        target: auto_successes
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:theo-bell:tier-4:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> armed with dossiers on late-arriving Camarilla turncoats.
+
+## System
+
+- Add **2 automatic successes** to every Investigation test focused on Kindred who defected into the Anarchs.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

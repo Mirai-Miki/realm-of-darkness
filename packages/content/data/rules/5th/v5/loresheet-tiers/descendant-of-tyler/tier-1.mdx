@@ -1,0 +1,66 @@
+---
+slug: v5:loresheet-tier:descendant-of-tyler:tier-1
+kind: v5:loresheet-tier
+name: Instigator
+summary: Once per story, add two dice when urging a mortal crowd toward violence.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - brujah
+  - social
+sources:
+  - book: Core Book
+    page: 397
+mechanics:
+  loresheet: v5:loresheet:descendant-of-tyler
+  level: 1
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:descendant-of-tyler:tier-1:bonus
+    name: Instigator
+    description: Once per story, add two dice when persuading a mortal crowd into violent action.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - brujah
+      - social
+    sourceRef: Core Book p397
+    modifiers:
+      - kind: roll
+        slug: instigator-crowd-bonus
+        label: Instigator
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:descendant-of-tyler:tier-1:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> channeling volatile passion into street unrest.
+
+## System
+
+- Once per story, add **2 bonus dice** to a pool attempting to sway a mortal gathering into violent action.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

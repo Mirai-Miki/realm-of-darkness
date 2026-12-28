@@ -1,0 +1,66 @@
+---
+slug: v5:loresheet-tier:sect-war-veteran:tier-5
+kind: v5:loresheet-tier
+name: Sect Agitator
+summary: Add two dice to all Social rolls intended to provoke sectarian hostilities.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - war
+  - social
+sources:
+  - book: Core Book
+    page: 392
+mechanics:
+  loresheet: v5:loresheet:sect-war-veteran
+  level: 5
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:sect-war-veteran:tier-5:bonus
+    name: Sect Agitator
+    description: Add two dice to Social tests made to inflame sectarian tension.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - war
+      - social
+    sourceRef: Core Book p392
+    modifiers:
+      - kind: roll
+        slug: sect-agitator-social
+        label: Sect Agitator
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:sect-war-veteran:tier-5:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> fueling restless firebrands eager to reignite open bloodshed.
+
+## System
+
+- Add **2 dice** to every Social test aimed at stirring up tension and sparking conflict between sects.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

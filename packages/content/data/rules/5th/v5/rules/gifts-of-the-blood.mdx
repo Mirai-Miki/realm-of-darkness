@@ -1,0 +1,55 @@
+---
+slug: v5:rule:gifts-of-the-blood
+kind: rule:system
+name: Gifts of the Blood
+summary: Blush of Life, Blood Surge, mending Superficial and Aggravated Health damage, Discipline cadence, and nightly or daytime awakening.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - core-rules
+  - rouse-check
+  - healing
+  - blush-of-life
+  - blood-surge
+sources:
+  - book: Core Book
+    page: 217
+    pageEnd: 219
+mechanics:
+  topic: gifts-of-the-blood
+  dicePools:
+    - attacker:
+        - Composure
+        - Stamina
+      difficulty: 3
+      note: Reach privacy before vomiting mortal food/drink without Blush of Life.
+    - attacker:
+        - Humanity
+      difficulty: 3
+      note: Awaken during the day for life-threatening crises (4 urgent, 5+ minor); stay awake +1 scene (3).
+  relatedRules:
+    - v5:rule:hunger-and-rouse
+    - v5:rule:blood-potency
+    - v5:effect:blood-surge
+    - v5:effect:blush-of-life
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Vampires fuel bodily functions, healing, and supernatural displays by Rousing the Blood. Each gift operates independently; in a single turn a vampire could activate one Discipline power alongside Blush of Life, Blood Surge, and Superficial mending (paying each Rouse Check separately).
+
+## System
+
+- **Blush of Life (<RuleLink slug="v5:effect:blush-of-life" />):** One Rouse Check restores warmth, breath, pulse, touchscreen conductivity, and ~1 hour of tolerating food/drink for the night. Optional cosmetically at Humanity 9+.
+- **Blood Surge (<RuleLink slug="v5:effect:blood-surge" />):** One Rouse Check adds Blood Surge dice (1–6 by updated BP) to a single Attribute-based roll. Retained across Willpower re-rolls; forbidden on Willpower, Humanity, multi-scene, or One-Roll Conflict tests.
+- **Mending Superficial Health:** One Rouse Check per turn restores `mendAmount` points of Superficial Health damage (1–5 based on BP).
+- **Mending Aggravated Health:** At nightfall, make **3 Rouse Checks** (beyond the rising check) to heal 1 Aggravated Health point and clear one crippling injury (maximum 1 per night). Pushing Hunger above 5 during rising or Aggravated mending triggers torpor instead of hunger frenzy.
+- **Discipline cadence:** Activate up to **one** Discipline power per turn, with no cap on simultaneous active powers.
+- **Awakening:** Every sunset demands 1 Rouse Check (failing at Hunger 5 causes torpor). Waking by day requires Humanity checks (Difficulty 3 life-threatening, 4 urgent, 5+ inconvenience); staying active past one scene requires Humanity Difficulty 3 (critical lasts as needed). Daylight dice pools cap at Humanity.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

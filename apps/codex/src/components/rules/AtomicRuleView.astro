@@ -1,0 +1,378 @@
+---
+import type { RuleDefinitionEntry, RuleSlug } from "@realm/common";
+import {
+  formatCost,
+  formatDicePool,
+  formatDots,
+  formatLabel,
+  getRuleEntries,
+  getRuleEntry,
+  getRuleKindLabel,
+  getV5CategoryHubPath,
+  ruleSlugToPath,
+} from "../../lib/rules";
+import RuleBody from "./RuleBody.astro";
+
+/**
+ * Props for rendering any standalone atomic rule definition page.
+ */
+interface Props {
+  /** Validated rule entry from `@realm/content`. */
+  entry: RuleDefinitionEntry;
+}
+
+/** Label/value stat block item with optional internal link target. */
+interface StatItem {
+  label: string;
+  value: string;
+  href?: string;
+}
+
+const { entry } = Astro.props;
+const { definition, bodyMarkdown } = entry;
+const stats: StatItem[] = [
+  {
+    label: "Type",
+    value: getRuleKindLabel(definition.kind),
+    href: getV5CategoryHubPath(definition.kind),
+  },
+];
+const relatedSlugs = new Set<RuleSlug>();
+
+// Build kind-specific stat block fields and gather cross-linked entities.
+if (definition.kind === "v5:bane") {
+  const clan = await getRuleEntry(definition.mechanics.clan);
+  if (clan) {
+    stats.push({
+      label: "Clan",
+      value: clan.definition.name,
+      href: ruleSlugToPath(clan.definition.slug),
+    });
+    relatedSlugs.add(clan.definition.slug);
+  }
+  stats.push({ label: "Variant", value: formatLabel(definition.mechanics.variant) });
+  stats.push({
+    label: "Scales w/ Bane Severity",
+    value: definition.mechanics.scalesWithBaneSeverity ? "Yes" : "No",
+  });
+  for (const pool of definition.mechanics.dicePools) {
+    stats.push({ label: "Dice Pool", value: formatDicePool(pool) });
+  }
+} else if (definition.kind === "v5:compulsion") {
+  stats.push({ label: "Scope", value: formatLabel(definition.mechanics.scope) });
+  if (definition.mechanics.clan) {
+    const clan = await getRuleEntry(definition.mechanics.clan);
+    if (clan) {
+      stats.push({
+        label: "Clan",
+        value: clan.definition.name,
+        href: ruleSlugToPath(clan.definition.slug),
+      });
+      relatedSlugs.add(clan.definition.slug);
+    }
+  }
+  if (definition.mechanics.penaltyDice !== undefined) {
+    stats.push({
+      label: "Penalty",
+      value: `-${definition.mechanics.penaltyDice} dice`,
+    });
+  }
+} else if (definition.kind === "v5:power") {
+  const discipline = await getRuleEntry(definition.mechanics.discipline);
+  if (discipline) {
+    stats.push({
+      label: "Discipline",
+      value: discipline.definition.name,
+      href: ruleSlugToPath(discipline.definition.slug),
+    });
+    relatedSlugs.add(discipline.definition.slug);
+  }
+  stats.push({
+    label: "Level",
+    value: `${definition.mechanics.level} (${formatDots(definition.mechanics.level)})`,
+  });
+  stats.push({ label: "Cost", value: formatCost(definition.mechanics.cost) });
+  stats.push({ label: "Duration", value: definition.mechanics.duration.label });
+  if (definition.mechanics.amalgam) {
+    const amalgamDisc = await getRuleEntry(definition.mechanics.amalgam.discipline);
+    stats.push({
+      label: "Amalgam",
+      value: `${amalgamDisc?.definition.name ?? definition.mechanics.amalgam.discipline} ${definition.mechanics.amalgam.level}`,
+      href: amalgamDisc ? ruleSlugToPath(amalgamDisc.definition.slug) : undefined,
+    });
+    if (amalgamDisc) relatedSlugs.add(amalgamDisc.definition.slug);
+  }
+  for (const prereq of definition.mechanics.prerequisites) {
+    relatedSlugs.add(prereq);
+  }
+  for (const pool of definition.mechanics.dicePools) {
+    stats.push({ label: "Dice Pool", value: formatDicePool(pool) });
+  }
+} else if (
+  definition.kind === "v5:ritual" ||
+  definition.kind === "v5:ceremony" ||
+  definition.kind === "v5:formula"
+) {
+  const disc = await getRuleEntry(definition.mechanics.discipline);
+  if (disc) {
+    stats.push({
+      label: "Discipline",
+      value: disc.definition.name,
+      href: ruleSlugToPath(disc.definition.slug),
+    });
+    relatedSlugs.add(disc.definition.slug);
+  }
+  stats.push({ label: "Level", value: String(definition.mechanics.level) });
+  stats.push({ label: "Cost", value: formatCost(definition.mechanics.cost) });
+  stats.push({ label: "Duration", value: definition.mechanics.duration.label });
+  if (definition.kind === "v5:ceremony") {
+    relatedSlugs.add(definition.mechanics.prerequisitePower);
+  }
+  if (definition.kind === "v5:formula" && definition.mechanics.counterfeitPower) {
+    relatedSlugs.add(definition.mechanics.counterfeitPower);
+  }
+  for (const pool of definition.mechanics.dicePools) {
+    stats.push({ label: "Dice Pool", value: formatDicePool(pool) });
+  }
+} else if (definition.kind === "v5:loresheet-tier") {
+  const parent = await getRuleEntry(definition.mechanics.loresheet);
+  if (parent) {
+    stats.push({
+      label: "Loresheet",
+      value: parent.definition.name,
+      href: ruleSlugToPath(parent.definition.slug),
+    });
+    relatedSlugs.add(parent.definition.slug);
+  }
+  stats.push({
+    label: "Dots",
+    value: `${formatDots(definition.mechanics.level)} (${definition.mechanics.level})`,
+  });
+  if (definition.mechanics.cost) {
+    stats.push({ label: "Cost", value: formatCost(definition.mechanics.cost) });
+  }
+  if (definition.mechanics.duration) {
+    stats.push({ label: "Duration", value: definition.mechanics.duration.label });
+  }
+  for (const pool of definition.mechanics.dicePools) {
+    stats.push({ label: "Dice Pool", value: formatDicePool(pool) });
+  }
+} else if (
+  definition.kind === "v5:merit" ||
+  definition.kind === "v5:flaw" ||
+  definition.kind === "v5:background"
+) {
+  stats.push({
+    label: "Dots",
+    value: definition.mechanics.dots.map((d) => formatDots(d)).join(", "),
+  });
+  if (definition.mechanics.group) {
+    stats.push({ label: "Group", value: definition.mechanics.group });
+  }
+  for (const s of definition.mechanics.mutuallyExclusiveWith) {
+    relatedSlugs.add(s);
+  }
+  for (const pool of definition.mechanics.dicePools) {
+    stats.push({ label: "Dice Pool", value: formatDicePool(pool) });
+  }
+} else if (definition.kind === "v5:predator-type") {
+  stats.push({
+    label: "Hunting Pool",
+    value: formatDicePool(definition.mechanics.huntingPool),
+  });
+  if (definition.mechanics.humanityDelta !== 0) {
+    stats.push({
+      label: "Humanity Change",
+      value:
+        definition.mechanics.humanityDelta > 0
+          ? `+${definition.mechanics.humanityDelta}`
+          : String(definition.mechanics.humanityDelta),
+    });
+  }
+  if (definition.mechanics.bloodPotencyDelta !== 0) {
+    stats.push({
+      label: "Blood Potency Change",
+      value: `+${definition.mechanics.bloodPotencyDelta}`,
+    });
+  }
+  for (const d of definition.mechanics.disciplineChoices) relatedSlugs.add(d);
+  for (const a of definition.mechanics.grantsAdvantages) relatedSlugs.add(a.slug);
+  for (const f of definition.mechanics.grantsFlaws) relatedSlugs.add(f.slug);
+} else if (
+  definition.kind === "rule:system" ||
+  definition.kind === "rule:effect"
+) {
+  if (definition.mechanics.topic) {
+    stats.push({ label: "Topic", value: formatLabel(definition.mechanics.topic) });
+  }
+  for (const s of definition.mechanics.relatedRules) relatedSlugs.add(s);
+  if (definition.kind === "rule:system") {
+    for (const pool of definition.mechanics.dicePools) {
+      stats.push({ label: "Dice Pool", value: formatDicePool(pool) });
+    }
+  }
+}
+
+relatedSlugs.delete(definition.slug);
+const relatedEntries = await getRuleEntries(Array.from(relatedSlugs));
+---
+
+<div class="rod-atomic-view">
+  <p class="rod-lead">{definition.summary}</p>
+
+  <dl class="rod-meta-grid">
+    {
+      stats.map((stat) => (
+        <div>
+          <dt>{stat.label}</dt>
+          <dd>
+            {stat.href ? <a href={stat.href}>{stat.value}</a> : stat.value}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  {
+    definition.tags.length > 0 && (
+      <p class="rod-tag-row">
+        {definition.tags.map((tag) => (
+          <span class="rod-tag">{tag}</span>
+        ))}
+      </p>
+    )
+  }
+
+  <RuleBody markdown={bodyMarkdown} />
+
+  {
+    definition.errata && definition.errata.length > 0 && (
+      <section class="rod-errata-section">
+        <h2 id="errata">Errata &amp; Revisions</h2>
+        <ul>
+          {definition.errata.map((note) => (
+            <li>
+              <strong>{note.source}</strong>
+              {note.page !== undefined ? `, p. ${note.page}` : ""}
+              {note.date ? ` (${note.date})` : ""}: {note.summary}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    relatedEntries.length > 0 && (
+      <section class="rod-related-section">
+        <h2 id="related-rules">Related Entries</h2>
+        <div class="rod-related-grid">
+          {relatedEntries.map((rel) => (
+            <a class="rod-related-card" href={ruleSlugToPath(rel.definition.slug)}>
+              <span class="rod-related-card__kind">
+                {getRuleKindLabel(rel.definition.kind)}
+              </span>
+              <strong>{rel.definition.name}</strong>
+              <span class="rod-related-card__summary">
+                {rel.definition.summary}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</div>
+
+<style>
+  .rod-lead {
+    font-size: var(--sl-text-lg);
+    color: var(--sl-color-gray-2);
+    margin-top: 0;
+  }
+
+  .rod-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.75rem 1.25rem;
+    padding: 0.9rem 1.1rem;
+    margin: 1rem 0;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+  }
+
+  .rod-meta-grid dt {
+    font-size: var(--sl-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sl-color-gray-3);
+    margin-bottom: 0.2rem;
+  }
+
+  .rod-meta-grid dd {
+    margin: 0;
+    color: var(--sl-color-white);
+    font-weight: 500;
+  }
+
+  .rod-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .rod-tag {
+    display: inline-block;
+    padding: 0.12rem 0.5rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 999px;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+
+  .rod-errata-section,
+  .rod-related-section {
+    margin-top: 2rem;
+  }
+
+  .rod-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .rod-related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    text-decoration: none;
+    color: var(--sl-color-gray-2);
+  }
+
+  .rod-related-card:hover {
+    border-color: var(--sl-color-accent);
+  }
+
+  .rod-related-card__kind {
+    font-size: var(--sl-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sl-color-text-accent);
+  }
+
+  .rod-related-card strong {
+    color: var(--sl-color-white);
+  }
+
+  .rod-related-card__summary {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+</style>

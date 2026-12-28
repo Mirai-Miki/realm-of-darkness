@@ -1,0 +1,108 @@
+---
+slug: v5:ceremony:host-spirit
+kind: v5:ceremony
+name: Host Spirit
+summary: Invite a wraith into your body for extra Physical dice, +2 Health, counsel, and optional Skills.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - ceremony
+  - oblivion
+  - necromancy
+  - wraiths
+  - buff
+sources:
+  - book: Players Guide
+    page: 94
+    pageEnd: 95
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 3
+  prerequisitePower: v5:power:oblivion:aura-of-decay
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    stainOnRouseFailure: true
+    note: Fifteen minutes to cast; rolling 1 or 10 on the Rouse Check inflicts 1 Stain.
+  ingredients:
+    - Tribute gift valued by the target wraith
+    - One parasitic insect
+    - Two teeth pulled from the caster's mouth
+  dicePools:
+    - attacker:
+        - Resolve
+        - Oblivion
+      difficulty: 4
+      note: Standard Ceremony test (Difficulty = level + 1); duration equals successes in scenes.
+    - attacker:
+        - Resolve
+        - Composure
+      defender:
+        - Resolve
+        - Composure
+      note: Contested roll if resisting the wraith asserting active possession.
+  duration:
+    kind: special
+    label: Successes in scenes
+effects:
+  - slug: v5:ceremony:host-spirit:active
+    name: Host Spirit
+    description: Hosting a wraith grants +2 dice to all Physical Attribute rolls and +2 Health maximum while it remains inside.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - ceremony
+      - oblivion
+      - host-spirit
+    sourceRef: Players Guide pp. 94-95
+    modifiers:
+      - kind: sheet
+        slug: host-spirit-health
+        label: Host Spirit (+2 Health)
+        target: tracker.health.max
+        op: add
+        value: 2
+        overflowPolicy: keep
+      - kind: roll
+        slug: host-spirit-physical
+        label: Host Spirit (+2 Physical)
+        selectors:
+          - category:physical
+        target: pool
+        op: add
+        value: 2
+        applicationMode: auto
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:ceremony:host-spirit:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ceremony requiring <RuleLink slug={frontmatter.mechanics.prerequisitePower} /> that voluntarily welcomes a nearby ghost into the caster's flesh for physical reinforcement and whispered guidance.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Possession Resistance:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Procedure:** Offer a fitting tribute to a nearby spirit (often brought via <RuleLink slug="v5:ceremony:summon-spirit" />), extract two of your own teeth, bite into a parasitic bug, and open your mouth for entry.
+- **Benefits:** If the wraith consents after a winning Ceremony roll, it inhabits the body for scenes equal to the successes rolled. Until it exits, gain **+2 Health**, **+2 dice on all Physical Attribute rolls**, internal counsel, shared memories it reveals, and Storyteller-approved access to the ghost's Skill ratings.
+- **Loss of Control:** Should the guest attempt to take the wheel, win the contested Resolve + Composure roll to deny it. Failure cedes control for the rest of the scene, though the spirit cannot compel self-destruction. Ceding control willingly for a night quiets the Beast.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

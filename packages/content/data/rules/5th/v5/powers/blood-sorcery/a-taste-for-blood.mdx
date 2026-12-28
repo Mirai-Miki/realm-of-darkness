@@ -1,0 +1,51 @@
+---
+slug: v5:power:blood-sorcery:a-taste-for-blood
+kind: v5:power
+name: A Taste for Blood
+summary: Sample a drop of blood to identify its origin, Resonance, intensity, or vampiric Blood Potency.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - sorcery
+  - investigation
+sources:
+  - book: Core Book
+    page: 272
+    pageEnd: 273
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 1
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools:
+    - attacker:
+        - Resolve
+        - Blood Sorcery
+      difficulty: 3
+  duration:
+    kind: instant
+    label: Instant
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that lets the caster read the mystic signatures carried in a single droplet of blood.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- After touching blood to the tongue and succeeding, learn whether it comes from a mortal, ghoul, vampire, or other supernatural being (specific non-Kindred species may remain unclear).
+- Mortal blood reveals its Resonance type and temperament intensity; vampiric vitae reveals approximate Blood Potency and likely generation range.
+- A critical win additionally uncovers prior diablerie, pins vampire generation within one step, and identifies unfamiliar supernatural types already known to the user.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

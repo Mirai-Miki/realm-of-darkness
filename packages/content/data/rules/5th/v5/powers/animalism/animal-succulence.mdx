@@ -1,0 +1,45 @@
+---
+slug: v5:power:animalism:animal-succulence
+kind: v5:power
+name: Animal Succulence
+summary: Gain extra nourishment from animal blood, lessen Blood Potency feeding limits, and absorb strength by draining a famulus.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - feeding
+  - animal
+sources:
+  - book: Core Book
+    page: 246
+mechanics:
+  discipline: v5:discipline:animalism
+  level: 3
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that makes beast blood far richer sustenance and lets a desperate vampire harvest extraordinary vigor from their own famulus.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Drinking from animals slakes 1 extra Hunger, and effective Blood Potency counts as two levels lower when determining animal-feeding penalties.
+- Devouring the user's famulus slakes 4 Hunger regardless of species size (never dropping Hunger below 1) and raises one Storyteller-selected Attribute tied to that creature by two dots until the next feeding or Hunger 5.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

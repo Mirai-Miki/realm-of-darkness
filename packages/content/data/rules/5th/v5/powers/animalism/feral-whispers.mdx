@@ -1,0 +1,56 @@
+---
+slug: v5:power:animalism:feral-whispers
+kind: v5:power
+name: Feral Whispers
+summary: Speak directly with animals, negotiate favors, and summon nearby beasts of a chosen species.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - animal
+sources:
+  - book: Core Book
+    page: 245
+    pageEnd: 246
+mechanics:
+  discipline: v5:discipline:animalism
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: Per animal type chosen for the scene; free when targeting the user's famulus.
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Animalism
+      note: Persuade an animal to perform a task (Difficulty 3 to watch an area, up to 6 for suicidal defense).
+    - attacker:
+        - Charisma
+        - Animalism
+      note: Summon nearby animals of the chosen type (Difficulty based on scarcity).
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power granting two-way conversation with vertebrates, limited calling of local species, and persuasive bargaining for favors.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Basic conversation needs no roll; persuading a beast to act uses <DicePool pool={frontmatter.mechanics.dicePools[0]} />, scaling Difficulty with risk or unnaturalness.
+- Summoning calls animals that are actually within reach via <DicePool pool={frontmatter.mechanics.dicePools[1]} />; margin governs turnout, and a critical summons virtually all local specimens.
+- Responders hear the vampire out, though they flee or lash back if threatened.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

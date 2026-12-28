@@ -1,0 +1,53 @@
+---
+slug: v5:power:animalism:messengers-command
+kind: v5:power
+name: "Messenger's Command"
+summary: Deliver a Compel or Mesmerize directive remotely through a famulus using Animal Messenger.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - animal
+sources:
+  - book: Players Guide
+    page: 69
+mechanics:
+  discipline: v5:discipline:animalism
+  level: 3
+  passive: false
+  amalgam:
+    discipline: v5:discipline:dominate
+    level: 1
+  prerequisites:
+    - v5:power:animalism:animal-messenger
+    - v5:power:dominate:compel
+    - v5:power:dominate:mesmerize
+  cost:
+    kind: free
+    note: Uses the underlying Animal Messenger cost (no extra cost).
+  dicePools: []
+  duration:
+    kind: special
+    label: As Animal Messenger
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power (Amalgam: <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}) that embeds a <RuleLink slug="v5:power:dominate:compel" /> or <RuleLink slug="v5:power:dominate:mesmerize" /> command inside a message carried by a famulus.
+
+## System
+
+- **Prerequisites:** <RuleLink slug="v5:power:animalism:animal-messenger" />, plus either <RuleLink slug="v5:power:dominate:compel" /> or <RuleLink slug="v5:power:dominate:mesmerize" />.
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Dispatch the famulus following <RuleLink slug="v5:power:animalism:animal-messenger" /> rules.
+- When the creature locks eyes with the recipient, roll the chosen Dominate power's contest; the user's effective Dominate rating cannot exceed their Animalism rating for this roll.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

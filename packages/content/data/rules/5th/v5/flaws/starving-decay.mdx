@@ -1,0 +1,72 @@
+---
+slug: v5:flaw:starving-decay
+kind: v5:flaw
+name: Starving Decay
+summary: At Hunger 3 or higher, your flesh withers for a two-die penalty to physical and mortal Social rolls.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - mythic
+sources:
+  - book: Players Guide
+    page: 120
+mechanics:
+  category: flaw
+  group: mythic
+  dots:
+    - 2
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:starving-decay
+    name: Starving Decay
+    description: While Hunger is 3 or higher, subtract two dice from Physical tests and Social tests with mortals.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - mythic
+    sourceRef: Players Guide p120
+    modifiers:
+      - kind: roll
+        slug: starving-decay-penalty
+        label: Starving Decay (Hunger 3+)
+        selectors:
+          - category:physical
+          - category:social
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:starving-decay
+---
+
+## Overview
+
+Only steady feeding keeps your corpse-like state at bay; running hungry causes rapid, hideous shriveling.
+
+## System
+
+- Whenever your **Hunger** is **3 or higher**, your body visibly decays.
+- Subtract **2 dice** from Physical tests and from Social interactions involving mortals until Hunger drops below 3.
+- Witnessed decay also threatens immediate Masquerade breaches.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

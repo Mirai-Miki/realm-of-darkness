@@ -1,0 +1,56 @@
+---
+slug: v5:ritual:eyes-of-babel
+kind: v5:ritual
+name: Eyes of Babel
+summary: Consume a fresh eye and tongue from a victim to read and speak every language that person knows for a week.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-2
+  - utility
+sources:
+  - book: Core Book
+    page: 277
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 2
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: Harvesting fresh organs from a victim generally incurs a Stain
+  ingredients:
+    - Fresh eye of a person
+    - Fresh tongue of a person
+  process: "Extract the organs directly from the victim, chew them, and swallow; the ritual Rouse Check dissolves them inside the body."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 3
+  duration:
+    kind: special
+    label: One week (one month on a critical win)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ritual granting fluency in a victim's spoken and written tongues through gruesome ingestion.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** A freshly removed human eye and tongue.
+- **Process:** {frontmatter.mechanics.process}
+- On a win, the vampire reads and speaks every language known by the victim at the exact same proficiency for one week.
+- A critical win extends comprehension to a full month.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

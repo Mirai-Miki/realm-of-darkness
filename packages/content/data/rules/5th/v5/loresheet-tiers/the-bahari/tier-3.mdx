@@ -1,0 +1,75 @@
+---
+slug: v5:loresheet-tier:the-bahari:tier-3
+kind: v5:loresheet-tier
+name: Sacrifice the Children
+summary: Add three dice to Humanity + Blood Potency when absorbing Disciplines after diablerizing your childe.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - bahari
+  - diablerie
+sources:
+  - book: Core Book
+    page: 382
+errata:
+  - source: Core Errata V5 2.0
+    page: 5
+    summary: Revises the diablerie Discipline-absorption pool from Resolve + Humanity + Blood Potency to Humanity + Blood Potency.
+mechanics:
+  loresheet: v5:loresheet:the-bahari
+  level: 3
+  dicePools:
+    - attacker:
+        - Humanity
+        - Blood Potency
+      note: Add +3 bonus dice when diablerizing your own childe to absorb Disciplines (CE p. 5).
+effects:
+  - slug: v5:loresheet-tier:the-bahari:tier-3:bonus
+    name: Sacrifice the Children
+    description: Add three dice to Humanity + Blood Potency when diablerizing your own childe.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - bahari
+      - diablerie
+    sourceRef: Core Book p382; Core Errata V5 2.0 p5
+    modifiers:
+      - kind: roll
+        slug: sacrifice-the-children-diablerie
+        label: Sacrifice the Children
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: 3
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:the-bahari:tier-3:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> reflecting the grim Lilin doctrine that sires must ultimately reclaim what they spawned.
+
+## System
+
+- When committing diablerie upon your own childe, add **3 bonus dice** to your **Humanity + Blood Potency** roll for absorbing Disciplines.
+- This uses the errata-corrected diablerie pool rather than the pre-errata printing that included Resolve.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

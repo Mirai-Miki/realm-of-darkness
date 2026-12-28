@@ -1,0 +1,45 @@
+---
+slug: v5:power:celerity:split-second
+kind: v5:power
+name: Split Second
+summary: React instantaneously to interrupt narrated events and complete a brief physical action before danger closes in.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - reaction
+sources:
+  - book: Core Book
+    page: 254
+mechanics:
+  discipline: v5:discipline:celerity
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: instant
+    label: Roughly one brief action
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power matching hyper-accelerated thought to explosive movement, allowing the player to hijack a critical heartbeat of unfolding action.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Within reason, override the Storyteller's narration to act mid-event—slipping past a slamming door, sidestepping a sprung trap, or diving clear of a blast.
+- The interrupting deed must fit within a few real-world seconds; the Storyteller sets any Skill rolls required to pull it off cleanly.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

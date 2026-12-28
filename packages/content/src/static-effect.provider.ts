@@ -1,6 +1,6 @@
 /**
- * Cached in-memory `IEffectDefinitionProvider` backed by official static MDX/MD
- * mechanics under `packages/content/collections/mechanics/`.
+ * Cached in-memory `IEffectDefinitionProvider` backed by official static MDX
+ * rule definitions under `packages/content/data/rules/`.
  *
  * @packageDocumentation
  */

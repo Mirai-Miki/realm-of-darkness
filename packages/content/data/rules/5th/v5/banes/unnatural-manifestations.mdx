@@ -1,0 +1,70 @@
+---
+slug: v5:bane:unnatural-manifestations
+kind: v5:bane
+name: Unnatural Manifestations
+summary: Using a Discipline spooks nearby mortals for a scene (-Bane Severity to non-Intimidation social tests) and exposes undead nature to Kindred.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - variant-bane
+  - malkavian
+sources:
+  - book: Players Guide
+    page: 57
+mechanics:
+  clan: v5:clan:malkavian
+  variant: alternate
+  scalesWithBaneSeverity: true
+  dicePools: []
+effects:
+  - slug: v5:bane:unnatural-manifestations
+    name: Unnatural Manifestations
+    description: Subtract Bane Severity from non-Intimidation social rolls against mortals spooked by recent Discipline use.
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+      - variant-bane
+      - malkavian
+    sourceRef: Players Guide p57
+    modifiers:
+      - kind: roll
+        slug: unnatural-manifestations-penalty
+        label: Unnatural Manifestations
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:bane:unnatural-manifestations
+---
+
+## Overview
+
+An optional alternate Bane for <RuleLink slug={frontmatter.mechanics.clan} /> that makes every flare of their Blood broadcast an eerie chill to anyone standing nearby.
+
+## System
+
+- Whenever the vampire activates a Discipline, mortals in the same room or immediate vicinity become unsettled for the rest of the scene.
+- Apply a **Bane Severity** penalty to all social rolls with those rattled mortals except Intimidation; the unease does not breach the Masquerade.
+- Nearby vampires also register the aura and immediately know the Malkavian is undead, though no social penalty applies between Kindred.
+- Provides an eerie alternative to <RuleLink slug="v5:bane:fractured-perspective" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

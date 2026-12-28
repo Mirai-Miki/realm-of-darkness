@@ -1,0 +1,69 @@
+---
+slug: v5:bane:unbirth-name
+kind: v5:bane
+name: Unbirth Name
+summary: Speaking the vampire's pre-Embrace name gives +Bane Severity to resist their Disciplines and -Bane Severity to resist theirs.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - variant-bane
+  - ravnos
+sources:
+  - book: Players Guide
+    page: 58
+mechanics:
+  clan: v5:clan:ravnos
+  variant: alternate
+  scalesWithBaneSeverity: true
+  dicePools: []
+effects:
+  - slug: v5:bane:unbirth-name
+    name: Unbirth Name
+    description: Subtract Bane Severity when resisting supernatural powers used by someone who spoke the vampire's unbirth name.
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+      - variant-bane
+      - ravnos
+    sourceRef: Players Guide p58
+    modifiers:
+      - kind: roll
+        slug: unbirth-name-resist-penalty
+        label: Unbirth Name (Resistance)
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:bane:unbirth-name
+---
+
+## Overview
+
+An optional alternate Bane for <RuleLink slug={frontmatter.mechanics.clan} /> that binds supernatural leverage to the name the vampire carried at the moment of their Embrace.
+
+## System
+
+- Anyone who addresses the Ravnos directly by their pre-Embrace name adds **Bane Severity** dice when resisting the vampire's Discipline powers.
+- Against that speaker's own supernatural powers, the Ravnos subtracts **Bane Severity** dice from resistance rolls.
+- Useful for swapping out <RuleLink slug="v5:bane:doomed" /> in very stationary or strictly nomadic chronicles.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

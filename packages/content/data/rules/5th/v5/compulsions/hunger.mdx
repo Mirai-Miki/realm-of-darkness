@@ -1,0 +1,74 @@
+---
+slug: v5:compulsion:hunger
+kind: v5:compulsion
+name: Hunger
+summary: Become fixated on feeding, suffering a two-dice penalty to actions that do not directly pursue blood.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - universal-compulsion
+sources:
+  - book: Core Book
+    page: 208
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: universal
+  compulsionKey: Hunger
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:hunger
+    name: Hunger
+    description: Subtract two dice from pools not directly conducive to feeding until at least one Hunger is slaked.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - universal
+    sourceRef: Core Book p208
+    modifiers:
+      - kind: roll
+        slug: hunger-penalty
+        label: Hunger
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:hunger
+---
+
+## Overview
+
+This universal Compulsion (d10 result 1–3 on the random Compulsion table) floods the vampire's mind with craving, driving them toward fresh blood by any available tactic.
+
+## System
+
+- Pursue feeding immediately, whether through seduction, coercion, violence, or desperate pleading.
+- Apply a {frontmatter.mechanics.penaltyDice}-die penalty to every dice pool not directly supporting an attempt to feed.
+- Willpower cannot be spent to suppress a Compulsion; the urge ends once the vampire slakes at least 1 level of Hunger.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

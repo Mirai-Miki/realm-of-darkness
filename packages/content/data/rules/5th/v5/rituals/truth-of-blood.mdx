@@ -1,0 +1,59 @@
+---
+slug: v5:ritual:truth-of-blood
+kind: v5:ritual
+name: Truth of Blood
+summary: Blend a subject's blood with vitae to detect lies statement by statement, uncovering hidden recollections on a critical win.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-2
+  - divination
+sources:
+  - book: Core Book
+    page: 277
+    pageEnd: 278
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 2
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - One pint of blood from the subject
+  process: "Combine the caster's vitae with the subject's blood inside a bowl wide enough for dipping a finger."
+  dicePools:
+    - attacker:
+        - Resolve
+        - Blood Sorcery
+      defender:
+        - Composure
+        - Occult
+      note: Replaces the standard Ritual roll; contested for each statement tested
+  duration:
+    kind: scene
+    label: One scene or until the first failed contest
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> interrogation ritual—long guarded by Banu Haqim viziers—that boils truth out of blood.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** One pint of the subject's blood.
+- **Process:** {frontmatter.mechanics.process}
+- Dip a finger into the simmering vessel for each statement; the first lost contest immediately ends the ritual and turns the mixture to ash at scene end.
+- **Win:** Confirms whether the statement aligns with what the subject believes true.
+- **Critical Win:** Forces the subject to blurt out extra context, including faintly glimpsed or suppressed details (though it cannot restore erased memories from <RuleLink slug="v5:power:dominate:cloud-memory" /> or <RuleLink slug="v5:power:dominate:the-forgetful-mind" />).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

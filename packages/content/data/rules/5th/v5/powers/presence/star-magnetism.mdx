@@ -1,0 +1,47 @@
+---
+slug: v5:power:presence:star-magnetism
+kind: v5:power
+name: Star Magnetism
+summary: Broadcast Awe, Daunt, or Entrancement through live video feeds or phone calls.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - social
+  - broadcast
+sources:
+  - book: Core Book
+    page: 269
+mechanics:
+  discipline: v5:discipline:presence
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: One additional Rouse Check beyond the transmitted power.
+  dicePools: []
+  duration:
+    kind: special
+    label: As power used
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power pushing the vampire's emotional aura across live broadcasts and real-time voice lines.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Allows <RuleLink slug="v5:power:presence:awe" />, <RuleLink slug="v5:power:presence:daunt" />, and <RuleLink slug="v5:power:presence:entrancement" /> to affect viewers or listeners over live screens or phone calls.
+- Recorded media and delayed playback carry no supernatural influence.
+- When transmitting <RuleLink slug="v5:power:presence:entrancement" />, clearly name the intended single target; other viewers only find the user appealing.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

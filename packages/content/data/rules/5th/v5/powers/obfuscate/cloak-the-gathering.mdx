@@ -1,0 +1,47 @@
+---
+slug: v5:power:obfuscate:cloak-the-gathering
+kind: v5:power
+name: Cloak the Gathering
+summary: Extend any known Obfuscate power to shelter willing companions alongside you.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - stealth
+sources:
+  - book: Core Book
+    page: 263
+mechanics:
+  discipline: v5:discipline:obfuscate
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: One Rouse Check plus the extended power's cost; +1 Rouse Check per extra companion beyond Wits
+  dicePools: []
+  duration:
+    kind: special
+    label: As extended power
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> mastery sharing your veil across an entire coterie or squad of willing allies.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Covers up to your Wits in additional willing subjects (spending extra Rouse Checks adds one companion each).
+- Allies gain the chosen <RuleLink slug={frontmatter.mechanics.discipline} /> power using your rating for any required tests, while continuing to see each other normally.
+- If a companion blows their cover, the rest remain hidden; if you are exposed, the veil collapses for everyone.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

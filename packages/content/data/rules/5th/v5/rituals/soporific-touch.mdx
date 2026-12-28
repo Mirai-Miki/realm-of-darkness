@@ -1,0 +1,57 @@
+---
+slug: v5:ritual:soporific-touch
+kind: v5:ritual
+name: Soporific Touch
+summary: Taint vitae with narcotics so any victim who contacts it suffers a penalty on Composure and Resolve resistance pools.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-2
+  - debuff
+sources:
+  - book: Players Guide
+    page: 100
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 2
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - Small quantity of hashish or another narcotic substance
+  process: "Blend the narcotic into vitae and rub the mixture between the fingers while whispering or reciting the incantation over a few minutes."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      defender:
+        - Stamina
+        - Resolve
+      note: Contested when the target makes contact with the prepared vitae
+  duration:
+    kind: scene
+    label: One scene (untouched vitae expires at scene end)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ritual turning a drop of vitae into a contact sedative that lowers mental defenses against persuasion, interrogation, and Disciplines.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** A pinch of hashish or another narcotic.
+- **Process:** {frontmatter.mechanics.process}
+- When a target touches the laced vitae, roll the contest; on a win, they lose dice equal to the margin on all resistance tests using Composure or Resolve for the rest of the scene.
+- Pools combining both Attributes apply that penalty only once.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

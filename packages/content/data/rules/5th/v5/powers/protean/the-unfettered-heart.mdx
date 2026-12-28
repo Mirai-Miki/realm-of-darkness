@@ -1,0 +1,77 @@
+---
+slug: v5:power:protean:the-unfettered-heart
+kind: v5:power
+name: The Unfettered Heart
+summary: Let your heart drift within your chest, heavily resisting stakes and enabling hourly self-expulsion.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+  - passive
+sources:
+  - book: Core Book
+    page: 271
+mechanics:
+  discipline: v5:discipline:protean
+  level: 5
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools:
+    - attacker:
+        - Strength
+        - Resolve
+      difficulty: 5
+      note: Attempt once per hour while staked (costs one Rouse Check; impossible at Hunger 5).
+  duration:
+    kind: permanent
+    label: Passive
+effects:
+  - slug: v5:power:protean:the-unfettered-heart:active
+    name: The Unfettered Heart
+    description: Adds +3 Difficulty to non-combat staking, limits Melee staking to critical wins only, and permits hourly stake expulsion attempts.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - protean
+    sourceRef: Core Book p271
+    modifiers:
+      - kind: grant
+        slug: unfettered-heart-tag
+        grantType: tag
+        target: power:protean:unfettered-heart
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:protean:the-unfettered-heart:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power turning the chest cavity fluid so the vampire's heart wanders nightly, confounding assassins who aim to stake it.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Expulsion Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Adds +3 Difficulty to all non-combat attempts to stake the character.
+- In Melee combat, a stake pierces the wandering heart only on a critical win.
+- While staked, once per hour the vampire may spend one Rouse Check (unavailable at Hunger 5) and roll Strength + Resolve (Difficulty 5) to push the stake free.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

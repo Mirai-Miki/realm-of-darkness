@@ -1,0 +1,66 @@
+---
+slug: v5:ceremony:compel-spirit
+kind: v5:ceremony
+name: Compel Spirit
+summary: Coerce a nearby wraith into temporary service by threatening one of its fetters.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - ceremony
+  - oblivion
+  - necromancy
+  - wraiths
+sources:
+  - book: Players Guide
+    page: 94
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 2
+  prerequisitePower: v5:power:oblivion:where-the-veil-thins
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    stainOnRouseFailure: true
+    note: Ten minutes to cast; rolling 1 or 10 on the Rouse Check inflicts 1 Stain.
+  ingredients:
+    - A fetter belonging to the target wraith
+    - Caster's vitae
+    - Means or credible threat to harm the fetter
+  dicePools:
+    - attacker:
+        - Resolve
+        - Oblivion
+      defender:
+        - Resolve
+        - Composure
+      note: Contested Ceremony roll against the wraith's Resolve + Composure.
+    - attacker:
+        - Manipulation
+        - Intimidation
+      note: Required only if unable to physically threaten the fetter; Difficulty equals the wraith's Resolve + Composure.
+  duration:
+    kind: special
+    label: Until tasks are completed or chronicle ends
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ceremony requiring <RuleLink slug={frontmatter.mechanics.prerequisitePower} /> that bends a nearby ghost to perform assigned tasks under duress against its anchor.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Contested Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Optional Intimidation Roll:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Procedure:** Close to the spirit (commonly after <RuleLink slug="v5:ceremony:summon-spirit" />), toss vitae toward it while menacing its fetter with a weapon, hazard, or believable threat.
+- **Success:** Winning the required test(s) forces the spirit to complete one moderate errand per success (gathering intel, truthful answers, surveillance), or one arduous or distasteful task per two successes (combat, violating its principles). A critical win compels virtually any feasible demand.
+- **Completion & Failure:** Once its chores finish or the chronicle concludes, the spirit returns below harboring lasting hatred. Losing any contest inflicts Superficial Health damage equal to the margin, vanishes the fetter from the caster's hands, and sends the ghost away.
+- **Breaking the Hold:** Attacking the wraith immediately voids the compulsion. Damaging the threatened fetter deals 1–3 Aggravated Willpower damage (scaled by anchor significance) and drives the spirit back to the Underworld, risking torment into a spectre.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

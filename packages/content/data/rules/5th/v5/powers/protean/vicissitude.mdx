@@ -1,0 +1,65 @@
+---
+slug: v5:power:protean:vicissitude
+kind: v5:power
+name: Vicissitude
+summary: Sculpt your own flesh and bone into permanent redistributions, natural weapons, armor, or altered looks.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - amalgam
+  - shapeshifting
+sources:
+  - book: Companion
+    page: 27
+  - book: Players Guide
+    page: 81
+    pageEnd: 82
+mechanics:
+  discipline: v5:discipline:protean
+  level: 2
+  passive: false
+  amalgam:
+    discipline: v5:discipline:dominate
+    level: 2
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Resolve
+        - Protean
+      note: Each success grants one bodily modification, capped overall at the user's Protean rating.
+  duration:
+    kind: permanent
+    label: Permanent (mendable as Aggravated damage)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} giving the vampire direct artistic and utilitarian command over their own tissue and skeleton.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Amalgam:** <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Each use takes one full turn and yields one modification per success; total cumulative changes cannot exceed the user's <RuleLink slug={frontmatter.mechanics.discipline} /> rating.
+- Every modification deducts 1 dot from a Physical Attribute (never below 1). Track original ratings for XP costs.
+- Standard options:
+  - **Redistribution:** Add 1 dot to another Physical Attribute (max 5).
+  - **Weapons (once per subject):** Gain a light piercing or heavy impact bone/cartilage weapon (+2 mundane damage).
+  - **Armor:** Convert 1 Attribute dot into 2 Armor points (up to 6 total), visibly inhuman; primarily useful for mortal or ghoul retainers.
+  - **Appearance:** Spend one scene and roll Dexterity + Craft (Diff 3 hide identity, Diff 4 raise Looks Merit per change, Diff 5 impersonate someone). Total failure drops Looks by 1; Nosferatu can only obscure identity.
+  - **Other:** Storyteller-adjudicated features such as concealed pouches or relocated organs.
+- Each modification can be mended like 1 point of Aggravated damage to restore the spent Attribute dot.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

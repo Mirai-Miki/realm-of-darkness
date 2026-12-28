@@ -1,0 +1,68 @@
+---
+slug: v5:power:protean:one-with-the-land
+kind: v5:power
+name: One with the Land
+summary: Meld into any surface—artificial or natural—and sense events within roughly one kilometer through local animals.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - amalgam
+  - survival
+  - senses
+sources:
+  - book: Companion
+    page: 28
+    note: Earlier printing cited a one-mile sensory radius.
+  - book: Players Guide
+    page: 83
+    note: Authoritative consolidated text specifies roughly one kilometer.
+mechanics:
+  discipline: v5:discipline:protean
+  level: 5
+  passive: false
+  amalgam:
+    discipline: v5:discipline:animalism
+    level: 2
+  prerequisites:
+    - v5:power:protean:earth-meld
+  cost:
+    kind: rouse
+    rouseChecks: 2
+  dicePools:
+    - attacker:
+        - Resolve
+        - Protean
+      difficulty: 4
+      note: Required to awaken and emerge early before the following nightfall.
+    - attacker:
+        - Wits
+        - Animalism
+      note: Used to perceive discreet or concealed occurrences via nearby wildlife.
+  duration:
+    kind: special
+    label: One day or more, or until physically disturbed
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} fusing the vampire into the very architecture or terrain of their domain while borrowing local animal senses.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Amalgam:** <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}
+- **Prerequisite:** <RuleLink slug={frontmatter.mechanics.prerequisites[0]} />
+- **Early Emergence:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Functions like <RuleLink slug={frontmatter.mechanics.prerequisites[0]} /> but ignores surface material restrictions—stone walls, warped floorboards, and stagnant shallows all qualify.
+- Monitor sensory impressions within roughly 1 kilometer via tiny or large animals present there (roll Wits + Animalism against concealment for hidden activity).
+- Rising before nightfall the next day demands the listed Resolve + Protean test (Difficulty 4) and takes up to an hour, or occurs instantly on a critical win.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

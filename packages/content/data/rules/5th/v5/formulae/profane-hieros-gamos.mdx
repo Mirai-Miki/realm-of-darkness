@@ -1,0 +1,63 @@
+---
+slug: v5:formula:profane-hieros-gamos
+kind: v5:formula
+name: Profane Hieros Gamos
+summary: Reshape a mortal's or vampire's external physical form to match their desired self-image.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - transformation
+sources:
+  - book: Core Book
+    page: 285
+  - book: Core Errata V5 2.0
+    page: 4
+    pageEnd: 5
+    note: "Completely rewritten and promoted from Level 1 to Level 3"
+errata:
+  - source: Core Errata V5 2.0
+    page: 4
+    summary: "Promoted from Level 1 to Level 3 and rewritten (pp. 4–5): works on mortals or vampires via Stamina + Resolve (Difficulty 8 − distillation successes, + Bane Severity for vampires), permanently reshaping external anatomy until repeated."
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 3
+  cost:
+    kind: special
+    rouseChecks: 1
+    note: "Imbiber mixes 1 Rouse Check of their own blood (or suffers 1 Aggravated Health damage if mortal)"
+  ingredients:
+    - "Alchemist's Blood"
+    - "Melancholic human blood"
+    - "Phlegmatic human blood"
+    - "Entheogenic substances"
+  dicePools:
+    - attacker:
+        - Stamina
+        - Resolve
+      note: "Difficulty equals 8 minus distillation successes, plus Bane Severity if vampire"
+  duration:
+    kind: permanent
+    label: "Permanent until performed again"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that permanently remolds a mortal or vampiric subject's outward anatomy toward their deeply envisioned shape.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- After mixing the elixir with a Rouse Check of their own blood (or taking 1 Aggravated Health damage for mortals), the drinker drops into a fevered stupor until the following night. Only natural human external morphology can be altered.
+- Resolve with <DicePool pool={frontmatter.mechanics.dicePools[0]} />. Success completes the physical shift permanently (until recast); a critical win permits adding or removing Looks Merits/Flaws, paid with Experience.
+- A Messy Critical or Bestial Failure can introduce a Beast-driven Flaw such as Repulsive, Obvious Predator, Stigmata, or Organovore. Nosferatu remain bound by their clan Bane.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,77 @@
+---
+slug: v5:compulsion:paranoia
+kind: v5:compulsion
+name: Paranoia
+summary: Suspect everyone and seek immediate escape from perceived threats, taking a two-dice penalty on unrelated actions.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - universal-compulsion
+sources:
+  - book: Core Book
+    page: 209
+  - book: Core Book
+    page: 210
+    note: Solitary setting example
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: universal
+  compulsionKey: Paranoia
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:paranoia
+    name: Paranoia
+    description: Subtract two dice from actions not aimed at disengaging from perceived danger until roughly an hour is spent in safety.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - universal
+    sourceRef: Core Book p209
+    modifiers:
+      - kind: roll
+        slug: paranoia-penalty
+        label: Paranoia
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:paranoia
+---
+
+## Overview
+
+This universal Compulsion (d10 result 8–9 on the random Compulsion table) magnifies undead vigilance into acute suspicion, casting allies, bystanders, and coincidences as looming dangers.
+
+## System
+
+- Attempt to withdraw from every perceived threat while treating all surroundings with deep distrust.
+- Apply a {frontmatter.mechanics.penaltyDice}-die penalty to actions not geared toward immediate escape or disengagement.
+- Persists until the vampire spends approximately one hour in a secure refuge, such as a haven, secluded rooftop, or underground shelter.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,53 @@
+---
+slug: v5:power:dominate:compel
+kind: v5:power
+name: Compel
+summary: Issue a brief single-action order executed immediately by the target.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - command
+sources:
+  - book: Core Book
+    page: 256
+mechanics:
+  discipline: v5:discipline:dominate
+  level: 1
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools:
+    - attacker:
+        - Charisma
+        - Dominate
+      defender:
+        - Intelligence
+        - Resolve
+      note: Required against resisting targets, vampires, repeat victims in one scene, or orders violating nature
+  duration:
+    kind: scene
+    label: At most one scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power forcing a subject to perform one crisp, immediate directive.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Requires eye contact and a short phrase describing an action achievable within a single turn.
+- Unprepared mortals obey without rolling; vampires, resisting targets, orders clashing with core nature, or anyone already affected this scene provoke a contest.
+- Vague instructions may backfire at Storyteller discretion or leave the subject baffled.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

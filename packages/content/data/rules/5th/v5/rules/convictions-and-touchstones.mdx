@@ -1,0 +1,72 @@
+---
+slug: v5:rule:convictions-and-touchstones
+kind: rule:system
+name: Convictions and Touchstones
+summary: Personal Convictions, chronicle Tenets, living mortal Touchstones, Stain mitigation, and Touchstone damage or loss.
+edition: 5th
+splats:
+  - vampire5th
+  - ghoul5th
+tags:
+  - core-rules
+  - humanity
+  - convictions
+  - touchstones
+sources:
+  - book: Core Book
+    page: 172
+    pageEnd: 173
+  - book: Core Book
+    page: 239
+    pageEnd: 240
+  - book: Core Errata V5 2.0
+    page: 3
+    note: Storyteller guidance wording corrected to preserving their Touchstone
+  - book: Players Guide
+    page: 205
+  - book: Players Guide
+    page: 207
+    pageEnd: 211
+errata:
+  - source: Core Errata V5 2.0
+    page: 3
+    summary: Corrects p. 240 Storyteller guidance from "harming their Touchstone" to "preserving their Touchstone".
+mechanics:
+  topic: humanity-and-morality
+  dicePools:
+    - attacker:
+        - Humanity
+      difficulty: 4
+      note: Transfer fixation to a successor mortal after a Touchstone dies peacefully.
+  relatedRules:
+    - v5:rule:humanity-and-remorse
+    - v5:rule:character-creation
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Chronicle Tenets define the shared ethical baseline of a game, while each vampire's Convictions and living mortal Touchstones anchor personal morality against the Beast.
+
+## System
+
+- **Chronicle Tenets:** Agreed upon by the whole troupe; apply to every player character. Breaking a Tenet inflicts 1 or more Stains depending on severity.
+- **Convictions:** Personal ethical statements (1–3 at creation). Violating a Tenet **while serving a Conviction** reduces the Stains gained by 1 or more. Breaking a Conviction itself may incur Stains at Storyteller discretion.
+- **Touchstones:** One **living human** per Conviction, embodying or symbolizing that value. Touchstones belong on the Relationship Map and vary in closeness (from distant observance to intimate ties).
+- **Damaging or destroying Touchstones:**
+
+| Event                                              | Additional Stains |
+| :------------------------------------------------- | :---------------: |
+| Touchstone damaged (indirectly)                    |        +1         |
+| Touchstone damaged by the vampire                  |        +2         |
+| Touchstone destroyed (betrayal, violence, Embrace) |        +2         |
+| Touchstone destroyed by the vampire                |        +3         |
+
+- **Preservation tension (Errata):** Dramas frequently weigh preserving a Touchstone against pursuing vampiric goals.
+- **Loss & replacement:** Losing a Touchstone forfeits its linked Conviction unless the vampire transfers fixation to a connected mortal after a peaceful death with a Humanity test (Difficulty 4).
+- See <RuleLink slug="v5:rule:humanity-and-remorse" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,61 @@
+---
+slug: v5:predator-type:farmer
+kind: v5:predator-type
+name: Farmer
+summary: Restrained feeder who hunts exclusively animals to avoid preying on humans.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - core
+  - animal
+sources:
+  - book: Core Book
+    page: 177
+  - book: Core Book
+    page: 307
+    note: Hunting pool
+  - book: Players Guide
+    page: 236
+    note: Confirms Vegan flaw
+errata:
+  - source: Core Errata V5 2.0
+    page: 1
+    summary: Official PDF p. 1 contains a cross-line copy-paste artifact replacing 'Vegan.' with 'Folkloric banes include:'; Farmer retains the two-dot Feeding Flaw Vegan per Core Book p. 177 and Players Guide p. 236.
+mechanics:
+  huntingPool:
+    attacker:
+      - Composure
+      - Animal Ken
+  disciplineChoices:
+    - v5:discipline:animalism
+    - v5:discipline:protean
+  specialtyChoices:
+    - Animal Ken (Specific Animal)
+    - Survival (Hunting)
+  humanityDelta: 1
+  bloodPotencyDelta: 0
+  grantsAdvantages: []
+  grantsFlaws:
+    - slug: v5:flaw:vegan
+      dots: 2
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Farmers restrict themselves solely to animal blood to spare human lives, living with perpetual nagging Hunger as the price of moral discipline. Neither <RuleLink slug="v5:clan:ventrue" /> characters nor vampires with Blood Potency 3 or higher may select this Predator Type.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Humanity:** +{frontmatter.mechanics.humanityDelta} dot
+- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**2 dots**).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

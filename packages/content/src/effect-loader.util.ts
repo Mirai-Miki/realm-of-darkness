@@ -1,6 +1,6 @@
 /**
  * Official static content effect loader parsing YAML frontmatter `effects:` arrays
- * (or single `effect:` objects) from `collections/mechanics/` MDX/MD files.
+ * (or single `effect:` objects) from `data/rules/` MDX/MD files.
  *
  * Keeps documentation and executable mechanics in a single source of truth.
  *
@@ -15,7 +15,7 @@ import type { EffectDefinitionData } from "@realm/common";
 import { extractMdxFrontmatter } from "./command-loader.util";
 
 /**
- * Resolves the absolute directory path containing official mechanics MDX collections.
+ * Resolves the absolute directory path containing official rule MDX collections.
  */
 function resolveMechanicsDir(customDir?: string): string {
   if (customDir) {
@@ -23,12 +23,12 @@ function resolveMechanicsDir(customDir?: string): string {
   }
 
   const currentDir = dirname(fileURLToPath(import.meta.url));
-  const candidateFromSrc = join(currentDir, "../collections/mechanics");
+  const candidateFromSrc = join(currentDir, "../data/rules");
   if (existsSync(candidateFromSrc)) {
     return candidateFromSrc;
   }
 
-  return join(currentDir, "../../collections/mechanics");
+  return join(currentDir, "../../data/rules");
 }
 
 /**
@@ -111,7 +111,7 @@ export function parseEffectsFromMdx(
 }
 
 /**
- * Recursively scans `collections/mechanics/` and loads every official
+ * Recursively scans `data/rules/` and loads every official
  * `EffectDefinitionData` indexed by canonical `slug`.
  *
  * @param customDir - Optional override directory path (useful in tests)

@@ -1,0 +1,88 @@
+---
+slug: v5:power:presence:awe
+kind: v5:power
+name: Awe
+summary: Add Presence to Persuasion, Performance, and Charisma rolls as onlookers are subtly drawn to the user.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - social
+  - presence
+sources:
+  - book: Core Book
+    page: 267
+mechanics:
+  discipline: v5:discipline:presence
+  level: 1
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Presence
+      defender:
+        - Composure
+        - Intelligence
+      note: Only rolled if a target notices the effect and actively tries to resist.
+  duration:
+    kind: scene
+    label: One scene or until intentionally ended
+effects:
+  - slug: v5:power:presence:awe:active
+    name: Awe
+    description: Adds Presence rating to Persuasion, Performance, and Storyteller-approved Charisma rolls. Does not stack with other Presence powers.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - presence
+    sourceRef: Core Book p267
+    modifiers:
+      - kind: roll
+        slug: awe-social-bonus
+        label: Awe
+        selectors:
+          - trait:skill.persuasion
+          - trait:skill.performance
+          - trait:attribute.charisma
+        target: pool
+        op: add
+        value: "@sheet.disciplines.presence.rating"
+        applicationMode: optional
+        stackGroup: "v5:presence"
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:presence:awe:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power radiating gentle charisma that pulls nearby attention and nudges audiences toward agreement.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Resistance Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Add the user's <RuleLink slug={frontmatter.mechanics.discipline} /> rating to Persuasion, Performance, and other Charisma-based pools approved by the Storyteller.
+- Subjects who realize they are being swayed may resist with the listed contest: a win grants immunity for the scene, while a critical win grants immunity for the night.
+- Cannot be active simultaneously with <RuleLink slug="v5:power:presence:daunt" />. Once ended, onlookers return to their prior viewpoints.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

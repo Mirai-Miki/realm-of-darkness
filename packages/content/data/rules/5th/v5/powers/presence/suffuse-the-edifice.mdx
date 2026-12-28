@@ -1,0 +1,47 @@
+---
+slug: v5:power:presence:suffuse-the-edifice
+kind: v5:power
+name: Suffuse the Edifice
+summary: Imbue an occupied building with Awe, Daunt, or Majesty affecting everyone inside or viewing it.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - social
+  - aoe
+sources:
+  - book: Players Guide
+    page: 80
+    pageEnd: 81
+mechanics:
+  discipline: v5:discipline:presence
+  level: 4
+  passive: false
+  prerequisites: []
+  cost:
+    kind: special
+    note: Uses the cost of the transmitted Presence power.
+  dicePools: []
+  duration:
+    kind: special
+    label: As power transmitted
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power saturating an entire structure with the vampire's emotional aura while they remain inside.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- While inside a building or locale, project <RuleLink slug="v5:power:presence:awe" />, <RuleLink slug="v5:power:presence:daunt" />, or <RuleLink slug="v5:power:presence:majesty" /> throughout the site itself.
+- Viewers outside and occupants inside resist as if facing the user, unless the vampire is directly visible—in which case the vampire becomes the focal point again.
+- Bonuses apply to how observers react to the building (e.g., crowding a venue under Awe or avoiding a haven under Daunt).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

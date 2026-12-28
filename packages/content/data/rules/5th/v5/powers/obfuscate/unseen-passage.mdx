@@ -1,0 +1,46 @@
+---
+slug: v5:power:obfuscate:unseen-passage
+kind: v5:power
+name: Unseen Passage
+summary: Move freely while staying functionally invisible under standard Obfuscate limits.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - stealth
+sources:
+  - book: Core Book
+    page: 261
+mechanics:
+  discipline: v5:discipline:obfuscate
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene or until detected
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power expanding stealth beyond stillness so you can walk through rooms completely overlooked.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Works automatically so long as you produce zero harsh smells and no noise louder than a whisper.
+- Cannot be activated while actively watched; doing so fails immediately.
+- Observers only roll to notice if you force attention onto yourself, or via <RuleLink slug="v5:power:auspex:sense-the-unseen" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

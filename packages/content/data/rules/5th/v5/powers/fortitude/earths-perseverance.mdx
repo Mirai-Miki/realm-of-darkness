@@ -1,0 +1,46 @@
+---
+slug: v5:power:fortitude:earths-perseverance
+kind: v5:power
+name: Earth's Perseverance
+summary: Anchor yourself immovably in place until you choose to step or the scene ends.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+sources:
+  - book: Players Guide
+    page: 74
+    pageEnd: 75
+mechanics:
+  discipline: v5:discipline:fortitude
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene or until ended
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power channeling bedrock stability so external forces cannot shove, knock back, or reposition you.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- While active, nothing can shift your position unless you willingly move yourself.
+- The effect grants zero injury protection: attacks can still mangle you, and the surface beneath your feet can still give way.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,71 @@
+---
+slug: v5:flaw:distressing-fangs
+kind: v5:flaw
+name: Distressing Fangs
+summary: Unsettling stunted fangs impose a one-die penalty on Social pools with mortals.
+edition: 5th
+splats:
+  - ghoul5th
+tags:
+  - flaw
+  - ghoul
+sources:
+  - book: Companion
+    page: 60
+  - book: Players Guide
+    page: 142
+mechanics:
+  category: flaw
+  group: ghoul
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:distressing-fangs
+    name: Distressing Fangs
+    description: Subtract one die from Social pools involving mortals due to unsettling fangs.
+    category: flaw
+    splats:
+      - ghoul5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - ghoul
+    sourceRef: Players Guide p142
+    modifiers:
+      - kind: roll
+        slug: distressing-fangs-social-penalty
+        label: Distressing Fangs
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:distressing-fangs
+---
+
+## Overview
+
+Ghoul-only Flaw producing awkward, sharpened teeth that unsettle everyday humans who spot them.
+
+## System
+
+- Subtract **1 die** from Social dice pools involving mortals because your stunted fangs disturb them.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -19,3 +19,7 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+
+# keep source helper directory tracked despite root lib/ ignore
+!src/lib/
+!src/lib/**

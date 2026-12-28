@@ -1,0 +1,68 @@
+---
+slug: v5:loresheet-tier:flesh-eaters:tier-4
+kind: v5:loresheet-tier
+name: Send a Murderer
+summary: Add two dice when analyzing murder scenes or tracking killers, and gain 3 dots across Contacts and Status.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - hecata
+  - bloodline
+  - investigation
+sources:
+  - book: Players Guide
+    page: 225
+mechanics:
+  loresheet: v5:loresheet:flesh-eaters
+  level: 4
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:flesh-eaters:tier-4:bonus
+    name: Send a Murderer
+    description: Add 2 dice on rolls to examine murder scenes or track killers.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - hecata
+      - investigation
+    sourceRef: Players Guide p225
+    modifiers:
+      - kind: roll
+        slug: send-a-murderer-investigation-bonus
+        label: Send a Murderer
+        selectors:
+          - trait:skill.investigation
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:flesh-eaters:tier-4:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> blending predatory instinct with forensic familiarity.
+
+## System
+
+- Add 2 bonus dice on rolls to inspect crime scenes or pursue killers (also negating **The Perfect Murder**).
+- Split 3 dots between police <RuleLink slug="v5:background:contacts" />, Kindred investigator Contacts, and <RuleLink slug="v5:background:status" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

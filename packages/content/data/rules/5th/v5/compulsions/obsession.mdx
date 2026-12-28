@@ -1,0 +1,77 @@
+---
+slug: v5:compulsion:obsession
+kind: v5:compulsion
+name: Obsession
+summary: Fixate on a single striking object or person, taking a two-dice penalty on unrelated actions.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - clan-compulsion
+  - toreador
+sources:
+  - book: Core Book
+    page: 210
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: clan
+  clan: v5:clan:toreador
+  compulsionKey: Obsession
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:obsession
+    name: Obsession
+    description: Subtract two dice from actions unrelated to the chosen object of fascination until out of sight or scene end.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - toreador
+    sourceRef: Core Book p210
+    modifiers:
+      - kind: roll
+        slug: obsession-penalty
+        label: Obsession
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:obsession
+---
+
+## Overview
+
+The Clan Compulsion of <RuleLink slug={frontmatter.mechanics.clan} /> locks the vampire's focus onto one captivating subject—such as a song, painting, person, or fleeting sight—crowding out every other thought.
+
+## System
+
+- Select a single striking feature within view; the character struggles to look away and steers any conversation back to that subject.
+- Apply a {frontmatter.mechanics.penaltyDice}-die penalty to all actions unrelated to the fixation.
+- The effect ends once the vampire can no longer perceive the target or the scene concludes.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,52 @@
+---
+slug: v5:power:potence:brutal-feed
+kind: v5:power
+name: Brutal Feed
+summary: Tear through prey during a bite, performing multiple rapid feeding actions per Potence rating.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - feeding
+  - combat
+sources:
+  - book: Core Book
+    page: 264
+errata:
+  - source: Core Errata V5 2.0
+    page: 3
+    summary: Clarified that bite damage resolves first (with armor protecting against the bite itself), followed by up to Potence automatic feeding actions (halved, rounded down, against vampires).
+mechanics:
+  discipline: v5:discipline:potence
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: special
+    label: One feeding
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that violently drains a victim in seconds, rupturing mortal flesh and organs with savage force.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- In combat, resolve the fang Brawl attack and standard bite damage first; armor protects normally against the bite itself.
+- Immediately after the bite lands, gain a number of automatically successful feeding actions up to the user's <RuleLink slug={frontmatter.mechanics.discipline} /> rating.
+- Against vampire targets, those automatic feeding actions are halved (rounded down).
+- Each point of Hunger slaked deals 1 Aggravated Health damage to mortals, or 1 Superficial Health damage to vampires.
+- Brutalizing a mortal to death in this manner may incur Stains at Storyteller discretion.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

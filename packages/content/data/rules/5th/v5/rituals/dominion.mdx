@@ -1,0 +1,56 @@
+---
+slug: v5:ritual:dominion
+kind: v5:ritual
+name: Dominion
+summary: Seal every doorway in a building with iron and vitae to block Animalism, Auspex, Dominate, and Presence by everyone except the caster.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-5
+  - ward
+sources:
+  - book: Players Guide
+    page: 103
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 5
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: 1 Rouse Check for an apartment up to 5 Rouse Checks for a large manor
+  ingredients:
+    - Iron seal embedded above every doorway in the building
+    - "Caster's Blood"
+  process: "Spend three hours setting iron seals above every doorway, consecrating each with vitae, and carving the matching sigils into the doors."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 6
+  duration:
+    kind: permanent
+    label: Indefinite until at least one iron seal is destroyed
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> domain ward that asserts absolute sorcerous supremacy over a chosen structure.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** Iron seals mounted over every doorway in the building and the caster's vitae.
+- **Process:** {frontmatter.mechanics.process}
+- On a win, nobody inside other than the caster can successfully use <RuleLink slug="v5:discipline:animalism" />, <RuleLink slug="v5:discipline:auspex" />, <RuleLink slug="v5:discipline:dominate" />, or <RuleLink slug="v5:discipline:presence" />.
+- Blocked attempts still trigger any required Rouse Checks normally. Breaking even a single iron seal shatters the entire rite.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

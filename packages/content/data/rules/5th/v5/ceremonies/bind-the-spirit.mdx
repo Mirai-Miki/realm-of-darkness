@@ -1,0 +1,60 @@
+---
+slug: v5:ceremony:bind-the-spirit
+kind: v5:ceremony
+name: Bind the Spirit
+summary: Permanently tether an already compelled wraith to haunt a specific site or individual.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - ceremony
+  - oblivion
+  - necromancy
+  - wraiths
+  - haunting
+sources:
+  - book: Players Guide
+    page: 96
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 4
+  prerequisitePower: v5:power:oblivion:necrotic-plague
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    stainOnRouseFailure: true
+    note: Twenty minutes to cast; rolling 1 or 10 on the Rouse Check inflicts 1 Stain. Killing an innocent may incur Stains depending on chronicle Tenets.
+  ingredients:
+    - A fetter belonging to the compelled wraith
+    - Sacrifice of an innocent mortal
+    - Salt mixed with caster's vitae sufficient to encircle the target
+    - Physical sample (hair, skin, nails, or blood) when targeting an individual
+  dicePools:
+    - attacker:
+        - Resolve
+        - Oblivion
+      difficulty: 5
+      note: Unresisted Ceremony test (Difficulty = level + 1) because the spirit is already compelled.
+  duration:
+    kind: permanent
+    label: Permanent until broken, fetter removed, or wraith destroyed
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ceremony requiring <RuleLink slug={frontmatter.mechanics.prerequisitePower} /> that permanently anchors a controlled wraith to guard a territory or torment a chosen victim.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Prerequisites & Sacrifice:** The spirit must already be under <RuleLink slug="v5:ceremony:compel-spirit" />. Slay an innocent victim near the intended site or target (assessing Stains per Tenets), trace a salt-and-vitae ring around them, and place the wraith's fetter inside the location or on the victim's person. Targeting a person also demands a biological sample.
+- **Haunting Effect:** On a winning unresisted roll, the spirit becomes permanently shackled and gains spectre-grade capabilities. Anyone inside the site (or the marked victim) suffers **-2 dice** to resist acting on or succumbing to the spirit's dominant emotion (such as rage or despair).
+- **Ending the Bond:** The binding terminates immediately if the caster dismisses it, strikes the spirit, lets the fetter leave the haunted boundary or person, or if the wraith is destroyed.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

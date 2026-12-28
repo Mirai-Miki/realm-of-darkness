@@ -1,0 +1,18 @@
+---
+title: V5 Clans
+description: "Directory of Vampire: The Masquerade 5th Edition clans, Caitiff, and Thin-Bloods."
+---
+
+import { RuleKind } from "@realm/common";
+import RuleTable from "../../../../components/rules/RuleTable.astro";
+import { getV5Rules } from "../../../../lib/rules";
+
+export const clans = await getV5Rules(RuleKind.V5Clan);
+
+Select a clan below to inspect its overview, in-clan Disciplines, inlined primary and alternate Banes, and Clan Compulsion.
+
+<RuleTable
+  entries={clans}
+  metaLabel="Classification"
+  emptyMessage="No V5 clans have been compiled yet."
+/>

@@ -1,0 +1,55 @@
+---
+slug: v5:ritual:as-fog-on-water
+kind: v5:ritual
+name: As Fog on Water
+summary: Walk silently across any body of water for the rest of the night, leaving faint mist beneath each step.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-2
+  - movement
+sources:
+  - book: Players Guide
+    page: 100
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 2
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - Piece of wood from a ship
+    - Water
+  process: "Hold the ship's wood submerged inside the water to be crossed while spilling the caster's vitae into it."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 3
+  duration:
+    kind: night
+    label: Remainder of the night (or until ended voluntarily)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ritual letting the sorcerer tread noiselessly over rivers, lakes, or open seas as thin vapor curls around their feet.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** A wood fragment taken from a ship and water.
+- **Process:** {frontmatter.mechanics.process}
+- On a win, the vampire may cross water surfaces effortlessly until dawn.
+- The caster may cancel the effect whenever desired, though resuming requires performing the ritual again.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

@@ -1,0 +1,77 @@
+---
+slug: v5:power:fortitude:unswayable-mind
+kind: v5:power
+name: Unswayable Mind
+summary: Add Fortitude rating to dice pools resisting mundane or supernatural mental influence.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+  - passive
+sources:
+  - book: Core Book
+    page: 258
+mechanics:
+  discipline: v5:discipline:fortitude
+  level: 1
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects:
+  - slug: v5:power:fortitude:unswayable-mind:passive
+    name: Unswayable Mind
+    description: Adds Fortitude rating to rolls resisting coercion, seduction, intimidation, or supernatural compulsion.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - fortitude
+    sourceRef: Core Book p258
+    modifiers:
+      - kind: roll
+        slug: unswayable-mind-resist-bonus
+        label: Unswayable Mind
+        selectors:
+          - action:resist
+          - action:resistance
+        target: pool
+        op: add
+        value: "@sheet.disciplines.fortitude.rating"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:fortitude:unswayable-mind:passive
+---
+
+## Overview
+
+A passive Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power manifesting as serene discipline or rigid obstinacy against outside influence.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Add your <RuleLink slug={frontmatter.mechanics.discipline} /> rating as bonus dice when resisting coercion, intimidation, seduction, or other unwanted mental pressure.
+- Applies equally against supernatural sway such as <RuleLink slug="v5:discipline:dominate" /> and <RuleLink slug="v5:discipline:presence" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,71 @@
+---
+slug: v5:loresheet-tier:the-trinity:tier-3
+kind: v5:loresheet-tier
+name: The Dream
+summary: Add one die to Insight reading another's Beast; spend Willpower once per story to aid another's frenzy test.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - constantinople
+  - frenzy
+  - insight
+sources:
+  - book: Core Book
+    page: 393
+mechanics:
+  loresheet: v5:loresheet:the-trinity
+  level: 3
+  dicePools: []
+  cost:
+    kind: special
+    note: Spend 1 Willpower (once per story) to grant another vampire a reroll of up to 3 dice resisting frenzy.
+effects:
+  - slug: v5:loresheet-tier:the-trinity:tier-3:bonus
+    name: The Dream
+    description: Add one die to Insight tests made to gauge another vampire's Beast.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - constantinople
+      - insight
+    sourceRef: Core Book p393
+    modifiers:
+      - kind: roll
+        slug: the-dream-insight
+        label: The Dream
+        selectors:
+          - trait:skill.insight
+        target: pool
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:the-trinity:tier-3:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> recognizing you as a Speaker of Michael's calming ideal.
+
+## System
+
+- Add **1 die** to Insight tests aimed at reading another vampire's Beast.
+- Once per story, spend **1 Willpower** so a fellow Kindred may reroll up to **3 dice** when resisting frenzy.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

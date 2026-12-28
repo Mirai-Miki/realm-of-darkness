@@ -23,3 +23,6 @@ export * from "./cod-dice.definitions";
 
 // General - D&D-style dice roller
 export * from "./general-dice.definitions";
+
+// Source-agnostic dice pool specifications
+export * from "./dice-pool-spec.definitions";

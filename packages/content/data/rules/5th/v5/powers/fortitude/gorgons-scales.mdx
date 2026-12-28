@@ -1,0 +1,50 @@
+---
+slug: v5:power:fortitude:gorgons-scales
+kind: v5:power
+name: Gorgon's Scales
+summary: Draw a targeted defensive resistance from your most recently consumed Blood Resonance.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+  - resonance
+sources:
+  - book: Players Guide
+    page: 75
+    pageEnd: 76
+mechanics:
+  discipline: v5:discipline:fortitude
+  level: 4
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene or until Resonance expires
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power converting the dominant emotional Resonance in your veins into a specialized countermeasure.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Gain one benefit matching the Resonance of your latest feeding (expending the Resonance afterward as noted):
+  - **Choleric:** A stake piercing your heart rots to ash at scene's end, ending paralysis immediately.
+  - **Melancholy:** Downgrade up to **4 levels** of fire Aggravated damage to Superficial.
+  - **Phlegmatic:** Gain **+4 dice** resisting <RuleLink slug="v5:discipline:auspex" /> powers seeking hidden facts or identity for the scene.
+  - **Sanguine:** Downgrade up to **4 levels** of sunlight Aggravated damage to Superficial.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,93 @@
+---
+slug: v5:formula:envelop
+kind: v5:formula
+name: Envelop
+summary: Bind a single visible foe in blinding mist that can choke mortal targets unconscious.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - debuff
+  - combat
+sources:
+  - book: Core Book
+    page: 285
+    pageEnd: 286
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 2
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "Alchemist's Blood"
+    - "Melancholic human blood"
+    - "Phlegmatic human blood"
+    - "Potassium chlorate"
+    - "Smog or halon gas"
+  dicePools:
+    - attacker:
+        - Wits
+        - Thin-Blood Alchemy
+      defender:
+        - Stamina
+        - Survival
+      note: "Optional suffocation attack against a mortal"
+  duration:
+    kind: scene
+    label: "One scene or until dismissed"
+effects:
+  - slug: v5:formula:envelop:active
+    name: Envelop
+    description: Clinging mist obscures vision, penalizing sight-based detection and ranged attack pools by 3 dice.
+    category: debuff
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - formula
+      - thin-blood-alchemy
+      - blind
+    sourceRef: "Core Book pp. 285-286"
+    modifiers:
+      - kind: roll
+        slug: envelop-vision-penalty
+        label: Envelop
+        selectors:
+          - action:perception
+          - action:ranged
+        target: pool
+        op: add
+        value: -3
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: other
+    definitionRef:
+      source: content
+      refId: v5:formula:envelop:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that wraps one visible opponent in thick, clinging vapor to ruin their aim and choke breath.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Only one target may be enveloped at once; the swirling mist imposes −3 dice on visual spotting and ranged attack pools.
+- Against a mortal, the alchemist may force suffocation via <DicePool pool={frontmatter.mechanics.dicePools[0]} />. Winning limits the victim to coughing and choking, while a critical win knocks them out.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,77 @@
+---
+slug: v5:compulsion:dominance
+kind: v5:compulsion
+name: Dominance
+summary: Turn the next interaction into a contest of superiority, blocking teamwork and penalizing submissive or evasive actions.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - universal-compulsion
+sources:
+  - book: Core Book
+    page: 208
+  - book: Core Book
+    page: 209
+    note: Dominance examples
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: universal
+  compulsionKey: Dominance
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:dominance
+    name: Dominance
+    description: Subtract two dice from actions avoiding dominance or challenging authority; prevents teamwork until the vampire wins and gloats.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - universal
+    sourceRef: Core Book p208
+    modifiers:
+      - kind: roll
+        slug: dominance-penalty
+        label: Dominance
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:dominance
+---
+
+## Overview
+
+This universal Compulsion (d10 result 4–5 on the random Compulsion table) pushes the vampire to assert supremacy over rivals, mock weaker figures, and prove mastery in every moment.
+
+## System
+
+- Convert the next encounter into a rivalry and employ any tactic available to claim victory and flaunt it before the loser.
+- Teamwork is unavailable while active, and any action that shies away from asserting dominance or defying authority takes a {frontmatter.mechanics.penaltyDice}-die penalty.
+- Ends only after the vampire achieves a victory and gloats over the defeated party (Willpower cannot ignore it).
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

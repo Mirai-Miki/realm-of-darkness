@@ -1,0 +1,74 @@
+---
+slug: v5:effect:intense-temperament
+kind: rule:effect
+name: Intense Temperament
+summary: Adds +1 die to Discipline pools tied to the vampire's last consumed Resonance humor.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - resonance
+  - discipline
+  - vampiric
+sources:
+  - book: Core Book
+    page: 228
+  - book: Core Errata V5 2.0
+    page: 3
+    note: Bonus applies only to Discipline-aided or Discipline-trait pools and stacks once per roll
+errata:
+  - source: Core Errata V5 2.0
+    page: 3
+    summary: Clarifies that Intense Temperament and Blood Potency bonuses apply solely to rolls directly using or aided by matching Disciplines, and only once even when multiple Disciplines apply.
+mechanics:
+  topic: resonance
+  relatedRules:
+    - v5:rule:resonance
+    - v5:rule:discipline-rules
+effects:
+  - slug: v5:effect:intense-temperament
+    name: Intense Temperament
+    description: Grants +1 die to pools directly using or aided by a Discipline matching the consumed intense or acute Resonance (stacks once per roll).
+    category: buff
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: refresh
+    stackKey: v5:effect:intense-temperament
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - resonance
+      - discipline
+      - vampiric
+    sourceRef: Core Book p228; Core Errata V5 2.0 p3
+    modifiers:
+      - kind: roll
+        slug: intense-temperament-bonus
+        label: Intense Temperament
+        selectors:
+          - "action:discipline"
+        target: pool
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 15
+effectAttachments: []
+---
+
+## Overview
+
+Drinking from a vessel with an intense or acute Resonance charges the vampire's vitae, briefly amplifying Disciplines aligned with that humor.
+
+## System
+
+- **Bonus:** Adds +1 die to dice pools that directly use a matching Discipline trait or directly benefit from a matching Discipline adding dice.
+- **Single-stack limit:** Even if several Disciplines bolster the same roll, apply the bonus only once.
+- **Duration:** Persists until diluted by the next feeding or until Hunger reaches 5.
+- **Humor pairings:** Choleric (Celerity, Potence), Melancholic (Fortitude, Obfuscate), Phlegmatic (Auspex, Dominate), Sanguine (Blood Sorcery, Presence), and Animal (Animalism, Protean).
+- See <RuleLink slug="v5:rule:resonance" /> and <RuleLink slug="v5:rule:discipline-rules" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

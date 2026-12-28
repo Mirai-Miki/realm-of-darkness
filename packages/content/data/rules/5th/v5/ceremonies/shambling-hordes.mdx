@@ -1,0 +1,60 @@
+---
+slug: v5:ceremony:shambling-hordes
+kind: v5:ceremony
+name: Shambling Hordes
+summary: Sacrifice a mortal to raise non-decaying, hostile undead capable of following moderately complex orders.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - ceremony
+  - oblivion
+  - necromancy
+  - corpses
+sources:
+  - book: Players Guide
+    page: 95
+    pageEnd: 96
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 3
+  prerequisitePower: v5:power:oblivion:aura-of-decay
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    stainOnRouseFailure: true
+    note: Fifteen minutes to cast; rolling 1 or 10 on the Rouse Check inflicts 1 Stain. Also requires a Difficulty 2 Hunger Frenzy test and possible Stains for murder.
+  ingredients:
+    - One or more prepared mortal corpses
+    - Fresh mortal sacrifice (does not animate)
+  dicePools:
+    - attacker:
+        - Resolve
+        - Oblivion
+      difficulty: 4
+      note: Standard Ceremony test (Difficulty = level + 1); preceded by Difficulty 2 Hunger Frenzy resistance.
+  duration:
+    kind: special
+    label: Until dismissed, destroyed, or caster's Final Death
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ceremony requiring <RuleLink slug={frontmatter.mechanics.prerequisitePower} /> that trades a living victim's blood to animate relentless, aggressive undead guards or shock troops.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Procedure:** Kill a living mortal so their blood drenches the waiting corpse(s) — the newly slain sacrifice never rises. Resist **Hunger Frenzy (Difficulty 2)** first, and apply Stains if chronicle Tenets condemn the killing.
+- **Outcome:** On a win, animate corpses up to the caster's Oblivion rating (limited by bodies prepared). Unlike <RuleLink slug="v5:ceremony:the-gift-of-false-life" />, these undead never rot and persist until recalled to rest, broken apart, or orphaned by the caster's Final Death.
+- **Behavior:** They comprehend multi-part directives (ambush intruders, raise an alarm, stalk a block). Left without instructions, they assault every living or undead figure in sight except their creator.
+- **Long-Term Upkeep:** Retaining them beyond the current story requires spending Experience (such as Retainers at 1 dot per loyal corpse); otherwise they grow erratic and uncontrollable.
+- **Stat Block — Aggressive Corpse:** Physical 4, Social 0, Mental 0; Health 6, Willpower 0; Brawl 6, Intimidation 5; General Difficulties 3/2. Immune to sunlight and mental control, cannot mend, perceives without eyes or ears, and deals +2 Health damage with bites (Aggravated to mortals).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

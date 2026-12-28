@@ -1,0 +1,78 @@
+---
+slug: v5:power:oblivion:oblivions-sight
+kind: v5:power
+name: Oblivion's Sight
+summary: Blacken your eyes to pierce pitch darkness and perceive unhidden ghosts.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - oblivion
+  - senses
+  - necromancy
+sources:
+  - book: Players Guide
+    page: 85
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 1
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:oblivion:oblivions-sight:active
+    name: Oblivion's Sight
+    description: Imposes a -2 penalty to Social rolls with mortals while pitch-black eyes are active.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - oblivion
+    sourceRef: Players Guide p85
+    modifiers:
+      - kind: roll
+        slug: oblivions-sight-mortal-social-penalty
+        label: Oblivion's Sight (vs. mortals)
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:oblivions-sight:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that floods the eyes with abyssal darkness, granting sight through shadow and revealing lingering spirits.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Ignore all penalties from dim light or darkness, including supernatural gloom; physical obstructions such as blindfolds still block sight.
+- Ghosts not actively concealing themselves appear in whatever guise they choose without automatically realizing they were spotted, though the user cannot touch them.
+- Pitch-black eyes unsettle observers, imposing `-2` dice on Social interactions with mortals while active.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,58 @@
+---
+slug: v5:predator-type:graverobber
+kind: v5:predator-type
+name: Graverobber
+summary: Morbid hunter who drinks from fresh corpses or grieving visitors in morgues, clinics, and graveyards.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - players-guide
+  - necrology
+sources:
+  - book: Players Guide
+    page: 108
+mechanics:
+  huntingPool:
+    attacker:
+      - Resolve
+      - Medicine
+    note: Searching fresh remains; use Manipulation + Insight when slipping among mourners for a quick bite.
+  disciplineChoices:
+    - v5:discipline:fortitude
+    - v5:discipline:oblivion
+  specialtyChoices:
+    - Occult (Grave Rituals)
+    - Medicine (Cadavers)
+  humanityDelta: 0
+  bloodPotencyDelta: 0
+  grantsAdvantages:
+    - slug: v5:merit:iron-gullet
+      dots: 3
+    - slug: v5:background:haven
+      dots: 1
+  grantsFlaws:
+    - slug: v5:flaw:obvious-predator
+      dots: 2
+      note: Frigid, unsettling presence when hunting
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Graverobbers draw sustenance mainly from newly deceased bodies while occasionally biting mourners or hospital visitors, showing a preference for Melancholic blood. Most keep ties or shelter near a morgue, cemetery chapel, or clinic.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**3 dots**) and <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> (**1 dot**).
+- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**2 dots**).
+- **Corpses:** An intact fresh corpse can slake up to **3 Hunger** using the same restrictions as bagged blood; drained, mutilated, or previously vampire-bitten bodies yield less.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

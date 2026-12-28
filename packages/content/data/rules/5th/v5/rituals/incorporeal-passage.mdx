@@ -1,0 +1,55 @@
+---
+slug: v5:ritual:incorporeal-passage
+kind: v5:ritual
+name: Incorporeal Passage
+summary: Become ghostly and walk straight through solid matter while immune to mundane harm for as long as a mirror shard is held.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-4
+  - movement
+  - defense
+sources:
+  - book: Core Book
+    page: 280
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 4
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - A mirror
+  process: "Coat the mirror with vitae while chanting, shatter it, and grip one broken shard throughout the effect."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 5
+  duration:
+    kind: scene
+    label: One scene or until the mirror shard is dropped
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> phasing ritual granting immaterial passage through walls without entering any spirit realm.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** One mirror.
+- **Process:** {frontmatter.mechanics.process}
+- While holding a shard, the caster stays visible and audible yet untouchable by physical forces—vulnerable only to fire, sunlight, and magic or weapons that harm spirits.
+- The sorcerer cannot touch objects, cannot Rouse the Blood, and must travel in a straight line while passing through solid matter. Solidifying inside an obstacle carries Storyteller-defined consequences from minor lodging to destruction.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

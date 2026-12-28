@@ -1,0 +1,77 @@
+---
+slug: v5:compulsion:feral-impulses
+kind: v5:compulsion
+name: Feral Impulses
+summary: Regress toward beastlike instinct for one scene, limiting speech to single words and penalizing Manipulation and Intelligence by three dice.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - clan-compulsion
+  - gangrel
+sources:
+  - book: Core Book
+    page: 210
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: clan
+  clan: v5:clan:gangrel
+  compulsionKey: Feral Impulses
+  penaltyDice: 3
+effects:
+  - slug: v5:compulsion:feral-impulses
+    name: Feral Impulses
+    description: Subtract three dice from Manipulation and Intelligence rolls for one scene while restricted to one-word speech.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - gangrel
+    sourceRef: Core Book p210
+    modifiers:
+      - kind: roll
+        slug: feral-impulses-penalty
+        label: Feral Impulses
+        selectors:
+          - trait:attribute.manipulation
+          - trait:attribute.intelligence
+        target: pool
+        op: add
+        value: -3
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:feral-impulses
+---
+
+## Overview
+
+The Clan Compulsion of <RuleLink slug={frontmatter.mechanics.clan} /> strips away civilized polish, leaving the vampire impatient with attire, conversation, and nuance in favor of raw predatory instinct.
+
+## System
+
+- For the rest of the scene, subtract {frontmatter.mechanics.penaltyDice} dice from every pool using Manipulation or Intelligence.
+- Speech degrades sharply; the vampire can utter only single-word sentences until the scene ends.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

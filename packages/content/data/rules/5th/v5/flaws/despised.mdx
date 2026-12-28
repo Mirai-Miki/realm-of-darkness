@@ -1,0 +1,74 @@
+---
+slug: v5:flaw:despised
+kind: v5:flaw
+name: Despised
+summary: A faction or district actively opposes you, imposing a two-die penalty on political persuasion.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - background
+  - influence
+sources:
+  - book: Core Book
+    page: 187
+  - book: Players Guide
+    page: 114
+mechanics:
+  category: flaw
+  group: influence
+  dots:
+    - 2
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:despised
+    name: Despised
+    description: Subtract two dice when persuading neutral parties for favors or political backing.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - influence
+    sourceRef: Core Book p187
+    modifiers:
+      - kind: roll
+        slug: despised-social-penalty
+        label: Despised
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:despised
+---
+
+## Overview
+
+One defined city district or mortal interest group makes thwarting you and your allies a standing priority.
+
+## System
+
+- Subtract **2 dice** from pools aimed at swaying neutral parties to back you politically or grant favors.
+- The Storyteller weaves that hostile faction into scenes whenever plausible.
+- You may still possess separate dots in <RuleLink slug="v5:background:influence" />, though dealings outside loyal circles remain tense.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

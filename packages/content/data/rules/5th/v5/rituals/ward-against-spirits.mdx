@@ -1,0 +1,64 @@
+---
+slug: v5:ritual:ward-against-spirits
+kind: v5:ritual
+name: Ward Against Spirits
+summary: Inscribe an invisible glyph on an object up to one meter across to burn and repel incorporeal spirits, wraiths, and ghosts.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-2
+  - ward
+sources:
+  - book: Core Book
+    page: 278
+  - book: Core Book
+    page: 275
+    note: Standard Ward rules
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 2
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "Handful of salt (or brick dust)"
+    - "Caster's Blood"
+  process: "Blend salt or brick dust with vitae, trace the glyph over an object up to one meter wide with a bare finger, and wipe it dry until invisible."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 3
+      note: Rolled when an incorporeal entity first tries to manipulate or pass through the object
+    - attacker:
+        - Stamina
+        - Resolve
+      difficulty: 4
+      note: Trespasser repeat-touch test after spending 1 Willpower (Difficulty 7 if critical Ward)
+  duration:
+    kind: special
+    label: Until the warded object is destroyed (trespasser cannot break it)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> Ward targeting wraiths, ghosts, elemental spirits, and similar immaterial entities under the standard Ward rules on page 275.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Trigger Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Repeat Touch:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Ingredients:** A handful of salt (sometimes brick dust) combined with the caster's vitae.
+- **Process:** {frontmatter.mechanics.process}
+- Attempting to pass through or handle the item triggers 1 Aggravated Health damage on a win (3 on a critical win). The initial casting result governs later encounters.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

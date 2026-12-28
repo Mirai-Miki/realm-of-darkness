@@ -1,0 +1,58 @@
+---
+slug: v5:power:auspex:scry-the-soul
+kind: v5:power
+name: Scry the Soul
+summary: Read a subject's aura to answer questions about mood, Resonance, supernatural nature, magic, or recent diablerie.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - aura
+  - detection
+sources:
+  - book: Core Book
+    page: 250
+errata:
+  - source: Core Errata V5 2.0
+    page: 3
+    summary: Added the missing Level 3 heading before Scry the Soul on printed page 249.
+mechanics:
+  discipline: v5:discipline:auspex
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Auspex
+      defender:
+        - Composure
+        - Subterfuge
+  duration:
+    kind: turn
+    label: One turn (or Storyteller discretion)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that perceives living and undead psyches as shifting colored auras rich with emotional and supernatural clues.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Each point of win margin lets the player ask one truthful question about the target's aura: current emotion, blood Resonance, supernatural identity, active Blood Sorcery or magic, or diablerie within the past year.
+- A critical win uncovers an unexpected extra detail chosen by the Storyteller.
+- Sweeping a crowd for one specific trait rolls against a Difficulty based on crowd size, distraction, and rarity (about 3 for a vampire in a parlor, 6+ for subtle traits in a packed club) and yields no other facts.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

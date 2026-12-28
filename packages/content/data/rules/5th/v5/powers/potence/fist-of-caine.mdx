@@ -1,0 +1,74 @@
+---
+slug: v5:power:potence:fist-of-caine
+kind: v5:power
+name: Fist of Caine
+summary: Deal Aggravated Health damage to mortals and supernaturals alike with bare-handed Brawl attacks.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - combat
+sources:
+  - book: Core Book
+    page: 266
+errata:
+  - source: Core Errata V5 2.0
+    page: 3
+    summary: Extended duration from one turn to one scene.
+mechanics:
+  discipline: v5:discipline:potence
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:potence:fist-of-caine:active
+    name: Fist of Caine
+    description: Unarmed Brawl strikes inflict Aggravated Health damage on both mortals and supernatural targets.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - potence
+    sourceRef: Core Book p266; CE p3
+    modifiers:
+      - kind: grant
+        slug: fist-of-caine-tag
+        grantType: tag
+        target: power:potence:fist-of-caine
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:potence:fist-of-caine:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power turning empty hands into instruments capable of maiming, decapitating, or tearing apart undead rivals.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- For the remainder of the scene, Brawl attacks inflict Aggravated Health damage against both mortals and supernatural creatures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

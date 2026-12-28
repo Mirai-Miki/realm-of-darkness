@@ -1,0 +1,18 @@
+---
+title: V5 Banes
+description: Expandable directory of primary and alternate V5 clan banes.
+---
+
+import { RuleKind } from "@realm/common";
+import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
+import { getV5Rules } from "../../../../lib/rules";
+
+export const banes = await getV5Rules(RuleKind.V5Bane);
+
+Expand any Bane below to read its mechanics inline, or open its standalone page for cross-links and metadata.
+
+<RuleAccordionList
+  entries={banes}
+  openByDefault={banes.length <= 4}
+  emptyMessage="No V5 banes have been compiled yet."
+/>

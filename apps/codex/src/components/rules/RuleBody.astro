@@ -1,0 +1,21 @@
+---
+import { shiftMarkdownHeadings } from "@realm/content";
+import { renderMarkdownToHtml } from "../../lib/markdown";
+
+/**
+ * Props for rendering pre-interpolated rule Markdown safely inside Starlight.
+ */
+interface Props {
+  /** Pre-interpolated CommonMark/GFM Markdown string from `@realm/content`. */
+  markdown: string;
+  /** Optional heading level offset (e.g. `1` shifts `##` to `###`). */
+  headingOffset?: number;
+}
+
+const { markdown, headingOffset = 0 } = Astro.props;
+const shifted =
+  headingOffset > 0 ? shiftMarkdownHeadings(markdown, headingOffset) : markdown;
+const html = renderMarkdownToHtml(shifted);
+---
+
+<div class="rod-rule-body" set:html={html} />

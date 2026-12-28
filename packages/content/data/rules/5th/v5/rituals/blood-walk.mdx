@@ -1,0 +1,54 @@
+---
+slug: v5:ritual:blood-walk
+kind: v5:ritual
+name: Blood Walk
+summary: Analyze a sample of another vampire's vitae to uncover their name, generation, sire, and active Blood Bonds on a critical win.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-1
+  - divination
+sources:
+  - book: Core Book
+    page: 276
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 1
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "Silver cup holding one Rouse Check's worth of the subject's vitae"
+  process: "Blend the caster's vitae with the subject's blood in the silver cup while chanting for roughly one hour."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 2
+  duration:
+    kind: instant
+    label: Instant
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ritual extending the diagnostic scope of <RuleLink slug="v5:power:blood-sorcery:a-taste-for-blood" /> to extract deeper lineage truths from vampiric blood.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** Silver cup filled with one Rouse Check's worth of the target's blood.
+- **Process:** {frontmatter.mechanics.process}
+- **Win:** Reveals the subject's true name, generation, and sire (if the sample comes from a vampire).
+- **Critical Win:** Also uncovers any active Blood Bonds involving the subject as either regnant or thrall.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

@@ -1,0 +1,80 @@
+---
+slug: v5:flaw:weak-willed
+kind: v5:flaw
+name: Weak-Willed
+summary: Lose one die on Social pools against superiors and forfeit active resistance to Dominate or Presence.
+edition: 5th
+splats:
+  - vampire5th
+  - ghoul5th
+  - human5th
+tags:
+  - flaw
+  - other
+sources:
+  - book: Companion
+    page: 60
+  - book: Players Guide
+    page: 121
+errata:
+  - source: Players Guide
+    page: 121
+    summary: Assigns a two-dot rating and adds the one-die penalty against leaders or superiors (Companion p. 60 omitted both).
+mechanics:
+  category: flaw
+  group: other
+  dots:
+    - 2
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:weak-willed
+    name: Weak-Willed
+    description: Subtract one die from Social pools opposing your leader or superior.
+    category: flaw
+    splats:
+      - vampire5th
+      - ghoul5th
+      - human5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - other
+    sourceRef: Players Guide p121
+    modifiers:
+      - kind: roll
+        slug: weak-willed-social-penalty
+        label: Weak-Willed (vs Superior)
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:weak-willed
+---
+
+## Overview
+
+When pressed by a stronger personality, you instinctively defer instead of asserting your own resolve.
+
+## System
+
+- Subtract **1 die** from Social tests opposing your leader, domitor, or recognized superior.
+- Even when aware of mental or emotional manipulation such as <RuleLink slug="v5:discipline:dominate" /> or <RuleLink slug="v5:discipline:presence" />, you cannot engage active resistance rolls to block it.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

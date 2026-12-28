@@ -1,0 +1,77 @@
+---
+slug: v5:compulsion:judgment
+kind: v5:compulsion
+name: Judgment
+summary: Must feed from someone violating a personal Conviction, or take a three-dice penalty to all rolls for the scene.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - clan-compulsion
+  - banu-haqim
+sources:
+  - book: Players Guide
+    page: 18
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: clan
+  clan: v5:clan:banu-haqim
+  compulsionKey: Judgment
+  penaltyDice: 3
+effects:
+  - slug: v5:compulsion:judgment
+    name: Judgment
+    description: Subtract three dice from all rolls until the vampire slakes Hunger from a transgressor of their Convictions or the scene ends.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - banu-haqim
+    sourceRef: Players Guide p18
+    modifiers:
+      - kind: roll
+        slug: judgment-penalty
+        label: Judgment
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -3
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:judgment
+---
+
+## Overview
+
+The Clan Compulsion of <RuleLink slug={frontmatter.mechanics.clan} /> demands swift retribution against perceived wrongdoers, demanding blood as restitution for breaking the vampire's personal code.
+
+## System
+
+- Slake at least 1 Hunger from any individual—ally or adversary—who violates one of the character's Convictions during the scene.
+- Until that feeding occurs or the scene concludes, suffer a {frontmatter.mechanics.penaltyDice}-die penalty on every roll.
+- Feeding from another Kindred still triggers the Banu Haqim Bane's Hunger Frenzy test.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

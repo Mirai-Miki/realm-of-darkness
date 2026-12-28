@@ -1,0 +1,76 @@
+---
+slug: v5:compulsion:cryptophilia
+kind: v5:compulsion
+name: Cryptophilia
+summary: Obsessively pursue a useful secret and hoard what you know, penalizing unrelated actions by two dice.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - clan-compulsion
+  - nosferatu
+sources:
+  - book: Core Book
+    page: 210
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: clan
+  clan: v5:clan:nosferatu
+  compulsionKey: Cryptophilia
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:cryptophilia
+    name: Cryptophilia
+    description: Subtract two dice from actions not working toward uncovering a useful secret until one is obtained.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - nosferatu
+    sourceRef: Core Book p210
+    modifiers:
+      - kind: roll
+        slug: cryptophilia-penalty
+        label: Cryptophilia
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:cryptophilia
+---
+
+## Overview
+
+The Clan Compulsion of <RuleLink slug={frontmatter.mechanics.clan} /> turns curiosity into an acute craving for concealed information, rivaling the vampire's thirst for blood.
+
+## System
+
+- Refuse to divulge held secrets unless traded strictly for greater ones.
+- Apply a {frontmatter.mechanics.penaltyDice}-die penalty to every action not aimed at uncovering hidden information of any scale.
+- Clears once the vampire acquires a secret substantial enough to prove useful; sharing it is not required.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

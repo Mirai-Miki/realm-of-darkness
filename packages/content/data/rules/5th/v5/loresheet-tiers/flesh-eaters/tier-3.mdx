@@ -1,0 +1,68 @@
+---
+slug: v5:loresheet-tier:flesh-eaters:tier-3
+kind: v5:loresheet-tier
+name: The Perfect Murder
+summary: After at least one night of planning a premeditated killing, gain +1 success on all rolls for that murder scene.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - hecata
+  - bloodline
+  - combat
+sources:
+  - book: Players Guide
+    page: 225
+mechanics:
+  loresheet: v5:loresheet:flesh-eaters
+  level: 3
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:flesh-eaters:tier-3:bonus
+    name: The Perfect Murder
+    description: Add 1 automatic success to rolls during a planned murder scene.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - hecata
+      - combat
+    sourceRef: Players Guide p225
+    modifiers:
+      - kind: roll
+        slug: perfect-murder-auto-success
+        label: The Perfect Murder
+        selectors:
+          - all
+        target: auto_successes
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:flesh-eaters:tier-3:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> reflecting clinical expertise in staging lethal ambushes.
+
+## System
+
+- Spending at least one night preparing an intentional, cold-blooded killing grants +1 automatic success on every roll executed for that murder scene.
+- These bonus successes are cancelled out by anyone who possesses **Send a Murderer**.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

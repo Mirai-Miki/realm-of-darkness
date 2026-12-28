@@ -87,3 +87,6 @@ export interface IVampire5th extends ICharacter5th {
 
   toData(): Vampire5thData;
 }
+
+// Re-export modular V5 rule mechanics schemas (costs, clans, disciplines, options)
+export * from "./v5";

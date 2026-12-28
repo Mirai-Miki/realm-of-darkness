@@ -1,0 +1,50 @@
+---
+slug: v5:power:celerity:blink
+kind: v5:power
+name: Blink
+summary: Dash up to 50 meters in a straight line and still take an action such as an attack during the same turn.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - mobility
+sources:
+  - book: Core Book
+    page: 253
+mechanics:
+  discipline: v5:discipline:celerity
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Dexterity
+        - Athletics
+      note: Required over hazardous ground or when racing an opponent to act first.
+  duration:
+    kind: turn
+    label: One turn
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power enabling an explosive straight-line burst that looks nearly like teleportation to stunned onlookers.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Cover under 50 meters in a straight line while retaining time for a regular action (such as an attack) in the same turn, counting as engaged when closing on a foe.
+- Uneven or perilous footing calls for Dexterity + Athletics to avoid stumbling short, and Storytellers may run contests when racing a target's reaction (e.g., vs. Dexterity + Firearms).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

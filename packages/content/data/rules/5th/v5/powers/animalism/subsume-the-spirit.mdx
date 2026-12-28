@@ -1,0 +1,53 @@
+---
+slug: v5:power:animalism:subsume-the-spirit
+kind: v5:power
+name: Subsume the Spirit
+summary: Project consciousness into an animal's body while leaving the vampire's own form dormant.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - animal
+  - possession
+sources:
+  - book: Core Book
+    page: 247
+mechanics:
+  discipline: v5:discipline:animalism
+  level: 4
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: Free when possessing the user's famulus.
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Animalism
+      difficulty: 4
+  duration:
+    kind: scene
+    label: One scene (indefinite on a critical win)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that transfers the vampire's awareness into a beast, controlling its movement and senses while their physical body falls torpor-still.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- A success grants full control for one scene; a critical win lets possession continue indefinitely.
+- Remaining inside the beast during daylight demands a roll to stay awake, and viewing sunlight prompts a fear frenzy check even though the animal itself suffers no sun damage.
+- Injury to the vampire's oblivious body breaks the link immediately; if the inhabited animal dies, the trance snaps back and inflicts 1 Aggravated Willpower damage.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

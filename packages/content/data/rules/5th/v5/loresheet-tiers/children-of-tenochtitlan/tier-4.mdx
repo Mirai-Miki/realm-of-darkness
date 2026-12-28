@@ -1,0 +1,67 @@
+---
+slug: v5:loresheet-tier:children-of-tenochtitlan:tier-4
+kind: v5:loresheet-tier
+name: Necromantic Prodigy
+summary: Gain two automatic successes on any roll made to activate an Oblivion Ceremony.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - hecata
+  - bloodline
+  - oblivion
+sources:
+  - book: Players Guide
+    page: 224
+mechanics:
+  loresheet: v5:loresheet:children-of-tenochtitlan
+  level: 4
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:children-of-tenochtitlan:tier-4:bonus
+    name: Necromantic Prodigy
+    description: Add 2 automatic successes to Oblivion Ceremony activation rolls.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - hecata
+      - oblivion
+    sourceRef: Players Guide p224
+    modifiers:
+      - kind: roll
+        slug: necromantic-prodigy-auto-successes
+        label: Necromantic Prodigy
+        selectors:
+          - all
+        target: auto_successes
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:children-of-tenochtitlan:tier-4:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> marking extraordinary command over ancestral death rites.
+
+## System
+
+- Add 2 automatic successes to every roll required to enact a necromantic **Oblivion Ceremony**.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

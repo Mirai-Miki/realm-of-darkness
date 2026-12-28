@@ -1,0 +1,58 @@
+---
+slug: v5:power:oblivion:fatal-prediction
+kind: v5:power
+name: Fatal Prediction
+summary: Bind subtle entropy to a mortal or ghoul so accidents or illness strike them within 24 hours.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - oblivion
+  - offense
+  - curse
+sources:
+  - book: Players Guide
+    page: 87
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 2
+  passive: false
+  amalgam:
+    discipline: v5:discipline:auspex
+    level: 2
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    stainOnRouseFailure: true
+  dicePools:
+    - attacker:
+        - Resolve
+        - Oblivion
+      defender:
+        - Wits
+        - Occult
+  duration:
+    kind: night
+    label: One night and day (24 hours)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> Amalgam power (<RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}) that weaves an unseen fatal omen around a living victim, including ghouls, leaving undead immune.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Each point of margin deals 1 Aggravated Health damage over the next 24 hours via sudden sickness or freak mishaps.
+- Direct or indirect meddling (such as sending agents to finish the victim) risks shattering the curse.
+- The omen is invisible, though witnesses may sense foul play with Wits + Occult (Difficulty 3). Rolling `1` or `10` on the Rouse Check inflicts 1 Stain.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

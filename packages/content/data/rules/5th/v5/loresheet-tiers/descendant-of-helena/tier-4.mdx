@@ -1,0 +1,65 @@
+---
+slug: v5:loresheet-tier:descendant-of-helena:tier-4
+kind: v5:loresheet-tier
+name: Divine Purity
+summary: Gain two bonus dice on tests made to deflect blame for your actions.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - toreador
+  - social
+sources:
+  - book: Core Book
+    page: 391
+mechanics:
+  loresheet: v5:loresheet:descendant-of-helena
+  level: 4
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:descendant-of-helena:tier-4:bonus
+    name: Divine Purity
+    description: Add two dice to tests made to avoid blame for your actions.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - toreador
+    sourceRef: Core Book p391
+    modifiers:
+      - kind: roll
+        slug: divine-purity-blame-bonus
+        label: Divine Purity
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:descendant-of-helena:tier-4:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> granting an angelic poise that makes onlookers reluctant to suspect wrongdoing.
+
+## System
+
+- Add 2 dice to any roll attempted to deflect blame or preserve an appearance of innocence after questionable acts.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

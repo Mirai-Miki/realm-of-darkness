@@ -1,0 +1,71 @@
+---
+slug: v5:loresheet-tier:descendant-of-karl-schrekt:tier-2
+kind: v5:loresheet-tier
+name: Hardliner
+summary: Add two dice to tests resisting persuasion away from Schrekt's strict tenets, with Storyteller approval.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - tremere
+  - willpower
+sources:
+  - book: Core Book
+    page: 405
+  - book: Core Errata V5 2.0
+    page: 5
+errata:
+  - source: Core Errata V5 2.0
+    page: 5
+    summary: Integrated into Core Book p. 405 from PDF-only bonus text.
+mechanics:
+  loresheet: v5:loresheet:descendant-of-karl-schrekt
+  level: 2
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:descendant-of-karl-schrekt:tier-2:bonus
+    name: Hardliner
+    description: Add 2 dice when resisting attempts to sway you from Karl Schrekt's goals.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - tremere
+    sourceRef: Core Book p405
+    modifiers:
+      - kind: roll
+        slug: hardliner-resist-bonus
+        label: Hardliner
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:descendant-of-karl-schrekt:tier-2:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> representing unyielding devotion to Schrekt's decrees.
+
+## System
+
+- With Storyteller agreement, add 2 bonus dice to any pool resisting attempts to talk or coerce you away from Schrekt's doctrine and goals.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

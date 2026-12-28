@@ -1,0 +1,45 @@
+---
+slug: v5:power:celerity:rush-job
+kind: v5:power
+name: Rush Job
+summary: Finish routine non-combat Skill tasks rapidly, treating full actions as minor actions when not actively resisted.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - utility
+sources:
+  - book: Players Guide
+    page: 72
+mechanics:
+  discipline: v5:discipline:celerity
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that compresses delicate, multi-turn work like writing, repairs, or lockpicking into frantic blurs of motion.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Complete non-violent Skill tasks that normally demand whole turns in just a few seconds, counting a full action as a minor action.
+- Cannot accelerate attacks, defensive maneuvers, or any actively resisted task, though it pairs with a regular combat action at the standard -2 minor-action penalty.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

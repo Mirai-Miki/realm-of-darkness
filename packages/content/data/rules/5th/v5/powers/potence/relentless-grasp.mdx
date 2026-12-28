@@ -1,0 +1,78 @@
+---
+slug: v5:power:potence:relentless-grasp
+kind: v5:power
+name: Relentless Grasp
+summary: Add Potence as automatic successes on rolls to maintain a hold or grapple.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - grapple
+sources:
+  - book: Players Guide
+    page: 79
+mechanics:
+  discipline: v5:discipline:potence
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:potence:relentless-grasp:active
+    name: Relentless Grasp
+    description: Adds Potence rating as automatic successes when maintaining a grip or grapple (not the initial grapple roll).
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - potence
+    sourceRef: Players Guide p79
+    modifiers:
+      - kind: roll
+        slug: relentless-grasp-hold
+        label: Relentless Grasp
+        selectors:
+          - action:grapple-maintain
+          - action:hold
+        target: auto_successes
+        op: add
+        value: "@sheet.disciplines.potence.rating"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:potence:relentless-grasp:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power locking the user's hands onto an object or foe with nearly unbreakable tenacity.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Add the character's <RuleLink slug={frontmatter.mechanics.discipline} /> rating as automatic successes on any test to keep holding onto something.
+- This bonus applies to maintaining an existing grapple, not to the initial grapple attack.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

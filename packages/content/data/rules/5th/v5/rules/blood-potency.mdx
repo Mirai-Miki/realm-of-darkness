@@ -1,0 +1,81 @@
+---
+slug: v5:rule:blood-potency
+kind: rule:system
+name: Blood Potency
+summary: Updated Companion BP 0–10 progression covering Blood Surge, mending, Discipline bonuses, Rouse re-rolls, Bane Severity, and feeding penalties.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - core-rules
+  - blood-potency
+  - blood-surge
+  - bane-severity
+sources:
+  - book: Core Book
+    page: 215
+    pageEnd: 217
+  - book: Companion
+    page: 61
+    note: Increases Blood Surge and Bane Severity by +1 across BP tiers
+  - book: Companion
+    page: 63
+    note: Revised authoritative Blood Potency table
+errata:
+  - source: Companion
+    page: 61
+    summary: Increases Blood Surge by +1 at every BP tier (1–6 dice) and Bane Severity by +1 at BP 1–10 (0 at BP 0, 2–6 at BP 1–10). Thin-Bloods ignore Bane Severity unless cursed with Clan Curse.
+  - source: Companion
+    page: 63
+    summary: Publishes the updated Blood Potency 0–10 table replacing Core Book p. 216.
+mechanics:
+  topic: blood-potency
+  dicePools: []
+  relatedRules:
+    - v5:rule:generation
+    - v5:rule:gifts-of-the-blood
+    - v5:rule:slaking-hunger
+    - v5:effect:blood-surge
+    - v5:flaw:clan-curse-thin-blood
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Blood Potency reflects how thick and potent a vampire's vitae has become within their Generation bounds. Active vampires typically gain +1 dot per century; torpid vampires lose 1 dot per 50 years (never outside Generation caps).
+
+## System
+
+### Updated Blood Potency Table (Companion pp. 61, 63)
+
+| BP  | Blood Surge | Mend / Rouse | Discipline Bonus | Rouse Re-Roll   | Bane Severity | Feeding Penalty                                |
+| :-: | :---------: | :----------: | :--------------: | :-------------- | :-----------: | :--------------------------------------------- |
+|  0  |   +1 die    |    1 Sup.    |       None       | None            |       0       | None (Thin-Blood restrictions apply)           |
+|  1  |   +2 dice   |    1 Sup.    |       None       | Level 1         |       2       | None                                           |
+|  2  |   +2 dice   |    2 Sup.    |      +1 die      | Level 1         |       2       | Animal/bagged blood slakes half                |
+|  3  |   +3 dice   |    2 Sup.    |      +1 die      | Level 2 & below |       3       | Animal/bagged slakes none                      |
+|  4  |   +3 dice   |    3 Sup.    |     +2 dice      | Level 2 & below |       3       | Above + slake 1 less per human                 |
+|  5  |   +4 dice   |    3 Sup.    |     +2 dice      | Level 3 & below |       4       | Above + must drain/kill human below Hunger 2   |
+|  6  |   +4 dice   |    3 Sup.    |     +3 dice      | Level 3 & below |       4       | Animal/bagged none; slake 1 less; kill below 2 |
+|  7  |   +5 dice   |    3 Sup.    |     +3 dice      | Level 4 & below |       5       | Animal/bagged none; slake 2 less; kill below 2 |
+|  8  |   +5 dice   |    4 Sup.    |     +4 dice      | Level 4 & below |       5       | Animal/bagged none; slake 2 less; kill below 2 |
+|  9  |   +6 dice   |    4 Sup.    |     +4 dice      | Level 5 & below |       6       | Animal/bagged none; slake 2 less; kill below 3 |
+| 10  |   +6 dice   |    5 Sup.    |     +5 dice      | Level 5 & below |       6       | Animal/bagged none; slake 3 less; kill below 3 |
+
+<Callout type="note" title="Table Layout Note">
+  Both Core Book p. 216 and Companion p. 63 merge adjacent feeding-penalty text
+  across BP 6–7 and BP 8–9; consult the Storyteller for exact progression when
+  advancing elder SPCs above BP 5.
+</Callout>
+
+### Key Rules
+
+- **BP 0 (Thin-Bloods):** Heal as mortals (1 Superficial per Rouse Check), take 1 Superficial/turn in direct sunlight, cannot create Blood Bonds or ghouls, frenzy only by supernatural means, and ignore Bane Severity unless burdened by <RuleLink slug="v5:flaw:clan-curse-thin-blood" />.
+- **BP 6+:** Reserved primarily for Storyteller elders.
+- **Bonus stacking:** Discipline power bonuses apply only to pools directly using or aided by Disciplines, once per roll (see <RuleLink slug="v5:rule:discipline-rules" />).
+- See <RuleLink slug="v5:effect:blood-surge" /> and <RuleLink slug="v5:rule:generation" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

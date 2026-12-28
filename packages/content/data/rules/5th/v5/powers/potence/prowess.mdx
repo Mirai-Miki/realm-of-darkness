@@ -1,0 +1,82 @@
+---
+slug: v5:power:potence:prowess
+kind: v5:power
+name: Prowess
+summary: Add Potence to unarmed damage and Strength feats, plus half Potence (rounded up) to Melee damage.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - combat
+  - strength
+sources:
+  - book: Core Book
+    page: 264
+errata:
+  - source: Core Errata V5 2.0
+    page: 3
+    summary: Added half Potence rating (rounded up) to Melee weapon damage alongside full Potence for unarmed damage and Strength feats.
+mechanics:
+  discipline: v5:discipline:potence
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:potence:prowess:active
+    name: Prowess
+    description: Adds Potence rating to feats of Strength and unarmed damage, and half Potence (rounded up) to Melee damage.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - potence
+    sourceRef: Core Book p264; CE p3
+    modifiers:
+      - kind: roll
+        slug: prowess-strength-feats
+        label: Prowess (Strength Feats)
+        selectors:
+          - trait:attribute.strength
+        target: pool
+        op: add
+        value: "@sheet.disciplines.potence.rating"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:potence:prowess:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that surges vitae through the muscles for devastating blows and astonishing physical feats.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Add the user's full <RuleLink slug={frontmatter.mechanics.discipline} /> rating to unarmed damage values and to Strength feat rolls.
+- Add half the user's <RuleLink slug={frontmatter.mechanics.discipline} /> rating (rounded up) to Melee weapon damage.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

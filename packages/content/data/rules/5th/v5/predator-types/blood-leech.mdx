@@ -1,0 +1,66 @@
+---
+slug: v5:predator-type:blood-leech
+kind: v5:predator-type
+name: Blood Leech
+summary: Dangerous predator who exclusively drinks vitae from other vampires.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - core
+  - kindred
+sources:
+  - book: Core Book
+    page: 176
+  - book: Core Book
+    page: 307
+    note: Hunting pool guidance (printed as Headhunter prior to errata)
+errata:
+  - source: Core Errata V5 2.0
+    page: 5
+    summary: Updated Core Book p. 302 Predator Pool entry name from 'Headhunter' to 'Blood Leech' (printed under Hunting on Core Book p. 307).
+mechanics:
+  huntingPool:
+    attacker:
+      - Special (Storyteller-adjudicated)
+    note: Do not abstract vampire-on-vampire hunts into a single die roll.
+  disciplineChoices:
+    - v5:discipline:celerity
+    - v5:discipline:protean
+  specialtyChoices:
+    - Brawl (Kindred)
+    - Stealth (against Kindred)
+  humanityDelta: -1
+  bloodPotencyDelta: 1
+  grantsAdvantages: []
+  grantsFlaws:
+    - slug: v5:flaw:dark-secret
+      dots: 2
+      note: "Option A: Diablerist (choose Dark Secret or Shunned)"
+    - slug: v5:flaw:shunned
+      dots: 2
+      note: "Option B: Shunned instead of Dark Secret (Diablerist)"
+    - slug: v5:flaw:prey-exclusion
+      dots: 2
+      note: Mortals (rated 2 dots by this Predator Type)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Blood Leeches sustain themselves solely on Kindred vitae—earned as tribute, wrested by ambush, or extracted through blackmail—treating mortals as off-limits. Because most domains forbid preying on fellow vampires, this habit demands either ruthless leverage or extraordinary nerve.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Humanity:** {frontmatter.mechanics.humanityDelta} dot
+- **Blood Potency:** +{frontmatter.mechanics.bloodPotencyDelta} dot
+- **Flaws:** Take either <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**2 dots**, Diablerist) or <RuleLink slug={frontmatter.mechanics.grantsFlaws[1].slug} /> (**2 dots**), plus <RuleLink slug={frontmatter.mechanics.grantsFlaws[2].slug} /> (**2 dots**, mortals).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

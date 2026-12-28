@@ -1,0 +1,52 @@
+---
+slug: v5:power:auspex:share-the-senses
+kind: v5:power
+name: Share the Senses
+summary: Tap into one, several, or all senses of another mortal or vampire while keeping your own awareness.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - perception
+  - espionage
+sources:
+  - book: Core Book
+    page: 250
+mechanics:
+  discipline: v5:discipline:auspex
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Resolve
+        - Auspex
+      difficulty: 3
+      note: Raised by distance, distraction, or scarce traces of the user's Blood in the host.
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that links the vampire's mind to a target's sight, hearing, or other senses without blinding them to their own body.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Initiating on a stranger requires line of sight; targets carrying the user's Blood can be reached remotely.
+- Victims usually do not notice the link unless tipped off by <RuleLink slug="v5:power:auspex:sense-the-unseen" />, after which they may eject the spy by winning Wits + Resolve vs. Wits + Resolve (blocking new attempts until the next night).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

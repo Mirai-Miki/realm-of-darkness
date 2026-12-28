@@ -1,0 +1,94 @@
+---
+slug: v5:ritual:fire-in-the-blood
+kind: v5:ritual
+name: Fire in the Blood
+summary: Scorch a target's blood sample remotely to inflict Superficial Health damage, wracking Physical penalties, and a Kindred Rouse Check.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-3
+  - combat
+  - debuff
+sources:
+  - book: Players Guide
+    page: 100
+    pageEnd: 101
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 3
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - Sample of the target's blood
+    - "Visual depiction of the target (photo, painting, video, or direct presence)"
+    - Red wax candle or iron lighter
+  process: "Focus on the target's image (or person) while heating their blood sample inside a dish, vial, or bottle over the flame."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      defender:
+        - Resolve
+        - Occult
+      note: "Target resists with Resolve + Fortitude if possessing Fortitude"
+  duration:
+    kind: scene
+    label: Instant damage; pain penalty lasts remainder of the scene
+effects:
+  - slug: v5:ritual:fire-in-the-blood:active
+    name: Fire in the Blood (Pain)
+    description: Inflicts -2 dice on Physical pools for the rest of the scene (-3 on a critical win).
+    category: debuff
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - ritual
+      - blood-sorcery
+      - debuff
+    sourceRef: Players Guide pp100-101
+    modifiers:
+      - kind: roll
+        slug: fire-in-the-blood-physical-penalty
+        label: Fire in the Blood
+        selectors:
+          - category:physical
+        target: pool
+        op: add
+        value: -2
+        applicationMode: auto
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: other
+    definitionRef:
+      source: content
+      refId: v5:ritual:fire-in-the-blood:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> affliction ritual resembling a long-range, non-lethal cousin of <RuleLink slug="v5:power:blood-sorcery:cauldron-of-blood" /> designed to cripple rather than kill.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Contest:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** A sample of the target's blood, a likeness (or direct sight), and either a red wax candle or iron lighter.
+- **Process:** {frontmatter.mechanics.process}
+- Each point of winning margin inflicts 1 Superficial Health damage and imposes a two-dice penalty on Physical pools for the scene (three-dice penalty on a critical win).
+- Vampires struck must also perform a Rouse Check due to boiled vitae. Targets can suffer this ritual only once per night.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

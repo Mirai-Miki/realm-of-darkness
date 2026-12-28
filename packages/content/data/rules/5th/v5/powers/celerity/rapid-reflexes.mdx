@@ -1,0 +1,44 @@
+---
+slug: v5:power:celerity:rapid-reflexes
+kind: v5:power
+name: Rapid Reflexes
+summary: Ignore cover penalties when dodging ranged fire and perform one small minor action each turn for free.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+sources:
+  - book: Core Book
+    page: 253
+mechanics:
+  discipline: v5:discipline:celerity
+  level: 1
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power tuning perception and muscle memory to react instantaneously to arrows, gunfire, and shifting fights.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Suffer no defense-pool penalty for lacking cover against Firearms attacks.
+- Once per turn, perform a minor action worth up to 2 dice (such as drawing or reloading a weapon) without penalty.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

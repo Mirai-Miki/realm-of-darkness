@@ -1,0 +1,91 @@
+---
+slug: v5:power:potence:spark-of-rage
+kind: v5:power
+name: Spark of Rage
+summary: Add Potence to efforts inciting violence, or contest a vampire to trigger a fury frenzy test.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - amalgam
+  - frenzy
+  - social
+sources:
+  - book: Core Book
+    page: 265
+mechanics:
+  discipline: v5:discipline:potence
+  level: 3
+  passive: false
+  amalgam:
+    discipline: v5:discipline:presence
+    level: 3
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Potence
+      defender:
+        - Composure
+        - Intelligence
+      note: Contest against another vampire; winning forces a fury frenzy test at Difficulty 3.
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:potence:spark-of-rage:active
+    name: Spark of Rage
+    description: Adds Potence rating to attempts to provoke individuals or crowds into violence.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - potence
+    sourceRef: Core Book p265
+    modifiers:
+      - kind: roll
+        slug: spark-of-rage-incite
+        label: Spark of Rage
+        selectors:
+          - action:incite-violence
+        target: pool
+        op: add
+        value: "@sheet.disciplines.potence.rating"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:potence:spark-of-rage:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} that fans resentment into brawls, riots, or vampiric frenzy.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Amalgam:** <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- While active, add the user's <RuleLink slug={frontmatter.mechanics.discipline} /> rating to any test meant to push a person or crowd into violence.
+- Against a vampire, win the listed contest to force the target into a fury frenzy test at Difficulty 3.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

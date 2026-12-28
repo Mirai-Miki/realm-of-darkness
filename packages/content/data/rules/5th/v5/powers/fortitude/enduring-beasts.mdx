@@ -1,0 +1,58 @@
+---
+slug: v5:power:fortitude:enduring-beasts
+kind: v5:power
+name: Enduring Beasts
+summary: Grant extra Health boxes equal to Fortitude to your famulus or Animalism-controlled beasts.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - amalgam
+  - defense
+sources:
+  - book: Core Book
+    page: 258
+    pageEnd: 259
+mechanics:
+  discipline: v5:discipline:fortitude
+  level: 2
+  passive: false
+  amalgam:
+    discipline: v5:discipline:animalism
+    level: 1
+  prerequisites: []
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: Free for a famulus; one Rouse Check for other animals
+  dicePools:
+    - attacker:
+        - Stamina
+        - Animalism
+      difficulty: 3
+      note: Non-famulus animals; fortify one animal per point of margin
+  duration:
+    kind: scene
+    label: One scene
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} projecting unnatural durability into animals touched by your <RuleLink slug={frontmatter.mechanics.amalgam.discipline} />.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool (other animals):** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Each fortified beast gains bonus Health levels matching your <RuleLink slug={frontmatter.mechanics.discipline} /> rating.
+- Applying this power to a famulus succeeds automatically without cost; other animals require the Rouse Check and roll.
+- When the effect fades, drop unmarked Health boxes first, which may kill badly injured creatures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

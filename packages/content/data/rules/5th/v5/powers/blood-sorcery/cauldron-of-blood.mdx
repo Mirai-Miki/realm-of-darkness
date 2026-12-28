@@ -1,0 +1,55 @@
+---
+slug: v5:power:blood-sorcery:cauldron-of-blood
+kind: v5:power
+name: Cauldron of Blood
+summary: Touch a victim to boil the blood inside their veins, risking Stains for massive Aggravated damage.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - sorcery
+  - offense
+sources:
+  - book: Core Book
+    page: 274
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: Also inflicts one or more Stains
+  dicePools:
+    - attacker:
+        - Resolve
+        - Blood Sorcery
+      defender:
+        - Composure
+        - Occult
+      note: Fortitude substitutes for Occult on defense
+  duration:
+    kind: turn
+    label: One turn
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that violently superheats a victim's own blood through direct touch, causing devastating harm and moral taint.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Pay the Rouse Check and take at least 1 Stain, then touch the target (Dexterity + Athletics in combat) and roll the contest.
+- Winning inflicts the margin in Aggravated Health damage; mortals taking at least 1 point perish in agony.
+- Vampires damaged by this power also gain 1 Hunger per point inflicted, capped at Hunger 5.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

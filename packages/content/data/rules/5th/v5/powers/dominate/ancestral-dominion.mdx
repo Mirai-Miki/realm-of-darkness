@@ -1,0 +1,59 @@
+---
+slug: v5:power:dominate:ancestral-dominion
+kind: v5:power
+name: Ancestral Dominion
+summary: Transmit silent Dominate commands to a lineage descendant through shared blood alone.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - command
+sources:
+  - book: Players Guide
+    page: 74
+mechanics:
+  discipline: v5:discipline:dominate
+  level: 4
+  passive: false
+  amalgam:
+    discipline: v5:discipline:blood-sorcery
+    level: 2
+  prerequisites:
+    - v5:power:dominate:mesmerize
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Dominate
+      defender:
+        - Resolve
+        - Occult
+      note: Target gains +1 resistance die per Generation step separating them from the user
+  duration:
+    kind: scene
+    label: Until completed or scene ends
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> amalgam with <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level} allowing an elder to direct a descendant's actions via Blood resonance without gaze or speech.
+
+## System
+
+- **Prerequisite:** <RuleLink slug="v5:power:dominate:mesmerize" />
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Bypasses eye contact and vocal commands, though targets immediately sense an ancestor's intrusion and standard self-harm restrictions still apply.
+- For each Generation dividing you from the descendant, add one extra die to their defense pool.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

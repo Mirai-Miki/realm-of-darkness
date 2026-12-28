@@ -1,0 +1,58 @@
+---
+slug: v5:ritual:illuminate-the-trail-of-prey
+kind: v5:ritual
+name: Illuminate the Trail of Prey
+summary: Burn a blood-soaked satin ribbon to reveal a glowing path marking a known target's movements over the past 24 hours.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-2
+  - tracking
+sources:
+  - book: Core Book
+    page: 277
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 2
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - White satin ribbon
+  process: "Saturate the ribbon in the caster's vitae and light it so it burns down like a fuse."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 3
+    - attacker:
+        - Intelligence
+        - Survival
+      note: "Follow the illuminated path; Difficulty = 6 minus the Ritual roll margin"
+  duration:
+    kind: night
+    label: One night (two nights on a critical win)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ritual revealing the recent passage of a chosen individual as a faint luminescence visible solely to the caster.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Casting Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Tracking Roll:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Ingredients:** A length of white satin ribbon.
+- **Process:** {frontmatter.mechanics.process}
+- On a win, the wet ribbon ignites and vanishes in flame, exposing the route traveled over the last 24 hours by a person whose face the caster recognizes.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

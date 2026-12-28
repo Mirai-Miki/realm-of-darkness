@@ -1,0 +1,71 @@
+---
+slug: v5:power:potence:soaring-leap
+kind: v5:power
+name: Soaring Leap
+summary: Jump three times Potence in meters vertically or five times horizontally without a running start.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - mobility
+  - passive
+sources:
+  - book: Core Book
+    page: 264
+mechanics:
+  discipline: v5:discipline:potence
+  level: 1
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects:
+  - slug: v5:power:potence:soaring-leap:active
+    name: Soaring Leap
+    description: Grants standing vertical leaps of 3× Potence meters and horizontal leaps of 5× Potence meters.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - potence
+    sourceRef: Core Book p264
+    modifiers:
+      - kind: grant
+        slug: soaring-leap-tag
+        grantType: tag
+        target: power:potence:soaring-leap
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:potence:soaring-leap:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power channeling inhuman force through the legs for explosive standing jumps.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Leap vertically up to 3 meters per dot of <RuleLink slug={frontmatter.mechanics.discipline} />.
+- Leap horizontally up to 5 meters per dot of <RuleLink slug={frontmatter.mechanics.discipline} />.
+- No running start is required to achieve either distance.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

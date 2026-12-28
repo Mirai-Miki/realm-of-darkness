@@ -1,0 +1,45 @@
+---
+slug: v5:merit:vessel-recognition
+kind: v5:merit
+name: Vessel Recognition
+summary: Smell whether a mortal was recently fed on—or regularly tapped as a Herd.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - merit
+  - feeding
+sources:
+  - book: Players Guide
+    page: 118
+    pageEnd: 119
+mechanics:
+  category: merit
+  group: feeding
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools:
+    - attacker:
+        - Resolve
+        - Awareness
+      difficulty: 2
+      note: Critical win identifies repeated feeding (likely someone's Herd).
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A practiced scent memory lets the vampire spot mortals already claimed as another Kindred's feeding ground.
+
+## System
+
+- Roll <DicePool pool={frontmatter.mechanics.dicePools[0]} /> to detect whether a mortal has been fed upon recently.
+- A **critical win** reveals whether the feeding appears habitual, suggesting the vessel belongs to a Herd.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

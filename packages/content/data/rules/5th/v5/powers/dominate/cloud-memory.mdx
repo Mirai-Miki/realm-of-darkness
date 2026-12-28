@@ -1,0 +1,53 @@
+---
+slug: v5:power:dominate:cloud-memory
+kind: v5:power
+name: Cloud Memory
+summary: Erase the target's recollection of the current moment and the preceding few minutes.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - memory
+sources:
+  - book: Core Book
+    page: 256
+mechanics:
+  discipline: v5:discipline:dominate
+  level: 1
+  passive: false
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools:
+    - attacker:
+        - Charisma
+        - Dominate
+      defender:
+        - Wits
+        - Resolve
+      note: Required only against resisting targets or vampires
+  duration:
+    kind: permanent
+    label: Indefinitely
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that wipes a subject's immediate short-term recall to conceal brief encounters or sloppy feedings.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Speaking a brief dismissal word while holding gaze removes the present instant and several prior minutes from memory.
+- Unprepared mortals succumb automatically; resisting targets and Kindred trigger the contested roll.
+- No replacement recollection is fabricated, so careful questioning can expose an unexplained gap in time.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

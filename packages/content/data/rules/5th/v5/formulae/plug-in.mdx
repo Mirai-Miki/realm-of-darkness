@@ -1,0 +1,55 @@
+---
+slug: v5:formula:plug-in
+kind: v5:formula
+name: Plug-In
+summary: Channel low-voltage electrical current through touch to power lamps or small electronics.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - utility
+sources:
+  - book: Players Guide
+    page: 103
+    pageEnd: 104
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 1
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "Alchemist's Blood"
+    - "Sanguine human blood"
+    - "Liquid nitrogen"
+    - "Tungsten shavings"
+    - "Broken battery"
+  dicePools:
+    - attacker:
+        - Resolve
+        - Thin-Blood Alchemy
+      difficulty: 2
+      note: "Generate touch-based electrical current"
+  duration:
+    kind: special
+    label: "One scene (lighting) or until half battery charge (devices)"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that conducts a gentle electrical charge across the alchemist's skin to operate compact hardware.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Roll <DicePool pool={frontmatter.mechanics.dicePools[0]} />. Success lets the user energize bulbs, phones, or laptops solely through physical contact; power cuts off when touch breaks.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

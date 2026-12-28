@@ -1,0 +1,62 @@
+---
+slug: v5:rule:slaking-hunger
+kind: rule:system
+name: Slaking Hunger
+summary: Feeding sources, Hunger slaked, feeding durations, harmful drinks, animal/bagged blood limits, and vampire-on-vampire feeding.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - core-rules
+  - hunger
+  - feeding
+sources:
+  - book: Core Book
+    page: 211
+    pageEnd: 213
+mechanics:
+  topic: feeding
+  dicePools:
+    - attacker:
+        - Strength
+        - Stamina
+      note: Mortal survival roll after a harmful drink; Difficulty equals Hunger slaked.
+  relatedRules:
+    - v5:rule:hunger-and-rouse
+    - v5:rule:blood-potency
+    - v5:rule:blood-bonds
+    - v5:rule:resonance
+    - v5:merit:iron-gullet
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Consuming blood directly reduces Hunger by fixed increments. Reaching Hunger `0` always requires draining and killing a human vessel.
+
+## System
+
+### Feeding Sources
+
+| Source                             | Hunger Slaked | Time            | Notes                                                                               |
+| :--------------------------------- | :-----------: | :-------------- | :---------------------------------------------------------------------------------- |
+| Several small animals (cats, rats) |       1       | 1 scene         | No effect above BP 2                                                                |
+| Medium animal (dog, raccoon)       |       1       | 1 turn          | Animal Resonance; no Dyscrasia                                                      |
+| Large animal (horse)               |       2       | 1 scene         | Animal Resonance; no Dyscrasia                                                      |
+| Unprocessed blood bag              |       1       | 1 turn          | No Resonance; no effect above BP 2                                                  |
+| Sip from human                     |       1       | 3 turns         | Includes closing wound                                                              |
+| Max safe human drink               |       2       | 1 scene         | Includes closing wound                                                              |
+| Harmful human drink                |      1–4      | 1 turn / Hunger | Aggravated = Hunger slaked; mortal rolls `Str + Sta` vs. Difficulty = Hunger slaked |
+| Draining and killing a human       |       5       | 5 turns         | Sole path to Hunger 0                                                               |
+
+### Special Feeding Limits
+
+- **Processed/bagged blood:** Fractionated or preserved blood sustains no Hunger unless the vampire possesses <RuleLink slug="v5:merit:iron-gullet" />. Blood stored over ~15 minutes loses Resonance.
+- **Animal blood:** Rarely non-lethal; never holds Dyscrasias; ceases to slake Hunger above Blood Potency 2.
+- **Feeding on vampires:** Slakes 1 Hunger per 1 Hunger inflicted on the donor. If the donor's Blood Potency is **2+ higher**, slake 2 per 1 inflicted; if **2+ lower**, slake 1 per 2 inflicted. Risks forming a <RuleLink slug="v5:rule:blood-bonds" />.
+- Higher Blood Potency imposes extra feeding penalties (see <RuleLink slug="v5:rule:blood-potency" />).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

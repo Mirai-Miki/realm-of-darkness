@@ -1,0 +1,18 @@
+---
+title: V5 Disciplines
+description: "Directory of Vampire: The Masquerade 5th Edition disciplines and powers."
+---
+
+import { RuleKind } from "@realm/common";
+import RuleTable from "../../../../components/rules/RuleTable.astro";
+import { getV5Rules } from "../../../../lib/rules";
+
+export const disciplines = await getV5Rules(RuleKind.V5Discipline);
+
+Each Discipline page presents its resonance, Masquerade threat, associated clans, and expandable Level 1–5 powers.
+
+<RuleTable
+  entries={disciplines}
+  metaLabel="Category"
+  emptyMessage="No V5 disciplines have been compiled yet."
+/>

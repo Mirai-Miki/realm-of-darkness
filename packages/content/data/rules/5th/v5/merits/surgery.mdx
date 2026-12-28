@@ -1,0 +1,70 @@
+---
+slug: v5:merit:surgery
+kind: v5:merit
+name: Surgery
+summary: Add +2 dice to Medicine and related procedures inside the haven.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - merit
+  - haven
+sources:
+  - book: Core Book
+    page: 189
+mechanics:
+  category: merit
+  group: haven
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:merit:surgery
+    name: Surgery
+    description: Add two dice to Medicine and related surgical tests conducted in the haven.
+    category: merit
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - merit
+      - haven
+    sourceRef: Core Book p189
+    modifiers:
+      - kind: roll
+        slug: surgery-medicine-bonus
+        label: Surgery (In Haven)
+        selectors:
+          - trait:skill.medicine
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:merit:surgery
+---
+
+## Overview
+
+A sterile room outfitted like a field clinic enables invasive medical work safely behind closed doors.
+
+## System
+
+- Unavailable in small (1-dot) havens.
+- Add **+2 dice** to appropriate medical pools—typically **Medicine**—performed inside the haven.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

@@ -1,0 +1,78 @@
+---
+slug: v5:merit:beautiful
+kind: v5:merit
+name: Beautiful
+summary: Add one die to appropriate Social pools when the character is visible.
+edition: 5th
+splats:
+  - vampire5th
+  - ghoul5th
+  - human5th
+tags:
+  - merit
+  - looks
+sources:
+  - book: Core Book
+    page: 179
+mechanics:
+  category: merit
+  group: looks
+  dots:
+    - 2
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith:
+    - v5:merit:stunning
+    - v5:flaw:ugly
+    - v5:flaw:repulsive
+  dicePools: []
+effects:
+  - slug: v5:merit:beautiful
+    name: Beautiful
+    description: Add one die to appropriate Social dice pools when the character can be seen.
+    category: merit
+    splats:
+      - vampire5th
+      - ghoul5th
+      - human5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - merit
+      - looks
+    sourceRef: Core Book p179
+    modifiers:
+      - kind: roll
+        slug: beautiful-social-bonus
+        label: Beautiful
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:merit:beautiful
+---
+
+## Overview
+
+Strikingly attractive features tilt first impressions and visible social exchanges in the character's favor.
+
+## System
+
+- Grants **+1 die** to relevant Social dice pools whenever others can see the character.
+- The Storyteller decides which rolls or Social conflicts benefit from appearance.
+- Mutually exclusive with other core Looks traits (<RuleLink slug="v5:merit:stunning" />, <RuleLink slug="v5:flaw:ugly" />, and <RuleLink slug="v5:flaw:repulsive" />).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

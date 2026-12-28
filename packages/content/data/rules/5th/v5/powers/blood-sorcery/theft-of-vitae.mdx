@@ -1,0 +1,53 @@
+---
+slug: v5:power:blood-sorcery:theft-of-vitae
+kind: v5:power
+name: Theft of Vitae
+summary: Open a distant mortal's artery to pull an ecstatic stream of blood directly through the air.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - sorcery
+  - feeding
+sources:
+  - book: Core Book
+    page: 274
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 4
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Wits
+        - Blood Sorcery
+      defender:
+        - Wits
+        - Occult
+  duration:
+    kind: special
+    label: One feeding
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that siphons a mortal's blood across a room while keeping them dazed by the Kiss and erasing the wound afterward.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Beckon toward a visible mortal and win the contest to rupture an artery and feed from afar (sealed full-body gear traps the blood inside the suit instead).
+- While channeling the stream, the caster may take no other actions, draining at double normal speed (triple speed on a critical win).
+- The arterial tear closes cleanly when feeding ends, though the spectacle poses a severe Masquerade hazard while underway.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

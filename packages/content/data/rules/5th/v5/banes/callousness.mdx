@@ -1,0 +1,69 @@
+---
+slug: v5:bane:callousness
+kind: v5:bane
+name: Callousness
+summary: Subtract Bane Severity from Remorse rolls (minimum one die).
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - variant-bane
+  - lasombra
+sources:
+  - book: Players Guide
+    page: 57
+mechanics:
+  clan: v5:clan:lasombra
+  variant: alternate
+  scalesWithBaneSeverity: true
+  dicePools: []
+effects:
+  - slug: v5:bane:callousness
+    name: Callousness
+    description: Subtract Bane Severity from Remorse dice pools (minimum one die).
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+      - variant-bane
+      - lasombra
+    sourceRef: Players Guide p57
+    modifiers:
+      - kind: roll
+        slug: callousness-remorse-penalty
+        label: Callousness (Remorse)
+        selectors:
+          - roll:remorse
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: auto
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:bane:callousness
+---
+
+## Overview
+
+An optional alternate Bane for <RuleLink slug={frontmatter.mechanics.clan} /> reflecting a cold detachment that steadily erodes their grip on Humanity.
+
+## System
+
+- Subtract **Bane Severity** dice from every Remorse roll.
+- This penalty never lowers the Remorse pool below 1 die.
+- Fits Humanity-centered or historical games replacing <RuleLink slug="v5:bane:distorted-image" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

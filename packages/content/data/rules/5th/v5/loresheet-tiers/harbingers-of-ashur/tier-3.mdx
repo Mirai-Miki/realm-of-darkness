@@ -1,0 +1,68 @@
+---
+slug: v5:loresheet-tier:harbingers-of-ashur:tier-3
+kind: v5:loresheet-tier
+name: The White Mask
+summary: Add three dice on social rolls with Harbingers and two dice with other Hecata.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - hecata
+  - bloodline
+  - social
+sources:
+  - book: Players Guide
+    page: 226
+mechanics:
+  loresheet: v5:loresheet:harbingers-of-ashur
+  level: 3
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:harbingers-of-ashur:tier-3:bonus
+    name: The White Mask
+    description: Add 2 dice on social rolls with Hecata (3 dice with fellow Harbingers).
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - hecata
+      - social
+    sourceRef: Players Guide p226
+    modifiers:
+      - kind: roll
+        slug: white-mask-social-bonus
+        label: The White Mask
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:harbingers-of-ashur:tier-3:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> granting a pristine white mask once worn by a revered fallen elder.
+
+## System
+
+- Add 3 bonus dice to any social pool directed at another Harbinger.
+- Add 2 bonus dice to any social pool directed at other members of Clan Hecata.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

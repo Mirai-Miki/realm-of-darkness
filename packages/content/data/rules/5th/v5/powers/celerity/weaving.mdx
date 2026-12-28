@@ -1,0 +1,80 @@
+---
+slug: v5:power:celerity:weaving
+kind: v5:power
+name: Weaving
+summary: Avoid multiple-attacker dodge penalties against ranged fire and add Celerity to every ranged dodge pool.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+sources:
+  - book: Players Guide
+    page: 72
+mechanics:
+  discipline: v5:discipline:celerity
+  level: 3
+  passive: false
+  prerequisites:
+    - v5:power:celerity:rapid-reflexes
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: scene
+    label: One scene
+effects:
+  - slug: v5:power:celerity:weaving:active
+    name: Weaving
+    description: Adds Celerity rating to Dexterity + Athletics dodges against ranged attacks and removes multiple-attacker decay.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - celerity
+      - defense
+    sourceRef: Players Guide p72
+    modifiers:
+      - kind: roll
+        slug: weaving-ranged-dodge-bonus
+        label: Weaving (ranged defense)
+        selectors:
+          - action:dodge
+        target: pool
+        op: add
+        value: "@sheet.disciplines.celerity.rating"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:celerity:weaving:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that lets the vampire sidestep hails of bullets and thrown blades as though they crept through air.
+
+## System
+
+- **Prerequisite:** <RuleLink slug={frontmatter.mechanics.prerequisites[0]} />
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Ignore shrinking dice pools when dodging multiple ranged attacks with Dexterity + Athletics during the scene.
+- Add the character's <RuleLink slug={frontmatter.mechanics.discipline} /> rating to all such ranged defense tests while active.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

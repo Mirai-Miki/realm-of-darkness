@@ -1,0 +1,80 @@
+---
+slug: v5:power:obfuscate:ghost-in-the-machine
+kind: v5:power
+name: Ghost in the Machine
+summary: Extend Obfuscate through live electronic feeds, blur recordings, and confound sensors.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - stealth
+  - passive
+sources:
+  - book: Core Book
+    page: 262
+mechanics:
+  discipline: v5:discipline:obfuscate
+  level: 3
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+    note: No additional cost
+  dicePools: []
+  duration:
+    kind: special
+    label: As power used
+effects:
+  - slug: v5:power:obfuscate:ghost-in-the-machine:passive
+    name: Ghost in the Machine
+    description: Grants +3 dice when bypassing automated electronic surveillance and countermeasures.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - obfuscate
+    sourceRef: Core Book p262
+    modifiers:
+      - kind: roll
+        slug: ghost-in-the-machine-surveillance-bonus
+        label: Ghost in the Machine
+        selectors:
+          - action:stealth
+          - trait:skill.stealth
+          - trait:skill.technology
+        target: pool
+        op: add
+        value: 3
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:obfuscate:ghost-in-the-machine:passive
+---
+
+## Overview
+
+A passive Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> enhancement causing digital cameras, live monitors, and automated security gear to glitch or ignore your veiled form.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Anyone watching a live feed treats you identically to being physically in the room under <RuleLink slug={frontmatter.mechanics.discipline} />.
+- Saved photos, video, and recordings blur your silhouette, imposing **+3 Difficulty** on identification checks.
+- Gain **+3 dice** on tests to evade automated electronic monitoring and countermeasures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,49 @@
+---
+slug: v5:formula:short-circuit
+kind: v5:formula
+name: Short Circuit
+summary: Silently overload electrical circuits, batteries, or building power via direct touch.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - formula
+  - alchemy
+  - thin-blood
+  - utility
+  - sabotage
+sources:
+  - book: Players Guide
+    page: 105
+mechanics:
+  discipline: v5:discipline:thin-blood-alchemy
+  level: 4
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "Alchemist's Blood"
+    - "Melancholic human blood"
+    - "Battery acid"
+    - "Salt water"
+  dicePools: []
+  duration:
+    kind: instant
+    label: "Instant"
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that surges destructive interference into powered hardware, disabling batteries, fuses, or entire grids on contact.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Touching an electrical device or conductive surface wired into it silently and automatically shorts it out—blacking out a structure via a wall outlet or killing a vehicle by brushing its chassis.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

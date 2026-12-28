@@ -1,0 +1,51 @@
+---
+slug: v5:power:dominate:rationalize
+kind: v5:power
+name: Rationalize
+summary: Convince Dominate victims that every compelled act sprang from their own free will.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - memory
+sources:
+  - book: Core Book
+    page: 257
+mechanics:
+  discipline: v5:discipline:dominate
+  level: 4
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+    note: No additional cost
+  dicePools:
+    - attacker:
+        - Wits
+        - Awareness
+      difficulty: 5
+      note: Victim roll if pressed hard to explain absurd behavior
+  duration:
+    kind: permanent
+    label: Indefinitely
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A passive Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power causing victims to justify bizarre compelled deeds as intentional personal choices.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Challenging Rationalization:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Subjects staunchly defend actions performed under your control, though repeated manipulation can inflict lasting psychological strain.
+- Only vigorous questioning permits a victim to roll for doubt and glimpse the truth behind their conduct.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

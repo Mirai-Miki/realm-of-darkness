@@ -14,7 +14,7 @@ import {
 } from "../src";
 
 describe("Static Content Effect Loader (@realm/content)", () => {
-  it("loads all seeded official effects from collections/mechanics/", () => {
+  it("loads all seeded official effects from data/rules/", () => {
     const effects = loadAllStaticEffects();
 
     expect(effects.has("v5:bane:aesthetic-fixation")).toBe(true);

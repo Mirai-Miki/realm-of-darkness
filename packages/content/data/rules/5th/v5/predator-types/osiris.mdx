@@ -1,0 +1,62 @@
+---
+slug: v5:predator-type:osiris
+kind: v5:predator-type
+name: Osiris
+summary: Charismatic figurehead who feeds off devoted fans, congregants, or cultists.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-type
+  - core
+  - social
+sources:
+  - book: Core Book
+    page: 177
+  - book: Core Book
+    page: 307
+    note: Hunting pool
+  - book: Players Guide
+    page: 107
+    note: Banu Haqim Blood Sorcery access
+mechanics:
+  huntingPool:
+    attacker:
+      - Manipulation or Intimidation
+      - Subterfuge or Fame
+    note: Core Book specifies Manipulation + Subterfuge or Intimidation + Fame (using the Skill tied to your renown).
+  disciplineChoices:
+    - v5:discipline:blood-sorcery
+    - v5:discipline:presence
+  specialtyChoices:
+    - Occult (Specific Tradition)
+    - Performance (Specific Entertainment Field)
+  humanityDelta: 0
+  bloodPotencyDelta: 0
+  grantsAdvantages:
+    - slug: v5:background:fame
+      note: Split 3 dots total between Fame and Herd
+    - slug: v5:background:herd
+      note: Split 3 dots total between Fame and Herd
+  grantsFlaws:
+    - slug: v5:flaw:enemies
+      note: Split 2 dots total between Enemies and Mythic Flaws
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Osiris predators cultivate celebrity or spiritual devotion—leading a fanbase, congregation, or niche community that willingly grants access to blood. Such visibility eases feeding at the cost of constant scrutiny from mortal officials, religious rivals, and the Camarilla.
+
+## System
+
+- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
+- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> (<RuleLink slug="v5:clan:tremere" /> or <RuleLink slug="v5:clan:banu-haqim" /> only) or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
+- **Advantages:** Divide **3 dots** between <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> and <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} />.
+- **Flaws:** Divide **2 dots** between <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> and Mythic Flaws (<RuleLink slug="v5:flaw:folkloric-bane" />, <RuleLink slug="v5:flaw:folkloric-block" />, <RuleLink slug="v5:flaw:stake-bait" />, or <RuleLink slug="v5:flaw:stigmata" />).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

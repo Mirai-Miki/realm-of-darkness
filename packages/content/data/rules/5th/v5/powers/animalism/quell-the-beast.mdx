@@ -1,0 +1,52 @@
+---
+slug: v5:power:animalism:quell-the-beast
+kind: v5:power
+name: Quell the Beast
+summary: Suppress a target's inner Beast via eye contact, leaving mortals lethargic and blocking vampire Blood Surges and messy criticals.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - control
+sources:
+  - book: Core Book
+    page: 246
+mechanics:
+  discipline: v5:discipline:animalism
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Charisma
+        - Animalism
+      defender:
+        - Stamina
+        - Resolve
+  duration:
+    kind: special
+    label: One scene (mortals) or margin + 1 turns (vampires)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that stares down a victim's drives, driving mortals into passivity and temporarily silencing a vampire's Beast.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Against a mortal, a win forces severe apathy for the scene; they act solely for immediate survival.
+- Against a vampire, a win blocks Blood Surges and messy criticals for one turn plus the win margin; a critical win also terminates an ongoing frenzy.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

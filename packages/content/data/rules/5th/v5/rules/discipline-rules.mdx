@@ -1,0 +1,57 @@
+---
+slug: v5:rule:discipline-rules
+kind: rule:system
+name: Discipline Rules
+summary: Learning Disciplines, selecting powers, activation cadence, Amalgam prerequisites, and errata bonus-stacking rules.
+edition: 5th
+splats:
+  - vampire5th
+  - ghoul5th
+tags:
+  - core-rules
+  - disciplines
+  - amalgams
+sources:
+  - book: Core Book
+    page: 244
+  - book: Core Errata V5 2.0
+    page: 3
+    note: Blood Potency and Intense Temperament bonus restriction and single-stack rule
+  - book: Core Errata V5 2.0
+    page: 4
+    note: Blood Sorcery ghouls/Thin-Bloods gain powers only, not Rituals
+errata:
+  - source: Core Errata V5 2.0
+    page: 3
+    summary: Restricts Blood Potency and Intense Temperament bonuses strictly to rolls directly using or aided by Disciplines, adding the bonus only once even when multiple Disciplines contribute.
+  - source: Core Errata V5 2.0
+    page: 4
+    summary: Clarifies that Blood Sorcery ghouls and Thin-Bloods drinking Sanguine temperament gain temporary powers only, never Rituals.
+mechanics:
+  topic: disciplines
+  dicePools: []
+  relatedRules:
+    - v5:rule:blood-potency
+    - v5:rule:resonance
+    - v5:rule:experience-and-improvement
+    - v5:effect:intense-temperament
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Disciplines are rated 1–5 dots. Each dot unlocks one chosen power at that level or lower, so a vampire normally knows exactly as many powers as dots in a Discipline (except separate Rituals, Ceremonies, and Formulae).
+
+## System
+
+- **Learning:** Spend XP (see <RuleLink slug="v5:rule:experience-and-improvement" />) after feeding on matching <RuleLink slug="v5:rule:resonance" />. Unlocking a new out-of-clan Discipline also requires tasting vitae from a user of that Discipline.
+- **Selecting powers:** When gaining dot _N_, choose one power of level _N_ or lower that you meet all prerequisites for.
+- **Amalgam powers:** Require dots in a second Discipline alongside the primary rating and count as belonging to **both** Disciplines.
+- **Activation cadence:** Up to **one** Discipline power may be activated per turn, normally without overt action or retroactive interruption. Unlimited powers may remain active concurrently.
+- **Bonus stacking (Errata):** Add `floor(Blood Potency / 2)` (and <RuleLink slug="v5:effect:intense-temperament" /> when matching) **only** to pools directly using a Discipline as a Trait or directly benefiting from a Discipline adding dice. When several Disciplines bolster the same roll, apply each bonus **only once**.
+- **Sorcery restriction (Errata):** Temporary access granted to ghouls or Thin-Bloods confers powers only—never Rituals.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

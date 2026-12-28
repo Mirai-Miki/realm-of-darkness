@@ -1,0 +1,47 @@
+---
+slug: v5:power:blood-sorcery:corrosive-vitae
+kind: v5:power
+name: Corrosive Vitae
+summary: Turn spilled vitae acidic so it eats through inanimate materials over several minutes.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - sorcery
+  - utility
+sources:
+  - book: Core Book
+    page: 272
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 1
+  passive: false
+  prerequisites: []
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: One or more Rouse Checks
+  dicePools: []
+  duration:
+    kind: special
+    label: About 5 minutes to corrode
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that alters shed blood into a caustic fluid capable of dissolving nonliving objects.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Spend one turn concentrating to push vitae from an open wound onto an inanimate target (undead flesh is unaffected); no skill test is needed.
+- Each Rouse Check eats away roughly 35 cm in every direction over about five minutes, taking longer on soft metals such as copper or cast iron.
+- Steel and hardened alloys only pit and scar; whether they weaken enough to snap (for example, chains) is up to the Storyteller.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

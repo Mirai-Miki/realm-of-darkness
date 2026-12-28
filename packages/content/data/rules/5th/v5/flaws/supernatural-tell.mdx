@@ -1,0 +1,69 @@
+---
+slug: v5:flaw:supernatural-tell
+kind: v5:flaw
+name: Supernatural Tell
+summary: Other supernatural beings notice you easily; lose two dice on Stealth pools against them.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - thin-blood
+sources:
+  - book: Players Guide
+    page: 135
+mechanics:
+  category: flaw
+  group: thin-blood
+  dots:
+    - 1
+  thinBloodOnly: true
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:supernatural-tell
+    name: Supernatural Tell
+    description: Subtract two dice from Stealth and similar concealment pools against supernatural foes.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - thin-blood
+    sourceRef: Players Guide p135
+    modifiers:
+      - kind: roll
+        slug: supernatural-tell-stealth-penalty
+        label: Supernatural Tell
+        selectors:
+          - trait:skill.stealth
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:supernatural-tell
+---
+
+## Overview
+
+A zero-dot <RuleLink slug="v5:clan:thin-blood" /> Flaw (balancing one Thin-Blood Merit) broadcasting your presence to occult senses.
+
+## System
+
+- Subtract **2 dice** from **Stealth** and comparable concealment tests against vampires or other supernatural opponents.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

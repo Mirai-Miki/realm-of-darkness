@@ -1,0 +1,54 @@
+---
+slug: v5:power:dominate:mesmerize
+kind: v5:power
+name: Mesmerize
+summary: Implant multi-step verbal directives that must be obeyed without conditional triggers.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - command
+sources:
+  - book: Core Book
+    page: 256
+mechanics:
+  discipline: v5:discipline:dominate
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Manipulation
+        - Dominate
+      defender:
+        - Intelligence
+        - Resolve
+      note: Required against resisting targets, vampires, or commands opposing nature
+  duration:
+    kind: scene
+    label: Until completed or scene ends
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that replaces fleeting reflexes with elaborate spoken instructions carried out right away.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Requires eye contact and enough quiet to dictate a straightforward sequence with no conditional branches requiring judgment.
+- Unprepared mortals comply with no test; resisting victims, Kindred, and orders against core nature trigger the contested roll.
+- The target pursues the directive immediately until it finishes or the scene concludes.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

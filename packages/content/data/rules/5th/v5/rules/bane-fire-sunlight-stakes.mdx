@@ -1,0 +1,73 @@
+---
+slug: v5:rule:bane-fire-sunlight-stakes
+kind: rule:system
+name: Fire, Sunlight, Stakes, Torpor, and Final Death
+summary: Aggravated threats including sunlight, fire, extreme cold, decapitation, staking (with errata), True Faith, torpor, and Final Death.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - core-rules
+  - damage
+  - sunlight
+  - fire
+  - stakes
+  - torpor
+  - final-death
+sources:
+  - book: Core Book
+    page: 221
+    pageEnd: 223
+  - book: Core Errata V5 2.0
+    page: 2
+    note: No roll required to stake an incapacitated or sleeping vampire when undisturbed
+errata:
+  - source: Core Errata V5 2.0
+    page: 2
+    summary: Clarifies that when time and disturbance allow, staking an incapacitated or sleeping vampire requires no roll at Storyteller discretion.
+mechanics:
+  topic: vampiric-dangers
+  dicePools:
+    - attacker:
+        - Stamina
+        - Resolve
+      difficulty: 2
+      note: Resist extreme cold (−30°C or below) each hour (+1 Difficulty per subsequent hour).
+    - attacker:
+        - Resolve
+        - Awareness
+      difficulty: 2
+      note: Awaken from expired torpor to feed when prey draws near.
+  relatedRules:
+    - v5:rule:contests-and-conflicts
+    - v5:rule:frenzy
+    - v5:rule:humanity-and-remorse
+    - v5:rule:blood-potency
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Conventional weapons rarely permanently end a vampire, but sunlight, fire, decapitation, wooden stakes, and True Faith threaten paralysis, torpor, or Final Death.
+
+## System
+
+### Environmental and Lethal Threats
+
+- **Sunlight:** Direct exposure deals **Aggravated Health damage equal to Bane Severity per turn**. Heavy shade, overcast skies, or full protective layers reduce damage to every other turn or less. Thin-Bloods take only **1 Superficial Health damage per turn** (lessened with SPF sunscreen/cover).
+- **Fire:** Environmental flame inflicts Aggravated Health damage scaled to exposure (1/turn for a single limb, 3+/turn engulfed). Weaponized flames follow weapon rules.
+- **Extreme cold (−30°C or colder):** Roll `Stamina + Resolve` hourly (Difficulty 2, rising by +1 each hour; every half hour in icy water). Failing halts movement (mental Disciplines remain); one hour later the vampire freezes into torpor.
+- **Decapitation:** Called shot (**−2 successes**) with an edged weapon dealing **10+ raw damage** (before halving) causes instant Final Death.
+- **Staking (Errata):** Called shot (**−2 successes**) with a +0 wooden stake dealing **5+ raw damage** (before halving) paralyzes the heart. When time and lack of interruption permit, **no roll is needed** to stake a sleeping or incapacitated vampire (Storyteller discretion). Staked vampires remain conscious (1 WP permits tiny twitches and mental Disciplines) and keep making nightly Rouse Checks until Hunger drives them into torpor.
+- **True Faith (1–5):** Unpurchasable with XP; repels vampires (`Resolve + True Faith` vs. Willpower, 1 Aggravated per success on touch), shields against mind control at 2+, senses undead at 3+, grants immunity to ghouling and mental Disciplines at 4+, and forces a Remorse check at 5.
+
+### Torpor and Final Death
+
+- **Entering torpor:** Triggered by failing a nightly awakening or Aggravated-mending Rouse Check at Hunger 5, filling the entire Health track with Aggravated damage, or voluntary slumber.
+- **Duration:** Fixed by Humanity (see <RuleLink slug="v5:rule:humanity-and-remorse" />). Once elapsed (if unstaked), `Resolve + Awareness` (Difficulty 2) lets the vampire stir when prey passes; they rise at Hunger 5 and recover once Hunger drops to 4 or lower. Feeding blood of higher Blood Potency to slake 1 Hunger wakes them early.
+- **Final Death:** Decapitation, total bodily destruction, or additional fire/sunlight Aggravated damage while the Health track is full of Aggravated damage.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

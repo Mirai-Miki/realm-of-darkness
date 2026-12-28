@@ -1,0 +1,83 @@
+---
+slug: v5:flaw:obvious-predator
+kind: v5:flaw
+name: Obvious Predator
+summary: "Humans sense your menace: lose two dice on non-physical hunts and one die calming mortals; no Herd allowed."
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - flaw
+  - background
+  - herd
+sources:
+  - book: Core Book
+    page: 189
+    pageEnd: 190
+mechanics:
+  category: flaw
+  group: herd
+  dots:
+    - 2
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:flaw:obvious-predator
+    name: Obvious Predator
+    description: Subtract two dice from non-physical hunting tests and one die from Social rolls aimed at putting humans at ease.
+    category: flaw
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - flaw
+      - herd
+    sourceRef: Core Book pp189-190
+    modifiers:
+      - kind: roll
+        slug: obvious-predator-hunt-penalty
+        label: Obvious Predator (Hunting)
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+      - kind: roll
+        slug: obvious-predator-social-penalty
+        label: Obvious Predator (Calming Mortals)
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:flaw:obvious-predator
+---
+
+## Overview
+
+Something unmistakably dangerous radiates from you, driving mortal instincts into immediate wariness.
+
+## System
+
+- Subtract **2 dice** from hunting pools except purely Physical pursuit, ambush, or violent takedowns.
+- Subtract **1 die** from Social pools meant to reassure or relax humans.
+- The character cannot keep dots in <RuleLink slug="v5:background:herd" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

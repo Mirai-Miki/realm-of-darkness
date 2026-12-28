@@ -1,0 +1,59 @@
+---
+slug: v5:rule:blood-bonds
+kind: rule:system
+name: Blood Bonds
+summary: Forming Blood Bonds (mortal or vampire thralls), Bond Strength 1–6, defiance contests, regnant limits, and breaking a Bond.
+edition: 5th
+splats:
+  - vampire5th
+  - ghoul5th
+  - human5th
+tags:
+  - core-rules
+  - blood-bond
+  - thrall
+sources:
+  - book: Core Book
+    page: 58
+  - book: Core Book
+    page: 233
+    pageEnd: 234
+  - book: Core Errata V5 2.0
+    page: 1
+    note: Glossary definition expanded to include vampire-and-mortal Bonds
+errata:
+  - source: Core Errata V5 2.0
+    page: 1
+    summary: Expands the Blood Bond glossary definition on p. 58 to encompass relationships between two vampires or between a vampire and a mortal.
+mechanics:
+  topic: blood-bonds
+  dicePools:
+    - attacker:
+        - Resolve
+        - Intelligence
+      note: Defy the regnant's wishes; opposed by current Bond Strength (1–6).
+  relatedRules:
+    - v5:rule:ghouls
+    - v5:rule:slaking-hunger
+    - v5:rule:blood-potency
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Drinking fresh vitae directly from a vampire's vein builds an obsessive, mystical allegiance. After three drinks on separate nights, the drinker (thrall) falls under a completed Blood Bond to the donor (regnant)—whether mortal or vampire.
+
+## System
+
+- **Freshness requirement:** Vitae loses its Bonding potency seconds after leaving the vein. Drinks must occur on three separate nights within a year of each other to complete the Bond (childer start 1/3 Bound to their sire during their first year).
+- **Generation bypass:** Unlike many Disciplines, Blood Bonds affect lower-generation or higher-Potency vampires equally.
+- **Limits:** A thrall can serve only **one regnant** at a time. A regnant can maintain vampire thralls up to their **Blood Potency** (binding an extra vampire causes the oldest Bond to fade over a week); mortal thralls have no hard cap.
+- **Bond Strength (1–6):** Equals the number of drinks taken (maximum 6). Drops by **1 per month** without drinking the regnant's vitae.
+- **Defiance:** Going against the regnant requires winning a contest of `Resolve + Intelligence` vs. Bond Strength (rolled once per turn in the regnant's presence, or once per scene when away).
+- **Breaking the Bond:** Avoid the regnant until Bond Strength decays to `0`, succeeding on a defiance roll each session (or whenever reminded of the regnant).
+- **Humanity note:** Completing a Blood Bond on a mortal inflicts `+1 Stain` (see <RuleLink slug="v5:rule:humanity-and-remorse" />).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

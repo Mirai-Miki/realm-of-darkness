@@ -1,0 +1,63 @@
+---
+slug: v5:ritual:essence-of-air
+kind: v5:ritual
+name: Essence of Air
+summary: Brew a black belladonna elixir that lets the caster hover or fly at running speed for one scene.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-3
+  - movement
+sources:
+  - book: Core Book
+    page: 278
+    pageEnd: 279
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 3
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - Leaves and berries of belladonna
+  process: "Steep belladonna in vitae and simmer over a brazier while reciting incantations; roll during reduction to confirm potency."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 4
+    - attacker:
+        - Strength
+        - Blood Sorcery
+      defender:
+        - Strength
+        - Athletics
+      note: Grabbing an unwilling subject aloft or pulling the flier down
+  duration:
+    kind: scene
+    label: One scene once drunk (elixir remains potent for one night)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> alchemy-style potion ritual offering brief flight at steep Masquerade risk.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Brewing Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Grapple Contest:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
+- **Ingredients:** Belladonna leaves and berries.
+- **Process:** {frontmatter.mechanics.process}
+- The sorcerer always senses whether reduction succeeded (producing two doses on a critical win). Only the caster benefits from drinking it.
+- Flight moves near running speed, or walking speed while carrying a human-sized weight.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

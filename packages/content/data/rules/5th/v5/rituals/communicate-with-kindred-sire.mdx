@@ -1,0 +1,56 @@
+---
+slug: v5:ritual:communicate-with-kindred-sire
+kind: v5:ritual
+name: Communicate with Kindred Sire
+summary: Establish a brief two-way telepathic channel with the caster's sire across any distance, avoiding surveillance.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-2
+  - communication
+sources:
+  - book: Core Book
+    page: 277
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 2
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - Object previously owned by the sire
+    - Silver bowl filled with clear water
+  process: "Immerse the sire's possession in the bowl, drip vitae into the water, and focus on the last memory of the sire for up to 30 minutes."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 3
+      note: Rolled after 15 minutes of concentration
+  duration:
+    kind: special
+    label: Up to 10 minutes of silent two-way mental contact
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> ritual leveraging the lingering sympathetic link between childe and sire for wiretap-proof long-range speech.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** A keepsake previously possessed by the sire and a silver bowl of clear water.
+- **Process:** {frontmatter.mechanics.process}
+- **Win:** After 15 more minutes of focus, opens a silent ten-minute two-way telepathic exchange.
+- **Critical Win:** Establishes contact immediately. Any significant disruption affecting either participant severs the bridge.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

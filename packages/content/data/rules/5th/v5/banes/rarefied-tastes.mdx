@@ -1,0 +1,41 @@
+---
+slug: v5:bane:rarefied-tastes
+kind: v5:bane
+name: Rarefied Tastes
+summary: Restricted feeding palate; feeding outside preference requires spending Willpower equal to Bane Severity or vomiting it up.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - ventrue
+sources:
+  - book: Core Book
+    page: 102
+mechanics:
+  clan: v5:clan:ventrue
+  variant: primary
+  scalesWithBaneSeverity: true
+  dicePools:
+    - attacker:
+        - Resolve
+        - Awareness
+      difficulty: 4
+      note: Sense whether a mortal matches the vampire's feeding preference (Difficulty 4 or higher)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Blue Bloods of <RuleLink slug={frontmatter.mechanics.clan} /> possess exquisitely narrow palates, rejecting any mortal blood that falls outside a specific personal restriction.
+
+## System
+
+- Choose a narrow mortal vessel category (such as a specific background, medical trait, demographic, or condition).
+- Drinking from any vessel outside that preference forces the character to spend Willpower equal to **Bane Severity**; otherwise the blood is violently expelled as vomit.
+- A character can roll <DicePool pool={frontmatter.mechanics.dicePools[0]} /> to discern whether a target's blood meets their criteria.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

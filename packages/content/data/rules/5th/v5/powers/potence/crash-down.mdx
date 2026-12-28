@@ -1,0 +1,57 @@
+---
+slug: v5:power:potence:crash-down
+kind: v5:power
+name: Crash Down
+summary: Turn a Soaring Leap landing into a three-meter shockwave attack that deals damage and knocks foes down.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - combat
+  - aoe
+sources:
+  - book: Players Guide
+    page: 79
+mechanics:
+  discipline: v5:discipline:potence
+  level: 4
+  passive: false
+  prerequisites:
+    - v5:power:potence:soaring-leap
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Strength
+        - Potence
+      defender:
+        - Dexterity
+        - Athletics
+      note: Targets within 3 meters suffer Superficial damage equal to the attacker's margin.
+  duration:
+    kind: instant
+    label: Instant
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power transforming a ballistic jump into a punishing impact zone.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Prerequisite:** <RuleLink slug={frontmatter.mechanics.prerequisites[0]} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Trigger this power upon finishing a <RuleLink slug={frontmatter.mechanics.prerequisites[0]} />.
+- Everyone within a 3-meter radius faces the listed attack roll, taking Superficial Health damage equal to the margin.
+- Targets who suffer 3 or more damage—or a total failure on their defense test—are knocked prone.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,52 @@
+---
+slug: v5:power:celerity:traversal
+kind: v5:power
+name: Traversal
+summary: Sprint across vertical walls or even open water for one turn before momentum runs out.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - mobility
+sources:
+  - book: Core Book
+    page: 253
+    pageEnd: 254
+mechanics:
+  discipline: v5:discipline:celerity
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Dexterity
+        - Athletics
+      difficulty: 3
+      note: Difficulty 3 (angled surface with grip) up to 6 (slick sheer wall or open water).
+  duration:
+    kind: turn
+    label: One turn
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that harnesses sheer running speed to scale sheer facades or skim across liquid surfaces with a running start.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Difficulty runs from 3 (sloped terrain with traction) up to 6 (smooth vertical drops or water); margin extends reach beyond close range.
+- Practical limits cap out around 60 meters across water or 30 stories up a building; standing still on water remains impossible.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

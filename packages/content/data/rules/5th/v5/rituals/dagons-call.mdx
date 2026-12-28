@@ -1,0 +1,57 @@
+---
+slug: v5:ritual:dagons-call
+kind: v5:ritual
+name: "Dagon's Call"
+summary: Remotely burst the blood vessels of a target previously exposed to the caster's vitae, repeatable up to twice more.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-3
+  - combat
+sources:
+  - book: Core Book
+    page: 278
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 3
+  cost:
+    kind: variable
+    rouseChecks: 1
+    note: 1 Rouse Check initially; up to 2 additional Rouse Checks to repeat the strike
+  ingredients:
+    - Gold-inlaid ceremonial dagger
+  process: "Expose the target to a drop of the caster's vitae beforehand; between one hour and one week later, pierce own skin with the dagger so blood hits the ground."
+  dicePools:
+    - attacker:
+        - Resolve
+        - Blood Sorcery
+      defender:
+        - Stamina
+        - Resolve
+  duration:
+    kind: instant
+    label: Instant (repeatable up to twice more with additional Rouse Checks)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> assassination ritual associated with the Banu Haqim that ruptures a distant victim's veins from within.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** A gold-inlaid ceremonial dagger.
+- **Process:** {frontmatter.mechanics.process}
+- Each point of winning margin deals 1 point of Aggravated Health damage to mortals or Superficial Health damage to vampires.
+- Prior exposure requires only brief contact between the caster's blood and the victim's mouth, wound, or unbroken skin.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

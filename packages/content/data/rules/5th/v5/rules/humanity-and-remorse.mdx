@@ -1,0 +1,77 @@
+---
+slug: v5:rule:humanity-and-remorse
+kind: rule:system
+name: Humanity, Stains, Remorse, and Wassail
+summary: Humanity 0–10 tracker, Stains, Remorse rolls, Degeneration impairment, corrected Humanity/torpor table, and wassail (errata).
+edition: 5th
+splats:
+  - vampire5th
+  - ghoul5th
+tags:
+  - core-rules
+  - humanity
+  - stains
+  - remorse
+  - torpor
+  - wassail
+sources:
+  - book: Core Book
+    page: 239
+    pageEnd: 241
+  - book: Core Errata V5 2.0
+    page: 3
+    note: Fixes duplicate Humanity 7 row to Humanity 5; limits wassail boost to Physical Attributes
+errata:
+  - source: Core Errata V5 2.0
+    page: 3
+    summary: Corrects the second "Humanity 7" row in the Humanity Table (p. 241) to "Humanity 5", and clarifies that wassail raises only Physical Attributes (not all Attributes/scores) to 5.
+mechanics:
+  topic: humanity-and-morality
+  dicePools:
+    - attacker:
+        - Unmarked Humanity boxes (min 1)
+      difficulty: 1
+      note: End-of-session Remorse test; 1+ success retains Humanity and clears all Stains.
+  relatedRules:
+    - v5:rule:convictions-and-touchstones
+    - v5:rule:frenzy
+    - v5:rule:bane-fire-sunlight-stakes
+    - v5:rule:diablerie
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Humanity tracks a vampire's remaining attachment to mortal empathy and restraint on a 10-box scale. Stains accumulate from left-to-right Humanity vs. right-to-left Stain marks and test the vampire's conscience at session end.
+
+## System
+
+### Stains, Remorse, and Degeneration
+
+- **Stains:** Violating chronicle Tenets adds 1+ Stains (reduced by 1+ when upholding a Conviction). Blood Bonding a mortal adds `+1`, Embracing a mortal adds `+2`, and harming/destroying Touchstones adds `+1` to `+3` (see <RuleLink slug="v5:rule:convictions-and-touchstones" />).
+- **Remorse roll:** At session end with any Stains marked, roll dice equal to **empty, unmarked boxes** (minimum 1 die; no Hunger dice). At least **1 success** preserves Humanity and clears all Stains; **0 successes** lowers Humanity by 1 and clears all Stains.
+- **Degeneration:** Stains exceeding open boxes make the vampire **Impaired** (−2 dice to all pools) and deal 1 Aggravated Willpower damage per overflow Stain. They cannot intentionally break another Tenet without passing terror frenzy (Difficulty 4). Voluntary loss of 1 Humanity clears Stains and ends impairment immediately.
+
+### Corrected Humanity Table (Errata)
+
+|     Humanity     | Frenzy Bonus (`floor(Hum/3)`) | Torpor Duration |
+| :--------------: | :---------------------------: | :-------------- |
+|        9         |               3               | Three days      |
+|        8         |               2               | One week        |
+|        7         |               2               | Two weeks       |
+|        6         |               2               | One month       |
+| **5** _(errata)_ |               1               | One year        |
+|        4         |               1               | One decade      |
+|        3         |               1               | Five decades    |
+|        2         |               0               | One century     |
+|        1         |               0               | Five centuries  |
+
+### Losing the Last Drop (Wassail) & Increasing Humanity
+
+- **Humanity 0 (Errata):** Triggers a final frenzy (_wassail_) during which **all Physical Attributes rise to 5** for the scene; if the vampire survives, they become a Storyteller-controlled wight.
+- **Raising Humanity:** Requires a major personal arc (typically gaining a new Touchstone); Storytellers may permit spending `new rating × 10` Experience points.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

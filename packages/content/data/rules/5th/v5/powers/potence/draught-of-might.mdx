@@ -1,0 +1,47 @@
+---
+slug: v5:power:potence:draught-of-might
+kind: v5:power
+name: Draught of Might
+summary: Imbue vitae with half the donor's Potence dots and matching powers for whoever drinks it.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - vitae
+  - buff
+sources:
+  - book: Core Book
+    page: 265
+mechanics:
+  discipline: v5:discipline:potence
+  level: 4
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: night
+    label: One night (for vampires, until next feeding or Hunger 5)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power allowing a vampire to temporarily transfer part of their supernatural strength through their Blood.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Anyone drinking one Rouse Check's worth of the activated vitae gains temporary <RuleLink slug={frontmatter.mechanics.discipline} /> dots equal to half the donor's rating (rounded down).
+- The drinker also gains access to the donor's known powers up to that temporary rating.
+- Functions as the Potence counterpart to Draught of Elegance.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

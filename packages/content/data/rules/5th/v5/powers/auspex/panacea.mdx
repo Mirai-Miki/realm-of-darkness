@@ -1,0 +1,64 @@
+---
+slug: v5:power:auspex:panacea
+kind: v5:power
+name: Panacea
+summary: Calm another subject and mend their Superficial or Aggravated Willpower damage once per night.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - healing
+sources:
+  - book: Players Guide
+    page: 70
+  - book: Companion
+    page: 24
+    note: Originally published under the name Obeah.
+errata:
+  - source: Players Guide
+    page: 70
+    summary: Renamed from Obeah (Companion p. 24) to Panacea; mechanics remain unchanged.
+mechanics:
+  discipline: v5:discipline:auspex
+  level: 2
+  passive: false
+  amalgam:
+    discipline: v5:discipline:fortitude
+    level: 1
+  prerequisites: []
+  cost:
+    kind: special
+    rouseChecks: 1
+    note: Additional targets beyond the first each night inflict Superficial Willpower damage to the user equal to half the roll margin.
+  dicePools:
+    - attacker:
+        - Composure
+        - Auspex
+      difficulty: 2
+      note: Reduced to Difficulty 0 if the user spends a full scene soothing the subject.
+  duration:
+    kind: instant
+    label: Instant (once per subject per night)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power (Amalgam: <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}) that eases another creature's distress and restores damaged Willpower.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Cannot target the user; takes one full turn normally (or an entire scene at Difficulty 0), and any single subject can benefit only once per night.
+- Restores Superficial Willpower equal to the margin, or 1 Aggravated Willpower per 3 points of margin; agitated mortals are also visibly calmed.
+- Helping more than one subject in a single night deals Superficial Willpower damage to the user equal to half the margin for every additional patient.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

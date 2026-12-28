@@ -1,0 +1,56 @@
+---
+slug: v5:power:animalism:sense-the-beast
+kind: v5:power
+name: Sense the Beast
+summary: Detect nearby aggression, supernatural Beasts, and on criticals creature type, Hunger or equivalent, and Resonance.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - detection
+sources:
+  - book: Core Book
+    page: 245
+errata:
+  - source: Core Errata V5 2.0
+    page: 3
+    summary: Critical wins disclose the exact supernatural type, Hunger (or equivalent) rating, and blood Resonance.
+mechanics:
+  discipline: v5:discipline:animalism
+  level: 1
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools:
+    - attacker:
+        - Resolve
+        - Animalism
+      defender:
+        - Composure
+        - Subterfuge
+  duration:
+    kind: permanent
+    label: Passive
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that attunes the vampire to hostile intent and predatory spirits in mortals and supernatural beings alike.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Works passively to alert the user to immediate violent intent, or actively to scrutinize a specific subject.
+- Winning the contest reveals how ready the target is to cause harm and whether they carry a supernatural Beast (such as a vampire or werewolf).
+- A critical win additionally identifies the subject's exact creature kind, their Hunger (or equivalent) rating, and their blood Resonance.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

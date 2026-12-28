@@ -1,0 +1,109 @@
+---
+slug: v5:ritual:heart-of-stone
+kind: v5:ritual
+name: Heart of Stone
+summary: Petrify the heart to become immune to staking and gain +3 dice vs. Presence, at -3 to Remorse and most active Social rolls.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-5
+  - defense
+  - debuff
+sources:
+  - book: Core Book
+    page: 281
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 5
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: Burning candle inflicts 1 Aggravated Health damage and a Difficulty 3 terror frenzy roll
+  ingredients:
+    - Stone slab
+    - Wax candle soaked in caster's Blood
+  process: "Lie upon the stone slab with the blood-drenched candle burning down on the chest all night; resist Difficulty 3 terror frenzy when flame meets flesh, then roll."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 6
+      note: Rolled after surviving the Difficulty 3 terror frenzy test
+  duration:
+    kind: permanent
+    label: Indefinite until repeated to reverse the effect
+effects:
+  - slug: v5:ritual:heart-of-stone:active
+    name: Heart of Stone
+    description: Grants stake immunity and +3 dice resisting Presence, but imposes -3 dice on Remorse and active Social rolls (excluding Intimidation and Dominate) and blocks using Presence.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - ritual
+      - blood-sorcery
+    sourceRef: Core Book p281
+    modifiers:
+      - kind: roll
+        slug: heart-of-stone-remorse-penalty
+        label: Heart of Stone (Remorse)
+        selectors:
+          - roll:remorse
+        target: pool
+        op: add
+        value: -3
+        applicationMode: auto
+        priority: 20
+      - kind: roll
+        slug: heart-of-stone-social-penalty
+        label: Heart of Stone (Active Social)
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: -3
+        applicationMode: optional
+        priority: 20
+      - kind: roll
+        slug: heart-of-stone-resist-presence
+        label: Heart of Stone (Resist Presence)
+        selectors:
+          - action:resist-presence
+        target: pool
+        op: add
+        value: 3
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:ritual:heart-of-stone:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> transformation rite that hardens a vampire's heart literally into cold stone, trading empathy for near-total immunity to stakes.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** A stone slab and a wax candle saturated in vitae.
+- **Process:** {frontmatter.mechanics.process}
+- Failing the terror frenzy roll aborts the rite; a critical win heals the candle's Aggravated burn.
+- Stakes break harmlessly against the petrified heart. The caster loses three dice on Remorse rolls and active Social rolls (excluding Intimidation and <RuleLink slug="v5:discipline:dominate" />), cannot use <RuleLink slug="v5:discipline:presence" />, yet adds three bonus dice when resisting Presence.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

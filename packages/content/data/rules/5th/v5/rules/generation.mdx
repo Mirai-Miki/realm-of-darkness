@@ -1,0 +1,67 @@
+---
+slug: v5:rule:generation
+kind: rule:system
+name: Generation
+summary: Vampire lineage tiers from Caine through Thin-Bloods, Camarilla expulsion wording, and Blood Potency minimum/maximum caps.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - core-rules
+  - generation
+  - blood-potency
+sources:
+  - book: Core Book
+    page: 57
+  - book: Core Book
+    page: 214
+    pageEnd: 215
+  - book: Core Errata V5 2.0
+    page: 1
+    note: Updates Camarilla exclusion wording to 14th generation or lower
+errata:
+  - source: Core Errata V5 2.0
+    page: 1
+    summary: Changes Camarilla exclusion wording on p. 57 from "13th generation or lower" to "14th generation or lower".
+mechanics:
+  topic: generation
+  dicePools: []
+  relatedRules:
+    - v5:rule:blood-potency
+    - v5:rule:diablerie
+    - v5:rule:character-creation
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Generation counts steps removed from mythic progenitor Caine. Fixed at the Embrace (alterable only via <RuleLink slug="v5:rule:diablerie" />), it establishes hard minimum and maximum Blood Potency limits rather than directly dictating age.
+
+## System
+
+### Blood Potency Bounds by Generation
+
+| Generation | Min BP | Max BP | Archetypal Tier             |
+| :--------- | :----: | :----: | :-------------------------- |
+| 4th        |   5    |   10   | Methuselah                  |
+| 5th        |   4    |   9    | Methuselah                  |
+| 6th        |   3    |   8    | Elder                       |
+| 7th        |   3    |   7    | Elder                       |
+| 8th        |   2    |   6    | Elder                       |
+| 9th        |   2    |   5    | Elder (hears the Beckoning) |
+| 10th–11th  |   1    |   4    | Ancilla                     |
+| 12th–13th  |   1    |   3    | Neonate / Fledgling         |
+| 14th–16th  |   0    |   0    | Thin-Blood (Duskborn)       |
+
+### Key Rules
+
+- **Embrace offset:** Every childe rises one generation weaker (higher number) than their sire.
+- **Beckoning:** Elders of 9th generation and lower commonly hear the Beckoning drawing them away from modern domains.
+- **Camarilla status (Errata):** Post-Convention unrest leaves no Kindred of **14th generation or lower** formally welcomed inside the Camarilla.
+- **Thin-Blood ceiling:** 14th–16th generation vampires remain locked at BP 0 unless diablerizing into the 13th generation or stronger.
+- See <RuleLink slug="v5:rule:blood-potency" /> and <RuleLink slug="v5:rule:diablerie" />.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

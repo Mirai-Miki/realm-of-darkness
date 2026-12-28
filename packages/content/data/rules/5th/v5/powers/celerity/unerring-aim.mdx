@@ -1,0 +1,49 @@
+---
+slug: v5:power:celerity:unerring-aim
+kind: v5:power
+name: Unerring Aim
+summary: Deliver a ranged shot or throw at Difficulty 1 while denying the target any dodge or defense roll.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - amalgam
+  - combat
+sources:
+  - book: Core Book
+    page: 254
+mechanics:
+  discipline: v5:discipline:celerity
+  level: 4
+  passive: false
+  amalgam:
+    discipline: v5:discipline:auspex
+    level: 2
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: instant
+    label: One attack
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power (Amalgam: <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}) that freezes a target's movement in perception long enough to land a nearly guaranteed shot.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Invoke right before making a ranged weapon attack; the target gets no defense roll and the attack resolves at Difficulty 1.
+- A defender holding Celerity 5 may cancel this advantage by spending their own Rouse Check to react at matching speed.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

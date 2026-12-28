@@ -1,0 +1,74 @@
+---
+slug: v5:rule:diablerie
+kind: rule:system
+name: Diablerie
+summary: Draining and consuming another vampire's essence, Strength + Resolve consumption rolls, Humanity + BP contest (errata), XP gains, and aura veins.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - core-rules
+  - diablerie
+  - generation
+  - humanity
+sources:
+  - book: Core Book
+    page: 234
+    pageEnd: 235
+  - book: Core Errata V5 2.0
+    page: 2
+    pageEnd: 3
+    note: Errata references earlier printing p. 241; fixes aura-duration wording and 5 XP per success even on failed contest
+errata:
+  - source: Core Errata V5 2.0
+    page: 2
+    summary: Fixes aura duration condition to trigger when the diablerist's generation was "higher" (weaker) than the victim's.
+  - source: Core Errata V5 2.0
+    page: 3
+    summary: Clarifies that every success rolled on Humanity + Blood Potency grants 5 XP (for BP up to victim's or victim's Disciplines) even if the diablerist fails the contest.
+mechanics:
+  topic: diablerie
+  dicePools:
+    - attacker:
+        - Strength
+        - Resolve
+      difficulty: 3
+      note: Win successes equal to victim's Blood Potency (one roll per turn); any single failure wastes the soul.
+    - attacker:
+        - Humanity
+        - Blood Potency
+      defender:
+        - Resolve
+        - Blood Potency
+      note: Contest to assert control (errata); every attacker success grants 5 XP even if the contest fails.
+  relatedRules:
+    - v5:rule:generation
+    - v5:rule:blood-potency
+    - v5:rule:humanity-and-remorse
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Diablerie (the Amaranth) drains another vampire dry and consumes their animating essence—the sole path to lowering Generation, risking total loss of identity and unmistakable aura stains.
+
+## System
+
+1. **Restrain and drain:** Immobilize the target and spend roughly one scene drinking their vitae dry (allies may assist draining, but only one vampire attempts full diablerie).
+2. **Consume the essence:** Roll `Strength + Resolve` (Difficulty 3) once per turn, needing wins equal to the victim's **Blood Potency**. Any single failed roll destroys the spark without completing true diablerie (the victim still meets Final Death).
+3. **Humanity loss:** Immediately lose **1 Humanity**.
+4. **Control contest (Errata):** Roll `Humanity + Blood Potency` vs. the victim's `Resolve + Blood Potency`.
+   - **5 XP per success:** Even **if the diablerist loses the contest**, every success they rolled awards **5 Experience points** spent immediately on raising Blood Potency (up to the victim's BP) or learning Disciplines the victim knew.
+   - **Failed contest penalty:** Lose **1 extra Humanity per point of margin** lost. Reaching Humanity `0` hands the body over to the victim's mind as a Storyteller character.
+5. **Generation shift:** If the victim held a lower (stronger) Generation number, the diablerist's Generation drops by `1`.
+6. **Black aura veins (Errata):** Persist for **1 year**, or—if the diablerist's original Generation was **higher** (weaker) than the victim's—for years equal to the original Generation difference.
+
+<Callout type="note" title="Printing Pagination">
+  *Core Errata V5 2.0* pp. 2–3 labels this section `(p. 241)` from the first
+  printing; in the revised PDF it appears on printed p. 235.
+</Callout>
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,79 @@
+---
+slug: v5:loresheet-tier:carna:tier-5
+kind: v5:loresheet-tier
+name: Book of the Grave-War
+summary: Gain +1 automatic success on relevant Occult tests and unbondability, risking Tremere pursuit and paranoia.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - tremere
+  - house-carna
+  - occult
+sources:
+  - book: Core Book
+    page: 385
+mechanics:
+  loresheet: v5:loresheet:carna
+  level: 5
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:carna:tier-5:bonus
+    name: Book of the Grave-War
+    description: Add one automatic success on Occult tests about Gehenna or breaking elder bonds; optional -1 die penalty for paranoia.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - tremere
+      - occult
+    sourceRef: Core Book p385
+    modifiers:
+      - kind: roll
+        slug: grave-war-occult-auto
+        label: Book of the Grave-War (Occult)
+        selectors:
+          - trait:skill.occult
+        target: auto_successes
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 20
+      - kind: roll
+        slug: grave-war-paranoia-penalty
+        label: Book of the Grave-War (Paranoia)
+        selectors:
+          - category:social
+          - category:mental
+        target: pool
+        op: add
+        value: -1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:carna:tier-5:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> placing the legendary bond-breaking grimoire in your keeping.
+
+## System
+
+- While keeping and studying the tome, you are **unbondable** and gain **1 automatic success** on Occult tests about Gehenna, averting it, or breaking elder bonds.
+- Tremere loyalists actively hunt you for the volume, and the Storyteller may impose **-1 die** on Social or Mental pools disrupted by your mounting paranoia.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

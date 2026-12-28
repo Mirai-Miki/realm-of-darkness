@@ -1,0 +1,72 @@
+---
+slug: v5:merit:luxury
+kind: v5:merit
+name: Luxury
+summary: Add +2 dice to Social pools when hosting mortal guests in the haven.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - merit
+  - haven
+  - social
+sources:
+  - book: Core Book
+    page: 189
+mechanics:
+  category: merit
+  group: haven
+  dots:
+    - 1
+  thinBloodOnly: false
+  repeatable: false
+  mutuallyExclusiveWith: []
+  dicePools: []
+effects:
+  - slug: v5:merit:luxury
+    name: Luxury
+    description: Add two dice to Social tests involving mortal guests inside the haven.
+    category: merit
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - merit
+      - haven
+      - social
+    sourceRef: Core Book p189
+    modifiers:
+      - kind: roll
+        slug: luxury-haven-social
+        label: Luxury (Mortal Guests in Haven)
+        selectors:
+          - category:social
+        target: pool
+        op: add
+        value: 2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:merit:luxury
+---
+
+## Overview
+
+Upscale furnishings, art, and high-end electronics impress visiting mortals and put them at ease.
+
+## System
+
+- Add **+2 dice** to Social rolls interacting with mortal visitors inside the haven.
+- Without **Resources 3+**, the expensive décor was acquired illegally.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

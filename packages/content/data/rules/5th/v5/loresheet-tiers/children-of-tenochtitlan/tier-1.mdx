@@ -1,0 +1,67 @@
+---
+slug: v5:loresheet-tier:children-of-tenochtitlan:tier-1
+kind: v5:loresheet-tier
+name: Hiding from the Wolf
+summary: Add one bonus die to any roll made to stay hidden, including via Disciplines or Ceremonies.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - hecata
+  - bloodline
+  - stealth
+sources:
+  - book: Players Guide
+    page: 224
+mechanics:
+  loresheet: v5:loresheet:children-of-tenochtitlan
+  level: 1
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:children-of-tenochtitlan:tier-1:bonus
+    name: Hiding from the Wolf
+    description: Add 1 die to any roll to hide, including Discipline or Ceremony rolls.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - hecata
+      - stealth
+    sourceRef: Players Guide p224
+    modifiers:
+      - kind: roll
+        slug: hiding-from-the-wolf-stealth-bonus
+        label: Hiding from the Wolf
+        selectors:
+          - trait:skill.stealth
+        target: pool
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:children-of-tenochtitlan:tier-1:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> honed over generations spent evading relentless predators.
+
+## System
+
+- Gain +1 bonus die on every roll attempted to hide, whether mundane or aided by Disciplines or Oblivion Ceremonies.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

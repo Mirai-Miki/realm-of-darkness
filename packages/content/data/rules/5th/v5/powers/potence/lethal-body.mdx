@@ -1,0 +1,70 @@
+---
+slug: v5:power:potence:lethal-body
+kind: v5:power
+name: Lethal Body
+summary: Inflict Aggravated damage on mortals with bare hands while ignoring armor per Potence dot.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - combat
+  - passive
+sources:
+  - book: Core Book
+    page: 264
+mechanics:
+  discipline: v5:discipline:potence
+  level: 1
+  passive: true
+  prerequisites: []
+  cost:
+    kind: free
+  dicePools: []
+  duration:
+    kind: permanent
+    label: Passive
+effects:
+  - slug: v5:power:potence:lethal-body:active
+    name: Lethal Body
+    description: Enables unarmed attacks to deal Aggravated damage to mortals and bypass armor rating equal to Potence.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - potence
+    sourceRef: Core Book p264
+    modifiers:
+      - kind: grant
+        slug: lethal-body-tag
+        grantType: tag
+        target: power:potence:lethal-body
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:potence:lethal-body:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that makes unarmed strikes savage enough to shatter mortal bone and defeat protective gear.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Choose whether bare-handed strikes inflict Aggravated Health damage against mortals.
+- Unarmed attacks disregard armor ratings equal to the attacker's <RuleLink slug={frontmatter.mechanics.discipline} /> rating.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

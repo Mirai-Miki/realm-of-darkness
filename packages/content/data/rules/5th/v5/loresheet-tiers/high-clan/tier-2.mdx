@@ -1,0 +1,74 @@
+---
+slug: v5:loresheet-tier:high-clan:tier-2
+kind: v5:loresheet-tier
+name: Sway the Low
+summary: Command a 3-dot Mawla retinue of Low Clan vampires with +3 dice on Intimidation or Leadership against them.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - social
+  - politics
+sources:
+  - book: Core Book
+    page: 400
+  - book: Core Errata V5 2.0
+    page: 5
+errata:
+  - source: Core Errata V5 2.0
+    page: 5
+    summary: Integrated into Core Book p. 400 from PDF-only bonus text.
+mechanics:
+  loresheet: v5:loresheet:high-clan
+  level: 2
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:high-clan:tier-2:bonus
+    name: Sway the Low
+    description: Add 3 dice to Intimidation or Leadership pools against your Low Clan retinue.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - social
+    sourceRef: Core Book p400
+    modifiers:
+      - kind: roll
+        slug: sway-the-low-retinue-bonus
+        label: Sway the Low
+        selectors:
+          - trait:skill.intimidation
+          - trait:skill.leadership
+        target: pool
+        op: add
+        value: 3
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:high-clan:tier-2:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> representing a browbeaten circle of Low Clan retainers coerced into serving you.
+
+## System
+
+- Gain the equivalent of 3 dots in <RuleLink slug="v5:background:mawla" /> composed of resentful Low Clan followers.
+- Add 3 bonus dice to **Intimidation** or **Leadership** pools directed at those retainers.
+- A total failure on any such roll forces you to compensate them or risk their rebellion.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

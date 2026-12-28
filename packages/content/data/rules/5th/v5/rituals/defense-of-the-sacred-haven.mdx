@@ -1,0 +1,57 @@
+---
+slug: v5:ritual:defense-of-the-sacred-haven
+kind: v5:ritual
+name: Defense of the Sacred Haven
+summary: Blanket an enclosed haven up to six meters in radius in mystical darkness that shields occupants from sunlight all day.
+edition: "5th"
+splats:
+  - vampire5th
+tags:
+  - ritual
+  - blood-sorcery
+  - level-4
+  - ward
+  - defense
+sources:
+  - book: Core Book
+    page: 279
+mechanics:
+  discipline: v5:discipline:blood-sorcery
+  level: 4
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  ingredients:
+    - "Caster's Blood only"
+  process: "Inscribe protective glyphs around a room up to six meters in radius over an hour or more, focusing on windows and doors; stay inside afterward."
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Blood Sorcery
+      difficulty: 5
+      note: Rolled when the sun rises
+  duration:
+    kind: special
+    label: One full day (fails immediately if the caster leaves)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> sanctuary rite that wards a resting chamber against lethal daylight itself.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- **Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Ingredients:** Only the caster's vitae.
+- **Process:** {frontmatter.mechanics.process}
+- Stepping outside the warded space after inscription automatically cancels the protection. Open indoor doorways may be sealed; liminal ruins depend on Storyteller approval.
+- **Win:** Impenetrable shadow seals off outside sight and stops all sun damage inside.
+- **Critical Win:** Occupants can dimly perceive the outside world through the darkness.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

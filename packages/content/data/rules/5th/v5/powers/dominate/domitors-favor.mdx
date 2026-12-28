@@ -1,0 +1,47 @@
+---
+slug: v5:power:dominate:domitors-favor
+kind: v5:power
+name: Domitor's Favor
+summary: Tighten a Blood Bond by penalizing defiance attempts for a full month.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - blood-bond
+sources:
+  - book: Companion
+    page: 25
+  - book: Players Guide
+    page: 74
+mechanics:
+  discipline: v5:discipline:dominate
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: special
+    label: One month
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power reinforcing a domitor's hold over a Blood-bound thrall so rebellion becomes far harder.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Any thrall bound to you suffers a **-3 dice penalty** on rolls to defy your Blood Bond and cannot spend Willpower on those checks.
+- If the thrall suffers a total failure when trying to resist, the Blood Bond fails to decay during that month.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

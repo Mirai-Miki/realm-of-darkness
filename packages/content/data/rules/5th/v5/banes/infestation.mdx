@@ -1,0 +1,70 @@
+---
+slug: v5:bane:infestation
+kind: v5:bane
+name: Infestation
+summary: Swarms of vermin plague the vampire's haven (-(2 + Bane Severity)) and enclosed spaces (-Bane Severity).
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - bane
+  - variant-bane
+  - nosferatu
+sources:
+  - book: Players Guide
+    page: 58
+mechanics:
+  clan: v5:clan:nosferatu
+  variant: alternate
+  scalesWithBaneSeverity: true
+  dicePools: []
+effects:
+  - slug: v5:bane:infestation
+    name: Infestation
+    description: Subtract Bane Severity on concentration/social tasks in an infested enclosed space or when controlling the vermin with Animalism.
+    category: bane
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - bane
+      - variant-bane
+      - nosferatu
+    sourceRef: Players Guide p58
+    modifiers:
+      - kind: roll
+        slug: infestation-penalty
+        label: Infestation (Vermin Distraction)
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: "-@derived.baneSeverity"
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:bane:infestation
+---
+
+## Overview
+
+An optional alternate Bane for <RuleLink slug={frontmatter.mechanics.clan} /> that replaces mandatory physical deformity with relentless swarms of rodents, insects, or scavenging birds.
+
+## System
+
+- The vampire's haven stays permanently overrun, inflicting a `-(2 + Bane Severity)` penalty on concentration tasks (for anyone inside) and Storyteller-selected social rolls.
+- Spending a scene in any enclosed space draws enough pests to impose a `-Bane Severity` penalty under the same conditions.
+- Attempts to temporarily command the vermin via Animalism suffer a `-Bane Severity` penalty.
+- Nosferatu using this variant instead of <RuleLink slug="v5:bane:repulsiveness" /> are not required to appear deformed.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

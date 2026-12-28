@@ -1,0 +1,75 @@
+---
+slug: v5:compulsion:arrogance
+kind: v5:compulsion
+name: Arrogance
+summary: Demand obedience without supernatural compulsion, taking a two-dice penalty on actions unrelated to leadership.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - clan-compulsion
+  - ventrue
+sources:
+  - book: Core Book
+    page: 211
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: clan
+  clan: v5:clan:ventrue
+  compulsionKey: Arrogance
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:arrogance
+    name: Arrogance
+    description: Subtract two dice from actions unrelated to leadership until someone obeys a non-supernaturally enforced order.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - ventrue
+    sourceRef: Core Book p211
+    modifiers:
+      - kind: roll
+        slug: arrogance-penalty
+        label: Arrogance
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:arrogance
+---
+
+## Overview
+
+The Clan Compulsion of <RuleLink slug={frontmatter.mechanics.clan} /> stirs an imperious drive to seize command and compel deference from everyone around the vampire.
+
+## System
+
+- Apply a {frontmatter.mechanics.penaltyDice}-die penalty to every action not directly tied to asserting leadership.
+- Clears only once someone carries out an order issued by the vampire without supernatural enforcement (such as Dominate).
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

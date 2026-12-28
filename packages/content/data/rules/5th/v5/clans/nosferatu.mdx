@@ -1,0 +1,76 @@
+---
+slug: v5:clan:nosferatu
+kind: v5:clan
+name: Nosferatu
+summary: Disfigured shadow-dwellers and secretive information brokers who endure outward monstrosity through cunning and stealth.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - camarilla
+  - anarch
+  - stealth
+sources:
+  - book: Core Book
+    page: 80
+    note: Clan nicknames
+  - book: Core Book
+    page: 81
+  - book: Core Book
+    page: 84
+    pageEnd: 85
+  - book: Core Book
+    page: 210
+    note: Clan Compulsion
+  - book: Core Errata V5 2.0
+    page: 1
+    note: Nosferatu Bane errata
+  - book: Players Guide
+    page: 58
+    note: Variant Bane
+errata:
+  - source: Core Errata V5 2.0
+    page: 1
+    summary: Updated the primary Bane to grant the Repulsive Flaw, apply disguise penalties when appearing non-deformed, and clarify that being seen does not normally breach the Masquerade.
+mechanics:
+  classification: clan
+  nicknames:
+    - Horrors
+    - The Clan of the Hidden
+    - Sewer Rats
+    - Lepers
+    - Hives
+    - Carnies
+    - Scabs
+    - Kapos
+    - Vagrants
+    - Orloks
+  disciplines:
+    - v5:discipline:animalism
+    - v5:discipline:obfuscate
+    - v5:discipline:potence
+  primaryBane: v5:bane:repulsiveness
+  variantBanes:
+    - v5:bane:infestation
+  compulsion: v5:compulsion:cryptophilia
+---
+
+## Overview
+
+The Embrace reshapes every Nosferatu through agonizing transformation into something starkly grotesque, forcing the clan to wear its curse openly while other Kindred hide behind mortal beauty. Rather than break, Sewer Rats build resilient underground networks, relying on secrecy, trusted intermediaries, and disciplined discretion to survive purges. After the compromise of SchreckNET by the Second Inquisition, surviving brokers doubled down on secure archiving, street craft, and carefully traded favors. Whether serving as city spies, tough enforcers, or reclusive keepers of animal swarms, Nosferatu outlast flashier rivals by staying paranoid and indispensable.
+
+## In-Clan Disciplines
+
+- <RuleLink slug={frontmatter.mechanics.disciplines[0]} />
+- <RuleLink slug={frontmatter.mechanics.disciplines[1]} />
+- <RuleLink slug={frontmatter.mechanics.disciplines[2]} />
+
+## Bane and Compulsion
+
+- **Primary Bane:** <RuleLink slug={frontmatter.mechanics.primaryBane} />
+- **Variant Bane:** <RuleLink slug={frontmatter.mechanics.variantBanes[0]} />
+- **Clan Compulsion:** <RuleLink slug={frontmatter.mechanics.compulsion} />
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

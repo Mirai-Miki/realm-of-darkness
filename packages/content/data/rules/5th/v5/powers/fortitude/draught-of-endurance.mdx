@@ -1,0 +1,45 @@
+---
+slug: v5:power:fortitude:draught-of-endurance
+kind: v5:power
+name: Draught of Endurance
+summary: Imbue your blood with temporary Fortitude for anyone who drinks directly from you.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+sources:
+  - book: Core Book
+    page: 259
+mechanics:
+  discipline: v5:discipline:fortitude
+  level: 4
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools: []
+  duration:
+    kind: night
+    label: One night (vampires until next feeding or Hunger 5)
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power saturating your vitae with toughness that transfers temporarily to drinkers.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Any creature consuming one Rouse Check's measure directly from you gains temporary <RuleLink slug={frontmatter.mechanics.discipline} /> equal to half your rating (rounded down).
+- The drinker also gains access to your exact powers up to that temporary dot rating (following Blood Bond rules as usual).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

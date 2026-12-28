@@ -1,0 +1,78 @@
+---
+slug: v5:power:fortitude:defy-bane
+kind: v5:power
+name: Defy Bane
+summary: Convert a pool of Aggravated damage points equal to Fortitude into Superficial damage.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - physical
+  - defense
+sources:
+  - book: Core Book
+    page: 259
+mechanics:
+  discipline: v5:discipline:fortitude
+  level: 3
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Wits
+        - Survival
+      difficulty: 3
+      note: Reflexive activation when struck unexpectedly by Aggravated damage
+  duration:
+    kind: scene
+    label: One scene or until expended
+effects:
+  - slug: v5:power:fortitude:defy-bane:active
+    name: Defy Bane
+    description: Converts up to Fortitude rating points of Aggravated damage to unhealable Superficial damage this scene.
+    category: power
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - power
+      - fortitude
+    sourceRef: Core Book p259
+    modifiers:
+      - kind: grant
+        slug: defy-bane-active-tag
+        grantType: tag
+        target: self:power:defy-bane
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:power:fortitude:defy-bane:active
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power bracing the vampire against fire, sunlight, and other lethal threats.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Reflexive Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Downgrade a total pool of Aggravated damage points equal to your <RuleLink slug={frontmatter.mechanics.discipline} /> rating into Superficial damage across the scene; those converted boxes cannot be mended until the scene finishes.
+- Once the pool is spent, you may reactivate it with another Rouse Check.
+- If caught off guard, roll the reflexive pool upon taking Aggravated harm; success lets you activate the power immediately and pay its Rouse Check.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

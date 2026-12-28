@@ -1,0 +1,61 @@
+---
+slug: v5:power:oblivion:where-the-veil-thins
+kind: v5:power
+name: Where the Veil Thins
+summary: Gauge the Shroud density of a building or site to unlock thin-veil Ceremony bonuses.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - oblivion
+  - necromancy
+  - investigation
+sources:
+  - book: Players Guide
+    page: 87
+    pageEnd: 88
+mechanics:
+  discipline: v5:discipline:oblivion
+  level: 2
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    stainOnRouseFailure: true
+  dicePools:
+    - attacker:
+        - Intelligence
+        - Oblivion
+      difficulty: 3
+  duration:
+    kind: turn
+    label: One turn
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that measures how thin the boundary lies between the living world and the realm of the dead.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Success reads Shroud thickness across a building or landmark; a critical win reveals recent shifts, while a total failure yields misleading information.
+- Without this power, practitioners cannot claim Ceremony Difficulty reductions from thin veils (penalties still apply per Storyteller). Rolling `1` or `10` on the Rouse Check inflicts 1 Stain.
+
+| Shroud Density | Typical Effect                                                                                               |
+| :------------- | :----------------------------------------------------------------------------------------------------------- |
+| Impenetrable   | Spirits cannot cross                                                                                         |
+| Thick          | No modifier                                                                                                  |
+| Thin           | `-1` Difficulty on Oblivion Ceremony rolls                                                                   |
+| Frayed         | `-2` Difficulty on Oblivion Ceremony rolls                                                                   |
+| Absent         | `-2` Ceremony Difficulty; free crossing; mortals suffer 2 unhealable Superficial Health damage while present |
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,54 @@
+---
+slug: v5:power:animalism:drawing-out-the-beast
+kind: v5:power
+name: Drawing Out the Beast
+summary: Redirect an imminent fury or terror frenzy into a nearby mortal or vampire instead of resisting it normally.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - frenzy
+sources:
+  - book: Core Book
+    page: 247
+    pageEnd: 248
+mechanics:
+  discipline: v5:discipline:animalism
+  level: 5
+  passive: false
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+  dicePools:
+    - attacker:
+        - Wits
+        - Animalism
+      defender:
+        - Composure
+        - Resolve
+  duration:
+    kind: special
+    label: Frenzy duration
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that hurls the user's own terror or fury frenzy directly into an unfortunate nearby subject.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Triggered in place of the normal Willpower roll against terror or fury frenzy (never hunger frenzy).
+- On a win, the target enters that frenzy instead of the user; on a failure, the user succumbs as though failing the standard check.
+- Future triggers can still threaten the vampire, though this power may be repeated while Rouse Checks and targets hold out.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

@@ -1,0 +1,75 @@
+---
+slug: v5:compulsion:transgression
+kind: v5:compulsion
+name: Transgression
+summary: Entice someone—including yourself—to violate a Tenet or Conviction and incur a Stain, penalizing unrelated pools by two dice.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - compulsion
+  - clan-compulsion
+  - the-ministry
+sources:
+  - book: Players Guide
+    page: 36
+  - book: Companion
+    page: 62
+    note: Messy Critical Compulsion trigger
+errata:
+  - source: Companion
+    page: 62
+    summary: Compulsions may trigger from Messy Criticals in addition to Bestial Failures.
+mechanics:
+  scope: clan
+  clan: v5:clan:the-ministry
+  compulsionKey: Transgression
+  penaltyDice: 2
+effects:
+  - slug: v5:compulsion:transgression
+    name: Transgression
+    description: Subtract two dice from pools unrelated to enticing someone (including self) to break a Chronicle Tenet or Conviction and gain a Stain.
+    category: compulsion
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - compulsion
+      - the-ministry
+    sourceRef: Players Guide p36
+    modifiers:
+      - kind: roll
+        slug: transgression-penalty
+        label: Transgression
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: -2
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: on_activate
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:compulsion:transgression
+---
+
+## Overview
+
+The Clan Compulsion of <RuleLink slug={frontmatter.mechanics.clan} /> rebels against moral restraints, spurring the vampire to shatter sacred rules and expose the fragility of personal codes.
+
+## System
+
+- Apply a {frontmatter.mechanics.penaltyDice}-die penalty to every dice pool not aimed at tempting someone—the vampire themselves counts—into violating a Chronicle Tenet or personal Conviction.
+- The Compulsion ends once that transgression inflicts at least 1 Stain.
+- Per the Companion update, Compulsions may be inflicted by Messy Criticals as well as Bestial Failures.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

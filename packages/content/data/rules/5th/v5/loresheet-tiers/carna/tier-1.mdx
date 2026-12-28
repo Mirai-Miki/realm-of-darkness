@@ -1,0 +1,67 @@
+---
+slug: v5:loresheet-tier:carna:tier-1
+kind: v5:loresheet-tier
+name: Embrace the Vision
+summary: Add one bonus die to all Willpower rolls while accompanied by fellow House Carna members.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - loresheet
+  - tremere
+  - house-carna
+  - willpower
+sources:
+  - book: Core Book
+    page: 385
+mechanics:
+  loresheet: v5:loresheet:carna
+  level: 1
+  dicePools: []
+effects:
+  - slug: v5:loresheet-tier:carna:tier-1:bonus
+    name: Embrace the Vision
+    description: Add one die to all Willpower tests while around other House Carna members.
+    category: background
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: permanent
+    stacking: ignore_if_present
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - loresheet
+      - tremere
+      - willpower
+    sourceRef: Core Book p385
+    modifiers:
+      - kind: roll
+        slug: embrace-the-vision-willpower
+        label: Embrace the Vision
+        selectors:
+          - all
+        target: pool
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 20
+effectAttachments:
+  - binding: bound
+    target: self
+    definitionRef:
+      source: content
+      refId: v5:loresheet-tier:carna:tier-1:bonus
+---
+
+## Overview
+
+A {frontmatter.mechanics.level}-dot tier of <RuleLink slug={frontmatter.mechanics.loresheet} /> bolstering self-assurance among allied Tremere rebels.
+
+## System
+
+- While in the company of other House Carna Kindred, add **1 die** to every Willpower test.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

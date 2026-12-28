@@ -1,0 +1,60 @@
+---
+slug: v5:power:animalism:animal-messenger
+kind: v5:power
+name: Animal Messenger
+summary: Dispatch a famulus to track down an individual and deliver a brief spoken sentence in the master's voice.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - power
+  - mental
+  - amalgam
+  - animal
+sources:
+  - book: Players Guide
+    page: 69
+mechanics:
+  discipline: v5:discipline:animalism
+  level: 2
+  passive: false
+  amalgam:
+    discipline: v5:discipline:auspex
+    level: 1
+  prerequisites: []
+  cost:
+    kind: rouse
+    rouseChecks: 1
+    note: One Rouse Check per night of searching.
+  dicePools:
+    - attacker:
+        - Resolve
+        - Streetwise or Survival
+      defender:
+        - Intelligence
+        - Streetwise or Survival
+      difficulty: 2
+      note: Rolled by the famulus when the recipient's location is unknown (Difficulty 2, or contested if hiding).
+  duration:
+    kind: special
+    label: One or more nights until delivered
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power (Amalgam: <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}) that sends the vampire's famulus to find a named target and repeat a single sentence aloud.
+
+## System
+
+- **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
+- **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Duration:** {frontmatter.mechanics.duration.label}
+- Speak a short sentence to the famulus and name the intended listener.
+- If the target's whereabouts are unknown, the famulus makes one tracking attempt per night (Difficulty 2 unopposed, or contested against the target's attempt to stay concealed).
+- Upon establishing eye contact with the recipient, the famulus speaks the line in the vampire's voice—audible to anyone nearby—and heads home.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />
