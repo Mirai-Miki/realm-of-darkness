@@ -1,0 +1,223 @@
+---
+import type { BackgroundGroup } from "../../lib/rules";
+import { formatDotRange } from "../../lib/rules";
+import RuleAccordionList from "./RuleAccordionList.astro";
+import RuleBody from "./RuleBody.astro";
+
+/**
+ * Props for rendering expandable V5 Backgrounds with their associated Merits
+ * and Flaws nested directly beneath each Background's rules text.
+ */
+interface Props {
+  /** Grouped Background entries with matching Merits and Flaws. */
+  groups: BackgroundGroup[];
+  /** Fallback text when zero Backgrounds are available. */
+  emptyMessage?: string;
+}
+
+const {
+  groups,
+  emptyMessage = "No V5 backgrounds have been compiled yet.",
+} = Astro.props;
+---
+
+{
+  groups.length === 0 ? (
+    <p class="rod-empty-state">{emptyMessage}</p>
+  ) : (
+    <div class="rod-bg-list not-content">
+      {groups.map(({ background, merits, flaws }) => {
+        const dotLabel =
+          background.definition.kind === "v5:background"
+            ? formatDotRange(background.definition.mechanics.dots)
+            : "";
+        return (
+          <details class="rod-bg-item">
+            <summary class="rod-bg-item__summary">
+              <div class="rod-bg-item__main">
+                <span class="rod-bg-item__heading">
+                  <strong class="rod-bg-item__name">
+                    {background.definition.name}
+                  </strong>
+                  <span class="rod-bg-item__chips">
+                    {dotLabel && (
+                      <span class="rod-bg-item__chip">{dotLabel}</span>
+                    )}
+                    {merits.length > 0 && (
+                      <span class="rod-bg-item__chip">
+                        {merits.length}{" "}
+                        {merits.length === 1 ? "Merit" : "Merits"}
+                      </span>
+                    )}
+                    {flaws.length > 0 && (
+                      <span class="rod-bg-item__chip">
+                        {flaws.length} {flaws.length === 1 ? "Flaw" : "Flaws"}
+                      </span>
+                    )}
+                  </span>
+                </span>
+                {background.definition.summary && (
+                  <span class="rod-bg-item__desc">
+                    {background.definition.summary}
+                  </span>
+                )}
+              </div>
+              <span class="rod-bg-item__chevron" aria-hidden="true" />
+            </summary>
+            <div class="rod-bg-item__content sl-markdown-content">
+              <RuleBody markdown={background.bodyMarkdown} headingOffset={1} />
+              {merits.length > 0 && (
+                <div class="rod-bg-item__sub">
+                  <h3>Positive Options / Merits ({merits.length})</h3>
+                  <RuleAccordionList
+                    entries={merits}
+                    showPageLink={false}
+                    headingOffset={2}
+                  />
+                </div>
+              )}
+              {flaws.length > 0 && (
+                <div class="rod-bg-item__sub">
+                  <h3>Flaws ({flaws.length})</h3>
+                  <RuleAccordionList
+                    entries={flaws}
+                    showPageLink={false}
+                    headingOffset={2}
+                  />
+                </div>
+              )}
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  )
+}
+
+<style>
+  .rod-bg-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .rod-bg-item {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    overflow: hidden;
+  }
+
+  .rod-bg-item[open] {
+    border-color: var(--sl-color-gray-4);
+  }
+
+  .rod-bg-item__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .rod-bg-item__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .rod-bg-item__summary:hover {
+    background: var(--sl-color-gray-6);
+  }
+
+  .rod-bg-item__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .rod-bg-item__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .rod-bg-item__name {
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-base);
+  }
+
+  .rod-bg-item__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .rod-bg-item__chip {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 999px;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-xs);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .rod-bg-item__desc {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+    line-height: 1.4;
+  }
+
+  .rod-bg-item__chevron {
+    flex: 0 0 auto;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid var(--sl-color-gray-3);
+    border-bottom: 2px solid var(--sl-color-gray-3);
+    transform: rotate(-45deg);
+    transition:
+      transform 140ms ease,
+      border-color 140ms ease;
+    margin-inline-end: 0.15rem;
+  }
+
+  .rod-bg-item[open] > .rod-bg-item__summary .rod-bg-item__chevron {
+    transform: rotate(45deg);
+    border-color: var(--sl-color-white);
+  }
+
+  .rod-bg-item__content {
+    padding: 0.9rem 1rem 1.1rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+    background: var(--sl-color-bg);
+  }
+
+  .rod-bg-item__content :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .rod-bg-item__sub {
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--sl-color-hairline-light);
+  }
+
+  .rod-bg-item__sub h3 {
+    margin-top: 0;
+    font-size: var(--sl-text-base);
+  }
+
+  .rod-empty-state {
+    padding: 1rem 1.25rem;
+    border: 1px dashed var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    color: var(--sl-color-gray-3);
+    font-style: italic;
+  }
+</style>

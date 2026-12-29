@@ -1,29 +1,38 @@
 ---
 title: V5 Compulsions
-description: Directory of universal and clan-specific V5 compulsions.
+description: Expandable directory of universal and clan-specific V5 compulsions.
 ---
 
 import { RuleKind } from "@realm/common";
 import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
-import RuleTable from "../../../../components/rules/RuleTable.astro";
 import { getV5Rules } from "../../../../lib/rules";
 
 export const compulsions = await getV5Rules(RuleKind.V5Compulsion);
+export const universalCompulsions = compulsions.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Compulsion &&
+    entry.definition.mechanics.scope === "universal"
+);
+export const clanCompulsions = compulsions.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Compulsion &&
+    entry.definition.mechanics.scope !== "universal"
+);
 
 Compulsions seize control of a vampire's instincts after a Bestial Failure.
 
-## Directory
-
-<RuleTable
-  entries={compulsions}
-  metaLabel="Scope"
-  emptyMessage="No V5 compulsions have been compiled yet."
-/>
-
-## Quick Reference
+## Universal Compulsions ({universalCompulsions.length})
 
 <RuleAccordionList
-  entries={compulsions}
-  openByDefault={compulsions.length <= 3}
-  emptyMessage="No V5 compulsions have been compiled yet."
+  entries={universalCompulsions}
+  showPageLink={false}
+  emptyMessage="No universal V5 compulsions have been compiled yet."
+/>
+
+## Clan Compulsions ({clanCompulsions.length})
+
+<RuleAccordionList
+  entries={clanCompulsions}
+  showPageLink={false}
+  emptyMessage="No clan V5 compulsions have been compiled yet."
 />

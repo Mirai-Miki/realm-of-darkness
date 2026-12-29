@@ -167,7 +167,6 @@ function extractCrossReferences(entry: ParsedRuleFile): CrossRefExpectation[] {
       ]);
       break;
     case RuleKind.RuleSystem:
-    case RuleKind.RuleEffect:
       definition.mechanics.relatedRules.forEach((s) =>
         push("mechanics.relatedRules", s, null)
       );

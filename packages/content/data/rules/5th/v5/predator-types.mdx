@@ -1,0 +1,68 @@
+---
+slug: v5:predator-types
+kind: rule:system
+name: Predator Types
+summary: How V5 Predator Types shape hunting habits, Skill Specialties, bonus Discipline dots, Advantages, Flaws, and Blood Leech or Thin-Blood exceptions.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - predator-types
+  - hunting
+  - character-creation
+  - core-rules
+sources:
+  - book: Core Book
+    page: 149
+    note: Selecting a Predator Type during character creation
+  - book: Core Book
+    page: 175
+    pageEnd: 178
+    note: Predator Type definitions, hunting habits, and Blood Leech rules
+  - book: Core Book
+    page: 306
+    pageEnd: 307
+    note: Hunting pools associated with each Predator Type
+  - book: Core Errata V5 2.0
+    page: 1
+    note: Farmer Flaw correction
+errata:
+  - source: Core Errata V5 2.0
+    page: 1
+    summary: Corrects the Farmer Predator Type Flaw grant on p. 177 to match the Farmer Feeding Flaw on p. 181.
+mechanics:
+  topic: predator-types
+  dicePools: []
+  relatedRules:
+    - v5:disciplines
+    - v5:advantages-and-flaws
+    - v5:predator-type:blood-leech
+    - v5:clan:thin-blood
+    - v5:rule:slaking-hunger
+    - v5:rule:character-creation
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+A Predator Type captures a vampire's habitual hunting style—the reflex they rely on when Hunger bites. Choosing one during <RuleLink slug="v5:rule:character-creation" label="character creation" /> never forbids hunting by other means during play; it simply anchors the character's usual approach and starting perks.
+
+## Mechanical Grants
+
+Every Predator Type bundles four adjustments alongside its default <RuleLink slug="v5:rule:slaking-hunger" label="hunting" /> pool:
+
+- **Hunting Pool:** A typical Attribute + Skill combination used when feeding according to that style.
+- **Skill Specialty:** One free Specialty chosen from the Predator Type's pair of options.
+- **Discipline Dot:** **+1 dot** in one of two listed <RuleLink slug="v5:disciplines" label="Disciplines" />.
+- **Advantages, Flaws, and Shifts:** Specific <RuleLink slug="v5:advantages-and-flaws" label="Advantages and Flaws" /> (such as Contacts, Herd, Iron Gullet, or Prey Exclusion) and, for harsher methods, adjustments to starting Humanity or <RuleLink slug="v5:rule:blood-potency" label="Blood Potency" />.
+
+## Notable Restrictions and Exceptions
+
+- **<RuleLink slug="v5:clan:thin-blood" label="Thin-Bloods" />:** Because Thin-Blood vitae normally holds no permanent Disciplines or Blood Potency scaling, Thin-Bloods still pick a Predator Type narrative style and Specialty/Advantage/Flaw perks where applicable, but do not gain standard Discipline dots (or the BP bump from <RuleLink slug="v5:predator-type:blood-leech" label="Blood Leech" />) without explicit Storyteller allowance or merits like Discipline Affinity.
+- **<RuleLink slug="v5:predator-type:blood-leech" label="Blood Leech" />:** Preys strictly on other vampires, raising starting Blood Potency by 1 while imposing **−1 Humanity**, a 2-dot Dark Secret (Diablerist) or Shunned Flaw, and the 2-dot **Prey Exclusion (mortals)** Flaw.
+- **Clan Restrictions:** Certain clans cannot adopt incompatible feeding styles (for instance, Ventrue may not choose Bagger due to their Bane).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

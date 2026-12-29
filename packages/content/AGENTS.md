@@ -67,13 +67,17 @@ These rules apply to **every AI agent and contributor** working anywhere inside 
 3. **Canonical directory layout:** `packages/content/data/rules/<edition>/<game>/<entity-type>/` (and `.../shared/<entity-type>/` for edition-shared core traits).
    - Use `.mdx` exclusively (no `.md`, no extensionless files).
    - Use strict lowercase `kebab-case` filenames (no `snake_case`, no typos, no spaces).
-4. **Canonical slug grammar:**
-   - Edition-shared core trait: `<edition>:<entity>:<kebab-name>` (e.g., `5th:attribute:dexterity`, `5th:skill:animal-ken`).
-   - Top-level entity: `<game>:<entity>:<kebab-name>` (e.g., `v5:clan:toreador`, `v5:bane:aesthetic-fixation`, `v5:loresheet:descendant-of-helena`).
-   - Parent-scoped atomic leaf: `<game>:<entity>:<parent-kebab>:<kebab-name>` (e.g., `v5:power:celerity:fleetness`, `v5:loresheet-tier:descendant-of-helena:tier-1`).
+4. **Canonical slug grammar (ZERO URLs in `@realm/content`):**
+   - `@realm/content` contains **zero hardcoded URLs or app paths** — canonical slugs only (`<RuleLink>` emits `[Label](rule:<slug>)`).
+   - **2-segment category overview:** `<game>:<category>` or `<edition>:<category>` (e.g., `v5:clans`, `v5:disciplines`, `v5:predator-types`, `v5:advantages-and-flaws`, `v5:loresheets`, `v5:coterie`, `5th:attributes`, `5th:skills`) for rule-bearing overviews so API, Discord, Web, and Codex share one SSOT without redundant `:rule:` segments.
+   - **3-segment edition-shared core trait:** `<edition>:<entity>:<kebab-name>` (e.g., `5th:attribute:dexterity`, `5th:skill:animal-ken`).
+   - **3-segment top-level entity:** `<game>:<entity>:<kebab-name>` (e.g., `v5:clan:toreador`, `v5:bane:aesthetic-fixation`, `v5:loresheet:descendant-of-helena`).
+   - **4-segment parent-scoped atomic leaf:** `<game>:<entity>:<parent-kebab>:<kebab-name>` (e.g., `v5:power:celerity:fleetness`, `v5:loresheet-tier:descendant-of-helena:tier-1`).
 5. **Strict File ↔ Slug Correspondence.**
-   - The `.mdx` filename (minus `.mdx`) MUST equal the final `:` segment of `slug`.
-   - For parent-scoped leaves, the parent folder name MUST equal the third `:` segment of `slug`.
+   - The `.mdx` filename (minus `.mdx`) MUST equal the final `:` segment of `slug` (e.g., `v5:clans` → `data/rules/5th/v5/clans.mdx`, `5th:attributes` → `data/rules/5th/shared/attributes.mdx`).
+   - For 4-segment parent-scoped leaves, the parent folder name MUST equal the third `:` segment of `slug`.
+6. **Unified Bloodlines inside Loresheets (V5 baseline):**
+   - Bloodlines are specialized Loresheets unified inside `v5:loresheets` — never a separate Bloodlines page or `v5:background:bloodline` / `v5:background:loresheet` entry. `RuleKind.V5Background` holds strictly the **12 true Backgrounds**.
 
 ---
 
@@ -106,11 +110,12 @@ These rules apply to **every AI agent and contributor** working anywhere inside 
 
 ---
 
-## Rule 6 — Effect System Authoring
+## Rule 6 — Effect System Authoring (Embedded Only — NO Standalone `effects/` Pages)
 
 1. Follow [.agents/skills/effect-system/SKILL.md](../../.agents/skills/effect-system/SKILL.md) whenever authoring `effects[]` or `effectAttachments[]` (`bound`, `on_activate`, `on_trigger`).
-2. Attach executable effects **only** where mechanics genuinely alter character stats, trackers, dice rolls, rule flags, tags, or specialties. Do not fabricate speculative or broken modifiers for purely narrative effects.
-3. Use globally unique effect slugs following `<game>:<category>:<kebab-name>` (or `<parent-rule-slug>:active` for power-scoped effects).
+2. **NO standalone `effects/` directories and NO `RuleKind.RuleEffect`:** Effects are machine-readable sheet/dice definitions embedded **exclusively** inside the `effects[]` frontmatter of their owning mechanic or rule `.mdx` file (e.g., `v5:effect:blood-surge` & `v5:effect:blush-of-life` in `rules/gifts-of-the-blood.mdx`, `v5:effect:frenzy-active` in `rules/frenzy.mdx`, `v5:effect:intense-temperament` in `rules/resonance.mdx`). Never create standalone `/effects/` pages or `.mdx` files solely for an effect definition.
+3. Attach executable effects **only** where mechanics genuinely alter character stats, trackers, dice rolls, rule flags, tags, or specialties. Do not fabricate speculative or broken modifiers for purely narrative effects.
+4. Use globally unique effect slugs following `<game>:<category>:<kebab-name>` (or `<parent-rule-slug>:active` for power-scoped effects).
 
 ---
 

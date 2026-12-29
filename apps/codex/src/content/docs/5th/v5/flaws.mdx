@@ -1,10 +1,10 @@
 ---
 title: V5 Flaws
-description: Directory of Vampire 5th Edition personal, lineage, and background flaws.
+description: Vampire 5th Edition personal, lineage, and background flaws.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleTable from "../../../../components/rules/RuleTable.astro";
+import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
 import { formatRelatedGroups, getV5Rules } from "../../../../lib/rules";
 
 export const allFlaws = await getV5Rules(RuleKind.V5Flaw);
@@ -64,31 +64,31 @@ Looking for shared group liabilities? See **[Coterie & Domain](/5th/v5/coterie/)
 
   <section>
     <h3>{group.label} ({group.entries.length})</h3>
-    <RuleTable entries={group.entries} metaLabel="Dots" />
+    <RuleAccordionList entries={group.entries} showPageLink={false} />
   </section>
 ))}
 
 ## Caitiff Flaws ({caitiffFlaws.length})
 
-<RuleTable
+<RuleAccordionList
   entries={caitiffFlaws}
-  metaLabel="Dots"
+  showPageLink={false}
   emptyMessage="No Caitiff flaws have been compiled yet."
 />
 
 ## Ghoul Flaws ({ghoulFlaws.length})
 
-<RuleTable
+<RuleAccordionList
   entries={ghoulFlaws}
-  metaLabel="Dots"
+  showPageLink={false}
   emptyMessage="No Ghoul flaws have been compiled yet."
 />
 
 ## Thin-Blood Flaws ({thinBloodFlaws.length})
 
-<RuleTable
+<RuleAccordionList
   entries={thinBloodFlaws}
-  metaLabel="Dots"
+  showPageLink={false}
   emptyMessage="No Thin-Blood flaws have been compiled yet."
 />
 
@@ -100,6 +100,6 @@ Flaws tied directly to a parent [Background](/5th/v5/backgrounds/) (including Al
 
   <section>
     <h3>{group.label} ({group.entries.length})</h3>
-    <RuleTable entries={group.entries} metaLabel="Dots" />
+    <RuleAccordionList entries={group.entries} showPageLink={false} />
   </section>
 ))}

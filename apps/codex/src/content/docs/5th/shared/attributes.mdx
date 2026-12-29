@@ -1,0 +1,52 @@
+---
+title: Attributes
+description: Shared 5th Edition Physical, Social, and Mental attributes.
+---
+
+import { RuleKind } from "@realm/common";
+import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
+import RuleBody from "../../../../components/rules/RuleBody.astro";
+import { get5thSharedRules, getRuleEntry } from "../../../../lib/rules";
+
+export const overview = await getRuleEntry("5th:attributes");
+export const attributes = await get5thSharedRules(RuleKind.Wod5Attribute);
+
+export const byCategory = (category) =>
+  attributes.filter(
+    (entry) =>
+      entry.definition.kind === RuleKind.Wod5Attribute &&
+      entry.definition.mechanics.category === category
+  );
+
+export const physicalAttributes = byCategory("physical");
+export const socialAttributes = byCategory("social");
+export const mentalAttributes = byCategory("mental");
+
+{overview && <RuleBody markdown={overview.bodyMarkdown} />}
+
+## Physical ({physicalAttributes.length})
+
+<RuleAccordionList
+  entries={physicalAttributes}
+  showPageLink={false}
+  showSummary={false}
+  emptyMessage="No Physical attributes have been compiled yet."
+/>
+
+## Social ({socialAttributes.length})
+
+<RuleAccordionList
+  entries={socialAttributes}
+  showPageLink={false}
+  showSummary={false}
+  emptyMessage="No Social attributes have been compiled yet."
+/>
+
+## Mental ({mentalAttributes.length})
+
+<RuleAccordionList
+  entries={mentalAttributes}
+  showPageLink={false}
+  showSummary={false}
+  emptyMessage="No Mental attributes have been compiled yet."
+/>

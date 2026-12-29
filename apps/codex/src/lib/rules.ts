@@ -45,7 +45,7 @@ export interface BackgroundGroup {
 
 /** Aggregated coterie rule entry and coterie-scoped merits and flaws. */
 export interface CoterieRules {
-  /** Core `v5:rule:coterie-and-domain` entry when compiled. */
+  /** Core `v5:coterie` overview rule entry when compiled. */
   coreRule: RuleDefinitionEntry | null;
   /** Shared coterie merits (`group === "coterie"`). */
   coterieMerits: RuleDefinitionEntry[];
@@ -89,7 +89,6 @@ const ENTITY_ROUTE_SEGMENT: Readonly<Record<string, string>> = {
   "loresheet-tier": "loresheet-tiers",
   rule: "rules",
   system: "rules",
-  effect: "effects",
 };
 
 /** Human-readable display labels for each supported `RuleKind`. */
@@ -111,13 +110,12 @@ const RULE_KIND_LABELS: Readonly<Record<RuleKind, string>> = {
   [RuleKind.V5Loresheet]: "Loresheet",
   [RuleKind.V5LoresheetTier]: "Loresheet Tier",
   [RuleKind.RuleSystem]: "System Rule",
-  [RuleKind.RuleEffect]: "Effect",
 };
 
 /** Maps each `RuleKind` to its curated V5 directory hub path. */
 const V5_CATEGORY_HUB_PATHS: Readonly<Record<RuleKind, string>> = {
-  [RuleKind.Wod5Attribute]: "/5th/v5/attributes/",
-  [RuleKind.Wod5Skill]: "/5th/v5/skills/",
+  [RuleKind.Wod5Attribute]: "/5th/shared/attributes/",
+  [RuleKind.Wod5Skill]: "/5th/shared/skills/",
   [RuleKind.V5Clan]: "/5th/v5/clans/",
   [RuleKind.V5Bane]: "/5th/v5/banes/",
   [RuleKind.V5Compulsion]: "/5th/v5/compulsions/",
@@ -133,7 +131,6 @@ const V5_CATEGORY_HUB_PATHS: Readonly<Record<RuleKind, string>> = {
   [RuleKind.V5Loresheet]: "/5th/v5/loresheets/",
   [RuleKind.V5LoresheetTier]: "/5th/v5/loresheets/",
   [RuleKind.RuleSystem]: "/5th/v5/rules/",
-  [RuleKind.RuleEffect]: "/5th/v5/effects/",
 };
 
 /**
@@ -181,9 +178,13 @@ export { shiftMarkdownHeadings };
 export function ruleSlugToPath(slug: RuleSlug): string {
   const parts = slug.split(":");
   const game = parts[0] ?? "v5";
+  const gamePrefix = GAME_ROUTE_PREFIX[game] ?? `5th/${game}`;
+  // 2-segment category overview slugs map directly to their Starlight hub page.
+  if (parts.length === 2) {
+    return `/${gamePrefix}/${parts[1]}/`;
+  }
   const entity = parts[1] ?? "rules";
   const rest = parts.slice(2);
-  const gamePrefix = GAME_ROUTE_PREFIX[game] ?? `5th/${game}`;
   const entitySegment = ENTITY_ROUTE_SEGMENT[entity] ?? `${entity}s`;
   return `/${gamePrefix}/${entitySegment}/${rest.join("/")}/`;
 }
@@ -383,7 +384,7 @@ export async function getBackgroundGroups(): Promise<BackgroundGroup[]> {
  */
 export async function getCoterieRules(): Promise<CoterieRules> {
   const [coreRule, merits, flaws] = await Promise.all([
-    getRuleEntry("v5:rule:coterie-and-domain"),
+    getRuleEntry("v5:coterie"),
     getV5Rules(RuleKind.V5Merit),
     getV5Rules(RuleKind.V5Flaw),
   ]);
@@ -404,6 +405,28 @@ export async function getCoterieRules(): Promise<CoterieRules> {
 export function formatDots(count: number): string {
   const clamped = Math.max(0, Math.min(10, Math.floor(count)));
   return "•".repeat(clamped);
+}
+
+/**
+ * Formats an array of valid dot ratings into a concise label such as
+ * `"1 dot"`, `"1–3 dots"`, or `"1, 3 dots"`.
+ *
+ * @param dots - Dot values allowed for a merit, flaw, or background
+ * @returns Compact human-readable dot range string
+ */
+export function formatDotRange(dots: readonly number[]): string {
+  if (dots.length === 0) return "";
+  const sorted = [...new Set(dots)].sort((a, b) => a - b);
+  if (sorted.length === 1) {
+    return `${sorted[0]} ${sorted[0] === 1 ? "dot" : "dots"}`;
+  }
+  const isContiguous = sorted.every(
+    (value, index) => index === 0 || value === sorted[index - 1] + 1
+  );
+  if (isContiguous) {
+    return `${sorted[0]}–${sorted[sorted.length - 1]} dots`;
+  }
+  return `${sorted.join(", ")} dots`;
 }
 
 /** Formats a structured `V5CostData` payload into concise human-readable text. */

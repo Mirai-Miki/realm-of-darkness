@@ -1,0 +1,268 @@
+---
+import type { RuleDefinitionEntry } from "@realm/common";
+import { ruleSlugToPath } from "../../lib/rules";
+
+/**
+ * Lightweight descriptor for rendering a custom category or navigation card
+ * without requiring a full `RuleDefinitionEntry`.
+ */
+export interface RuleCardItem {
+  /** Destination route path. */
+  href: string;
+  /** Primary card heading. */
+  title: string;
+  /** Optional concise secondary label displayed beneath or beside the title. */
+  subtitle?: string;
+  /** Short card summary text. */
+  summary: string;
+  /** Optional 1–2 character monogram shown inside the gothic placeholder crest. */
+  monogram?: string;
+  /** Optional image URL (e.g. from `@realm/assets`). */
+  imageSrc?: string;
+  /** Accessible alt text when `imageSrc` is rendered. */
+  imageAlt?: string;
+}
+
+/**
+ * Props for rendering a responsive clickable card-button grid for Clans,
+ * Disciplines, Loresheets, and curated category hubs.
+ */
+interface Props {
+  /** Rule entries automatically mapped to card items. */
+  entries?: RuleDefinitionEntry[];
+  /** Custom lightweight card items (used when linking to hub pages or sections). */
+  cards?: RuleCardItem[];
+  /** Renders a gothic-minimal SVG crest/monogram frame when no image is supplied. */
+  showPlaceholder?: boolean;
+  /** Optional map from rule slug (or card href) to artwork URL for future `@realm/assets` wiring. */
+  imageMap?: Readonly<Record<string, string>>;
+  /** Optional callback producing a concise subtitle line for each rule entry. */
+  getSubtitle?: (entry: RuleDefinitionEntry) => string | undefined;
+  /** Fallback text when zero cards are available. */
+  emptyMessage?: string;
+}
+
+const {
+  entries = [],
+  cards,
+  showPlaceholder = false,
+  imageMap = {},
+  getSubtitle,
+  emptyMessage = "No entries have been authored for this section yet.",
+} = Astro.props;
+
+/** Builds a clean 1–2 letter monogram while ignoring leading articles. */
+function buildMonogram(title: string): string {
+  const words = title
+    .replace(/[^a-zA-Z0-9\s/-]/g, "")
+    .split(/[\s/-]+/)
+    .filter(
+      (word) =>
+        word.length > 0 &&
+        !["the", "of", "and", "la", "le", "de"].includes(word.toLowerCase())
+    );
+  if (words.length >= 2) {
+    return `${words[0][0] ?? ""}${words[1][0] ?? ""}`.toUpperCase();
+  }
+  const single = words[0] ?? title.trim();
+  return single.slice(0, 2).toUpperCase();
+}
+
+const resolvedCards: RuleCardItem[] =
+  cards ??
+  entries.map((entry) => {
+    const { slug, name, summary } = entry.definition;
+    const href = ruleSlugToPath(slug);
+    return {
+      href,
+      title: name,
+      subtitle: getSubtitle?.(entry),
+      summary,
+      monogram: buildMonogram(name),
+      imageSrc: imageMap[slug] ?? imageMap[href],
+      imageAlt: `${name} emblem`,
+    };
+  });
+---
+
+{
+  resolvedCards.length === 0 ? (
+    <p class="rod-empty-grid">{emptyMessage}</p>
+  ) : (
+    <div class="rod-card-grid not-content">
+      {resolvedCards.map((card) => {
+        const monogram = card.monogram ?? buildMonogram(card.title);
+        const imageSrc = card.imageSrc ?? imageMap[card.href];
+        return (
+          <a class="rod-card" href={card.href}>
+            {(imageSrc || showPlaceholder) && (
+              <div class="rod-card__media" aria-hidden={imageSrc ? undefined : "true"}>
+                {imageSrc ? (
+                  <img
+                    class="rod-card__img"
+                    src={imageSrc}
+                    alt={card.imageAlt ?? `${card.title} emblem`}
+                    loading="lazy"
+                  />
+                ) : (
+                  <div class="rod-card__crest">
+                    <svg
+                      class="rod-card__crest-svg"
+                      viewBox="0 0 64 64"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M32 4L56 18V40L32 60L8 40V18L32 4Z"
+                        stroke="currentColor"
+                        stroke-width="1.25"
+                        stroke-opacity="0.55"
+                      />
+                      <path
+                        d="M32 10L50 21V38L32 53L14 38V21L32 10Z"
+                        stroke="currentColor"
+                        stroke-width="0.9"
+                        stroke-opacity="0.3"
+                      />
+                    </svg>
+                    <span class="rod-card__monogram">{monogram}</span>
+                  </div>
+                )}
+              </div>
+            )}
+            <div class="rod-card__body">
+              <div class="rod-card__header">
+                <strong class="rod-card__title">{card.title}</strong>
+                {card.subtitle && (
+                  <span class="rod-card__subtitle">{card.subtitle}</span>
+                )}
+              </div>
+              <p class="rod-card__summary">{card.summary}</p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  )
+}
+
+<style>
+  .rod-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 0.9rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .rod-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 0.95rem 1rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.6rem;
+    background: var(--sl-color-bg-nav);
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    transition:
+      border-color 140ms ease,
+      background-color 140ms ease,
+      transform 140ms ease;
+  }
+
+  .rod-card:hover {
+    border-color: var(--sl-color-accent);
+    background: var(--sl-color-gray-6);
+    transform: translateY(-1px);
+  }
+
+  .rod-card:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  .rod-card__media {
+    flex: 0 0 3.25rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    display: grid;
+    place-items: center;
+  }
+
+  .rod-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0.35rem;
+  }
+
+  .rod-card__crest {
+    position: relative;
+    width: 3.25rem;
+    height: 3.25rem;
+    display: grid;
+    place-items: center;
+    color: var(--sl-color-accent);
+  }
+
+  .rod-card__crest-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rod-card__monogram {
+    position: relative;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--sl-color-white);
+  }
+
+  .rod-card__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .rod-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .rod-card__title {
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-base);
+    line-height: 1.3;
+  }
+
+  .rod-card__subtitle {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+    line-height: 1.3;
+  }
+
+  .rod-card__summary {
+    margin: 0;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .rod-empty-grid {
+    padding: 1rem 1.25rem;
+    border: 1px dashed var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    color: var(--sl-color-gray-3);
+    font-style: italic;
+  }
+</style>

@@ -52,21 +52,6 @@ export type SystemRuleMechanicsData = z.infer<
 >;
 
 /**
- * Strict mechanics payload for standalone rule effect entries.
- */
-export const EffectRuleMechanicsDataSchema = z.strictObject({
-  topic: z.string().min(1).max(80).optional(),
-  relatedRules: z.array(RuleSlugSchema).default([]),
-});
-
-/**
- * Inferred TypeScript type for standalone effect rule mechanics data.
- */
-export type EffectRuleMechanicsData = z.infer<
-  typeof EffectRuleMechanicsDataSchema
->;
-
-/**
  * Strict rule definition schema for an edition-shared 5th Edition Attribute entry.
  */
 export const Wod5AttributeRuleDefinitionDataSchema = z.strictObject({
@@ -232,17 +217,6 @@ export const SystemRuleDefinitionDataSchema = z.strictObject({
 });
 
 /**
- * Strict rule definition schema for a standalone effect rule entry.
- */
-export const EffectRuleDefinitionDataSchema = z.strictObject({
-  ...baseRuleDefinitionFields,
-  kind: z.literal(RuleKind.RuleEffect),
-  mechanics: EffectRuleMechanicsDataSchema.default({
-    relatedRules: [],
-  }),
-});
-
-/**
  * Canonical discriminated union of all strict rule definition contracts.
  *
  * Every variant rejects unrecognized keys via `z.strictObject` so schema drift
@@ -266,7 +240,6 @@ export const RuleDefinitionDataSchema = z.discriminatedUnion("kind", [
   V5LoresheetRuleDefinitionDataSchema,
   V5LoresheetTierRuleDefinitionDataSchema,
   SystemRuleDefinitionDataSchema,
-  EffectRuleDefinitionDataSchema,
 ]);
 
 /**

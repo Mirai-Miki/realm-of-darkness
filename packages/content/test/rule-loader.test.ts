@@ -89,7 +89,7 @@ A Level {frontmatter.mechanics.level} test power.
 }
 
 describe("Strict Rule Loader (@realm/content)", () => {
-  it("loads all Stage 0 V5 rules and migrated standalone effect files cleanly", () => {
+  it("loads all V5 rules, 2-segment category overviews, and embedded-effect rule owners cleanly", () => {
     const rules = loadAllRules();
 
     const expectedSlugs = [
@@ -108,16 +108,30 @@ describe("Strict Rule Loader (@realm/content)", () => {
       "v5:loresheet-tier:descendant-of-helena:tier-3",
       "v5:loresheet-tier:descendant-of-helena:tier-4",
       "v5:loresheet-tier:descendant-of-helena:tier-5",
-      // Migrated standalone effects (3 files)
-      "v5:effect:blood-surge",
-      "w5:effect:crinos-form",
-      "wod20:effect:wound-penalty",
+      // 2-segment category overviews (8 files)
+      "5th:attributes",
+      "5th:skills",
+      "v5:clans",
+      "v5:disciplines",
+      "v5:predator-types",
+      "v5:advantages-and-flaws",
+      "v5:loresheets",
+      "v5:coterie",
+      // Rule owners hosting embedded V5 system effects
+      "v5:rule:gifts-of-the-blood",
+      "v5:rule:frenzy",
+      "v5:rule:resonance",
     ] as const;
 
     for (const slug of expectedSlugs) {
       expect(rules.has(slug)).toBe(true);
     }
     expect(rules.size).toBeGreaterThanOrEqual(expectedSlugs.length);
+
+    // Standalone effect rule pages are no longer valid entries.
+    expect(rules.has("v5:effect:blood-surge")).toBe(false);
+    expect(rules.has("w5:effect:crinos-form")).toBe(false);
+    expect(rules.has("wod20:effect:wound-penalty")).toBe(false);
 
     const fleetness = getRuleBySlug("v5:power:celerity:fleetness");
     expect(fleetness?.definition.name).toBe("Fleetness");

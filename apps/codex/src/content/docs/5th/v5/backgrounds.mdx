@@ -1,62 +1,13 @@
 ---
 title: V5 Backgrounds
-description: Directory of Vampire 5th Edition backgrounds paired with their associated merits and flaws.
+description: Vampire 5th Edition backgrounds paired with their associated merits and flaws.
 ---
 
-import RuleTable from "../../../../components/rules/RuleTable.astro";
-import {
-  formatSource,
-  getBackgroundGroups,
-  ruleSlugToPath,
-} from "../../../../lib/rules";
+import BackgroundAccordionList from "../../../../components/rules/BackgroundAccordionList.astro";
+import { getBackgroundGroups } from "../../../../lib/rules";
 
 export const groups = await getBackgroundGroups();
 
-Backgrounds represent allies, havens, resources, retainers, and influence in mortal and Kindred society. Each Background below is paired with its associated positive **Background Merits** and negative **Background Flaws**.
+Backgrounds represent allies, contacts, havens, resources, retainers, and influence in mortal and Kindred society. Expand any Background below to inspect its rules and nested positive **Merits** and **Flaws**.
 
-## Quick Directory
-
-<RuleTable
-  entries={groups.map((g) => g.background)}
-  metaLabel="Dots"
-  emptyMessage="No V5 backgrounds have been compiled yet."
-/>
-
-## Backgrounds with Associated Merits & Flaws
-
-{groups.map(({ background, merits, flaws }) => (
-
-  <section>
-    <h3>
-      <a href={ruleSlugToPath(background.definition.slug)}>
-        {background.definition.name}
-      </a>
-    </h3>
-    <p>
-      {background.definition.summary}{" "}
-      {background.definition.sources[0] && (
-        <em>({formatSource(background.definition.sources[0])})</em>
-      )}
-    </p>
-    {merits.length === 0 && flaws.length === 0 ? (
-      <p>
-        <em>No separate Background Merits or Flaws are attached to this entry.</em>
-      </p>
-    ) : (
-      <>
-        {merits.length > 0 && (
-          <>
-            <h4>Positive Options / Merits ({merits.length})</h4>
-            <RuleTable entries={merits} metaLabel="Dots" />
-          </>
-        )}
-        {flaws.length > 0 && (
-          <>
-            <h4>Flaws ({flaws.length})</h4>
-            <RuleTable entries={flaws} metaLabel="Dots" />
-          </>
-        )}
-      </>
-    )}
-  </section>
-))}
+<BackgroundAccordionList groups={groups} />

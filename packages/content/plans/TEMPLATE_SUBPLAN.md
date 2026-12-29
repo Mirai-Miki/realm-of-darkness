@@ -44,6 +44,17 @@ Confirm every required schema is merged, strict (`z.strictObject(...)`), DRY (re
 
 Derive **every** canonical slug from Oracle TOC/tables before spawning workers so parallel workers never invent conflicting names.
 
+### 2-Segment Category Overview Slugs (`<edition>:<category>` or `<game>:<category>`)
+
+Use concise 2-segment slugs (`kind: rule:system`, zero URLs) for rule-bearing category overviews so API, Discord, Web, and Codex share one SSOT without redundant `:rule:` segments:
+
+| Category Overview     | File Path                                     | Canonical Slug         |
+| :-------------------- | :-------------------------------------------- | :--------------------- |
+| _(e.g., Attributes)_  | `data/rules/<edition>/shared/attributes.mdx`  | `<edition>:attributes` |
+| _(e.g., Skills)_      | `data/rules/<edition>/shared/skills.mdx`      | `<edition>:skills`     |
+| _(e.g., Lineages)_    | `data/rules/<edition>/<game>/clans.mdx`       | `<game>:clans`         |
+| _(e.g., Power Trees)_ | `data/rules/<edition>/<game>/disciplines.mdx` | `<game>:disciplines`   |
+
 ### Edition-Shared Core Trait Slugs (`<edition>:<entity>:<kebab-name>`)
 
 | Entity Type          | Directory (`data/rules/<edition>/shared/...`) | Canonical Slugs                                                              |
@@ -90,17 +101,19 @@ Explicitly classify which entity types carry executable `effects[]` / `effectAtt
 
 - **Wave 1 (Atomic Leaves):** Entities with zero dependencies on sibling leaves (e.g., Banes, Compulsions, Disciplines, Merits/Flaws).
 - **Wave 2 (Scoped Leaves):** Entities referencing Wave 1 parents (e.g., Powers, Rituals, Ceremonies, Formulae, Loresheet Tiers).
-- **Wave 3 (Composite Parents & Core Rules):** Entities composing Wave 1 & Wave 2 leaves (e.g., Clans, Predator Types, Loresheets, Core Rules & Effects).
+- **Wave 3 (Composite Parents & Core Rules):** Entities composing Wave 1 & Wave 2 leaves (e.g., Clans, Predator Types, Loresheets, Core Rules with embedded `effects[]`).
 - **Slice Size:** 10–25 `.mdx` files per worker to preserve Oracle grounding accuracy.
 - **Disjoint Folders:** No two concurrent workers may touch the same folder or file.
 - **Independent Verifier Gate:** After every wave, a fresh read-only Verifier audits a sample + diff against Oracle (costs, pools, errata, effects, placeholders, originality) before merging and starting the next wave.
 
-### Mandatory Refinement Baseline (All Systems & Editions)
+### Mandatory v2 Refinement Baseline (All Systems & Editions)
 
+- **ZERO URLs & 2-Segment Category Slugs:** `@realm/content` contains zero URLs — canonical slugs only (`<RuleLink>` emits `[Label](rule:<slug>)`). Use concise 2-segment slugs (`<game>:<category>`, `<edition>:<category>`) for rule-bearing overviews (e.g., `v5:clans`, `v5:disciplines`, `v5:predator-types`, `v5:advantages-and-flaws`, `v5:loresheets`, `v5:coterie`, `5th:attributes`, `5th:skills`) without redundant `:rule:` segments.
+- **NO Standalone `effects/` Pages & NO `RuleKind.RuleEffect`:** Embed executable `effects[]` strictly inside the owning mechanic or rule `.mdx` file's frontmatter. Never create standalone `effects/` directories or Codex `/effects/` pages.
 - **Body-First Mechanics:** Zero frontmatter stat boxes (`rod-meta-grid`), zero raw tag pills (`rod-tag-row`), and zero `Related Entries` footer card grids. Surface all reader-facing mechanics inside the `.mdx` body via `{frontmatter.*}` and `<RuleLink />`.
 - **Smart `<RuleLink />` Contract:** Use `<RuleLink slug="..." label="..." />` inline in prose (link first mention when repeated closely; re-link after a long gap or in a later section/paragraph). Compiler emits `[Label](rule:<slug>)` under `linkFormat: "rule-uri"` for Codex/Web and `**Label**` under `linkFormat: "bold"` for plaintext/Discord.
-- **Background Merits/Flaws Placement:** Stored once atomically under `merits/` and `flaws/`, surfaced **both** grouped alongside their parent Background under `Backgrounds` **and** at the bottom of `Merits` / `Flaws` index pages and dropdowns.
-- **Codex UX & IA Defaults:** Global `tableOfContents: false` and `pagination: false` (opt-in only for rare long pages). Top-level game IA follows: `Overview`, `World`, `Characters` (`Character Creation`, lineages, shared `Attributes` & `Skills`, character options, power trees incl. Rituals/Ceremonies/Formulae on the index, `Advantages & Flaws`), `<Group Mechanic>` (e.g., `Coterie`), and `Rules` (sub-grouped + Banes/Compulsions indexes + Effects).
+- **Background Merits/Flaws Placement & Unified Bloodlines:** Stored once atomically under `merits/` and `flaws/`, surfaced **both** grouped alongside their parent Background under `Backgrounds` **and** at the bottom of `Merits` / `Flaws` index pages. Any Bloodline-style lineage sub-type unifies under its parent Loresheet overview (`v5:loresheets`), never polluting `Backgrounds`.
+- **Flattened Codex Sidebar & Purpose-Built Index UX:** Global `tableOfContents: false` and `pagination: false` (opt-in only). **No giant dropdowns** for large collections (`Clans`, `Attributes`, `Skills`, `Predator Types`, `Disciplines`, `Merits`, `Flaws`, `Backgrounds`, `Loresheets`, `Coterie` are single links). Use **card-button grids with SVG crest/icon placeholders** (`<RuleCardGrid />`) for large parent entities (`Clans`, `Disciplines`, `Loresheets`) and **clean expandables** (`<RuleAccordionList showPageLink={false} />`, no redundant summaries or noisy type chips) for concise entries (`Attributes`, `Skills`, `Predator Types`, `Merits`, `Flaws`, `Backgrounds`, `Coterie`, `Banes`, `Compulsions`, `Rituals`/`Ceremonies`/`Formulae`). Shared `<edition>:attributes` and `<edition>:skills` index pages live at `/<edition>/shared/attributes/` and `/<edition>/shared/skills/`.
 
 ---
 
@@ -113,6 +126,6 @@ Explicitly classify which entity types carry executable `effects[]` / `effectAtt
 - [ ] `pnpm --filter @realm/content audit:originality` passes (0 ≥12-word verbatim overlaps; all printed pages exist in Oracle).
 - [ ] `pnpm --filter @realm/core test` passes (static effect dry-run resolves cleanly against fixture characters).
 - [ ] `pnpm --filter @realm/codex build` passes (clean static build + Pagefind + website-only Dark Pack footer).
-- [ ] Built Codex HTML has **0** `Related Entries`, `rod-meta-grid`, `rod-tag-row`, `href="rule:"`, or sentinel artifacts, **0** broken internal `/<edition>/` links, and `tableOfContents: false` / `pagination: false` set globally.
+- [ ] Built Codex HTML has **0** `/effects/` pages or links, **0** `Related Entries`, `rod-meta-grid`, `rod-tag-row`, `href="rule:"`, or sentinel artifacts, **0** broken internal `/<edition>/` links, **0** `effects/` dirs under `packages/content/data/rules/`, and `tableOfContents: false` / `pagination: false` set globally.
 - [ ] Zero Dark Pack badges or legal notices inside individual `.mdx` files.
 - [ ] Independent Verifier sign-off recorded in `TASKS.md`.

@@ -1,18 +1,41 @@
 ---
 title: V5 Clans
-description: "Directory of Vampire: The Masquerade 5th Edition clans, Caitiff, and Thin-Bloods."
+description: "Vampire: The Masquerade 5th Edition clans, Caitiff, and Thin-Bloods."
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleTable from "../../../../components/rules/RuleTable.astro";
-import { getV5Rules } from "../../../../lib/rules";
+import RuleBody from "../../../../components/rules/RuleBody.astro";
+import RuleCardGrid from "../../../../components/rules/RuleCardGrid.astro";
+import { getRuleEntry, getV5Rules } from "../../../../lib/rules";
 
+export const overview = await getRuleEntry("v5:clans");
 export const clans = await getV5Rules(RuleKind.V5Clan);
 
-Select a clan below to inspect its overview, in-clan Disciplines, inlined primary and alternate Banes, and Clan Compulsion.
+export const standardClans = clans.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Clan &&
+    entry.definition.mechanics.classification === "clan"
+);
+export const outsiders = clans.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Clan &&
+    entry.definition.mechanics.classification !== "clan"
+);
 
-<RuleTable
-  entries={clans}
-  metaLabel="Classification"
-  emptyMessage="No V5 clans have been compiled yet."
+{overview && <RuleBody markdown={overview.bodyMarkdown} />}
+
+## Standard Clans ({standardClans.length})
+
+<RuleCardGrid
+  entries={standardClans}
+  showPlaceholder={true}
+  emptyMessage="No standard V5 clans have been compiled yet."
+/>
+
+## Caitiff & Thin-Blood ({outsiders.length})
+
+<RuleCardGrid
+  entries={outsiders}
+  showPlaceholder={true}
+  emptyMessage="No Caitiff or Thin-Blood entries have been compiled yet."
 />

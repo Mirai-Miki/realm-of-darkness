@@ -17,10 +17,13 @@ import {
 
 /**
  * Canonical pattern for lowercase, colon-separated, kebab-case rule slugs.
- * Supports 3-segment top-level entities (`game:entity:name`) and 4-segment
- * parent-scoped leaves (`game:entity:parent:name`).
+ * Supports 2-segment category overviews (`v5:clans`, `5th:attributes`),
+ * 3-segment entities (`v5:clan:toreador`), and 4-segment scoped leaves
+ * (`v5:power:celerity:fleetness`).
  */
-const RULE_SLUG_REGEX = /^[a-z0-9]+:[a-z0-9-]+:[a-z0-9-]+(?::[a-z0-9-]+)?$/;
+// Supports 2-segment category overviews (`v5:clans`, `5th:attributes`),
+// 3-segment entities (`v5:clan:toreador`), and 4-segment scoped leaves (`v5:power:celerity:fleetness`).
+const RULE_SLUG_REGEX = /^[a-z0-9]+:[a-z0-9-]+(?::[a-z0-9-]+){0,2}$/;
 
 /**
  * Zod schema validating canonical rule slugs.
@@ -29,7 +32,7 @@ export const RuleSlugSchema = z
   .string()
   .regex(
     RULE_SLUG_REGEX,
-    "Rule slug must match lowercase colon-separated kebab-case format (3 or 4 segments)"
+    "Rule slug must match lowercase colon-separated kebab-case format (2 to 4 segments)"
   );
 
 /**
@@ -58,7 +61,6 @@ export const RuleKind = {
   V5Loresheet: "v5:loresheet",
   V5LoresheetTier: "v5:loresheet-tier",
   RuleSystem: "rule:system",
-  RuleEffect: "rule:effect",
 } as const;
 
 /**

@@ -1,53 +1,87 @@
 ---
 title: V5 Disciplines & Blood Magic
-description: "Directory of Vampire: The Masquerade 5th Edition disciplines, powers, rituals, ceremonies, and alchemy formulae."
+description: "Vampire: The Masquerade 5th Edition disciplines, powers, rituals, ceremonies, and alchemy formulae."
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleTable from "../../../../components/rules/RuleTable.astro";
-import { getV5Rules } from "../../../../lib/rules";
+import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
+import RuleBody from "../../../../components/rules/RuleBody.astro";
+import RuleCardGrid from "../../../../components/rules/RuleCardGrid.astro";
+import { formatLabel, getRuleEntry, getV5Rules } from "../../../../lib/rules";
 
+export const overview = await getRuleEntry("v5:disciplines");
 export const disciplines = await getV5Rules(RuleKind.V5Discipline);
 export const rituals = await getV5Rules(RuleKind.V5Ritual);
 export const ceremonies = await getV5Rules(RuleKind.V5Ceremony);
 export const formulae = await getV5Rules(RuleKind.V5Formula);
 
-Each Discipline page presents its resonance, Masquerade threat, associated clans, and expandable Level 1–5 powers. Blood Sorcery Rituals, Oblivion Ceremonies, and Thin-Blood Alchemy Formulae are indexed directly below.
+export const groupByLevel = (entries) => {
+  const levels = [1, 2, 3, 4, 5].map((level) => ({
+    level,
+    entries: entries.filter((entry) => {
+      const { kind, mechanics } = entry.definition;
+      return (
+        (kind === RuleKind.V5Ritual ||
+          kind === RuleKind.V5Ceremony ||
+          kind === RuleKind.V5Formula) &&
+        mechanics.level === level
+      );
+    }),
+  }));
+  return levels.filter((group) => group.entries.length > 0);
+};
+
+export const ritualLevels = groupByLevel(rituals);
+export const ceremonyLevels = groupByLevel(ceremonies);
+export const formulaLevels = groupByLevel(formulae);
+
+{overview && <RuleBody markdown={overview.bodyMarkdown} />}
 
 ## Disciplines ({disciplines.length})
 
-<RuleTable
+<RuleCardGrid
   entries={disciplines}
-  metaLabel="Category"
+  showPlaceholder={true}
+  getSubtitle={(entry) =>
+    entry.definition.kind === RuleKind.V5Discipline
+      ? formatLabel(entry.definition.mechanics.category)
+      : undefined
+  }
   emptyMessage="No V5 disciplines have been compiled yet."
 />
 
 ## Blood Sorcery Rituals ({rituals.length})
 
-Prepared Blood Sorcery rites. Also available on the dedicated [Blood Sorcery Rituals](/5th/v5/rituals/) page.
+Prepared Blood Sorcery rites.
 
-<RuleTable
-  entries={rituals}
-  metaLabel="Level"
-  emptyMessage="No V5 Blood Sorcery rituals have been compiled yet."
-/>
+{ritualLevels.map((group) => (
+
+  <section>
+    <h3>Level {group.level}</h3>
+    <RuleAccordionList entries={group.entries} showPageLink={false} />
+  </section>
+))}
 
 ## Oblivion Ceremonies ({ceremonies.length})
 
-Structured Oblivion rites requiring prerequisite powers and ingredients. Also available on the dedicated [Oblivion Ceremonies](/5th/v5/ceremonies/) page.
+Structured Oblivion rites requiring prerequisite powers and ingredients.
 
-<RuleTable
-  entries={ceremonies}
-  metaLabel="Level"
-  emptyMessage="No V5 Oblivion ceremonies have been compiled yet."
-/>
+{ceremonyLevels.map((group) => (
+
+  <section>
+    <h3>Level {group.level}</h3>
+    <RuleAccordionList entries={group.entries} showPageLink={false} />
+  </section>
+))}
 
 ## Thin-Blood Alchemy Formulae ({formulae.length})
 
-Distilled Thin-Blood mixtures and counterfeited powers. Also available on the dedicated [Thin-Blood Alchemy Formulae](/5th/v5/formulae/) page.
+Distilled Thin-Blood mixtures and counterfeited powers.
 
-<RuleTable
-  entries={formulae}
-  metaLabel="Level"
-  emptyMessage="No V5 Thin-Blood Alchemy formulae have been compiled yet."
-/>
+{formulaLevels.map((group) => (
+
+  <section>
+    <h3>Level {group.level}</h3>
+    <RuleAccordionList entries={group.entries} showPageLink={false} />
+  </section>
+))}

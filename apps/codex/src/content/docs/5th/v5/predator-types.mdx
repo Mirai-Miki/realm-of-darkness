@@ -1,18 +1,22 @@
 ---
 title: V5 Predator Types
-description: Directory of Vampire 5th Edition predator types.
+description: Vampire 5th Edition predator types and hunting pools.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleTable from "../../../../components/rules/RuleTable.astro";
-import { getV5Rules } from "../../../../lib/rules";
+import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
+import RuleBody from "../../../../components/rules/RuleBody.astro";
+import { getRuleEntry, getV5Rules } from "../../../../lib/rules";
 
+export const overview = await getRuleEntry("v5:predator-types");
 export const predatorTypes = await getV5Rules(RuleKind.V5PredatorType);
 
-Predator Types define a vampire's favored hunting method along with starting bonuses, specialties, and drawbacks.
+{overview && <RuleBody markdown={overview.bodyMarkdown} />}
 
-<RuleTable
+## Predator Types ({predatorTypes.length})
+
+<RuleAccordionList
   entries={predatorTypes}
-  metaLabel="Type"
-  emptyMessage="No V5 predator types have been compiled yet — upcoming content waves will populate this directory automatically."
+  showPageLink={false}
+  emptyMessage="No V5 predator types have been compiled yet."
 />

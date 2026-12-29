@@ -1,0 +1,52 @@
+---
+title: Skills
+description: Shared 5th Edition Physical, Social, and Mental skills.
+---
+
+import { RuleKind } from "@realm/common";
+import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
+import RuleBody from "../../../../components/rules/RuleBody.astro";
+import { get5thSharedRules, getRuleEntry } from "../../../../lib/rules";
+
+export const overview = await getRuleEntry("5th:skills");
+export const skills = await get5thSharedRules(RuleKind.Wod5Skill);
+
+export const byCategory = (category) =>
+  skills.filter(
+    (entry) =>
+      entry.definition.kind === RuleKind.Wod5Skill &&
+      entry.definition.mechanics.category === category
+  );
+
+export const physicalSkills = byCategory("physical");
+export const socialSkills = byCategory("social");
+export const mentalSkills = byCategory("mental");
+
+{overview && <RuleBody markdown={overview.bodyMarkdown} />}
+
+## Physical ({physicalSkills.length})
+
+<RuleAccordionList
+  entries={physicalSkills}
+  showPageLink={false}
+  showSummary={false}
+  emptyMessage="No Physical skills have been compiled yet."
+/>
+
+## Social ({socialSkills.length})
+
+<RuleAccordionList
+  entries={socialSkills}
+  showPageLink={false}
+  showSummary={false}
+  emptyMessage="No Social skills have been compiled yet."
+/>
+
+## Mental ({mentalSkills.length})
+
+<RuleAccordionList
+  entries={mentalSkills}
+  showPageLink={false}
+  showSummary={false}
+  emptyMessage="No Mental skills have been compiled yet."
+/>

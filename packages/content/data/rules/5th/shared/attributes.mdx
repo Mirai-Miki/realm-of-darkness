@@ -1,0 +1,69 @@
+---
+slug: 5th:attributes
+kind: rule:system
+name: Attributes
+summary: Core innate traits across Physical, Social, and Mental categories, dot rating meanings, and derived Health and Willpower trackers.
+edition: 5th
+splats:
+  - vampire5th
+  - werewolf5th
+  - hunter5th
+  - human5th
+  - ghoul5th
+tags:
+  - attributes
+  - core-traits
+  - 5th-edition
+sources:
+  - book: Core Book
+    page: 155
+    pageEnd: 158
+    note: Physical, Social, and Mental Attributes, dot scales, and Health/Willpower tracker derivations
+mechanics:
+  topic: attributes
+  dicePools: []
+  relatedRules:
+    - 5th:skills
+    - 5th:attribute:strength
+    - 5th:attribute:dexterity
+    - 5th:attribute:stamina
+    - 5th:attribute:charisma
+    - 5th:attribute:manipulation
+    - 5th:attribute:composure
+    - 5th:attribute:intelligence
+    - 5th:attribute:wits
+    - 5th:attribute:resolve
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Attributes capture a character's innate capabilities—raw physique, interpersonal presence, and mental acuity—before formal training comes into play. Most standard tests pair one Attribute with a matching <RuleLink slug="5th:skills" label="Skill" />, though characters may roll an Attribute alone when no trained Skill applies.
+
+## Categories
+
+- **Physical:** <RuleLink slug="5th:attribute:strength" label="Strength" /> (force and lifting), <RuleLink slug="5th:attribute:dexterity" label="Dexterity" /> (agility, balance, and precision), and <RuleLink slug="5th:attribute:stamina" label="Stamina" /> (endurance and physical toughness).
+- **Social:** <RuleLink slug="5th:attribute:charisma" label="Charisma" /> (natural appeal and magnetism), <RuleLink slug="5th:attribute:manipulation" label="Manipulation" /> (deception and leverage), and <RuleLink slug="5th:attribute:composure" label="Composure" /> (poise under pressure).
+- **Mental:** <RuleLink slug="5th:attribute:intelligence" label="Intelligence" /> (reasoning, memory, and analysis), <RuleLink slug="5th:attribute:wits" label="Wits" /> (quick perception and instincts), and <RuleLink slug="5th:attribute:resolve" label="Resolve" /> (focus and stubborn determination).
+
+## Dot Scale
+
+Standard Attribute ratings run from 1 to 5 (a rating of 0 denotes severe debility rather than mere lack of training):
+
+| Dots  | Benchmark                                               |
+| :---- | :------------------------------------------------------ |
+| •     | Poor — noticeably below normal capability.              |
+| ••    | Average — typical everyday baseline.                    |
+| •••   | Good — dependable natural talent or conditioning.       |
+| ••••  | Exceptional — standout ability rarely matched casually. |
+| ••••• | Peak — near the outer boundary of human potential.      |
+
+## Derived Trackers
+
+- **Health:** Equals <RuleLink slug="5th:attribute:stamina" label="Stamina" /> + 3. Raising Stamina increases maximum Health accordingly.
+- **Willpower:** Equals <RuleLink slug="5th:attribute:composure" label="Composure" /> + <RuleLink slug="5th:attribute:resolve" label="Resolve" />. Willpower cannot be purchased directly with experience points; only raising Composure or Resolve lifts its ceiling. When depleted, characters suffer Impairment (−2 dice on Social and Mental pools, minimum 1 die).
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

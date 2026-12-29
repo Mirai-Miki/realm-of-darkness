@@ -1,18 +1,67 @@
 ---
-title: V5 Loresheets
-description: Directory of V5 loresheets and their five atomic tier levels.
+title: V5 Loresheets & Bloodlines
+description: V5 loresheets and Hecata bloodlines with their five atomic tier levels.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleTable from "../../../../components/rules/RuleTable.astro";
-import { getV5Rules } from "../../../../lib/rules";
+import RuleBody from "../../../../components/rules/RuleBody.astro";
+import RuleCardGrid from "../../../../components/rules/RuleCardGrid.astro";
+import { formatLabel, getRuleEntry, getV5Rules } from "../../../../lib/rules";
 
+export const overview = await getRuleEntry("v5:loresheets");
 export const loresheets = await getV5Rules(RuleKind.V5Loresheet);
 
-Select a Loresheet to view its overview alongside all five atomic tier entries (• through •••••).
+export const isBloodline = (entry) =>
+  entry.definition.tags.includes("bloodline") ||
+  (entry.definition.kind === RuleKind.V5Loresheet &&
+    entry.definition.mechanics.clans.includes("v5:clan:hecata") &&
+    entry.definition.tags.includes("hecata"));
 
-<RuleTable
-  entries={loresheets}
-  metaLabel="Tiers"
-  emptyMessage="No V5 loresheets have been compiled yet."
+export const bloodlines = loresheets.filter(isBloodline);
+export const clanLoresheets = loresheets.filter(
+  (entry) =>
+    !isBloodline(entry) &&
+    entry.definition.kind === RuleKind.V5Loresheet &&
+    entry.definition.mechanics.clans.length > 0
+);
+export const generalLoresheets = loresheets.filter(
+  (entry) =>
+    !isBloodline(entry) &&
+    entry.definition.kind === RuleKind.V5Loresheet &&
+    entry.definition.mechanics.clans.length === 0
+);
+
+export const formatClanSubtitle = (entry) => {
+  if (entry.definition.kind !== RuleKind.V5Loresheet) return undefined;
+  return entry.definition.mechanics.clans
+    .map((slug) => formatLabel(slug.split(":")[2] ?? slug))
+    .join(", ");
+};
+
+{overview && <RuleBody markdown={overview.bodyMarkdown} />}
+
+## General Loresheets ({generalLoresheets.length})
+
+<RuleCardGrid
+  entries={generalLoresheets}
+  showPlaceholder={true}
+  emptyMessage="No general V5 loresheets have been compiled yet."
+/>
+
+## Clan-Specific Loresheets ({clanLoresheets.length})
+
+<RuleCardGrid
+  entries={clanLoresheets}
+  showPlaceholder={true}
+  getSubtitle={formatClanSubtitle}
+  emptyMessage="No clan-specific V5 loresheets have been compiled yet."
+/>
+
+## Hecata Bloodlines ({bloodlines.length})
+
+<RuleCardGrid
+  entries={bloodlines}
+  showPlaceholder={true}
+  getSubtitle={() => "Hecata Bloodline"}
+  emptyMessage="No Hecata bloodlines have been compiled yet."
 />

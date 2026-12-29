@@ -111,7 +111,7 @@ packages/common/src/
 ├── dice/
 │   └── dice-pool-spec.definitions.ts         # DicePoolSpecDataSchema (attacker, defender, difficulty, note)
 └── rules/                                    # Source-agnostic contracts (zero mention of MDX, Astro, or @realm/content)
-    ├── rule-primitives.definitions.ts        # RuleSlugSchema, RuleKind (incl. 5th:attribute, 5th:skill), RuleOriginKind, SourceCitationSchema, ErrataNoteSchema, RuleDurationDataSchema, BaseRuleDefinitionSchema
+    ├── rule-primitives.definitions.ts        # RuleSlugSchema (2–4 segments), RuleKind (incl. 5th:attribute, 5th:skill; NO RuleEffect), RuleOriginKind, SourceCitationSchema, ErrataNoteSchema, RuleDurationDataSchema, BaseRuleDefinitionSchema
     ├── rule-definition.union.ts              # RuleDefinitionDataSchema = z.discriminatedUnion("kind", [...]) using z.strictObject(...)
     ├── rule-popover.definitions.ts           # RulePopoverPayloadSchema, RuleCatalogSummarySchema, CustomRuleRecordDataSchema
     ├── rule-provider.interface.ts            # IRuleDefinitionProvider, ICustomRuleDefinitionRepository, RuleLookupContext, RuleCatalogFilter
@@ -143,11 +143,18 @@ packages/content/
 │   └── rules/
 │       ├── 5th/
 │       │   ├── shared/
+│       │   │   ├── attributes.mdx        # 2-segment overview (5th:attributes) shared by V5, W5, H5
+│       │   │   ├── skills.mdx            # 2-segment overview (5th:skills) shared by V5, W5, H5
 │       │   │   ├── attributes/           # 9 edition-shared 5th Attributes (5th:attribute:*) used by V5, W5, H5
 │       │   │   ├── skills/               # 27 edition-shared 5th Skills (5th:skill:*) used by V5, W5, H5
-│       │   │   ├── effects/
 │       │   │   └── rules/
 │       │   ├── v5/
+│       │   │   ├── advantages-and-flaws.mdx # 2-segment category overview (v5:advantages-and-flaws)
+│       │   │   ├── clans.mdx             # 2-segment category overview (v5:clans)
+│       │   │   ├── coterie.mdx           # 2-segment category overview (v5:coterie)
+│       │   │   ├── disciplines.mdx       # 2-segment category overview (v5:disciplines)
+│       │   │   ├── loresheets.mdx        # 2-segment category overview (v5:loresheets — unifies Bloodlines)
+│       │   │   ├── predator-types.mdx    # 2-segment category overview (v5:predator-types)
 │       │   │   ├── banes/                # 1 atomic .mdx per bane (primary & alternate)
 │       │   │   ├── compulsions/          # 1 atomic .mdx per compulsion (universal & clan)
 │       │   │   ├── clans/                # 1 atomic .mdx per clan (+ caitiff, thin-blood)
@@ -159,13 +166,12 @@ packages/content/
 │       │   │   ├── predator-types/       # 1 atomic .mdx per predator type
 │       │   │   ├── merits/               # 1 atomic .mdx per merit (incl. Background & Coterie Merits — single storage)
 │       │   │   ├── flaws/                # 1 atomic .mdx per flaw (incl. Background & Coterie Flaws — single storage)
-│       │   │   ├── backgrounds/          # 1 atomic .mdx per background (never duplicates merit/flaw files)
+│       │   │   ├── backgrounds/          # 12 true Backgrounds only (Bloodlines unified inside v5:loresheets)
 │       │   │   ├── loresheets/           # 1 atomic .mdx per loresheet parent
 │       │   │   ├── loresheet-tiers/      # Sharded by loresheet: loresheet-tiers/descendant-of-helena/tier-1.mdx
-│       │   │   ├── effects/              # Standalone V5 effects (blood-surge.mdx)
-│       │   │   └── rules/                # Core V5 system rules (blood-potency, hunger, frenzy, remorse)
-│       │   ├── w5/                       # tribes/, auspices/, forms/, gifts/, rites/, effects/, rules/
-│       │   └── h5/                       # creeds/, edges/, perks/<edge>/, drives/, effects/, rules/
+│       │   │   └── rules/                # Core V5 system rules (embed effects[] in owning rule frontmatter — NO effects/ dir)
+│       │   ├── w5/                       # tribes/, auspices/, forms/, gifts/, rites/, rules/ (NO standalone effects/ dir)
+│       │   └── h5/                       # creeds/, edges/, perks/<edge>/, drives/, rules/ (NO standalone effects/ dir)
 │       ├── 20th/                         # shared/, v20/, w20/, m20/, c20/, wr20/, dtf/
 │       └── cod/                          # shared/ (conditions/, tilts/, merits/), vtr/, wtf/, mta/, ctl/, htv/
 ├── scripts/
@@ -179,12 +185,20 @@ packages/content/
 
 ## 5. Canonical Slug Grammar & Uniform Atomic Modularity
 
-### Slug Grammar
+### Slug Grammar (ZERO URLs in `@realm/content`)
 
-Every rule entity uses a strictly lowercase, colon-separated, kebab-case slug:
+Every rule entity uses a strictly lowercase, colon-separated, kebab-case slug with **2 to 4 segments** (`@realm/content` contains zero URLs — `<RuleLink>` emits `[Label](rule:<slug>)`):
 
 | Scope              | Pattern                                 | Example Slug                                    | Exact File Path                                                     |
 | :----------------- | :-------------------------------------- | :---------------------------------------------- | :------------------------------------------------------------------ |
+| Category overview  | `<edition>:<category>`                  | `5th:attributes`                                | `data/rules/5th/shared/attributes.mdx`                              |
+| Category overview  | `<edition>:<category>`                  | `5th:skills`                                    | `data/rules/5th/shared/skills.mdx`                                  |
+| Category overview  | `<game>:<category>`                     | `v5:clans`                                      | `data/rules/5th/v5/clans.mdx`                                       |
+| Category overview  | `<game>:<category>`                     | `v5:disciplines`                                | `data/rules/5th/v5/disciplines.mdx`                                 |
+| Category overview  | `<game>:<category>`                     | `v5:predator-types`                             | `data/rules/5th/v5/predator-types.mdx`                              |
+| Category overview  | `<game>:<category>`                     | `v5:advantages-and-flaws`                       | `data/rules/5th/v5/advantages-and-flaws.mdx`                        |
+| Category overview  | `<game>:<category>`                     | `v5:loresheets`                                 | `data/rules/5th/v5/loresheets.mdx`                                  |
+| Category overview  | `<game>:<category>`                     | `v5:coterie`                                    | `data/rules/5th/v5/coterie.mdx`                                     |
 | Edition core trait | `<edition>:<entity>:<kebab-name>`       | `5th:attribute:dexterity`                       | `data/rules/5th/shared/attributes/dexterity.mdx`                    |
 | Edition core trait | `<edition>:<entity>:<kebab-name>`       | `5th:skill:animal-ken`                          | `data/rules/5th/shared/skills/animal-ken.mdx`                       |
 | Top-level entity   | `<game>:<entity>:<kebab-name>`          | `v5:clan:toreador`                              | `data/rules/5th/v5/clans/toreador.mdx`                              |
@@ -194,6 +208,18 @@ Every rule entity uses a strictly lowercase, colon-separated, kebab-case slug:
 | Parent-scoped leaf | `<game>:<entity>:<parent>:<kebab-name>` | `v5:power:celerity:fleetness`                   | `data/rules/5th/v5/powers/celerity/fleetness.mdx`                   |
 | Parent-scoped leaf | `<game>:<entity>:<parent>:<kebab-name>` | `v5:loresheet-tier:descendant-of-helena:tier-1` | `data/rules/5th/v5/loresheet-tiers/descendant-of-helena/tier-1.mdx` |
 | Parent-scoped leaf | `<game>:<entity>:<parent>:<kebab-name>` | `h5:perk:arsenal:custom-ammo`                   | `data/rules/5th/h5/perks/arsenal/custom-ammo.mdx`                   |
+
+**2-Segment Category Overview Invariant:**
+
+- Concise 2-segment slugs (`<game>:<category>` / `<edition>:<category>`, `kind: rule:system`) serve as the single canonical SSOT for rule-bearing overviews across API, Discord, Web, and Codex — eliminating redundant `:rule:` segments (e.g., `v5:disciplines` replaces `v5:rule:discipline-rules`; `v5:coterie` replaces `v5:rule:coterie-and-domain`).
+
+**Embedded Effects Invariant (NO Standalone `effects/` Pages):**
+
+- There are **zero** standalone `effects/` directories and **no** `RuleKind.RuleEffect` enum member. Executable effects are embedded strictly inside the `effects[]` frontmatter of their owning mechanic or rule `.mdx` file (e.g., `v5:effect:blood-surge` and `v5:effect:blush-of-life` in `rules/gifts-of-the-blood.mdx`, `v5:effect:frenzy-active` in `rules/frenzy.mdx`, `v5:effect:intense-temperament` in `rules/resonance.mdx`). Legacy standalone W5 `crinos-form.mdx` and 20th `wound-penalty.mdx` were deleted.
+
+**Unified Bloodlines Invariant:**
+
+- Bloodlines are specialized Loresheets unified directly inside `v5:loresheets` (no separate Bloodlines page or `v5:background:bloodline` / `v5:background:loresheet` entries). `RuleKind.V5Background` holds strictly the **12 true Backgrounds**.
 
 **Edition-Shared Core Traits Invariant:**
 
@@ -207,7 +233,7 @@ Every rule entity uses a strictly lowercase, colon-separated, kebab-case slug:
 
 **Automated File ↔ Slug Invariant:**
 
-- Filename (minus `.mdx`) MUST equal the final `:` segment of `slug`.
+- Filename (minus `.mdx`) MUST equal the final `:` segment of `slug` (e.g., `v5:clans` → `clans.mdx`, `v5:clan:toreador` → `toreador.mdx`).
 - For 4-segment parent-scoped leaves, the immediate parent directory MUST equal the third `:` segment of `slug`.
 - Homebrew records stored in PostgreSQL are scoped via `RuleOriginKind.Custom` (`custom_rule_definitions`) and never collide with official static slugs.
 
@@ -550,31 +576,33 @@ Verify exact mechanics, bonus dice, and original wording from `Core Book.pdf` pr
    - `tableOfContents: false` and `pagination: false` globally (opt-in per page only for rare long reference articles).
    - **Zero frontmatter stat boxes (`rod-meta-grid`), zero raw tag pills (`rod-tag-row`), and zero `Related Entries` footer card grids** on any Codex or rule detail page.
    - All `[Label](rule:<slug>)` URIs resolved to real canonical links at render time (`0` leaked `href="rule:"` links or sentinel tokens in built HTML).
-2. **Standard Top-Level Game Information Architecture (Dynamic Sidebar):**
+2. **Flattened Codex Sidebar & Standard Top-Level Game Information Architecture (`apps/codex/src/lib/sidebar.mjs`):**
+   - **No giant dropdowns for large collections:** `Clans`, `Attributes`, `Skills`, `Predator Types`, `Disciplines`, `Merits`, `Flaws`, `Backgrounds`, `Loresheets`, and `Coterie` are **single sidebar links** rather than sprawling dropdown menus.
    - `Overview` (game landing page)
    - `World` (setting, sects, factions, lore hubs)
    - `Characters`
      - `Character Creation`
-     - `Clans` _(or equivalent lineage/tribe/creed; Banes & Compulsions indexes live under `Rules`)_
-     - `Attributes` _(edition-shared routes, e.g., `/5th/shared/attributes/<name>/`)_
-     - `Skills` _(edition-shared routes, e.g., `/5th/shared/skills/<kebab-name>/`)_
-     - `Predator Types` _(or system equivalent)_
-     - `Disciplines` _(index **includes** Rituals, Ceremonies, and Formulae tables alongside Disciplines)_
-     - `Advantages & Flaws` (`Merits`, `Flaws`, `Backgrounds`, `Loresheets` — Background Merits/Flaws appear **both** paired with their parent Background **and** at the bottom of `Merits` / `Flaws` indexes and dropdowns)
-   - `<Group Mechanic>` (`Coterie` for V5: domain rules + Coterie Merits/Flaws + Clan Coterie Merits)
-   - `Rules` (sub-grouped core rules + **Banes Index** & **Compulsions Index** + **Effects**)
-   - Large dropdown groups default to `collapsed: true`.
-3. **Curated Starlight Hub Pages (`apps/codex/src/content/docs/.../*.mdx`):**
-   - Editorial landing pages and directory hubs (e.g., `5th/v5/world.mdx`, `5th/v5/attributes.mdx`, `5th/v5/skills.mdx`, `5th/v5/disciplines.mdx`, `5th/v5/advantages-and-flaws.mdx`, `5th/v5/coterie.mdx`, `5th/v5/merits.mdx`, `5th/v5/flaws.mdx`, `5th/v5/backgrounds.mdx`, `5th/v5/rules.mdx`).
-   - Import Astro presentation components (`<RuleInline />`, `<RuleAccordionList />`, `<RuleTable />`) to display atomic `@realm/content` entries however best suits each page.
+     - `Clans` _(single link; Banes & Compulsions indexes live under `Rules`)_
+     - `Attributes` _(single link to shared `/5th/shared/attributes/`, reused across V5/W5/H5)_
+     - `Skills` _(single link to shared `/5th/shared/skills/`, reused across V5/W5/H5)_
+     - `Predator Types` _(single link; or system equivalent)_
+     - `Disciplines` _(single link; index **includes** Rituals, Ceremonies, and Formulae alongside Disciplines)_
+     - `Advantages & Flaws` (`Merits`, `Flaws`, `Backgrounds`, `Loresheets` — single links; Background Merits/Flaws appear **both** paired with their parent Background **and** at the bottom of `Merits` / `Flaws` indexes; Bloodlines are unified inside `Loresheets`)
+   - `<Group Mechanic>` (`Coterie` for V5: single link covering domain rules + Coterie Merits/Flaws + Clan Coterie Merits)
+   - `Rules` (sub-grouped core rules + **Banes Index** & **Compulsions Index** — **NO** `Effects` section or `/effects/` pages)
+3. **Purpose-Built Index UX & Presentation Components:**
+   - **Card-button grids with SVG crest/icon placeholders (`<RuleCardGrid />`):** Use for large parent entities that own dedicated detail pages (`Clans`, `Disciplines`, `Loresheets`).
+   - **Clean expandables (`<RuleAccordionList showPageLink={false} />`):** Use for concise entries (`Attributes`, `Skills`, `Predator Types`, `Merits`, `Flaws`, `Backgrounds`, `Coterie`, `Banes`, `Compulsions`, `Rituals`/`Ceremonies`/`Formulae`) — omitting redundant summaries and noisy type chips.
+   - **Editorial hubs & overview content:** Category overview prose lives in `@realm/content` 2-segment `.mdx` files (`5th:attributes`, `5th:skills`, `v5:clans`, `v5:disciplines`, `v5:predator-types`, `v5:advantages-and-flaws`, `v5:loresheets`, `v5:coterie`) and is rendered directly by `apps/codex` pages alongside `<RuleCardGrid />`, `<RuleAccordionList />`, or `<RuleTable />`.
 4. **Generated Starlight Detail Pages (`apps/codex/src/pages/` using `<StarlightPage>`):**
    - Reads precompiled, pre-validated data from `@realm/content` (`dist/generated/*.json`).
-   - Edition-shared Core Traits route under `/<edition>/shared/attributes/<name>/` and `/<edition>/shared/skills/<kebab-name>/`.
+   - Edition-shared Core Trait index and detail pages route under `/<edition>/shared/attributes/`, `/<edition>/shared/attributes/<name>/`, `/<edition>/shared/skills/`, and `/<edition>/shared/skills/<kebab-name>/` for reuse across V5, W5, and H5.
+   - Zero `/effects/` routes are generated anywhere in `apps/codex`.
    - Applies per-kind templates:
-     - `ClanPage.astro`: displays Overview + **inlines full Markdown of primary Bane, alternate Banes, and Compulsion** + links to Disciplines.
-     - `DisciplinePage.astro`: displays Overview + Characteristics (incl. Associated Clans) + expandable/tabbed **Level 1–5 Power cards**.
-     - `LoresheetPage.astro`: displays Overview + **inlines all 5 atomic Tiers** (• through •••••).
-     - `BanePage.astro`, `PowerPage.astro`, `MeritPage.astro`, `FlawPage.astro`, etc.: clean body-first prose with resolved inline `<RuleLink />` references (no stat boxes, tag pills, or `Related Entries` footer grids).
+     - `ClanView.astro`: displays Overview + **inlines full Markdown of primary Bane, alternate Banes, and Compulsion** + links to Disciplines.
+     - `DisciplineView.astro`: displays Overview + Characteristics (incl. Associated Clans) + expandable/tabbed **Level 1–5 Power cards**.
+     - `LoresheetView.astro`: displays Overview + **inlines all 5 atomic Tiers** (• through •••••).
+     - `AtomicRuleView.astro`: clean body-first prose with resolved inline `<RuleLink />` references (no stat boxes, tag pills, or `Related Entries` footer grids).
    - Ensures Pagefind indexes all non-404 generated pages cleanly.
 5. **Website-Only Dark Pack Attribution (`apps/codex/src/components/overrides/Footer.astro`):**
    - Displays the official Paradox Interactive Dark Pack badge and mandatory copyright / unofficial fan-project notice on every rendered site page. **Never** inside individual `.mdx` files.

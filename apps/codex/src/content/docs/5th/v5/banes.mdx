@@ -8,11 +8,31 @@ import RuleAccordionList from "../../../../components/rules/RuleAccordionList.as
 import { getV5Rules } from "../../../../lib/rules";
 
 export const banes = await getV5Rules(RuleKind.V5Bane);
+export const primaryBanes = banes.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Bane &&
+    entry.definition.mechanics.variant === "primary"
+);
+export const alternateBanes = banes.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Bane &&
+    entry.definition.mechanics.variant !== "primary"
+);
 
-Expand any Bane below to read its mechanics inline, or open its standalone page for cross-links and metadata.
+Expand any Bane below to read its mechanics inline.
+
+## Primary Clan Banes ({primaryBanes.length})
 
 <RuleAccordionList
-  entries={banes}
-  openByDefault={banes.length <= 4}
-  emptyMessage="No V5 banes have been compiled yet."
+  entries={primaryBanes}
+  showPageLink={false}
+  emptyMessage="No primary V5 banes have been compiled yet."
+/>
+
+## Alternate Clan Banes ({alternateBanes.length})
+
+<RuleAccordionList
+  entries={alternateBanes}
+  showPageLink={false}
+  emptyMessage="No alternate V5 banes have been compiled yet."
 />

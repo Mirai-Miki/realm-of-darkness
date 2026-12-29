@@ -16,6 +16,16 @@ sources:
   - book: Core Book
     page: 217
     pageEnd: 219
+  - book: Companion
+    page: 61
+    note: Blood Surge bonus increased by +1 die at every Blood Potency level
+  - book: Companion
+    page: 63
+    note: Revised Blood Potency table
+errata:
+  - source: Companion
+    page: 61
+    summary: Increases Blood Surge dice by +1 at all Blood Potency levels (BP 0 grants +1 die up to BP 9–10 granting +6 dice), reflected in the updated table on p. 63.
 mechanics:
   topic: gifts-of-the-blood
   dicePools:
@@ -31,25 +41,76 @@ mechanics:
   relatedRules:
     - v5:rule:hunger-and-rouse
     - v5:rule:blood-potency
-    - v5:effect:blood-surge
-    - v5:effect:blush-of-life
-effects: []
+    - v5:disciplines
+effects:
+  - slug: v5:effect:blood-surge
+    name: Blood Surge
+    description: Adds Blood Surge dice based on Blood Potency to a single standard roll.
+    category: buff
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: uses
+      uses: 1
+      consumeOnSelectors:
+        - roll:standard
+    stacking: refresh
+    stackKey: v5:effect:blood-surge
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - blood-surge
+      - vampiric
+    sourceRef: Core Book p216
+    modifiers:
+      - kind: roll
+        slug: blood-surge-bonus
+        label: Blood Surge
+        selectors:
+          - roll:standard
+        target: pool
+        op: add
+        value: "@derived.bloodSurgeDice"
+        applicationMode: auto
+        priority: 15
+  - slug: v5:effect:blush-of-life
+    name: Blush of Life
+    description: Grants a temporary living semblance (warmth, heartbeat, breath, and touchscreen use) for one night.
+    category: buff
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: night
+    stacking: refresh
+    stackKey: v5:effect:blush-of-life
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - blush-of-life
+      - vampiric
+    sourceRef: Core Book p218
+    modifiers:
+      - kind: grant
+        slug: blush-of-life-tag
+        grantType: tag
+        target: "self:blush-of-life"
 effectAttachments: []
 ---
 
 ## Overview
 
-Vampires fuel bodily functions, healing, and supernatural displays by <RuleLink slug="v5:rule:hunger-and-rouse" label="Rousing the Blood" />. Each gift operates independently; in a single turn a vampire could activate one Discipline power alongside Blush of Life, Blood Surge, and Superficial mending (paying each Rouse Check separately).
+Vampires fuel bodily functions, healing, and supernatural displays by <RuleLink slug="v5:rule:hunger-and-rouse" label="Rousing the Blood" />. Each gift operates independently; in a single turn a vampire could activate one Discipline power alongside **Blush of Life**, **Blood Surge**, and Superficial mending (paying each Rouse Check separately).
 
 ## System
 
-- **Blush of Life (<RuleLink slug="v5:effect:blush-of-life" />):** One Rouse Check restores warmth, breath, pulse, touchscreen conductivity, and ~1 hour of tolerating food/drink for the night. Optional cosmetically at <RuleLink slug="v5:rule:humanity-and-remorse" label="Humanity" /> 9+. Without it, non-Thin-Bloods roll <RuleLink slug="5th:attribute:composure" label="Composure" /> + <RuleLink slug="5th:attribute:stamina" label="Stamina" /> (Difficulty 3) to reach privacy before vomiting mortal food or drink.
-- **Blood Surge (<RuleLink slug="v5:effect:blood-surge" />):** One Rouse Check adds Blood Surge dice (1–6 by updated <RuleLink slug="v5:rule:blood-potency" label="Blood Potency" />) to a single Attribute-based roll. Retained across Willpower re-rolls; forbidden on Willpower, Humanity, multi-scene, or One-Roll Conflict tests.
+- **Blush of Life:** One Rouse Check restores warmth, breath, pulse, touchscreen conductivity, and ~1 hour of tolerating food/drink for the night. Optional cosmetically at <RuleLink slug="v5:rule:humanity-and-remorse" label="Humanity" /> 9+ (and unnecessary for <RuleLink slug="v5:clan:thin-blood" label="Thin-Bloods" /> operating touchscreens). Without it, non-Thin-Bloods roll <RuleLink slug="5th:attribute:composure" label="Composure" /> + <RuleLink slug="5th:attribute:stamina" label="Stamina" /> (Difficulty 3) to reach privacy before vomiting mortal food or drink. Fools surface checks but fails invasive medical tests.
+- **Blood Surge:** One Rouse Check adds Blood Surge dice (1–6 by updated <RuleLink slug="v5:rule:blood-potency" label="Blood Potency" />) to a single <RuleLink slug="5th:attributes" label="Attribute" />-based roll. Retained across Willpower re-rolls; forbidden on Willpower, Humanity, multi-scene, or One-Roll Conflict tests.
 - **Mending Superficial Health:** One Rouse Check per turn restores `mendAmount` points of Superficial Health damage (1–5 based on BP).
 - **Mending Aggravated Health:** At nightfall, make **3 Rouse Checks** (beyond the rising check) to heal 1 Aggravated Health point and clear one crippling injury (maximum 1 per night). Pushing Hunger above 5 during rising or Aggravated mending triggers <RuleLink slug="v5:rule:bane-fire-sunlight-stakes" label="torpor" /> instead of hunger <RuleLink slug="v5:rule:frenzy" label="frenzy" />.
-- **Discipline cadence:** Activate up to **one** <RuleLink slug="v5:rule:discipline-rules" label="Discipline" /> power per turn, with no cap on simultaneous active powers.
+- **Discipline cadence:** Activate up to **one** <RuleLink slug="v5:disciplines" label="Discipline" /> power per turn, with no cap on simultaneous active powers.
 - **Awakening:** Every sunset demands 1 Rouse Check (failing at Hunger 5 causes torpor). Waking by day requires Humanity checks (Difficulty 3 life-threatening, 4 urgent, 5+ inconvenience); staying active past one scene requires Humanity Difficulty 3 (critical lasts as needed). Daylight dice pools cap at Humanity.
 
 ## Sources
 
-<SourceList sources={frontmatter.sources} />
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

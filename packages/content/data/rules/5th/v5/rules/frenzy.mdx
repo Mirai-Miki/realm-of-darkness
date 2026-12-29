@@ -22,10 +22,52 @@ mechanics:
         - floor(Humanity / 3)
       note: Resist fury, hunger, or terror frenzy; success spends 1 turn suppressing, critical avoids losing the turn.
   relatedRules:
-    - v5:effect:frenzy-active
     - v5:rule:humanity-and-remorse
     - v5:rule:hunger-and-rouse
-effects: []
+    - v5:disciplines
+effects:
+  - slug: v5:effect:frenzy-active
+    name: Frenzy (Active)
+    description: Ignores Health-based impairment penalties, restricts Disciplines to physical ones, and grants +3 dice to resist mental Disciplines.
+    category: condition
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: narrative
+      scope: scene
+    stacking: refresh
+    stackKey: v5:effect:frenzy-active
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - frenzy
+      - condition
+      - vampiric
+    sourceRef: Core Book p220
+    modifiers:
+      - kind: roll
+        slug: frenzy-ignore-wound-penalty
+        label: Frenzy Wound Immunity
+        selectors:
+          - all
+        op: add
+        flag: ignore_wound_penalty
+        applicationMode: auto
+        priority: 10
+      - kind: roll
+        slug: frenzy-mental-discipline-resist
+        label: Frenzy Mental Resistance
+        selectors:
+          - "action:resist-mental-discipline"
+        target: pool
+        op: add
+        value: 3
+        applicationMode: optional
+        priority: 15
+      - kind: grant
+        slug: frenzy-active-tag
+        grantType: tag
+        target: "self:frenzy"
 effectAttachments: []
 ---
 
@@ -40,7 +82,14 @@ When rage, starvation, or existential danger snap a vampire's restraint, the Bea
 - **Resistance pool:** Current undamaged Willpower + `floor(Humanity / 3)` dice (see <RuleLink slug="v5:rule:humanity-and-remorse" />).
 - **Outcomes:** Normal win resists but spends one turn holding the Beast down; critical win resists without losing a turn; failure surrenders control to the Storyteller.
 - **Riding the Wave:** Voluntarily accept frenzy without rolling to retain player agency over portraying the Beast's fury, hunger, or flight.
-- **Active effects:** See <RuleLink slug="v5:effect:frenzy-active" /> (ignore Health penalties short of mutilation, physical <RuleLink slug="v5:rule:discipline-rules" label="Disciplines" /> only, +3 dice to resist mental Disciplines, 1 WP buys 1 turn of control but no re-rolls, immune to <RuleLink slug="v5:rule:messy-critical-and-bestial-failure" label="Compulsions" /> and further frenzy triggers).
+
+### Active Frenzy
+
+- **Impairment immunity:** Ignore Health-based penalties short of outright mutilation.
+- **Discipline limits:** Activate only physical <RuleLink slug="v5:disciplines" label="Disciplines" /> (such as <RuleLink slug="v5:discipline:celerity" label="Celerity" />, <RuleLink slug="v5:discipline:fortitude" label="Fortitude" />, and <RuleLink slug="v5:discipline:potence" label="Potence" />).
+- **Mental resistance:** Add **+3 dice** to resist mental Disciplines (like <RuleLink slug="v5:discipline:dominate" label="Dominate" /> or <RuleLink slug="v5:discipline:presence" label="Presence" />); if no resistance roll exists, raise the attacker's Difficulty by **+2**.
+- **Willpower control:** Spending 1 Willpower buys one turn of player direction, but Willpower cannot be spent for re-rolls during frenzy.
+- **Immunities:** Immune to <RuleLink slug="v5:rule:messy-critical-and-bestial-failure" label="Compulsions" /> and additional frenzy triggers while already frenzied.
 
 ### Frenzy Types and Sample Difficulties
 

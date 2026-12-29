@@ -14,23 +14,26 @@ import {
 } from "../src";
 
 describe("Static Content Effect Loader (@realm/content)", () => {
-  it("loads all seeded official effects from data/rules/", () => {
+  it("loads all embedded official V5 effects from data/rules/", () => {
     const effects = loadAllStaticEffects();
 
     expect(effects.has("v5:bane:aesthetic-fixation")).toBe(true);
-    expect(effects.has("w5:form:crinos")).toBe(true);
     expect(effects.has("v5:effect:blood-surge")).toBe(true);
-    expect(effects.has("wod20:system:wound-penalty")).toBe(true);
+    expect(effects.has("v5:effect:blush-of-life")).toBe(true);
+    expect(effects.has("v5:effect:frenzy-active")).toBe(true);
+    expect(effects.has("v5:effect:intense-temperament")).toBe(true);
+    expect(effects.has("w5:form:crinos")).toBe(false);
+    expect(effects.has("wod20:system:wound-penalty")).toBe(false);
   });
 
   it("queries and filters effects via StaticContentEffectProvider", async () => {
     const provider = new StaticContentEffectProvider();
 
-    const crinos = await provider.getByRef(
+    const bloodSurge = await provider.getByRef(
       EffectSourceKind.Content,
-      "w5:form:crinos"
+      "v5:effect:blood-surge"
     );
-    expect(crinos?.name).toBe("Crinos Form");
+    expect(bloodSurge?.name).toBe("Blood Surge");
 
     const v5Banes = await provider.listAvailable({
       splat: Splat.Vampire5th,
@@ -40,10 +43,10 @@ describe("Static Content Effect Loader (@realm/content)", () => {
       true
     );
 
-    const search = await provider.listAvailable({ search: "wound" });
-    expect(search.some((e) => e.refId === "wod20:system:wound-penalty")).toBe(
-      true
-    );
+    const search = await provider.listAvailable({ search: "temperament" });
+    expect(
+      search.some((e) => e.refId === "v5:effect:intense-temperament")
+    ).toBe(true);
   });
 
   it("skips markdown files without YAML frontmatter cleanly", () => {

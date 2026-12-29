@@ -1,11 +1,10 @@
 ---
 title: V5 System Rules
-description: Directory of core Vampire 5th Edition system rules organized into dice tests, Blood & Hunger, and Beast, Humanity & Progression.
+description: Core Vampire 5th Edition system rules organized into dice tests, Blood & Hunger, and Beast, Humanity & Progression.
 ---
 
-import { RuleKind } from "@realm/common";
-import RuleTable from "../../../../components/rules/RuleTable.astro";
-import { getRuleEntries, getV5Rules } from "../../../../lib/rules";
+import RuleCardGrid from "../../../../components/rules/RuleCardGrid.astro";
+import { getRuleEntries } from "../../../../lib/rules";
 
 export const coreDiceRules = await getRuleEntries([
   "v5:rule:simple-tests-and-taking-half",
@@ -33,42 +32,61 @@ export const beastAndProgressionRules = await getRuleEntries([
   "v5:rule:diablerie",
   "v5:rule:experience-and-improvement",
   "v5:rule:memoriam",
-  "v5:rule:discipline-rules",
 ]);
 
-export const effects = await getV5Rules(RuleKind.RuleEffect);
+export const quickIndexCards = [
+  {
+    href: "/5th/v5/rules/character-creation/",
+    title: "Character Creation",
+    summary: "Step-by-step guide to creating a Vampire 5th Edition character.",
+  },
+  {
+    href: "/5th/v5/disciplines/",
+    title: "Disciplines & Blood Magic",
+    summary:
+      "Discipline advancement rules alongside all 12 Disciplines, Rituals, Ceremonies, and Formulae.",
+  },
+  {
+    href: "/5th/v5/coterie/",
+    title: "Coterie & Domain",
+    summary: "Shared coterie building, Domain traits, merits, and flaws.",
+  },
+  {
+    href: "/5th/v5/banes/",
+    title: "Banes Index",
+    summary: "Primary and alternate clan banes with expandable mechanics.",
+  },
+  {
+    href: "/5th/v5/compulsions/",
+    title: "Compulsions Index",
+    summary:
+      "Universal and clan-specific compulsions triggered by Bestial Failures.",
+  },
+];
 
-Core system rules covering tests, Blood Potency, Hunger, Frenzy, Humanity, progression, and related mechanics. For step-by-step character building, see **[Character Creation](/5th/v5/rules/character-creation/)**; for shared coterie and domain systems, see **[Coterie & Domain](/5th/v5/coterie/)**.
+Core system rules covering tests, Blood Potency, Hunger, Frenzy, Humanity, and progression. Category overviews live on their dedicated hub pages rather than in this rules list.
 
-## Core Dice & Tests
+## Core Dice & Tests ({coreDiceRules.length})
 
-<RuleTable
+<RuleCardGrid
   entries={coreDiceRules}
-  metaLabel="Type"
   emptyMessage="No Core Dice & Tests rules have been compiled yet."
 />
 
-## The Blood & Hunger
+## The Blood & Hunger ({bloodAndHungerRules.length})
 
-<RuleTable
+<RuleCardGrid
   entries={bloodAndHungerRules}
-  metaLabel="Type"
   emptyMessage="No Blood & Hunger rules have been compiled yet."
 />
 
-## Beast, Humanity & Progression
+## Beast, Humanity & Progression ({beastAndProgressionRules.length})
 
-Quick indexes for clan weaknesses and urges:
-
-- **[Banes Index](/5th/v5/banes/)** — Primary and alternate clan banes with expandable mechanics.
-- **[Compulsions Index](/5th/v5/compulsions/)** — Universal and clan-specific compulsions triggered by Bestial Failures.
-
-<RuleTable
+<RuleCardGrid
   entries={beastAndProgressionRules}
-  metaLabel="Type"
   emptyMessage="No Beast, Humanity & Progression rules have been compiled yet."
 />
 
-## Standalone Effects
+## Guides & Indexes
 
-Toggleable and temporary mechanical modifiers such as Blood Surge and Blush of Life are collected on the **[Effects](/5th/v5/effects/)** index ({effects.length} entries).
+<RuleCardGrid cards={quickIndexCards} />

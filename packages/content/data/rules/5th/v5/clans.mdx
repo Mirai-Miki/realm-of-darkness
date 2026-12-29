@@ -1,0 +1,65 @@
+---
+slug: v5:clans
+kind: rule:system
+name: Clans
+summary: Overview of V5 vampiric clans, in-clan Disciplines, Banes and Bane Severity, Clan Compulsions, Caitiff, and Thin-Bloods.
+edition: 5th
+splats:
+  - vampire5th
+tags:
+  - clans
+  - banes
+  - compulsions
+  - core-rules
+sources:
+  - book: Core Book
+    page: 63
+    note: Overview of the 13 clans, Bloodlines, Caitiff, and Thin-Bloods
+  - book: Core Book
+    page: 149
+    note: Starting in-clan Discipline allocation
+  - book: Core Book
+    page: 208
+    note: Clan Compulsions triggered on Bestial Failures
+  - book: Core Book
+    page: 215
+    pageEnd: 216
+    note: Blood Potency scaling of Bane Severity
+  - book: Players Guide
+    page: 12
+    pageEnd: 13
+    note: Consolidated V5 clan quick-reference sheet
+mechanics:
+  topic: clans
+  dicePools: []
+  relatedRules:
+    - v5:disciplines
+    - v5:clan:caitiff
+    - v5:clan:thin-blood
+    - v5:rule:blood-potency
+    - v5:rule:experience-and-improvement
+    - v5:rule:messy-critical-and-bestial-failure
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+In Kindred legend, the thirteen great clans descend from the surviving Antediluvians of the Third Generation. Shared lineage leaves an indelible stamp in a vampire's Blood, defining their natural powers, hereditary flaw, and instinctive urges.
+
+## Core Clan Traits
+
+- **In-Clan Disciplines:** Each clan has three signature <RuleLink slug="v5:disciplines" label="Disciplines" />. Characters begin play with dots in two of them and pay lower experience costs (`new level × 5`) to raise them compared to out-of-clan Disciplines (`new level × 7`; see <RuleLink slug="v5:rule:experience-and-improvement" label="Experience and Improvement" />).
+- **Clan Bane:** A hereditary weakness baked into the Blood. Many Banes scale directly with **Bane Severity**, which rises alongside <RuleLink slug="v5:rule:blood-potency" label="Blood Potency" /> (starting at severity 1 for Thin-Bloods or 2 for most newly Embraced Kindred). Alternate variant Banes appear in supplements such as _Players Guide_.
+- **Clan Compulsion:** A distinctive psychological fixation that takes hold when a vampire suffers a Bestial Failure (see <RuleLink slug="v5:rule:messy-critical-and-bestial-failure" label="Messy Criticals and Bestial Failures" />), temporarily driving them to indulge their lineage's signature obsession.
+
+## Outside the Thirteen
+
+Not every vampire carries a full clan heritage:
+
+- **<RuleLink slug="v5:clan:caitiff" label="Caitiff" />:** Clanless Kindred who manifest no fixed Bane or Compulsion. They choose starting Disciplines freely, treat none as in-clan (`new level × 6` XP across the board), and endure social ostracism among traditionalists.
+- **<RuleLink slug="v5:clan:thin-blood" label="Thin-Bloods" />:** Duskborn of the 14th through 16th Generations whose diluted vitae lacks a clan curse and grants no starting Disciplines. Instead, they rely on temporary Resonance-based powers, <RuleLink slug="v5:discipline:thin-blood-alchemy" label="Thin-Blood Alchemy" />, and balanced Thin-Blood Merits and Flaws.
+
+## Sources
+
+<SourceList sources={frontmatter.sources} />

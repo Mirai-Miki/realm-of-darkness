@@ -139,14 +139,29 @@ Executes Waves 1 → 2 → 3 using disjoint Swarm workers and Independent Verifi
 
 ### Phase 5.1 — Codex IA Refinement, Formatting Fixes & Edition-Shared 5th Core Traits
 
-**Status:** `[x]` Complete _(pending final Wave C verification gate)_  
+**Status:** `[x]` Complete  
 **Depends On:** Phase 5
 
 Locks in the refined UX, prose-first formatting, smart hyperlink contract, and edition-shared core-trait baseline for **all** future systems and editions:
 
 - [x] **Wave A (Formatting & Link Contract):** Removed frontmatter stat boxes (`rod-meta-grid`), raw tag pills (`rod-tag-row`), and `Related Entries` footer card grids; resolved all Markdown/sentinel formatting issues; added optional `label` prop on `<RuleLink slug="..." label="..." />` and consumer-agnostic `linkFormat: "rule-uri"` (`[Label](rule:<slug>)`) vs. `"bold"` fallback.
 - [x] **Wave B (Edition-Shared 5th Core Traits & Body Parity):** Added `wod5-core-traits.definitions.ts` (`5th:attribute`, `5th:skill` with structured `ratings[]`), authored 9 shared Attributes and 27 shared Skills under `data/rules/5th/shared/`, brought all 686 V5 `.mdx` files to body-first frontmatter parity with smart inline `<RuleLink />` density, and resolved all originality/Prettier items (`724` compiled rules, `150` effects, `1,238` verified Oracle pages, `0` originality issues, `15,659` internal `/5th/` links with `0` broken).
-- [x] **Wave C (Codex IA & Governance Baseline):** Global `tableOfContents: false` and `pagination: false`, dynamic V5 sidebar (`Overview`, `World`, `Characters`, `Coterie`, `Rules`), Disciplines index including Rituals/Ceremonies/Formulae, Background Merits/Flaws single-storage dual-surfacing, and governance/template/plan docs updated as mandatory baseline for all future systems. _(Final Wave C `@verifier-2` gate pending.)_
+- [x] **Wave C (Codex IA & Governance Baseline):** Global `tableOfContents: false` and `pagination: false`, dynamic V5 sidebar (`Overview`, `World`, `Characters`, `Coterie`, `Rules`), Disciplines index including Rituals/Ceremonies/Formulae, Background Merits/Flaws single-storage dual-surfacing, and governance/template/plan docs updated as mandatory baseline for all future systems.
+
+---
+
+### Phase 5.2 — Content-First 2-Segment Slugs, Embedded Effects & Flattened Codex Indexes
+
+**Status:** `[x]` Complete _(pending final Wave 2 verification)_  
+**Depends On:** Phase 5.1
+
+Establishes the **v2 architectural baseline** for V5 and all future systems/editions:
+
+- [x] **2-Segment Category Slugs (Zero URLs in `@realm/content`):** Extended `RuleSlugSchema` to 2–4 segments and introduced 8 canonical rule-bearing overview files (`5th:attributes`, `5th:skills`, `v5:clans`, `v5:disciplines`, `v5:predator-types`, `v5:advantages-and-flaws`, `v5:loresheets`, `v5:coterie`), removing redundant `:rule:` segments (`v5:rule:discipline-rules`, `v5:rule:coterie-and-domain`).
+- [x] **Embedded Effects Only (NO Standalone `effects/` Pages):** Removed `RuleKind.RuleEffect`, deleted all `effects/` directories under `packages/content/data/rules/` (including legacy W5 `crinos-form.mdx` and 20th `wound-penalty.mdx`), and embedded the 4 core V5 effects inside their owning rules (`v5:effect:blood-surge` & `v5:effect:blush-of-life` in `rules/gifts-of-the-blood.mdx`; `v5:effect:frenzy-active` in `rules/frenzy.mdx`; `v5:effect:intense-temperament` in `rules/resonance.mdx`).
+- [x] **Unified Bloodlines inside `v5:loresheets`:** Removed `v5:background:loresheet` and `v5:background:bloodline` so `RuleKind.V5Background` holds strictly the **12 true Backgrounds**.
+- [x] **Flattened Codex Sidebar & Purpose-Built Index UX:** Flattened large collection dropdowns into single links (`Clans`, `Attributes`, `Skills`, `Predator Types`, `Disciplines`, `Merits`, `Flaws`, `Backgrounds`, `Loresheets`, `Coterie`); introduced `<RuleCardGrid />` SVG crest/icon card grids for large parent entities (`Clans`, `Disciplines`, `Loresheets`); introduced clean `<RuleAccordionList showPageLink={false} />` expandables (no redundant summaries or noisy type chips) for concise entries; moved shared `5th:attributes` & `5th:skills` index pages to `/5th/shared/attributes/` and `/5th/shared/skills/`.
+- [x] **Updated Governance, Architecture & Sub-Plan Docs:** Codified v2 standards across `AGENTS.md`, `CONTENT_ARCHITECTURE.md`, `TEMPLATE_SUBPLAN.md`, `MASTER_PLAN.md`, `v5/PLAN.md`, and `v5/TASKS.md` (`722` compiled rules: `5th: 722`, `20th: 0`, `cod: 0`; `148` embedded effects; `1,271` verified Oracle pages; `0` originality issues). _(Final Wave 2 `@verifier-3` gate pending.)_
 
 ---
 

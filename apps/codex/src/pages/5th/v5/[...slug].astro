@@ -12,7 +12,10 @@ import {
 } from "../../../lib/rules";
 
 export async function getStaticPaths() {
-  const entries = await getV5Rules();
+  // 2-segment category overviews are rendered by their dedicated Starlight index pages.
+  const entries = (await getV5Rules()).filter(
+    (entry) => entry.definition.slug.split(":").length !== 2
+  );
   return entries.map((entry) => ({
     params: { slug: ruleSlugToV5RouteParam(entry.definition.slug) },
     props: { entry },

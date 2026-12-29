@@ -1,10 +1,10 @@
 ---
 title: V5 Merits
-description: Directory of Vampire 5th Edition personal, lineage, and background merits.
+description: Vampire 5th Edition personal, lineage, and background merits.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleTable from "../../../../components/rules/RuleTable.astro";
+import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
 import { formatRelatedGroups, getV5Rules } from "../../../../lib/rules";
 
 export const allMerits = await getV5Rules(RuleKind.V5Merit);
@@ -54,7 +54,7 @@ export const backgroundMeritsTotal = backgroundGroups.reduce(
   0
 );
 
-Merits represent personal gifts, social edges, and supernatural knacks available to V5 characters. **Haven** and **Mask** merits are grouped with **Background Merits** at the bottom of this page (and paired directly on [Backgrounds](/5th/v5/backgrounds/)).
+Merits represent personal gifts, social edges, and supernatural knacks available to V5 characters. **Haven** and **Mask** merits are grouped under **Background Merits** at the bottom of this page (and paired directly on [Backgrounds](/5th/v5/backgrounds/)).
 
 Looking for shared group advantages? See **[Coterie & Domain](/5th/v5/coterie/)** for all Coterie Merits and Clan Coterie Merits.
 
@@ -64,31 +64,31 @@ Looking for shared group advantages? See **[Coterie & Domain](/5th/v5/coterie/)*
 
   <section>
     <h3>{group.label} ({group.entries.length})</h3>
-    <RuleTable entries={group.entries} metaLabel="Dots" />
+    <RuleAccordionList entries={group.entries} showPageLink={false} />
   </section>
 ))}
 
 ## Caitiff Merits ({caitiffMerits.length})
 
-<RuleTable
+<RuleAccordionList
   entries={caitiffMerits}
-  metaLabel="Dots"
+  showPageLink={false}
   emptyMessage="No Caitiff merits have been compiled yet."
 />
 
 ## Ghoul Merits ({ghoulMerits.length})
 
-<RuleTable
+<RuleAccordionList
   entries={ghoulMerits}
-  metaLabel="Dots"
+  showPageLink={false}
   emptyMessage="No Ghoul merits have been compiled yet."
 />
 
 ## Thin-Blood Merits ({thinBloodMerits.length})
 
-<RuleTable
+<RuleAccordionList
   entries={thinBloodMerits}
-  metaLabel="Dots"
+  showPageLink={false}
   emptyMessage="No Thin-Blood merits have been compiled yet."
 />
 
@@ -100,6 +100,6 @@ Merits tied directly to a parent [Background](/5th/v5/backgrounds/) (including H
 
   <section>
     <h3>{group.label} ({group.entries.length})</h3>
-    <RuleTable entries={group.entries} metaLabel="Dots" />
+    <RuleAccordionList entries={group.entries} showPageLink={false} />
   </section>
 ))}

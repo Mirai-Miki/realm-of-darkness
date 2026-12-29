@@ -1,10 +1,15 @@
 import {
+  ApplicationMode,
   ClanCompulsion,
   Compulsion,
   CustomEffectScope,
   CustomRuleRecordDataSchema,
+  DurationKind,
+  EffectCategory,
   ErrataNoteSchema,
   GameEdition,
+  RollModifierOp,
+  RollModifierTarget,
   RuleCatalogSummarySchema,
   RuleDefinitionDataSchema,
   RuleDurationDataSchema,
@@ -15,6 +20,7 @@ import {
   RuleSlugSchema,
   SourceCitationSchema,
   Splat,
+  StackingPolicy,
   V5AdvantageCategory,
   V5BaneVariant,
   V5ClanClassification,
@@ -411,7 +417,24 @@ describe("Rule Definition Schemas (@realm/common)", () => {
       expect(tier.kind).toBe(RuleKind.V5LoresheetTier);
     });
 
-    it("validates rule:system and rule:effect with explicit and defaulted mechanics", () => {
+    it("validates 2-segment category overview slugs", () => {
+      for (const slug of ["v5:clans", "5th:attributes", "v5:loresheets"]) {
+        expect(RuleSlugSchema.safeParse(slug).success).toBe(true);
+      }
+
+      const categoryOverview = RuleDefinitionDataSchema.parse({
+        ...baseFields({
+          slug: "v5:clans",
+          name: "Clans",
+          summary: "Overview of V5 vampire clans and lineages.",
+        }),
+        kind: RuleKind.RuleSystem,
+      });
+      expect(categoryOverview.slug).toBe("v5:clans");
+      expect(categoryOverview.kind).toBe(RuleKind.RuleSystem);
+    });
+
+    it("validates rule:system with explicit, defaulted mechanics, and embedded effects", () => {
       const systemRule = RuleDefinitionDataSchema.parse({
         ...baseFields({
           slug: "v5:rule:blood-potency",
@@ -429,43 +452,63 @@ describe("Rule Definition Schemas (@realm/common)", () => {
         mechanics: {
           topic: "hunger",
           dicePools: [{ attacker: ["Resolve", "Composure"], difficulty: 2 }],
-          relatedRules: ["v5:effect:blood-surge"],
+          relatedRules: ["v5:rule:gifts-of-the-blood"],
         },
       });
       expect(systemRule.kind).toBe(RuleKind.RuleSystem);
 
-      const bloodSurge = RuleDefinitionDataSchema.parse({
+      const giftsOfTheBlood = RuleDefinitionDataSchema.parse({
         ...baseFields({
-          slug: "v5:effect:blood-surge",
-          name: "Blood Surge",
+          slug: "v5:rule:gifts-of-the-blood",
+          name: "Gifts of the Blood",
+          summary:
+            "Vampiric uses of vitae including Blood Surge and Blush of Life.",
         }),
-        kind: RuleKind.RuleEffect,
+        kind: RuleKind.RuleSystem,
+        effects: [
+          {
+            slug: "v5:effect:blood-surge",
+            name: "Blood Surge",
+            description:
+              "Adds Blood Surge dice based on Blood Potency to a single standard roll.",
+            category: EffectCategory.Buff,
+            splats: [Splat.Vampire5th],
+            defaultDuration: {
+              kind: DurationKind.Uses,
+              uses: 1,
+              consumeOnSelectors: ["roll:standard"],
+            },
+            stacking: StackingPolicy.Refresh,
+            stackKey: "v5:effect:blood-surge",
+            toggleable: true,
+            defaultEnabled: true,
+            tags: ["blood-surge", "vampiric"],
+            sourceRef: "Core Book p216",
+            modifiers: [
+              {
+                kind: "roll",
+                slug: "blood-surge-bonus",
+                label: "Blood Surge",
+                selectors: ["roll:standard"],
+                target: RollModifierTarget.Pool,
+                op: RollModifierOp.Add,
+                value: "@derived.bloodSurgeDice",
+                applicationMode: ApplicationMode.Auto,
+                priority: 15,
+              },
+            ],
+          },
+        ],
       });
-      expect(bloodSurge.kind).toBe(RuleKind.RuleEffect);
-
-      const crinosForm = RuleDefinitionDataSchema.parse({
-        ...baseFields({
-          slug: "w5:effect:crinos-form",
-          name: "Crinos Form",
-          splats: [Splat.Werewolf5th],
-        }),
-        kind: RuleKind.RuleEffect,
-        mechanics: {
-          topic: "shapeshifting",
+      expect(giftsOfTheBlood.kind).toBe(RuleKind.RuleSystem);
+      expect(giftsOfTheBlood.effects).toHaveLength(1);
+      expect(giftsOfTheBlood.effects[0]?.slug).toBe("v5:effect:blood-surge");
+      if (giftsOfTheBlood.kind === RuleKind.RuleSystem) {
+        expect(giftsOfTheBlood.mechanics).toEqual({
+          dicePools: [],
           relatedRules: [],
-        },
-      });
-      expect(crinosForm.kind).toBe(RuleKind.RuleEffect);
-
-      const woundPenalty = RuleDefinitionDataSchema.parse({
-        ...baseFields({
-          slug: "shared:effect:wound-penalty",
-          name: "Wound Penalty",
-          splats: [Splat.Vampire5th, Splat.Werewolf5th],
-        }),
-        kind: RuleKind.RuleEffect,
-      });
-      expect(woundPenalty.kind).toBe(RuleKind.RuleEffect);
+        });
+      }
     });
 
     it("validates every RuleDurationKind branch", () => {
@@ -482,10 +525,10 @@ describe("Rule Definition Schemas (@realm/common)", () => {
     it("validates popover, catalog summary, and custom rule record payloads", () => {
       const definition = RuleDefinitionDataSchema.parse({
         ...baseFields({
-          slug: "v5:effect:blood-surge",
-          name: "Blood Surge",
+          slug: "v5:rule:gifts-of-the-blood",
+          name: "Gifts of the Blood",
         }),
-        kind: RuleKind.RuleEffect,
+        kind: RuleKind.RuleSystem,
       });
 
       const summary = RuleCatalogSummarySchema.parse({
@@ -507,7 +550,7 @@ describe("Rule Definition Schemas (@realm/common)", () => {
         bodyMarkdown: "## System\nGain bonus dice on one roll.",
         relatedSlugs: ["v5:rule:blood-potency"],
       });
-      expect(popover.definition.slug).toBe("v5:effect:blood-surge");
+      expect(popover.definition.slug).toBe("v5:rule:gifts-of-the-blood");
 
       const customRecord = CustomRuleRecordDataSchema.parse({
         id: validId,
@@ -657,11 +700,11 @@ describe("Rule Definition Schemas (@realm/common)", () => {
     it("rejects unknown keys such as sidebar and typoed rouseCheck", () => {
       const withSidebar = RuleDefinitionDataSchema.safeParse({
         ...baseFields({
-          slug: "v5:effect:blood-surge",
-          name: "Blood Surge",
+          slug: "v5:rule:gifts-of-the-blood",
+          name: "Gifts of the Blood",
           sidebar: { label: "Forbidden" },
         }),
-        kind: RuleKind.RuleEffect,
+        kind: RuleKind.RuleSystem,
       });
       expect(withSidebar.success).toBe(false);
 
@@ -703,15 +746,24 @@ describe("Rule Definition Schemas (@realm/common)", () => {
       });
       expect(badKind.success).toBe(false);
 
+      const removedRuleEffectKind = RuleDefinitionDataSchema.safeParse({
+        ...baseFields({
+          slug: "v5:effect:blood-surge",
+          name: "Blood Surge",
+        }),
+        kind: "rule:effect",
+      });
+      expect(removedRuleEffectKind.success).toBe(false);
+
       const badEdition = RuleDefinitionDataSchema.safeParse({
         ...baseFields({ edition: "4th" }),
-        kind: RuleKind.RuleEffect,
+        kind: RuleKind.RuleSystem,
       });
       expect(badEdition.success).toBe(false);
 
       const badSplat = RuleDefinitionDataSchema.safeParse({
         ...baseFields({ splats: ["unknown-splat"] }),
-        kind: RuleKind.RuleEffect,
+        kind: RuleKind.RuleSystem,
       });
       expect(badSplat.success).toBe(false);
 
@@ -726,12 +778,12 @@ describe("Rule Definition Schemas (@realm/common)", () => {
       expect(badClassification.success).toBe(false);
     });
 
-    it("rejects malformed slugs (uppercase, underscore, 2-segment, 5-segment)", () => {
+    it("rejects malformed slugs (uppercase, underscore, 1-segment, 5-segment)", () => {
       const invalidSlugs = [
         "V5:clan:toreador",
         "v5:clan:thin_blood",
-        "v5:toreador",
-        "v5:power:celerity:fleetness:extra",
+        "v5",
+        "v5:a:b:c:d",
         "v5::toreador",
       ];
 
@@ -743,13 +795,13 @@ describe("Rule Definition Schemas (@realm/common)", () => {
     it("rejects empty sources and empty splats arrays", () => {
       const emptySources = RuleDefinitionDataSchema.safeParse({
         ...baseFields({ sources: [] }),
-        kind: RuleKind.RuleEffect,
+        kind: RuleKind.RuleSystem,
       });
       expect(emptySources.success).toBe(false);
 
       const emptySplats = RuleDefinitionDataSchema.safeParse({
         ...baseFields({ splats: [] }),
-        kind: RuleKind.RuleEffect,
+        kind: RuleKind.RuleSystem,
       });
       expect(emptySplats.success).toBe(false);
     });
@@ -807,15 +859,15 @@ describe("Rule Definition Schemas (@realm/common)", () => {
     it("rejects custom rule records whose top-level metadata drifts from data", () => {
       const definition = RuleDefinitionDataSchema.parse({
         ...baseFields({
-          slug: "v5:effect:blood-surge",
-          name: "Blood Surge",
+          slug: "v5:rule:gifts-of-the-blood",
+          name: "Gifts of the Blood",
         }),
-        kind: RuleKind.RuleEffect,
+        kind: RuleKind.RuleSystem,
       });
 
       const mismatched = CustomRuleRecordDataSchema.safeParse({
         id: validId,
-        slug: "v5:effect:other-slug",
+        slug: "v5:rule:other-slug",
         kind: definition.kind,
         edition: definition.edition,
         scope: CustomEffectScope.User,

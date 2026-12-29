@@ -128,24 +128,24 @@ Concrete execution checklist accompanying [PLAN.md](./PLAN.md). Update checkboxe
 
 ### 5. Backgrounds, Merits & Flaws (`data/rules/5th/v5/{backgrounds,merits,flaws}/`)
 
-#### 5.1 Backgrounds (14 — `data/rules/5th/v5/backgrounds/`)
+#### 5.1 Backgrounds (12 true Backgrounds — `data/rules/5th/v5/backgrounds/`)
 
-| Slug                       | Dots         | Source (Printed p.)                         |
-| :------------------------- | :----------- | :------------------------------------------ |
-| `v5:background:allies`     | 1–5 (PG 1–6) | CB pp. 184–185; PG p. 109                   |
-| `v5:background:bloodline`  | 1–5          | PG p. 114 (PG master list misprints p. 112) |
-| `v5:background:contacts`   | 1–3          | CB p. 186; PG p. 110                        |
-| `v5:background:fame`       | 1–5          | CB pp. 186–187; PG p. 110                   |
-| `v5:background:haven`      | 1–3+         | CB pp. 188–189; PG p. 111                   |
-| `v5:background:herd`       | 1–5          | CB pp. 189–190; PG p. 113                   |
-| `v5:background:influence`  | 1–5          | CB pp. 187–188; PG pp. 113–114              |
-| `v5:background:loresheet`  | 1–5          | CB p. 190; CE p. 1; PG p. 114               |
-| `v5:background:mask`       | 1–2          | CB p. 190; PG p. 114                        |
-| `v5:background:mawla`      | 1–5          | CB pp. 192–193; CE pp. 1–2; PG p. 115       |
-| `v5:background:minor-boon` | 1–3          | CB pp. 193, 315; PG p. 116                  |
-| `v5:background:resources`  | 1–5          | CB p. 193; PG p. 116                        |
-| `v5:background:retainers`  | 1–3          | CB p. 194; PG pp. 116–117                   |
-| `v5:background:status`     | 1–5          | CB p. 194; PG p. 117                        |
+> **Phase 5.2 Consolidation:** `v5:background:loresheet` and `v5:background:bloodline` were removed from `backgrounds/` and unified under the 2-segment overview **`v5:loresheets`** (`data/rules/5th/v5/loresheets.mdx`), so `RuleKind.V5Background` holds strictly the **12 true Backgrounds**.
+
+| Slug                       | Dots         | Source (Printed p.)                   |
+| :------------------------- | :----------- | :------------------------------------ |
+| `v5:background:allies`     | 1–5 (PG 1–6) | CB pp. 184–185; PG p. 109             |
+| `v5:background:contacts`   | 1–3          | CB p. 186; PG p. 110                  |
+| `v5:background:fame`       | 1–5          | CB pp. 186–187; PG p. 110             |
+| `v5:background:haven`      | 1–3+         | CB pp. 188–189; PG p. 111             |
+| `v5:background:herd`       | 1–5          | CB pp. 189–190; PG p. 113             |
+| `v5:background:influence`  | 1–5          | CB pp. 187–188; PG pp. 113–114        |
+| `v5:background:mask`       | 1–2          | CB p. 190; PG p. 114                  |
+| `v5:background:mawla`      | 1–5          | CB pp. 192–193; CE pp. 1–2; PG p. 115 |
+| `v5:background:minor-boon` | 1–3          | CB pp. 193, 315; PG p. 116            |
+| `v5:background:resources`  | 1–5          | CB p. 193; PG p. 116                  |
+| `v5:background:retainers`  | 1–3          | CB p. 194; PG pp. 116–117             |
+| `v5:background:status`     | 1–5          | CB p. 194; PG p. 117                  |
 
 #### 5.2 Merits (78 built, 1 skipped — `data/rules/5th/v5/merits/`)
 
@@ -548,84 +548,96 @@ _(Protean: **12**; Total Powers across all 11 power-bearing Disciplines: 14+13+1
 
 _(Note: `Companion.pdf` contains **0** Loresheets. All 25 Core + 7 Players Guide = **32 Loresheets / 160 Tiers**.)_
 
-### 12. Core V5 System Rules (22) & Standalone Effects (4) — `data/rules/5th/v5/{rules,effects}/`
+### 12. 2-Segment Category Overviews (8), Core V5 System Rules (20) & Embedded Effects (NO Standalone `effects/`)
 
-#### Rules (`data/rules/5th/v5/rules/`)
+#### 2-Segment Category Overviews (`kind: rule:system` — zero URLs, no redundant `:rule:` segment)
 
-| Slug                                         | Topic                                         | Source (Printed p.)                              |
-| :------------------------------------------- | :-------------------------------------------- | :----------------------------------------------- |
-| `v5:rule:simple-tests-and-taking-half`       | Dice pool, criticals, Take Half, margin       | CB pp. 117–122; CO p. 62                         |
-| `v5:rule:contests-and-conflicts`             | Physical & social combat, Bite Attacks, Cover | CB pp. 123–127, 213, 295–305; CE pp. 2, 5        |
-| `v5:rule:experience-and-improvement`         | XP costs (incl. Caitiff/TBA overrides)        | CB pp. 130–132; PG pp. 103, 124                  |
-| `v5:rule:character-creation`                 | Attributes (3×3/4×2), Skills, Advantages      | CB pp. 135–154; CE p. 1                          |
-| `v5:rule:convictions-and-touchstones`        | Tenets, Convictions, Touchstone damage/loss   | CB pp. 172–173, 239–240; CE p. 3; PG pp. 205–211 |
-| `v5:rule:hunger-and-rouse`                   | Hunger track, Rouse Checks, Hunger 5 lock     | CB pp. 205–206, 211                              |
-| `v5:rule:messy-critical-and-bestial-failure` | Hunger 1s/10s & Compulsion triggers           | CB pp. 207–208; CO p. 62                         |
-| `v5:rule:slaking-hunger`                     | Feeding sources table, harmful drinks         | CB pp. 211–213                                   |
-| `v5:rule:generation`                         | Generation limits & Blood Potency bounds      | CB pp. 57, 214; CE p. 1                          |
-| `v5:rule:blood-potency`                      | BP 0–10 table (Surge, Mend, Bonus, Severity)  | CB pp. 215–217; CO pp. 61, 63                    |
-| `v5:rule:gifts-of-the-blood`                 | Blush of Life, Blood Surge, Mending Damage    | CB pp. 217–219                                   |
-| `v5:rule:frenzy`                             | Fury, Hunger, Terror (Rötschreck), Riding     | CB pp. 219–220                                   |
-| `v5:rule:bane-fire-sunlight-stakes`          | Sunlight, Fire, Stakes, Torpor, Final Death   | CB pp. 221–224; CE p. 2                          |
-| `v5:rule:resonance`                          | Four humors, temperaments, Dyscrasia, XP      | CB pp. 226–231                                   |
-| `v5:rule:blood-bonds`                        | Bond Strength 1–6, defiance, breaking bonds   | CB pp. 58, 233–234; CE p. 1                      |
-| `v5:rule:ghouls`                             | Mortal/animal ghouls, Level 1 power, aging    | CB p. 234; CE p. 2; CO pp. 49–58; PG pp. 137–143 |
-| `v5:rule:humanity-and-remorse`               | Humanity 0–10 table, Stains, Remorse, Wassail | CB pp. 239–241; CE p. 3                          |
-| `v5:rule:diablerie`                          | Contests, 5 XP/success rule, aura duration    | CB p. 241; CE pp. 2–3                            |
-| `v5:rule:discipline-rules`                   | Learning, selecting, using, Amalgams, BP cap  | CB p. 244; CE p. 3                               |
-| `v5:rule:coterie-and-domain`                 | Chasse, Lien, Portillon, Coterie Types        | CB pp. 195–200; PG pp. 154–178                   |
-| `v5:rule:memoriam`                           | Flashbacks, One-Roll & Guided Memoriam        | CB pp. 311–313; PG pp. 212–213                   |
-| `v5:rule:projects-and-standard-feats`        | Standard Feats & downtime Projects            | CB pp. 409–429; CE p. 5; PG pp. 214–215          |
+| Slug                      | File Path                                    | Notes                                                                            |
+| :------------------------ | :------------------------------------------- | :------------------------------------------------------------------------------- |
+| `5th:attributes`          | `data/rules/5th/shared/attributes.mdx`       | Shared across V5/W5/H5 (`/5th/shared/attributes/`)                               |
+| `5th:skills`              | `data/rules/5th/shared/skills.mdx`           | Shared across V5/W5/H5 (`/5th/shared/skills/`)                                   |
+| `v5:advantages-and-flaws` | `data/rules/5th/v5/advantages-and-flaws.mdx` | Overview of Merits, Flaws, Backgrounds & Loresheets                              |
+| `v5:clans`                | `data/rules/5th/v5/clans.mdx`                | Overview of V5 clans, Banes, Compulsions, Caitiff & Thin-Bloods                  |
+| `v5:coterie`              | `data/rules/5th/v5/coterie.mdx`              | Replaces `v5:rule:coterie-and-domain` (Chasse, Lien, Portillon, Types)           |
+| `v5:disciplines`          | `data/rules/5th/v5/disciplines.mdx`          | Replaces `v5:rule:discipline-rules` (learning, using, Amalgams, BP cap)          |
+| `v5:loresheets`           | `data/rules/5th/v5/loresheets.mdx`           | Unifies Loresheets & Bloodlines (replaces `v5:background:loresheet`/`bloodline`) |
+| `v5:predator-types`       | `data/rules/5th/v5/predator-types.mdx`       | Overview of Predator Types and hunting pool selection                            |
 
-#### Standalone Core Effects (`data/rules/5th/v5/effects/`)
+#### Core V5 System Rules (20 — `data/rules/5th/v5/rules/`)
 
-| Slug                            | Purpose                                      | Source (Printed p.)     |
-| :------------------------------ | :------------------------------------------- | :---------------------- |
-| `v5:effect:blood-surge`         | +1..+6 dice (by BP) on 1 roll, 1 Rouse Check | CB p. 218; CO pp. 61,63 |
-| `v5:effect:blush-of-life`       | Mortal semblance for 1 night, 1 Rouse Check  | CB p. 218               |
-| `v5:effect:frenzy-active`       | Ignore wound penalties, physical Disciplines | CB p. 220               |
-| `v5:effect:intense-temperament` | +1 die matching Resonance Discipline pool    | CB p. 228; CE p. 3      |
+| Slug                                         | Topic                                         | Source (Printed p.)                                       |
+| :------------------------------------------- | :-------------------------------------------- | :-------------------------------------------------------- |
+| `v5:rule:simple-tests-and-taking-half`       | Dice pool, criticals, Take Half, margin       | CB pp. 117–122; CO p. 62                                  |
+| `v5:rule:contests-and-conflicts`             | Physical & social combat, Bite Attacks, Cover | CB pp. 123–127, 213, 295–305; CE pp. 2, 5                 |
+| `v5:rule:experience-and-improvement`         | XP costs (incl. Caitiff/TBA overrides)        | CB pp. 130–132; PG pp. 103, 124                           |
+| `v5:rule:character-creation`                 | Attributes (3×3/4×2), Skills, Advantages      | CB pp. 135–154; CE p. 1                                   |
+| `v5:rule:convictions-and-touchstones`        | Tenets, Convictions, Touchstone damage/loss   | CB pp. 172–173, 239–240; CE p. 3; PG pp. 205–211          |
+| `v5:rule:hunger-and-rouse`                   | Hunger track, Rouse Checks, Hunger 5 lock     | CB pp. 205–206, 211                                       |
+| `v5:rule:messy-critical-and-bestial-failure` | Hunger 1s/10s & Compulsion triggers           | CB pp. 207–208; CO p. 62                                  |
+| `v5:rule:slaking-hunger`                     | Feeding sources table, harmful drinks         | CB pp. 211–213                                            |
+| `v5:rule:generation`                         | Generation limits & Blood Potency bounds      | CB pp. 57, 214; CE p. 1                                   |
+| `v5:rule:blood-potency`                      | BP 0–10 table (Surge, Mend, Bonus, Severity)  | CB pp. 215–217; CO pp. 61, 63                             |
+| `v5:rule:gifts-of-the-blood`                 | Blush of Life, Blood Surge, Mending Damage    | CB pp. 217–219 _(embeds `blood-surge` & `blush-of-life`)_ |
+| `v5:rule:frenzy`                             | Fury, Hunger, Terror (Rötschreck), Riding     | CB pp. 219–220 _(embeds `frenzy-active`)_                 |
+| `v5:rule:bane-fire-sunlight-stakes`          | Sunlight, Fire, Stakes, Torpor, Final Death   | CB pp. 221–224; CE p. 2                                   |
+| `v5:rule:resonance`                          | Four humors, temperaments, Dyscrasia, XP      | CB pp. 226–231; CE p. 3 _(embeds `intense-temperament`)_  |
+| `v5:rule:blood-bonds`                        | Bond Strength 1–6, defiance, breaking bonds   | CB pp. 58, 233–234; CE p. 1                               |
+| `v5:rule:ghouls`                             | Mortal/animal ghouls, Level 1 power, aging    | CB p. 234; CE p. 2; CO pp. 49–58; PG pp. 137–143          |
+| `v5:rule:humanity-and-remorse`               | Humanity 0–10 table, Stains, Remorse, Wassail | CB pp. 239–241; CE p. 3                                   |
+| `v5:rule:diablerie`                          | Contests, 5 XP/success rule, aura duration    | CB p. 241; CE pp. 2–3                                     |
+| `v5:rule:memoriam`                           | Flashbacks, One-Roll & Guided Memoriam        | CB pp. 311–313; PG pp. 212–213                            |
+| `v5:rule:projects-and-standard-feats`        | Standard Feats & downtime Projects            | CB pp. 409–429; CE p. 5; PG pp. 214–215                   |
+
+#### Embedded Core Effects (NO standalone `effects/` files — `effects[]` frontmatter in owning rule)
+
+| Effect Slug                     | Owning Rule `.mdx`             | Purpose                                      | Source (Printed p.)     |
+| :------------------------------ | :----------------------------- | :------------------------------------------- | :---------------------- |
+| `v5:effect:blood-surge`         | `rules/gifts-of-the-blood.mdx` | +1..+6 dice (by BP) on 1 roll, 1 Rouse Check | CB p. 218; CO pp. 61,63 |
+| `v5:effect:blush-of-life`       | `rules/gifts-of-the-blood.mdx` | Mortal semblance for 1 night, 1 Rouse Check  | CB p. 218               |
+| `v5:effect:frenzy-active`       | `rules/frenzy.mdx`             | Ignore wound penalties, physical Disciplines | CB p. 220               |
+| `v5:effect:intense-temperament` | `rules/resonance.mdx`          | +1 die matching Resonance Discipline pool    | CB p. 228; CE p. 3      |
+
+> **Legacy Standalone Effects Removed (Phase 5.2):** Standalone `w5:effect:crinos-form` (`crinos-form.mdx`) and `wod20:effect:wound-penalty` (`wound-penalty.mdx`) were deleted along with `RuleKind.RuleEffect` and all `effects/` directories. They will be re-embedded inside their owning W5 / 20th rule `.mdx` files during Phases 6 and 8.
 
 ---
 
 ### Manifest Totals Summary
 
-| Category                 |   Count | Notes                                                                           |
-| :----------------------- | ------: | :------------------------------------------------------------------------------ |
-| Clans & Lineages         |      16 | 14 Clans + Caitiff + Thin-Blood                                                 |
-| Banes                    |      28 | 14 primary + 14 Players Guide variant                                           |
-| Compulsions              |      18 | 4 universal + 14 clan                                                           |
-| Disciplines              |      12 | Includes Oblivion & Thin-Blood Alchemy                                          |
-| Backgrounds              |      14 | Core + PG (`Bloodline`, `Minor Boon`)                                           |
-| Merits                   |      78 | Standard, Haven, Caitiff (5; `death-proof` skipped), Ghoul, Thin-Blood, Coterie |
-| Flaws                    |      77 | Standard, Haven, Caitiff, Ghoul, Thin-Blood, Coterie                            |
-| Discipline Powers        |     145 | 11 power-bearing Disciplines (Levels 1–5)                                       |
-| Blood Sorcery Rituals    |      38 | Core (26) + Players Guide (12)                                                  |
-| Oblivion Ceremonies      |       9 | Players Guide (all linked to `prerequisitePower` slugs)                         |
-| Thin-Blood Alchemy Form. |      17 | Core (7, `Profane Hieros Gamos` L3) + Players Guide (10)                        |
-| Predator Types           |      16 | Core (10) + Players Guide (6)                                                   |
-| Loresheets               |      32 | Core (25, incl. 10 Errata 2.0 bonus) + PG (7)                                   |
-| Loresheet Tiers          |     160 | 5 atomic leaves per Loresheet (`tier-1`..`tier-5`)                              |
-| Core V5 System Rules     |      22 | Core Book + Errata 2.0 + Companion + PG                                         |
-| Standalone Core Effects  |       4 | `blood-surge`, `blush-of-life`, `frenzy-active`, `intense-temperament`          |
-| **Grand Total (V5)**     | **686** | **686 built (687 planned minus 1 skipped stub), zero duplicates**               |
-| Shared 5th Attributes    |       9 | `5th:attribute:*` under `data/rules/5th/shared/attributes/` (Wave B)            |
-| Shared 5th Skills        |      27 | `5th:skill:*` under `data/rules/5th/shared/skills/` (Wave B)                    |
-| Migrated Legacy Effects  |       2 | `w5:effect:crinos-form`, `wod20:effect:wound-penalty`                           |
-| **All Compiled Rules**   | **724** | **724 compiled (`5th: 723, 20th: 1`), `150` effects**                           |
+| Category                 |   Count | Notes                                                                                                           |
+| :----------------------- | ------: | :-------------------------------------------------------------------------------------------------------------- |
+| Clans & Lineages         |      16 | 14 Clans + Caitiff + Thin-Blood                                                                                 |
+| Banes                    |      28 | 14 primary + 14 Players Guide variant                                                                           |
+| Compulsions              |      18 | 4 universal + 14 clan                                                                                           |
+| Disciplines              |      12 | Includes Oblivion & Thin-Blood Alchemy                                                                          |
+| Backgrounds              |      12 | True Backgrounds only (`Bloodline` & `Loresheet` unified inside `v5:loresheets`)                                |
+| Merits                   |      78 | Standard, Haven, Caitiff (5; `death-proof` skipped), Ghoul, Thin-Blood, Coterie                                 |
+| Flaws                    |      77 | Standard, Haven, Caitiff, Ghoul, Thin-Blood, Coterie                                                            |
+| Discipline Powers        |     145 | 11 power-bearing Disciplines (Levels 1–5)                                                                       |
+| Blood Sorcery Rituals    |      38 | Core (26) + Players Guide (12)                                                                                  |
+| Oblivion Ceremonies      |       9 | Players Guide (all linked to `prerequisitePower` slugs)                                                         |
+| Thin-Blood Alchemy Form. |      17 | Core (7, `Profane Hieros Gamos` L3) + Players Guide (10)                                                        |
+| Predator Types           |      16 | Core (10) + Players Guide (6)                                                                                   |
+| Loresheets               |      32 | Core (25, incl. 10 Errata 2.0 bonus) + PG (7)                                                                   |
+| Loresheet Tiers          |     160 | 5 atomic leaves per Loresheet (`tier-1`..`tier-5`)                                                              |
+| Core V5 System Rules     |      20 | Core Book + Errata 2.0 + Companion + PG (embed 4 core effects in owning rules)                                  |
+| 2-Segment Overviews      |       8 | `5th:attributes`, `5th:skills`, `v5:{advantages-and-flaws,clans,coterie,disciplines,loresheets,predator-types}` |
+| Shared 5th Attributes    |       9 | `5th:attribute:*` under `data/rules/5th/shared/attributes/`                                                     |
+| Shared 5th Skills        |      27 | `5th:skill:*` under `data/rules/5th/shared/skills/`                                                             |
+| Standalone Effects       |       0 | Removed (`RuleKind.RuleEffect` & legacy W5 `crinos-form.mdx` / 20th `wound-penalty.mdx` deleted)                |
+| **All Compiled Rules**   | **722** | **`5th: 722`, `20th: 0`, `cod: 0`; `148` embedded effects**                                                     |
 
 ---
 
 ## Wave 1 — Atomic Leaves (Parallel, Disjoint Folders)
 
-| Worker   | Exclusive Owned Directory        | Scope                                                                              | Status |
-| :------- | :------------------------------- | :--------------------------------------------------------------------------------- | :----- |
-| **W1-A** | `data/rules/5th/v5/banes/`       | All 14 primary Banes + 14 Players Guide alternate Banes (incl. Stage 0)            | `[x]`  |
-| **W1-B** | `data/rules/5th/v5/compulsions/` | 4 Universal + 14 Clan Compulsions (incl. Stage 0 verified)                         | `[x]`  |
-| **W1-C** | `data/rules/5th/v5/disciplines/` | All 12 Discipline parent `.mdx` files (incl. `oblivion.mdx` & `protean.mdx`)       | `[x]`  |
-| **W1-D** | `data/rules/5th/v5/merits/`      | 78 Merits built (`v5:merit:death-proof` skipped — stub on PG p. 234 with no prose) | `[x]`  |
-| **W1-E** | `data/rules/5th/v5/flaws/`       | All 77 Flaws (Core + PG + Haven + Caitiff + Ghoul + Thin-Blood + Coterie)          | `[x]`  |
-| **W1-F** | `data/rules/5th/v5/backgrounds/` | All 14 Backgrounds (Core + PG `Bloodline` & `Minor Boon`)                          | `[x]`  |
+| Worker   | Exclusive Owned Directory        | Scope                                                                                     | Status |
+| :------- | :------------------------------- | :---------------------------------------------------------------------------------------- | :----- |
+| **W1-A** | `data/rules/5th/v5/banes/`       | All 14 primary Banes + 14 Players Guide alternate Banes (incl. Stage 0)                   | `[x]`  |
+| **W1-B** | `data/rules/5th/v5/compulsions/` | 4 Universal + 14 Clan Compulsions (incl. Stage 0 verified)                                | `[x]`  |
+| **W1-C** | `data/rules/5th/v5/disciplines/` | All 12 Discipline parent `.mdx` files (incl. `oblivion.mdx` & `protean.mdx`)              | `[x]`  |
+| **W1-D** | `data/rules/5th/v5/merits/`      | 78 Merits built (`v5:merit:death-proof` skipped — stub on PG p. 234 with no prose)        | `[x]`  |
+| **W1-E** | `data/rules/5th/v5/flaws/`       | All 77 Flaws (Core + PG + Haven + Caitiff + Ghoul + Thin-Blood + Coterie)                 | `[x]`  |
+| **W1-F** | `data/rules/5th/v5/backgrounds/` | 12 true Backgrounds (`Bloodline` & `Loresheet` unified into `v5:loresheets` in Phase 5.2) | `[x]`  |
 
 ### Wave 1 Gate
 
@@ -660,12 +672,12 @@ _(Note: `Companion.pdf` contains **0** Loresheets. All 25 Core + 7 Players Guide
 
 ## Wave 3 — Composite Parents & Core Rules (Parallel, Disjoint Folders)
 
-| Worker   | Exclusive Owned Directory            | Scope                                                                                                                   | Status |
-| :------- | :----------------------------------- | :---------------------------------------------------------------------------------------------------------------------- | :----- |
-| **W3-A** | `data/rules/5th/v5/clans/`           | All 14 Clans + Caitiff + Thin-Blood referencing Wave 1 slugs                                                            | `[x]`  |
-| **W3-B** | `data/rules/5th/v5/predator-types/`  | All 16 Core + Players Guide Predator Types (`grantsAdvantages`/`Flaws`)                                                 | `[x]`  |
-| **W3-C** | `data/rules/5th/v5/loresheets/`      | All 32 Loresheet parent files referencing Wave 2 tier slugs                                                             | `[x]`  |
-| **W3-D** | `data/rules/5th/v5/{rules,effects}/` | 22 Core V5 system rules & 4 standalone effects (`blood-surge`, `blush-of-life`, `frenzy-active`, `intense-temperament`) | `[x]`  |
+| Worker   | Exclusive Owned Directory           | Scope                                                                                               | Status |
+| :------- | :---------------------------------- | :-------------------------------------------------------------------------------------------------- | :----- |
+| **W3-A** | `data/rules/5th/v5/clans/`          | All 14 Clans + Caitiff + Thin-Blood referencing Wave 1 slugs                                        | `[x]`  |
+| **W3-B** | `data/rules/5th/v5/predator-types/` | All 16 Core + Players Guide Predator Types (`grantsAdvantages`/`Flaws`)                             | `[x]`  |
+| **W3-C** | `data/rules/5th/v5/loresheets/`     | All 32 Loresheet parent files referencing Wave 2 tier slugs                                         | `[x]`  |
+| **W3-D** | `data/rules/5th/v5/rules/`          | 20 Core V5 system rules (embed the 4 core effects in owning rules; `effects/` removed in Phase 5.2) | `[x]`  |
 
 ### Wave 3 & Final V5 Pilot Gate
 
@@ -680,18 +692,21 @@ _(Note: `Companion.pdf` contains **0** Loresheets. All 25 Core + 7 Players Guide
 
 ---
 
-## Refinement Waves A–C (Phase 5.1 — Codex IA, Body Parity & Shared 5th Core Traits)
+## Refinement Waves (Phase 5.1 & Phase 5.2 — v2 Standards)
 
-| Wave       | Scope                                                                                                                                                                                                           | Status                                     |
-| :--------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------- |
-| **Wave A** | Removed `Related Entries` footer grids, `rod-meta-grid` stat boxes, `rod-tag-row` tag pills, and sentinel leaks; added `<RuleLink label="..." />` and `linkFormat: "rule-uri"` / `"bold"` contract.             | `[x]`                                      |
-| **Wave B** | Authored 9 shared `5th:attribute:*` and 27 shared `5th:skill:*` traits (with structured `ratings[]`); updated all 686 V5 files for body-first frontmatter parity and smart inline `<RuleLink />` links.         | `[x]`                                      |
-| **Wave C** | Set global `tableOfContents: false` / `pagination: false`; built dynamic V5 IA (`Overview`, `World`, `Characters`, `Coterie`, `Rules`), Disciplines/Backgrounds/Merits/Flaws hubs, and updated governance docs. | `[x]` _(pending final `@verifier-2` gate)_ |
+| Phase / Wave | Scope                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Status                                     |
+| :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------- |
+| **5.1-A**    | Removed `Related Entries` footer grids, `rod-meta-grid` stat boxes, `rod-tag-row` tag pills, and sentinel leaks; added `<RuleLink label="..." />` and `linkFormat: "rule-uri"` / `"bold"` contract.                                                                                                                                                                                                                                                                       | `[x]`                                      |
+| **5.1-B**    | Authored 9 shared `5th:attribute:*` and 27 shared `5th:skill:*` traits (with structured `ratings[]`); updated all 686 V5 files for body-first frontmatter parity and smart inline `<RuleLink />` links.                                                                                                                                                                                                                                                                   | `[x]`                                      |
+| **5.1-C**    | Set global `tableOfContents: false` / `pagination: false`; built dynamic V5 IA (`Overview`, `World`, `Characters`, `Coterie`, `Rules`), Disciplines/Backgrounds/Merits/Flaws hubs, and updated governance docs.                                                                                                                                                                                                                                                           | `[x]`                                      |
+| **5.2-W1**   | Added 8 concise 2-segment category overviews (`5th:attributes`, `5th:skills`, `v5:clans`, `v5:disciplines`, `v5:predator-types`, `v5:advantages-and-flaws`, `v5:loresheets`, `v5:coterie`), removed `RuleKind.RuleEffect` and all standalone `effects/` dirs (incl. legacy W5 `crinos-form.mdx` & 20th `wound-penalty.mdx`), embedded the 4 core V5 effects into owning rules, and removed `v5:background:loresheet` & `v5:background:bloodline` (`12` true Backgrounds). | `[x]`                                      |
+| **5.2-W2**   | Flattened Codex sidebar (no giant dropdowns), added `<RuleCardGrid />` SVG crest/icon grids (`Clans`, `Disciplines`, `Loresheets`) and clean `<RuleAccordionList showPageLink={false} />` expandables, moved shared index pages to `/5th/shared/{attributes,skills}/`, and codified v2 standards across all 6 governance/plan Markdown files.                                                                                                                             | `[x]` _(pending final `@verifier-3` gate)_ |
 
-### Verified Post-Refinement Totals
+### Verified Phase 5.2 Totals
 
-- **Compiled rules:** **`724`** (`686` V5 + `9` shared 5th Attributes + `27` shared 5th Skills + `w5:effect:crinos-form` + `wod20:effect:wound-penalty`)
-- **Effects:** **`150`**
-- **Oracle citation & originality audit:** **`1,238`** verified printed pages, **`0`** originality issues
-- **Codex internal links:** **`15,659`** internal `/5th/` links, **`0`** broken
-- **Dist hygiene (Wave B baseline; Wave C re-verified by `@verifier-2`):** `0` `@@ROD`, `0` `RODCODE`, `0` PUA sentinels, `0` `Related Entries`, `0` `rod-meta-grid`, `0` `rod-tag-row`, `0` `href="rule:"`
+- **Compiled rules:** **`722`** (`5th: 722`, `20th: 0`, `cod: 0`)
+- **Embedded effects:** **`148`** (`0` standalone `effects/` directories; legacy W5 `crinos-form.mdx` & 20th `wound-penalty.mdx` deleted)
+- **True Backgrounds (`RuleKind.V5Background`):** **`12`** (Bloodlines unified inside `v5:loresheets`)
+- **2-segment category overviews:** **`8`** (`5th:attributes`, `5th:skills`, `v5:advantages-and-flaws`, `v5:clans`, `v5:coterie`, `v5:disciplines`, `v5:loresheets`, `v5:predator-types`)
+- **Oracle citation & originality audit:** **`1,271`** verified printed pages, **`0`** originality issues
+- **Codex dist hygiene (re-verified by `@verifier-3`):** `0` `/effects/` pages or links, `0` stale `/rules/discipline-rules/`, `/rules/coterie-and-domain/`, `/backgrounds/loresheet/`, `/backgrounds/bloodline/`, `/5th/v5/attributes/`, or `/5th/v5/skills/` pages/links, `0` `@@ROD` / `RODCODE` / PUA sentinels / `Related Entries` / `rod-meta-grid` / `rod-tag-row` / `href="rule:"`

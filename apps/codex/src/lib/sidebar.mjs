@@ -3,7 +3,8 @@
  * Dynamic Starlight sidebar builder for the Realm of Darkness Codex.
  *
  * Reads the precompiled `@realm/content` JSON shard (`5th.json`) directly so
- * `astro.config.mjs` stays compact and avoids hardcoded rule slug lists.
+ * `astro.config.mjs` stays compact and avoids hardcoded rule titles while
+ * keeping navigation free of sprawling entity dropdowns.
  *
  * @packageDocumentation
  */
@@ -17,15 +18,10 @@ import { fileURLToPath } from "node:url";
  * @typedef {{ label: string, collapsed?: boolean, items: SidebarItem[] }} SidebarGroup
  * @typedef {SidebarLink | SidebarGroup} SidebarItem
  *
- * @typedef {Object} RuleMechanics
- * @property {string} [group]
- * @property {string} [topic]
- *
  * @typedef {Object} RuleDefinition
  * @property {string} slug
  * @property {string} name
  * @property {string} kind
- * @property {RuleMechanics} [mechanics]
  *
  * @typedef {Object} CompiledRuleEntry
  * @property {RuleDefinition} definition
@@ -57,11 +53,7 @@ const ENTITY_ROUTE_SEGMENT = Object.freeze({
   "loresheet-tier": "loresheet-tiers",
   rule: "rules",
   system: "rules",
-  effect: "effects",
 });
-
-/** Coterie-scoped `mechanics.group` values routed under the Coterie section. */
-const COTERIE_GROUPS = new Set(["coterie", "clan-coterie"]);
 
 /** Editorial ordering for V5 Core Dice & Tests system rules. */
 const CORE_DICE_SLUGS = [
@@ -94,7 +86,6 @@ const BEAST_AND_HUMANITY_ITEMS = [
   { slug: "v5:rule:diablerie" },
   { slug: "v5:rule:experience-and-improvement" },
   { slug: "v5:rule:memoriam" },
-  { slug: "v5:rule:discipline-rules" },
 ];
 
 /**
@@ -132,11 +123,14 @@ function resolveFifthShardPath() {
 function slugToPath(slug) {
   const parts = slug.split(":");
   const game = parts[0] ?? "v5";
-  const entity = parts[1] ?? "rules";
-  const rest = parts.slice(2);
   const gamePrefix =
     GAME_ROUTE_PREFIX[/** @type {keyof typeof GAME_ROUTE_PREFIX} */ (game)] ??
     `5th/${game}`;
+  if (parts.length === 2) {
+    return `/${gamePrefix}/${parts[1]}/`;
+  }
+  const entity = parts[1] ?? "rules";
+  const rest = parts.slice(2);
   const entitySegment =
     ENTITY_ROUTE_SEGMENT[
       /** @type {keyof typeof ENTITY_ROUTE_SEGMENT} */ (entity)
@@ -161,67 +155,6 @@ function loadFifthDefinitions() {
 }
 
 /**
- * Sorts rule definitions alphabetically by display name.
- *
- * @param {RuleDefinition[]} defs - Definitions to copy and sort
- * @returns {RuleDefinition[]} Newly sorted array
- */
-function sortByName(defs) {
-  return [...defs].sort((a, b) => a.name.localeCompare(b.name));
-}
-
-/**
- * Maps rule definitions to Starlight sidebar link objects sorted by name.
- *
- * @param {RuleDefinition[]} defs - Rule definitions to link
- * @returns {SidebarLink[]} Sidebar link entries
- */
-function toLinks(defs) {
-  return sortByName(defs).map((def) => ({
-    label: def.name,
-    link: slugToPath(def.slug),
-  }));
-}
-
-/**
- * Builds non-coterie Merit or Flaw sidebar items with Background-linked entries
- * placed in a collapsed subsection at the bottom.
- *
- * @param {RuleDefinition[]} defs - All `v5:merit` or `v5:flaw` definitions
- * @param {Set<string>} backgroundKeys - Final slug segments of all `v5:background` entries
- * @param {SidebarLink} overviewLink - Index link shown at the top of the group
- * @param {string} backgroundSubgroupLabel - Label for the trailing Background subgroup
- * @returns {SidebarItem[]} Ordered sidebar items
- */
-function buildNonCoterieTraitItems(
-  defs,
-  backgroundKeys,
-  overviewLink,
-  backgroundSubgroupLabel
-) {
-  const nonCoterie = defs.filter(
-    (def) => !COTERIE_GROUPS.has(def.mechanics?.group ?? "")
-  );
-  const standard = nonCoterie.filter(
-    (def) => !backgroundKeys.has(def.mechanics?.group ?? "")
-  );
-  const backgroundLinked = nonCoterie.filter((def) =>
-    backgroundKeys.has(def.mechanics?.group ?? "")
-  );
-
-  /** @type {SidebarItem[]} */
-  const items = [overviewLink, ...toLinks(standard)];
-  if (backgroundLinked.length > 0) {
-    items.push({
-      label: backgroundSubgroupLabel,
-      collapsed: true,
-      items: toLinks(backgroundLinked),
-    });
-  }
-  return items;
-}
-
-/**
  * Resolves an ordered list of rule slugs into Starlight link items.
  *
  * @param {Map<string, RuleDefinition>} bySlug - Lookup table of compiled definitions
@@ -241,49 +174,16 @@ function resolveSlugLinks(bySlug, slugs) {
 }
 
 /**
- * Builds the complete Starlight sidebar configuration for Realm of Darkness Codex.
+ * Builds the concise Starlight sidebar configuration for Realm of Darkness Codex.
  *
- * Every large dropdown defaults to `collapsed: true` so navigation stays scannable
- * across 700+ compiled 5th Edition entries.
+ * Every entity family links directly to its curated hub page rather than
+ * expanding dozens of individual dropdown entries.
  *
  * @returns {SidebarItem[]} Top-level Starlight sidebar array
  */
 export function buildCodexSidebar() {
   const definitions = loadFifthDefinitions();
   const bySlug = new Map(definitions.map((def) => [def.slug, def]));
-
-  const byPrefixAndKind = (
-    /** @type {string} */ prefix,
-    /** @type {string} */ kind
-  ) =>
-    definitions.filter(
-      (def) => def.slug.startsWith(prefix) && def.kind === kind
-    );
-
-  const attributes = byPrefixAndKind("5th:", "5th:attribute");
-  const skills = byPrefixAndKind("5th:", "5th:skill");
-  const clans = byPrefixAndKind("v5:", "v5:clan");
-  const predatorTypes = byPrefixAndKind("v5:", "v5:predator-type");
-  const disciplines = byPrefixAndKind("v5:", "v5:discipline");
-  const backgrounds = byPrefixAndKind("v5:", "v5:background");
-  const loresheets = byPrefixAndKind("v5:", "v5:loresheet");
-  const merits = byPrefixAndKind("v5:", "v5:merit");
-  const flaws = byPrefixAndKind("v5:", "v5:flaw");
-
-  // Derive background keys dynamically from compiled `v5:background:*` entries.
-  const backgroundKeys = new Set(
-    backgrounds.map((def) => def.slug.split(":")[2] ?? "").filter(Boolean)
-  );
-
-  const coterieMerits = merits.filter(
-    (def) => def.mechanics?.group === "coterie"
-  );
-  const clanCoterieMerits = merits.filter(
-    (def) => def.mechanics?.group === "clan-coterie"
-  );
-  const coterieFlaws = flaws.filter((def) =>
-    COTERIE_GROUPS.has(def.mechanics?.group ?? "")
-  );
 
   /** @type {SidebarLink[]} */
   const beastAndHumanityLinks = [];
@@ -318,119 +218,25 @@ export function buildCodexSidebar() {
               label: "Character Creation",
               link: "/5th/v5/rules/character-creation/",
             },
-            {
-              label: "Clans",
-              collapsed: true,
-              items: [
-                { label: "All Clans", link: "/5th/v5/clans/" },
-                ...toLinks(clans),
-              ],
-            },
-            {
-              label: "Attributes",
-              collapsed: true,
-              items: [
-                { label: "All Attributes", link: "/5th/v5/attributes/" },
-                ...toLinks(attributes),
-              ],
-            },
-            {
-              label: "Skills",
-              collapsed: true,
-              items: [
-                { label: "All Skills", link: "/5th/v5/skills/" },
-                ...toLinks(skills),
-              ],
-            },
-            {
-              label: "Predator Types",
-              collapsed: true,
-              items: [
-                {
-                  label: "All Predator Types",
-                  link: "/5th/v5/predator-types/",
-                },
-                ...toLinks(predatorTypes),
-              ],
-            },
-            {
-              label: "Disciplines",
-              collapsed: true,
-              items: [
-                {
-                  label: "All Disciplines & Blood Magic",
-                  link: "/5th/v5/disciplines/",
-                },
-                ...toLinks(disciplines),
-              ],
-            },
+            { label: "Clans", link: "/5th/v5/clans/" },
+            { label: "Attributes", link: "/5th/shared/attributes/" },
+            { label: "Skills", link: "/5th/shared/skills/" },
+            { label: "Predator Types", link: "/5th/v5/predator-types/" },
+            { label: "Disciplines", link: "/5th/v5/disciplines/" },
             {
               label: "Advantages & Flaws",
               collapsed: true,
               items: [
                 { label: "Overview", link: "/5th/v5/advantages-and-flaws/" },
-                {
-                  label: "Merits",
-                  collapsed: true,
-                  items: buildNonCoterieTraitItems(
-                    merits,
-                    backgroundKeys,
-                    { label: "All Merits", link: "/5th/v5/merits/" },
-                    "Background Merits"
-                  ),
-                },
-                {
-                  label: "Flaws",
-                  collapsed: true,
-                  items: buildNonCoterieTraitItems(
-                    flaws,
-                    backgroundKeys,
-                    { label: "All Flaws", link: "/5th/v5/flaws/" },
-                    "Background Flaws"
-                  ),
-                },
-                {
-                  label: "Backgrounds",
-                  collapsed: true,
-                  items: [
-                    { label: "All Backgrounds", link: "/5th/v5/backgrounds/" },
-                    ...toLinks(backgrounds),
-                  ],
-                },
-                {
-                  label: "Loresheets",
-                  collapsed: true,
-                  items: [
-                    { label: "All Loresheets", link: "/5th/v5/loresheets/" },
-                    ...toLinks(loresheets),
-                  ],
-                },
+                { label: "Merits", link: "/5th/v5/merits/" },
+                { label: "Flaws", link: "/5th/v5/flaws/" },
+                { label: "Backgrounds", link: "/5th/v5/backgrounds/" },
+                { label: "Loresheets", link: "/5th/v5/loresheets/" },
               ],
             },
           ],
         },
-        {
-          label: "Coterie",
-          collapsed: true,
-          items: [
-            { label: "Overview & Domain", link: "/5th/v5/coterie/" },
-            {
-              label: "Coterie Merits",
-              collapsed: true,
-              items: toLinks(coterieMerits),
-            },
-            {
-              label: "Clan Coterie Merits",
-              collapsed: true,
-              items: toLinks(clanCoterieMerits),
-            },
-            {
-              label: "Coterie Flaws",
-              collapsed: true,
-              items: toLinks(coterieFlaws),
-            },
-          ],
-        },
+        { label: "Coterie", link: "/5th/v5/coterie/" },
         {
           label: "Rules",
           collapsed: true,
@@ -451,7 +257,6 @@ export function buildCodexSidebar() {
               collapsed: true,
               items: beastAndHumanityLinks,
             },
-            { label: "Effects", link: "/5th/v5/effects/" },
           ],
         },
       ],

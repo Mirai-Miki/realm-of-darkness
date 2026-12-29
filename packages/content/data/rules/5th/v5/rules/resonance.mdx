@@ -15,6 +15,13 @@ sources:
   - book: Core Book
     page: 226
     pageEnd: 231
+  - book: Core Errata V5 2.0
+    page: 3
+    note: Bonus applies only to Discipline-aided or Discipline-trait pools and stacks once per roll
+errata:
+  - source: Core Errata V5 2.0
+    page: 3
+    summary: Clarifies that Intense Temperament and Blood Potency bonuses apply solely to rolls directly using or aided by matching Disciplines, and only once even when multiple Disciplines apply.
 mechanics:
   topic: resonance
   dicePools:
@@ -23,11 +30,38 @@ mechanics:
         - Insight
       note: Read a potential vessel's emotional Resonance after stalking or conversing for a scene.
   relatedRules:
-    - v5:effect:intense-temperament
     - v5:rule:slaking-hunger
     - v5:rule:experience-and-improvement
-    - v5:rule:discipline-rules
-effects: []
+    - v5:disciplines
+effects:
+  - slug: v5:effect:intense-temperament
+    name: Intense Temperament
+    description: Grants +1 die to pools directly using or aided by a Discipline matching the consumed intense or acute Resonance (stacks once per roll).
+    category: buff
+    splats:
+      - vampire5th
+    defaultDuration:
+      kind: manual
+    stacking: refresh
+    stackKey: v5:effect:intense-temperament
+    toggleable: true
+    defaultEnabled: true
+    tags:
+      - resonance
+      - discipline
+      - vampiric
+    sourceRef: Core Book p228; Core Errata V5 2.0 p3
+    modifiers:
+      - kind: roll
+        slug: intense-temperament-bonus
+        label: Intense Temperament
+        selectors:
+          - "action:discipline"
+        target: pool
+        op: add
+        value: 1
+        applicationMode: optional
+        priority: 15
 effectAttachments: []
 ---
 
@@ -39,7 +73,7 @@ Resonance captures the emotional flavor surging inside a mortal's blood. Framed 
 
 ### Humor and Discipline Pairings
 
-| Resonance       | Associated <RuleLink slug="v5:rule:discipline-rules" label="Disciplines" />                                                        | Emotional Tone                           |
+| Resonance       | Associated <RuleLink slug="v5:disciplines" label="Disciplines" />                                                                  | Emotional Tone                           |
 | :-------------- | :--------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------- |
 | **Choleric**    | <RuleLink slug="v5:discipline:celerity" label="Celerity" />, <RuleLink slug="v5:discipline:potence" label="Potence" />             | Angry, driven, passionate, envious       |
 | **Melancholic** | <RuleLink slug="v5:discipline:fortitude" label="Fortitude" />, <RuleLink slug="v5:discipline:obfuscate" label="Obfuscate" />       | Sad, fearful, brooding, grounded         |
@@ -51,7 +85,7 @@ Resonance captures the emotional flavor surging inside a mortal's blood. Framed 
 
 - **Reading a vessel:** Stalk or converse for a scene and roll <RuleLink slug="5th:attribute:resolve" label="Resolve" /> + <RuleLink slug="5th:skill:insight" label="Insight" /> to identify a potential vessel's emotional Resonance.
 - **Fleeting:** Brief emotional state; no bonus die (still flavors <RuleLink slug="v5:discipline:thin-blood-alchemy" label="Thin-Blood Alchemy" /> and justifies <RuleLink slug="v5:rule:experience-and-improvement" label="XP" /> purchases).
-- **Intense:** Grants **<RuleLink slug="v5:effect:intense-temperament" />** (+1 die to matching Discipline pools) until the next feeding or <RuleLink slug="v5:rule:hunger-and-rouse" label="Hunger" /> 5.
+- **Intense:** Grants **Intense Temperament** (+1 die to pools directly using or aided by a matching Discipline, stacking once per roll per errata) until the next feeding or <RuleLink slug="v5:rule:hunger-and-rouse" label="Hunger" /> 5.
 - **Acute (Dyscrasia):** Grants the Intense bonus plus a specialized Dyscrasia effect (typically gained by draining the vessel or feeding over three nights; lasts until next feeding or Hunger 5).
 
 ### Random Determination
@@ -62,8 +96,8 @@ Roll **d10** for temperament: `1–5` negligible, `6–8` fleeting, `9–10` int
 
 - Advancing a Discipline normally demands feeding on blood of the matching humor (higher ratings often requiring intense or acute blood; see <RuleLink slug="v5:rule:experience-and-improvement" />).
 - Unlocking a new out-of-clan Discipline additionally requires tasting vitae from a vampire who knows it.
-- See <RuleLink slug="v5:rule:slaking-hunger" /> and <RuleLink slug="v5:rule:discipline-rules" />.
+- See <RuleLink slug="v5:rule:slaking-hunger" /> and <RuleLink slug="v5:disciplines" />.
 
 ## Sources
 
-<SourceList sources={frontmatter.sources} />
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />
