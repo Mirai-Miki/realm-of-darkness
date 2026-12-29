@@ -46,11 +46,11 @@ Alleycats rely on direct violence or overwhelming intimidation to secure blood, 
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:strength" label="Strength" /> + <RuleLink slug="5th:skill:brawl" label="Brawl" /> — Use <RuleLink slug="5th:attribute:wits" label="Wits" /> + <RuleLink slug="5th:skill:streetwise" label="Streetwise" /> to locate criminal targets when acting as a street vigilante.
+- **Specialty (choose one):** <RuleLink slug="5th:skill:intimidation" label="Intimidation" /> (Stickups) or <RuleLink slug="5th:skill:brawl" label="Brawl" /> (Grappling)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Humanity:** {frontmatter.mechanics.humanityDelta} dot
-- **Advantages:** Gain **3 dots** in <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> drawn from criminal circles.
+- **<RuleLink slug="v5:rule:humanity-and-remorse" label="Humanity" />:** {frontmatter.mechanics.humanityDelta} dot
+- **Advantages:** Gain **{frontmatter.mechanics.grantsAdvantages[0].dots} dots** in <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> drawn from criminal circles.
 
 ## Sources
 

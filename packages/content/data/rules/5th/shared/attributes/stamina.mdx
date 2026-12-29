@@ -1,0 +1,56 @@
+---
+slug: 5th:attribute:stamina
+kind: 5th:attribute
+name: Stamina
+summary: "Physical Attribute measuring toughness, endurance, and resistance to harm. Determines Health (Stamina + 3)."
+edition: 5th
+splats:
+  - vampire5th
+  - werewolf5th
+  - hunter5th
+  - human5th
+  - ghoul5th
+tags:
+  - attributes
+  - physical
+  - core-traits
+  - health
+sources:
+  - book: Core Book
+    page: 155
+    note: Physical Attributes — Stamina and Health formula
+mechanics:
+  category: physical
+  derivedTracker: "Health (Stamina + 3)"
+  ratings:
+    - dots: 1
+      description: "Fragile endurance; minor physical strain quickly leaves the character exhausted."
+    - dots: 2
+      description: "Average resilience; able to withstand a rough scuffle, though backing down looks tempting."
+    - dots: 3
+      description: "Dependable grit; multi-day treks carrying heavy gear pose little trouble."
+    - dots: 4
+      description: "Exceptional conditioning suited to endurance races or shrugging off substantial bodily trauma."
+    - dots: 5
+      description: "Relentless vitality; extreme physical demands rarely cause fatigue or slow the character down."
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Stamina is a Physical Attribute that measures bodily durability, stamina over prolonged effort, and resistance to trauma, toxins, or harsh environments.
+
+- **Derived Tracker:** **{frontmatter.mechanics.derivedTracker}** — maximum Health equals this Attribute plus 3. Increasing Stamina raises maximum Health accordingly.
+
+## Ratings
+
+- **•:** {frontmatter.mechanics.ratings[0].description}
+- **••:** {frontmatter.mechanics.ratings[1].description}
+- **•••:** {frontmatter.mechanics.ratings[2].description}
+- **••••:** {frontmatter.mechanics.ratings[3].description}
+- **•••••:** {frontmatter.mechanics.ratings[4].description}
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

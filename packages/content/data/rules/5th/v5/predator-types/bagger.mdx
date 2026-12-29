@@ -50,11 +50,11 @@ Baggers bypass direct predation by buying, pilfering, or diverting refrigerated 
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:intelligence" label="Intelligence" /> + <RuleLink slug="5th:skill:streetwise" label="Streetwise" /> — Sourcing stored blood, morgue access, or illicit hospital supplies.
+- **Specialty (choose one):** <RuleLink slug="5th:skill:larceny" label="Larceny" /> (Lockpicking) or <RuleLink slug="5th:skill:streetwise" label="Streetwise" /> (Black Market)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> (<RuleLink slug="v5:clan:tremere" /> or <RuleLink slug="v5:clan:banu-haqim" /> only) or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Merit:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**3 dots**).
-- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**2 dots**)—for example, someone claiming you owe a debt or forcing you out of sight.
+- **Merit:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**{frontmatter.mechanics.grantsAdvantages[0].dots} dots**).
+- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**{frontmatter.mechanics.grantsFlaws[0].dots} dots**)—for example, someone claiming you owe a debt or forcing you out of sight.
 
 ## Sources
 

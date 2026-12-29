@@ -1,18 +1,74 @@
 ---
 title: V5 System Rules
-description: Directory of core Vampire 5th Edition system rules and mechanics.
+description: Directory of core Vampire 5th Edition system rules organized into dice tests, Blood & Hunger, and Beast, Humanity & Progression.
 ---
 
 import { RuleKind } from "@realm/common";
 import RuleTable from "../../../../components/rules/RuleTable.astro";
-import { getV5Rules } from "../../../../lib/rules";
+import { getRuleEntries, getV5Rules } from "../../../../lib/rules";
 
-export const rules = await getV5Rules(RuleKind.RuleSystem);
+export const coreDiceRules = await getRuleEntries([
+  "v5:rule:simple-tests-and-taking-half",
+  "v5:rule:contests-and-conflicts",
+  "v5:rule:messy-critical-and-bestial-failure",
+  "v5:rule:projects-and-standard-feats",
+]);
 
-Core system rules covering Blood Potency, Hunger, Frenzy, Remorse, and related mechanics.
+export const bloodAndHungerRules = await getRuleEntries([
+  "v5:rule:hunger-and-rouse",
+  "v5:rule:slaking-hunger",
+  "v5:rule:blood-potency",
+  "v5:rule:generation",
+  "v5:rule:gifts-of-the-blood",
+  "v5:rule:resonance",
+  "v5:rule:blood-bonds",
+  "v5:rule:ghouls",
+]);
+
+export const beastAndProgressionRules = await getRuleEntries([
+  "v5:rule:frenzy",
+  "v5:rule:bane-fire-sunlight-stakes",
+  "v5:rule:convictions-and-touchstones",
+  "v5:rule:humanity-and-remorse",
+  "v5:rule:diablerie",
+  "v5:rule:experience-and-improvement",
+  "v5:rule:memoriam",
+  "v5:rule:discipline-rules",
+]);
+
+export const effects = await getV5Rules(RuleKind.RuleEffect);
+
+Core system rules covering tests, Blood Potency, Hunger, Frenzy, Humanity, progression, and related mechanics. For step-by-step character building, see **[Character Creation](/5th/v5/rules/character-creation/)**; for shared coterie and domain systems, see **[Coterie & Domain](/5th/v5/coterie/)**.
+
+## Core Dice & Tests
 
 <RuleTable
-  entries={rules}
+  entries={coreDiceRules}
   metaLabel="Type"
-  emptyMessage="No V5 system rules have been compiled yet — upcoming content waves will populate this directory automatically."
+  emptyMessage="No Core Dice & Tests rules have been compiled yet."
 />
+
+## The Blood & Hunger
+
+<RuleTable
+  entries={bloodAndHungerRules}
+  metaLabel="Type"
+  emptyMessage="No Blood & Hunger rules have been compiled yet."
+/>
+
+## Beast, Humanity & Progression
+
+Quick indexes for clan weaknesses and urges:
+
+- **[Banes Index](/5th/v5/banes/)** — Primary and alternate clan banes with expandable mechanics.
+- **[Compulsions Index](/5th/v5/compulsions/)** — Universal and clan-specific compulsions triggered by Bestial Failures.
+
+<RuleTable
+  entries={beastAndProgressionRules}
+  metaLabel="Type"
+  emptyMessage="No Beast, Humanity & Progression rules have been compiled yet."
+/>
+
+## Standalone Effects
+
+Toggleable and temporary mechanical modifiers such as Blood Surge and Blush of Life are collected on the **[Effects](/5th/v5/effects/)** index ({effects.length} entries).

@@ -54,9 +54,14 @@ A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.disc
 
 - **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
 - **Duration:** {frontmatter.mechanics.duration.label}
-- After mixing the elixir with a Rouse Check of their own blood (or taking 1 Aggravated Health damage for mortals), the drinker drops into a fevered stupor until the following night. Only natural human external morphology can be altered.
-- Resolve with <DicePool pool={frontmatter.mechanics.dicePools[0]} />. Success completes the physical shift permanently (until recast); a critical win permits adding or removing Looks Merits/Flaws, paid with Experience.
-- A Messy Critical or Bestial Failure can introduce a Beast-driven Flaw such as Repulsive, Obvious Predator, Stigmata, or Organovore. Nosferatu remain bound by their clan Bane.
+- **Ingredients:** Alchemist's Blood, Melancholic human blood, Phlegmatic human blood, Entheogenic substances.
+- After mixing the elixir with a <RuleLink slug="v5:rule:hunger-and-rouse" label="Rouse Check" /> of their own blood (or taking 1 Aggravated Health damage for mortals), the drinker drops into a fevered stupor until the following night. Only natural human external morphology can be altered.
+- <RuleLink slug="5th:attribute:resolve" label="Resolve" /> with
+  <DicePool pool={frontmatter.mechanics.dicePools[0]} />. Success completes the
+  physical shift permanently (until recast); a critical win permits adding or
+  removing Looks Merits/Flaws, paid with
+  <RuleLink slug="v5:rule:experience-and-improvement" label="Experience" />.
+- A <RuleLink slug="v5:rule:messy-critical-and-bestial-failure" label="Messy Critical" /> or Bestial Failure can introduce a Beast-driven Flaw such as Repulsive, Obvious Predator, Stigmata, or Organovore. <RuleLink slug="v5:clan:nosferatu" label="Nosferatu" /> remain bound by their clan Bane.
 
 ## Sources
 

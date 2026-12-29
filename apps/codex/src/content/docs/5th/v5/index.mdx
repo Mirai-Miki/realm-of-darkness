@@ -1,47 +1,64 @@
 ---
 title: "Vampire: The Masquerade 5th Edition (V5)"
-description: Directory hub for validated V5 clans, banes, compulsions, disciplines, loresheets, advantages, and core rules.
+description: Directory hub for validated V5 world notes, character options, coterie rules, and system mechanics.
 ---
 
 import { RuleKind } from "@realm/common";
-import { getV5CatalogCounts } from "../../../../lib/rules";
+import {
+  get5thSharedRules,
+  getCoterieRules,
+  getV5CatalogCounts,
+} from "../../../../lib/rules";
 
 export const counts = await getV5CatalogCounts();
+export const sharedAttributes = await get5thSharedRules(RuleKind.Wod5Attribute);
+export const sharedSkills = await get5thSharedRules(RuleKind.Wod5Skill);
+export const coterie = await getCoterieRules();
+export const coterieMeritTotal =
+  coterie.coterieMerits.length + coterie.clanCoterieMerits.length;
+export const personalMeritTotal =
+  (counts[RuleKind.V5Merit] ?? 0) - coterieMeritTotal;
+export const personalFlawTotal =
+  (counts[RuleKind.V5Flaw] ?? 0) - coterie.coterieFlaws.length;
 
 Browse atomic V5 rule entries compiled from `@realm/content`. Parent pages inline their linked children (such as a Clan's Bane and Compulsion, or a Loresheet's five Tiers), while every individual rule also has its own standalone page indexed by site search.
 
-## Lineage & Banes
+## World
 
-| Section                                   |                       Compiled Entries |
-| ----------------------------------------- | -------------------------------------: |
-| [Clans](/5th/v5/clans/)                   |         {counts[RuleKind.V5Clan] ?? 0} |
-| [Banes](/5th/v5/banes/)                   |         {counts[RuleKind.V5Bane] ?? 0} |
-| [Compulsions](/5th/v5/compulsions/)       |   {counts[RuleKind.V5Compulsion] ?? 0} |
-| [Predator Types](/5th/v5/predator-types/) | {counts[RuleKind.V5PredatorType] ?? 0} |
+- **[World Overview](/5th/v5/world/)** — Setting hub reserved for Sects, Camarilla, Anarch Movement, Autarkis, and Kindred society.
 
-## Disciplines & Blood Magic
+## Characters
 
-| Section                                    |                     Compiled Entries |
-| ------------------------------------------ | -----------------------------------: |
-| [Disciplines](/5th/v5/disciplines/)        | {counts[RuleKind.V5Discipline] ?? 0} |
-| Powers (grouped under each Discipline)     |      {counts[RuleKind.V5Power] ?? 0} |
-| [Blood Sorcery Rituals](/5th/v5/rituals/)  |     {counts[RuleKind.V5Ritual] ?? 0} |
-| [Oblivion Ceremonies](/5th/v5/ceremonies/) |   {counts[RuleKind.V5Ceremony] ?? 0} |
-| [Thin-Blood Formulae](/5th/v5/formulae/)   |    {counts[RuleKind.V5Formula] ?? 0} |
+| Section                                                 |                        Compiled Entries |
+| ------------------------------------------------------- | --------------------------------------: |
+| [Character Creation](/5th/v5/rules/character-creation/) |                                   Guide |
+| [Clans](/5th/v5/clans/)                                 |          {counts[RuleKind.V5Clan] ?? 0} |
+| [Attributes](/5th/v5/attributes/) (shared 5th Edition)  |               {sharedAttributes.length} |
+| [Skills](/5th/v5/skills/) (shared 5th Edition)          |                   {sharedSkills.length} |
+| [Predator Types](/5th/v5/predator-types/)               |  {counts[RuleKind.V5PredatorType] ?? 0} |
+| [Disciplines & Blood Magic](/5th/v5/disciplines/)       |    {counts[RuleKind.V5Discipline] ?? 0} |
+| — Powers (grouped under each Discipline)                |         {counts[RuleKind.V5Power] ?? 0} |
+| — [Blood Sorcery Rituals](/5th/v5/rituals/)             |        {counts[RuleKind.V5Ritual] ?? 0} |
+| — [Oblivion Ceremonies](/5th/v5/ceremonies/)            |      {counts[RuleKind.V5Ceremony] ?? 0} |
+| — [Thin-Blood Formulae](/5th/v5/formulae/)              |       {counts[RuleKind.V5Formula] ?? 0} |
+| [Advantages & Flaws](/5th/v5/advantages-and-flaws/)     |                                Overview |
+| — [Merits](/5th/v5/merits/) (personal & background)     |                    {personalMeritTotal} |
+| — [Flaws](/5th/v5/flaws/) (personal & background)       |                     {personalFlawTotal} |
+| — [Backgrounds](/5th/v5/backgrounds/)                   |    {counts[RuleKind.V5Background] ?? 0} |
+| — [Loresheets](/5th/v5/loresheets/)                     |     {counts[RuleKind.V5Loresheet] ?? 0} |
+| — Loresheet Tiers (inlined under each Loresheet)        | {counts[RuleKind.V5LoresheetTier] ?? 0} |
 
-## Advantages & Lore
+## Coterie
 
-| Section                                        |                        Compiled Entries |
-| ---------------------------------------------- | --------------------------------------: |
-| [Loresheets](/5th/v5/loresheets/)              |     {counts[RuleKind.V5Loresheet] ?? 0} |
-| Loresheet Tiers (inlined under each Loresheet) | {counts[RuleKind.V5LoresheetTier] ?? 0} |
-| [Merits](/5th/v5/merits/)                      |         {counts[RuleKind.V5Merit] ?? 0} |
-| [Flaws](/5th/v5/flaws/)                        |          {counts[RuleKind.V5Flaw] ?? 0} |
-| [Backgrounds](/5th/v5/backgrounds/)            |    {counts[RuleKind.V5Background] ?? 0} |
+| Section                              |                                                            Compiled Entries |
+| ------------------------------------ | --------------------------------------------------------------------------: |
+| [Coterie & Domain](/5th/v5/coterie/) | Core rule + {coterieMeritTotal} merits, {coterie.coterieFlaws.length} flaws |
 
-## Core Mechanics
+## Rules
 
-| Section                                |                   Compiled Entries |
-| -------------------------------------- | ---------------------------------: |
-| [System Rules](/5th/v5/rules/)         | {counts[RuleKind.RuleSystem] ?? 0} |
-| [Standalone Effects](/5th/v5/effects/) | {counts[RuleKind.RuleEffect] ?? 0} |
+| Section                                   |                     Compiled Entries |
+| ----------------------------------------- | -----------------------------------: |
+| [All Rules](/5th/v5/rules/)               |   {counts[RuleKind.RuleSystem] ?? 0} |
+| [Banes Index](/5th/v5/banes/)             |       {counts[RuleKind.V5Bane] ?? 0} |
+| [Compulsions Index](/5th/v5/compulsions/) | {counts[RuleKind.V5Compulsion] ?? 0} |
+| [Standalone Effects](/5th/v5/effects/)    |   {counts[RuleKind.RuleEffect] ?? 0} |

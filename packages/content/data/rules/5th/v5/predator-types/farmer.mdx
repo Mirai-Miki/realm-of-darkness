@@ -46,15 +46,15 @@ effectAttachments: []
 
 ## Overview
 
-Farmers restrict themselves solely to animal blood to spare human lives, living with perpetual nagging Hunger as the price of moral discipline. Neither <RuleLink slug="v5:clan:ventrue" /> characters nor vampires with Blood Potency 3 or higher may select this Predator Type.
+Farmers restrict themselves solely to animal blood to spare human lives, living with perpetual nagging <RuleLink slug="v5:rule:hunger-and-rouse" label="Hunger" /> as the price of moral discipline. Neither <RuleLink slug="v5:clan:ventrue" /> characters nor vampires with <RuleLink slug="v5:rule:blood-potency" label="Blood Potency" /> 3 or higher may select this Predator Type.
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:composure" label="Composure" /> + <RuleLink slug="5th:skill:animal-ken" label="Animal Ken" />
+- **Specialty (choose one):** <RuleLink slug="5th:skill:animal-ken" label="Animal Ken" /> (Specific Animal) or <RuleLink slug="5th:skill:survival" label="Survival" /> (Hunting)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Humanity:** +{frontmatter.mechanics.humanityDelta} dot
-- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**2 dots**).
+- **<RuleLink slug="v5:rule:humanity-and-remorse" label="Humanity" />:** +{frontmatter.mechanics.humanityDelta} dot
+- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**{frontmatter.mechanics.grantsFlaws[0].dots} dots**).
 
 ## Sources
 

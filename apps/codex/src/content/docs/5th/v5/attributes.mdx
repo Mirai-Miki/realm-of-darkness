@@ -1,0 +1,52 @@
+---
+title: 5th Edition Attributes
+description: Shared Physical, Social, and Mental attributes for 5th Edition characters.
+---
+
+import { RuleKind } from "@realm/common";
+import RuleTable from "../../../../components/rules/RuleTable.astro";
+import { get5thSharedRules } from "../../../../lib/rules";
+
+export const attributes = await get5thSharedRules(RuleKind.Wod5Attribute);
+
+export const physical = attributes.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.Wod5Attribute &&
+    entry.definition.mechanics.category === "physical"
+);
+export const social = attributes.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.Wod5Attribute &&
+    entry.definition.mechanics.category === "social"
+);
+export const mental = attributes.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.Wod5Attribute &&
+    entry.definition.mechanics.category === "mental"
+);
+
+The nine core Attributes are shared across 5th Edition lines and serve as the foundation of every dice pool. Each entry links to its standalone page under `/5th/shared/attributes/` with dot-by-dot benchmarks.
+
+## Physical
+
+<RuleTable
+  entries={physical}
+  metaLabel="Type"
+  emptyMessage="No Physical attributes have been compiled yet."
+/>
+
+## Social
+
+<RuleTable
+  entries={social}
+  metaLabel="Type"
+  emptyMessage="No Social attributes have been compiled yet."
+/>
+
+## Mental
+
+<RuleTable
+  entries={mental}
+  metaLabel="Type"
+  emptyMessage="No Mental attributes have been compiled yet."
+/>

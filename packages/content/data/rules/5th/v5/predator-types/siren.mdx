@@ -42,15 +42,15 @@ effectAttachments: []
 
 ## Overview
 
-Sirens blend desire and predation, using charm, clubs, or fleeting intimacy to isolate partners and drink beneath the cover of passion. Past lovers who slip free frequently linger as bitter rivals, stalkers, or fragile Touchstones.
+Sirens blend desire and predation, using charm, clubs, or fleeting intimacy to isolate partners and drink beneath the cover of passion. Past lovers who slip free frequently linger as bitter rivals, stalkers, or fragile <RuleLink slug="v5:rule:convictions-and-touchstones" label="Touchstones" />.
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:charisma" label="Charisma" /> + <RuleLink slug="5th:skill:subterfuge" label="Subterfuge" />
+- **Specialty (choose one):** <RuleLink slug="5th:skill:persuasion" label="Persuasion" /> (Seduction) or <RuleLink slug="5th:skill:subterfuge" label="Subterfuge" /> (Seduction)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Merit:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**2 dots**).
-- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**1 dot**)—a spurned lover or envious partner.
+- **Merit:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**{frontmatter.mechanics.grantsAdvantages[0].dots} dots**).
+- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**{frontmatter.mechanics.grantsFlaws[0].dots} dot**)—a spurned lover or envious partner.
 
 ## Sources
 

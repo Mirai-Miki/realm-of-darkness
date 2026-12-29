@@ -42,16 +42,16 @@ effectAttachments: []
 
 ## Overview
 
-Graverobbers draw sustenance mainly from newly deceased bodies while occasionally biting mourners or hospital visitors, showing a preference for Melancholic blood. Most keep ties or shelter near a morgue, cemetery chapel, or clinic.
+Graverobbers draw sustenance mainly from newly deceased bodies while occasionally biting mourners or hospital visitors, showing a preference for Melancholic <RuleLink slug="v5:rule:resonance" label="blood" />. Most keep ties or shelter near a morgue, cemetery chapel, or clinic.
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:resolve" label="Resolve" /> + <RuleLink slug="5th:skill:medicine" label="Medicine" /> — Searching fresh remains; use <RuleLink slug="5th:attribute:manipulation" label="Manipulation" /> + <RuleLink slug="5th:skill:insight" label="Insight" /> when slipping among mourners for a quick bite.
+- **Specialty (choose one):** <RuleLink slug="5th:skill:occult" label="Occult" /> (Grave Rituals) or <RuleLink slug="5th:skill:medicine" label="Medicine" /> (Cadavers)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**3 dots**) and <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> (**1 dot**).
-- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**2 dots**).
-- **Corpses:** An intact fresh corpse can slake up to **3 Hunger** using the same restrictions as bagged blood; drained, mutilated, or previously vampire-bitten bodies yield less.
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**{frontmatter.mechanics.grantsAdvantages[0].dots} dots**) and <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> (**{frontmatter.mechanics.grantsAdvantages[1].dots} dot**).
+- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**{frontmatter.mechanics.grantsFlaws[0].dots} dots**).
+- **Corpses:** An intact fresh corpse can <RuleLink slug="v5:rule:slaking-hunger" label="slake" /> up to **3 Hunger** using the same restrictions as bagged blood; drained, mutilated, or previously vampire-bitten bodies yield less.
 
 ## Sources
 

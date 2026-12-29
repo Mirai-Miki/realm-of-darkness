@@ -54,11 +54,11 @@ Trapdoors wait inside a curated hunting ground—an underground fight pit, haunt
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:charisma" label="Charisma" /> or <RuleLink slug="5th:attribute:dexterity" label="Dexterity" /> + <RuleLink slug="5th:skill:stealth" label="Stealth" /> — Use Charisma + Stealth for lured guests expecting entertainment, or Dexterity + Stealth for trespassers. Navigating your own lair adds <RuleLink slug="v5:background:haven" label="Haven" /> dots to <RuleLink slug="5th:attribute:wits" label="Wits" /> + <RuleLink slug="5th:skill:awareness" label="Awareness" />.
+- **Specialty (choose one):** <RuleLink slug="5th:skill:persuasion" label="Persuasion" /> (Marketing) or <RuleLink slug="5th:skill:stealth" label="Stealth" /> (Ambushes or Traps)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**1 dot**), plus **1 additional dot** in <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> (a barker or handler), <RuleLink slug={frontmatter.mechanics.grantsAdvantages[2].slug} /> (regular visitors), or a second dot of <RuleLink slug="v5:background:haven" />.
-- **Flaw (choose one):** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**1 dot**) or <RuleLink slug={frontmatter.mechanics.grantsFlaws[1].slug} /> (**1 dot**).
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**{frontmatter.mechanics.grantsAdvantages[0].dots} dot**), plus **1 additional dot** in <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> (a barker or handler), <RuleLink slug={frontmatter.mechanics.grantsAdvantages[2].slug} /> (regular visitors), or a second dot of <RuleLink slug="v5:background:haven" />.
+- **Flaw (choose one):** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**{frontmatter.mechanics.grantsFlaws[0].dots} dot**) or <RuleLink slug={frontmatter.mechanics.grantsFlaws[1].slug} /> (**{frontmatter.mechanics.grantsFlaws[1].dots} dot**).
 
 ## Sources
 

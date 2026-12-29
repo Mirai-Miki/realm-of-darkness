@@ -1,0 +1,56 @@
+---
+slug: 5th:attribute:composure
+kind: 5th:attribute
+name: Composure
+summary: "Social Attribute measuring emotional steadiness, poise under stress, and outward calm. Combines with Resolve for Willpower."
+edition: 5th
+splats:
+  - vampire5th
+  - werewolf5th
+  - hunter5th
+  - human5th
+  - ghoul5th
+tags:
+  - attributes
+  - social
+  - core-traits
+  - willpower
+sources:
+  - book: Core Book
+    page: 156
+    note: Social Attributes — Composure (Willpower formula referenced on p. 157)
+mechanics:
+  category: social
+  derivedTracker: "Willpower (Composure + Resolve)"
+  ratings:
+    - dots: 1
+      description: "Hair-trigger nerves; minor slights or tense exchanges risk an immediate outburst or loss of control."
+    - dots: 2
+      description: "Sufficient restraint to keep darker impulses quiet during calm, routine interactions."
+    - dots: 3
+      description: "Steady anchor whom peers turn to for direction once violence or crisis erupts."
+    - dots: 4
+      description: "Poker-faced poise under heavy pressure, keeping intense emotions firmly leashed."
+    - dots: 5
+      description: "Unshakeable serenity; even savage inner urges remain completely mastered."
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Composure is a Social Attribute that measures self-command, emotional equilibrium, and the ability to project calm during danger, intimidation, or intimate encounters. In V5, it also directly gauges how firmly a vampire keeps the Beast in check when provoked.
+
+- **Derived Tracker:** **{frontmatter.mechanics.derivedTracker}** — add Composure and <RuleLink slug="5th:attribute:resolve" label="Resolve" /> together to determine maximum Willpower. Willpower cannot be purchased directly; raising Composure or Resolve increases it.
+
+## Ratings
+
+- **•:** {frontmatter.mechanics.ratings[0].description}
+- **••:** {frontmatter.mechanics.ratings[1].description}
+- **•••:** {frontmatter.mechanics.ratings[2].description}
+- **••••:** {frontmatter.mechanics.ratings[3].description}
+- **•••••:** {frontmatter.mechanics.ratings[4].description}
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

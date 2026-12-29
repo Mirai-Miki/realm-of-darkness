@@ -43,10 +43,10 @@ Sandmen favor stealth, sedatives, or supernatural concealment over confrontation
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:dexterity" label="Dexterity" /> + <RuleLink slug="5th:skill:stealth" label="Stealth" />
+- **Specialty (choose one):** <RuleLink slug="5th:skill:medicine" label="Medicine" /> (Anesthetics) or <RuleLink slug="5th:skill:stealth" label="Stealth" /> (Break-in)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**1 dot**).
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**{frontmatter.mechanics.grantsAdvantages[0].dots} dot**).
 
 ## Sources
 

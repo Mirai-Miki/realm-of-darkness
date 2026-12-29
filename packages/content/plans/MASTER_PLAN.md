@@ -137,9 +137,22 @@ Executes Waves 1 → 2 → 3 using disjoint Swarm workers and Independent Verifi
 
 ---
 
+### Phase 5.1 — Codex IA Refinement, Formatting Fixes & Edition-Shared 5th Core Traits
+
+**Status:** `[x]` Complete _(pending final Wave C verification gate)_  
+**Depends On:** Phase 5
+
+Locks in the refined UX, prose-first formatting, smart hyperlink contract, and edition-shared core-trait baseline for **all** future systems and editions:
+
+- [x] **Wave A (Formatting & Link Contract):** Removed frontmatter stat boxes (`rod-meta-grid`), raw tag pills (`rod-tag-row`), and `Related Entries` footer card grids; resolved all Markdown/sentinel formatting issues; added optional `label` prop on `<RuleLink slug="..." label="..." />` and consumer-agnostic `linkFormat: "rule-uri"` (`[Label](rule:<slug>)`) vs. `"bold"` fallback.
+- [x] **Wave B (Edition-Shared 5th Core Traits & Body Parity):** Added `wod5-core-traits.definitions.ts` (`5th:attribute`, `5th:skill` with structured `ratings[]`), authored 9 shared Attributes and 27 shared Skills under `data/rules/5th/shared/`, brought all 686 V5 `.mdx` files to body-first frontmatter parity with smart inline `<RuleLink />` density, and resolved all originality/Prettier items (`724` compiled rules, `150` effects, `1,238` verified Oracle pages, `0` originality issues, `15,659` internal `/5th/` links with `0` broken).
+- [x] **Wave C (Codex IA & Governance Baseline):** Global `tableOfContents: false` and `pagination: false`, dynamic V5 sidebar (`Overview`, `World`, `Characters`, `Coterie`, `Rules`), Disciplines index including Rituals/Ceremonies/Formulae, Background Merits/Flaws single-storage dual-surfacing, and governance/template/plan docs updated as mandatory baseline for all future systems. _(Final Wave C `@verifier-2` gate pending.)_
+
+---
+
 ### Phase 6+ — Edition & Supplement Expansion Roadmap
 
-Each system starts **only** after its own Level 1 (`PLAN.md`) and Level 2 (`TASKS.md`) sub-plans pass schema freeze and slug manifest sign-off:
+Each system starts **only** after its own Level 1 (`PLAN.md`) and Level 2 (`TASKS.md`) sub-plans pass schema freeze and slug manifest sign-off, reusing edition-shared Core Traits (e.g., `5th:attribute:*` and `5th:skill:*` for W5 and H5) and obeying the Phase 5.1 refinement baseline:
 
 | Phase       | Target System(s)       | Primary Oracle Scope                                                                                        |
 | :---------- | :--------------------- | :---------------------------------------------------------------------------------------------------------- |

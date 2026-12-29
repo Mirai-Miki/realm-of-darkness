@@ -19,9 +19,9 @@ interface Props {
 
 const {
   entry,
-  headingOffset = headingLevel === 4 ? 2 : 1,
   badge,
   headingLevel = 3,
+  headingOffset = headingLevel === 4 ? 2 : 1,
 } = Astro.props;
 
 const { definition, bodyMarkdown } = entry;

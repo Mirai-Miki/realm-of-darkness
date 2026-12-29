@@ -1,6 +1,6 @@
 ---
-title: V5 Disciplines
-description: "Directory of Vampire: The Masquerade 5th Edition disciplines and powers."
+title: V5 Disciplines & Blood Magic
+description: "Directory of Vampire: The Masquerade 5th Edition disciplines, powers, rituals, ceremonies, and alchemy formulae."
 ---
 
 import { RuleKind } from "@realm/common";
@@ -8,11 +8,46 @@ import RuleTable from "../../../../components/rules/RuleTable.astro";
 import { getV5Rules } from "../../../../lib/rules";
 
 export const disciplines = await getV5Rules(RuleKind.V5Discipline);
+export const rituals = await getV5Rules(RuleKind.V5Ritual);
+export const ceremonies = await getV5Rules(RuleKind.V5Ceremony);
+export const formulae = await getV5Rules(RuleKind.V5Formula);
 
-Each Discipline page presents its resonance, Masquerade threat, associated clans, and expandable Level 1–5 powers.
+Each Discipline page presents its resonance, Masquerade threat, associated clans, and expandable Level 1–5 powers. Blood Sorcery Rituals, Oblivion Ceremonies, and Thin-Blood Alchemy Formulae are indexed directly below.
+
+## Disciplines ({disciplines.length})
 
 <RuleTable
   entries={disciplines}
   metaLabel="Category"
   emptyMessage="No V5 disciplines have been compiled yet."
+/>
+
+## Blood Sorcery Rituals ({rituals.length})
+
+Prepared Blood Sorcery rites. Also available on the dedicated [Blood Sorcery Rituals](/5th/v5/rituals/) page.
+
+<RuleTable
+  entries={rituals}
+  metaLabel="Level"
+  emptyMessage="No V5 Blood Sorcery rituals have been compiled yet."
+/>
+
+## Oblivion Ceremonies ({ceremonies.length})
+
+Structured Oblivion rites requiring prerequisite powers and ingredients. Also available on the dedicated [Oblivion Ceremonies](/5th/v5/ceremonies/) page.
+
+<RuleTable
+  entries={ceremonies}
+  metaLabel="Level"
+  emptyMessage="No V5 Oblivion ceremonies have been compiled yet."
+/>
+
+## Thin-Blood Alchemy Formulae ({formulae.length})
+
+Distilled Thin-Blood mixtures and counterfeited powers. Also available on the dedicated [Thin-Blood Alchemy Formulae](/5th/v5/formulae/) page.
+
+<RuleTable
+  entries={formulae}
+  metaLabel="Level"
+  emptyMessage="No V5 Thin-Blood Alchemy formulae have been compiled yet."
 />

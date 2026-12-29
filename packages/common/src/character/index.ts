@@ -8,6 +8,7 @@
 export * from "./character.definitions";
 export * from "./trackers";
 export * from "./5th-edition/character-5th.definitions";
+export * from "./5th-edition/wod5-core-traits.definitions";
 export * from "./5th-edition/v5.definitions";
 export * from "./5th-edition/w5.definitions";
 export * from "./5th-edition/h5.definitions";

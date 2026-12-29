@@ -1,12 +1,6 @@
 ---
 import type { RuleDefinitionEntry } from "@realm/common";
-import {
-  formatDots,
-  formatLabel,
-  getRuleEntries,
-  getV5PowersByDiscipline,
-  ruleSlugToPath,
-} from "../../lib/rules";
+import { formatDots, getV5PowersByDiscipline } from "../../lib/rules";
 import RuleAccordionList from "./RuleAccordionList.astro";
 import RuleBody from "./RuleBody.astro";
 
@@ -26,9 +20,6 @@ if (entry.definition.kind !== "v5:discipline") {
 }
 
 const { definition, bodyMarkdown } = entry;
-const { mechanics } = definition;
-
-const clans = await getRuleEntries(mechanics.clans);
 const powers = await getV5PowersByDiscipline(definition.slug);
 
 const levels = [1, 2, 3, 4, 5].map((level) => ({
@@ -44,46 +35,6 @@ const populatedLevels = levels.filter((group) => group.powers.length > 0);
 
 <div class="rod-discipline-view">
   <p class="rod-lead">{definition.summary}</p>
-
-  <dl class="rod-meta-grid">
-    <div>
-      <dt>Category</dt>
-      <dd>{formatLabel(mechanics.category)}</dd>
-    </div>
-    <div>
-      <dt>Masquerade Threat</dt>
-      <dd>{formatLabel(mechanics.masqueradeThreat)}</dd>
-    </div>
-    <div>
-      <dt>Resonance</dt>
-      <dd>
-        {
-          mechanics.resonance.length > 0
-            ? mechanics.resonance.map((res) => formatLabel(res)).join(", ")
-            : "None"
-        }
-      </dd>
-    </div>
-    <div>
-      <dt>Associated Clans</dt>
-      <dd>
-        {
-          clans.length > 0 ? (
-            clans.map((clan, idx) => (
-              <>
-                <a href={ruleSlugToPath(clan.definition.slug)}>
-                  {clan.definition.name}
-                </a>
-                {idx < clans.length - 1 && <span>, </span>}
-              </>
-            ))
-          ) : (
-            <span>Unlisted</span>
-          )
-        }
-      </dd>
-    </div>
-  </dl>
 
   <RuleBody markdown={bodyMarkdown} />
 
@@ -117,31 +68,6 @@ const populatedLevels = levels.filter((group) => group.powers.length > 0);
     font-size: var(--sl-text-lg);
     color: var(--sl-color-gray-2);
     margin-top: 0;
-  }
-
-  .rod-meta-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: 0.75rem 1.25rem;
-    padding: 0.9rem 1.1rem;
-    margin: 1rem 0 1.5rem;
-    border: 1px solid var(--sl-color-hairline);
-    border-radius: 0.5rem;
-    background: var(--sl-color-bg-nav);
-  }
-
-  .rod-meta-grid dt {
-    font-size: var(--sl-text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--sl-color-gray-3);
-    margin-bottom: 0.2rem;
-  }
-
-  .rod-meta-grid dd {
-    margin: 0;
-    color: var(--sl-color-white);
-    font-weight: 500;
   }
 
   .rod-powers-section {

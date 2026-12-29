@@ -58,10 +58,11 @@ A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.disc
 - **Amalgam:** <RuleLink slug={frontmatter.mechanics.amalgam.discipline} /> {frontmatter.mechanics.amalgam.level}
 - **Prerequisite:** <RuleLink slug={frontmatter.mechanics.prerequisites[0]} />
 - **Early Emergence:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
+- **Animal Senses:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
 - **Duration:** {frontmatter.mechanics.duration.label}
 - Functions like <RuleLink slug={frontmatter.mechanics.prerequisites[0]} /> but ignores surface material restrictions—stone walls, warped floorboards, and stagnant shallows all qualify.
-- Monitor sensory impressions within roughly 1 kilometer via tiny or large animals present there (roll Wits + Animalism against concealment for hidden activity).
-- Rising before nightfall the next day demands the listed Resolve + Protean test (Difficulty 4) and takes up to an hour, or occurs instantly on a critical win.
+- Monitor sensory impressions within roughly 1 kilometer via tiny or large animals present there (roll <RuleLink slug="5th:attribute:wits" label="Wits" /> + Animalism against concealment for hidden activity).
+- Rising before nightfall the next day demands the listed <RuleLink slug="5th:attribute:resolve" label="Resolve" /> + <RuleLink slug="v5:discipline:protean" label="Protean" /> test (Difficulty 4) and takes up to an hour, or occurs instantly on a critical win.
 
 ## Sources
 

@@ -55,11 +55,11 @@ Blood Leeches sustain themselves solely on Kindred vitae—earned as tribute, wr
 ## System
 
 - **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Specialty (choose one):** <RuleLink slug="5th:skill:brawl" label="Brawl" /> (Kindred) or <RuleLink slug="5th:skill:stealth" label="Stealth" /> (against Kindred)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Humanity:** {frontmatter.mechanics.humanityDelta} dot
-- **Blood Potency:** +{frontmatter.mechanics.bloodPotencyDelta} dot
-- **Flaws:** Take either <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**2 dots**, Diablerist) or <RuleLink slug={frontmatter.mechanics.grantsFlaws[1].slug} /> (**2 dots**), plus <RuleLink slug={frontmatter.mechanics.grantsFlaws[2].slug} /> (**2 dots**, mortals).
+- **<RuleLink slug="v5:rule:humanity-and-remorse" label="Humanity" />:** {frontmatter.mechanics.humanityDelta} dot
+- **<RuleLink slug="v5:rule:blood-potency" label="Blood Potency" />:** +{frontmatter.mechanics.bloodPotencyDelta} dot
+- **Flaws:** Take either <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**{frontmatter.mechanics.grantsFlaws[0].dots} dots**, Diablerist) or <RuleLink slug={frontmatter.mechanics.grantsFlaws[1].slug} /> (**{frontmatter.mechanics.grantsFlaws[1].dots} dots**), plus <RuleLink slug={frontmatter.mechanics.grantsFlaws[2].slug} /> (**{frontmatter.mechanics.grantsFlaws[2].dots} dots**, mortals).
 
 ## Sources
 

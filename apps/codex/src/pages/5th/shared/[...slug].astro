@@ -1,0 +1,44 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import type { RuleDefinitionEntry } from "@realm/common";
+import AtomicRuleView from "../../../components/rules/AtomicRuleView.astro";
+import {
+  extractMarkdownHeadings,
+  type MarkdownHeading,
+} from "../../../lib/markdown";
+import {
+  get5thSharedRules,
+  ruleSlugTo5thSharedRouteParam,
+} from "../../../lib/rules";
+
+export async function getStaticPaths() {
+  const entries = await get5thSharedRules();
+  return entries.map((entry) => ({
+    params: { slug: ruleSlugTo5thSharedRouteParam(entry.definition.slug) },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: RuleDefinitionEntry;
+}
+
+const { entry } = Astro.props;
+const { definition, bodyMarkdown } = entry;
+
+const headings: MarkdownHeading[] = [...extractMarkdownHeadings(bodyMarkdown)];
+if (definition.errata && definition.errata.length > 0) {
+  headings.push({ depth: 2, slug: "errata", text: "Errata & Revisions" });
+}
+---
+
+<StarlightPage
+  frontmatter={{
+    title: definition.name,
+    description: definition.summary,
+  }}
+  hasSidebar={true}
+  headings={headings}
+>
+  <AtomicRuleView entry={entry} />
+</StarlightPage>

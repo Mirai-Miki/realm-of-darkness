@@ -1,0 +1,53 @@
+---
+title: V5 Advantages & Flaws
+description: Hub for Vampire 5th Edition merits, flaws, backgrounds, and loresheets.
+---
+
+import { RuleKind } from "@realm/common";
+import { getV5Rules } from "../../../../lib/rules";
+
+export const allMerits = await getV5Rules(RuleKind.V5Merit);
+export const allFlaws = await getV5Rules(RuleKind.V5Flaw);
+export const backgrounds = await getV5Rules(RuleKind.V5Background);
+export const loresheets = await getV5Rules(RuleKind.V5Loresheet);
+
+export const coterieGroups = new Set(["coterie", "clan-coterie"]);
+export const backgroundKeys = new Set(
+  backgrounds.map((entry) => entry.definition.slug.split(":")[2] ?? "")
+);
+
+export const personalMerits = allMerits.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Merit &&
+    !coterieGroups.has(entry.definition.mechanics.group ?? "")
+);
+export const personalFlaws = allFlaws.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Flaw &&
+    !coterieGroups.has(entry.definition.mechanics.group ?? "")
+);
+export const backgroundMeritsCount = personalMerits.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Merit &&
+    backgroundKeys.has(entry.definition.mechanics.group ?? "")
+).length;
+export const backgroundFlawsCount = personalFlaws.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Flaw &&
+    backgroundKeys.has(entry.definition.mechanics.group ?? "")
+).length;
+export const coterieMeritsCount = allMerits.length - personalMerits.length;
+export const coterieFlawsCount = allFlaws.length - personalFlaws.length;
+
+Advantages and Flaws customize a vampire's mortal resources, supernatural edges, and personal liabilities. Background-linked Merits and Flaws appear both under their parent Background and at the bottom of the Merits and Flaws directories.
+
+| Section                             |                   Count | Focus                                                                                |
+| ----------------------------------- | ----------------------: | ------------------------------------------------------------------------------------ |
+| [Merits](/5th/v5/merits/)           | {personalMerits.length} | Personal, Caitiff, Ghoul, Thin-Blood, and {backgroundMeritsCount} Background Merits. |
+| [Flaws](/5th/v5/flaws/)             |  {personalFlaws.length} | Personal, Caitiff, Ghoul, Thin-Blood, and {backgroundFlawsCount} Background Flaws.   |
+| [Backgrounds](/5th/v5/backgrounds/) |    {backgrounds.length} | Core Backgrounds paired with their associated positive/negative options.             |
+| [Loresheets](/5th/v5/loresheets/)   |     {loresheets.length} | Five-tier lore ties connected to Kindred history and factions.                       |
+
+## Coterie Options
+
+Looking for shared group advantages? Visit **[Coterie & Domain](/5th/v5/coterie/)** for **{coterieMeritsCount} Coterie & Clan Coterie Merits** and **{coterieFlawsCount} Coterie Flaws**, plus the full domain creation rules.

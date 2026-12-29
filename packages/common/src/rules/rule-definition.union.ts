@@ -10,6 +10,10 @@
 
 import { z } from "zod";
 import {
+  Wod5AttributeMechanicsDataSchema,
+  Wod5SkillMechanicsDataSchema,
+} from "../character/5th-edition/wod5-core-traits.definitions";
+import {
   V5AdvantageCategory,
   V5AdvantageMechanicsDataSchema,
   V5BaneMechanicsDataSchema,
@@ -61,6 +65,24 @@ export const EffectRuleMechanicsDataSchema = z.strictObject({
 export type EffectRuleMechanicsData = z.infer<
   typeof EffectRuleMechanicsDataSchema
 >;
+
+/**
+ * Strict rule definition schema for an edition-shared 5th Edition Attribute entry.
+ */
+export const Wod5AttributeRuleDefinitionDataSchema = z.strictObject({
+  ...baseRuleDefinitionFields,
+  kind: z.literal(RuleKind.Wod5Attribute),
+  mechanics: Wod5AttributeMechanicsDataSchema,
+});
+
+/**
+ * Strict rule definition schema for an edition-shared 5th Edition Skill entry.
+ */
+export const Wod5SkillRuleDefinitionDataSchema = z.strictObject({
+  ...baseRuleDefinitionFields,
+  kind: z.literal(RuleKind.Wod5Skill),
+  mechanics: Wod5SkillMechanicsDataSchema,
+});
 
 /**
  * Strict rule definition schema for a V5 clan, Caitiff, or Thin-Blood entry.
@@ -227,6 +249,8 @@ export const EffectRuleDefinitionDataSchema = z.strictObject({
  * and typos fail validation immediately across all consumers.
  */
 export const RuleDefinitionDataSchema = z.discriminatedUnion("kind", [
+  Wod5AttributeRuleDefinitionDataSchema,
+  Wod5SkillRuleDefinitionDataSchema,
   V5ClanRuleDefinitionDataSchema,
   V5BaneRuleDefinitionDataSchema,
   V5CompulsionRuleDefinitionDataSchema,

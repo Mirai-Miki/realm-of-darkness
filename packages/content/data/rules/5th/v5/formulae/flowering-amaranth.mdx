@@ -51,9 +51,14 @@ A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.disc
 
 - **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
 - **Duration:** {frontmatter.mechanics.duration.label}
+- **Ingredients:** Alchemist's Blood, Blood of up to two assisting <RuleLink slug="v5:clan:thin-blood" label="Thin-Bloods" />, Juice from blood-fed red amaranth blossoms, Pulverized leeches, Hydrogen sulfide, Neon.
 - Link the alchemist and up to two fellow Thin-Bloods by silk cord in a triangle surrounding a bound full-blooded vampire, then roll <DicePool pool={frontmatter.mechanics.dicePools[0]} />. Each assistant may pay 2 Willpower to contribute +1 die.
 - Success permanently awards each participant 1 dot in a randomly chosen core clan Discipline of the victim (the alchemist selects it on a critical win). It operates like a true Kindred Discipline but can never be raised above dot 1.
-- Generation remains unchanged, yet every participant loses 1 Humanity and acquires the dark-veined aura associated with diablerie.
+- <RuleLink slug="v5:rule:generation" label="Generation" /> remains unchanged,
+  yet every participant loses 1
+  <RuleLink slug="v5:rule:humanity-and-remorse" label="Humanity" /> and acquires
+  the dark-veined aura associated with
+  <RuleLink slug="v5:rule:diablerie" label="diablerie" />.
 
 ## Sources
 

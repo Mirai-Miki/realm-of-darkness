@@ -47,11 +47,11 @@ Cleavers draw blood secretly from human kin or longtime friends whose households
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:manipulation" label="Manipulation" /> + <RuleLink slug="5th:skill:subterfuge" label="Subterfuge" />
+- **Specialty (choose one):** <RuleLink slug="5th:skill:persuasion" label="Persuasion" /> (Gaslighting) or <RuleLink slug="5th:skill:subterfuge" label="Subterfuge" /> (Coverups)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**2 dots**) and record those mortal relatives on the Relationship Map.
-- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**1 dot**, Cleaver).
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**{frontmatter.mechanics.grantsAdvantages[0].dots} dots**) and record those mortal relatives on the Relationship Map.
+- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**{frontmatter.mechanics.grantsFlaws[0].dots} dot**, Cleaver).
 
 ## Sources
 

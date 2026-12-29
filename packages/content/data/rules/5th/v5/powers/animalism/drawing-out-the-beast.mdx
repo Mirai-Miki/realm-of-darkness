@@ -38,16 +38,16 @@ effectAttachments: []
 
 ## Overview
 
-A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that hurls the user's own terror or fury frenzy directly into an unfortunate nearby subject.
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that hurls the user's own terror or <RuleLink slug="v5:rule:frenzy" label="fury frenzy" /> directly into an unfortunate nearby subject.
 
 ## System
 
 - **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
 - **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
 - **Duration:** {frontmatter.mechanics.duration.label}
-- Triggered in place of the normal Willpower roll against terror or fury frenzy (never hunger frenzy).
+- Triggered in place of the normal Willpower roll against terror or <RuleLink slug="v5:rule:frenzy" label="fury frenzy" /> (never hunger frenzy).
 - On a win, the target enters that frenzy instead of the user; on a failure, the user succumbs as though failing the standard check.
-- Future triggers can still threaten the vampire, though this power may be repeated while Rouse Checks and targets hold out.
+- Future triggers can still threaten the vampire, though this power may be repeated while <RuleLink slug="v5:rule:hunger-and-rouse" label="Rouse Checks" /> and targets hold out.
 
 ## Sources
 

@@ -46,11 +46,11 @@ Extortionists extract blood as payment for security, surveillance, or peace of m
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:strength" label="Strength" /> or <RuleLink slug="5th:attribute:manipulation" label="Manipulation" /> + <RuleLink slug="5th:skill:intimidation" label="Intimidation" /> — Extracted through overt threats or subtle coercive leverage.
+- **Specialty (choose one):** <RuleLink slug="5th:skill:intimidation" label="Intimidation" /> (Coercion) or <RuleLink slug="5th:skill:larceny" label="Larceny" /> (Security)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
 - **Advantages:** Divide **3 dots** between <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> and <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} />.
-- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**2 dots**), such as law enforcement or a former target bent on retaliation.
+- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**{frontmatter.mechanics.grantsFlaws[0].dots} dots**), such as law enforcement or a former target bent on retaliation.
 
 ## Sources
 

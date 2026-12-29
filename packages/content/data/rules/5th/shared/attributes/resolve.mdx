@@ -1,0 +1,56 @@
+---
+slug: 5th:attribute:resolve
+kind: 5th:attribute
+name: Resolve
+summary: "Mental Attribute measuring concentration, willpower stamina, and sustained determination. Combines with Composure for Willpower."
+edition: 5th
+splats:
+  - vampire5th
+  - werewolf5th
+  - hunter5th
+  - human5th
+  - ghoul5th
+tags:
+  - attributes
+  - mental
+  - core-traits
+  - willpower
+sources:
+  - book: Core Book
+    page: 157
+    note: Mental Attributes — Resolve and Willpower
+mechanics:
+  category: mental
+  derivedTracker: "Willpower (Composure + Resolve)"
+  ratings:
+    - dots: 1
+      description: "Scattered attention; only urgent crises keep the character locked on task."
+    - dots: 2
+      description: "Capable of steady effort over moderate stretches before focus drifts."
+    - dots: 3
+      description: "Firm concentration that discourages casual interruptions and distractions."
+    - dots: 4
+      description: "Relentless drive able to grind through demanding problems despite heavy obstacles."
+    - dots: 5
+      description: "Ironclad focus; able to analyze, stand vigil amid chaos, and attend to every detail afterward."
+effects: []
+effectAttachments: []
+---
+
+## Overview
+
+Resolve is a Mental Attribute reflecting single-minded determination, sustained attention, and mental endurance. It governs long vigils, resisting distraction, and forcing a mind through exhausting or chaotic tasks.
+
+- **Derived Tracker:** **{frontmatter.mechanics.derivedTracker}** — add <RuleLink slug="5th:attribute:composure" label="Composure" /> and Resolve together to determine maximum Willpower. Willpower cannot be purchased directly; raising Composure or Resolve increases it.
+
+## Ratings
+
+- **•:** {frontmatter.mechanics.ratings[0].description}
+- **••:** {frontmatter.mechanics.ratings[1].description}
+- **•••:** {frontmatter.mechanics.ratings[2].description}
+- **••••:** {frontmatter.mechanics.ratings[3].description}
+- **•••••:** {frontmatter.mechanics.ratings[4].description}
+
+## Sources
+
+<SourceList sources={frontmatter.sources} errata={frontmatter.errata} />

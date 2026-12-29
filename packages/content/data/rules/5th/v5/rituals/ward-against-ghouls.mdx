@@ -46,7 +46,7 @@ effectAttachments: []
 
 ## Overview
 
-A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> Ward keyed against ghouls, using the standard Ward rules on page 275.
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> Ward keyed against <RuleLink slug="v5:rule:ghouls" label="ghouls" />, using the standard Ward rules on page 275.
 
 ## System
 
@@ -56,9 +56,11 @@ A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.disc
 - **Repeat Touch:** <DicePool pool={frontmatter.mechanics.dicePools[1]} />
 - **Ingredients:** Only the caster's vitae is required.
 - **Process:** {frontmatter.mechanics.process}
-- Triggers only on voluntary contact (gloves offer no shielding). On a win, the ghoul suffers 1 Aggravated Health damage (3 on a critical win); the initial roll applies to subsequent trespassers.
+- Triggers only on voluntary contact (gloves offer no shielding). On a win, the <RuleLink slug="v5:rule:ghouls" label="ghoul" /> suffers 1 Aggravated Health damage (3 on a critical win); the initial roll applies to subsequent trespassers.
 - <RuleLink slug="v5:power:auspex:sense-the-unseen" /> spots the glyph on a
-  contested Intelligence + Auspex vs. Intelligence + Blood Sorcery roll.
+  contested <RuleLink slug="5th:attribute:intelligence" label="Intelligence" />
+  + <RuleLink slug="v5:discipline:auspex" label="Auspex" /> vs. Intelligence +
+  <RuleLink slug="v5:discipline:blood-sorcery" label="Blood Sorcery" /> roll.
 
 ## Sources
 

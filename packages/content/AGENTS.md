@@ -60,13 +60,18 @@ These rules apply to **every AI agent and contributor** working anywhere inside 
      - Disciplines → referenced by atomic Powers (`powers/<discipline>/<power>.mdx`).
      - Loresheets → reference atomic Loresheet Tiers (`loresheet-tiers/<loresheet>/tier-1.mdx`..`tier-5.mdx`).
      - Edges → referenced by atomic Perks (`perks/<edge>/<perk>.mdx`).
-2. **Canonical directory layout:** `packages/content/data/rules/<edition>/<game>/<entity-type>/`.
+   - **Background Merits & Flaws (single storage, dual surfacing):** Store Background Merits and Flaws **once** atomically under `merits/` and `flaws/` (zero duplication under `backgrounds/`). Consumer apps surface them **both** grouped alongside their parent Background under `Backgrounds` **and** at the bottom of `Merits` / `Flaws` index pages and dropdowns.
+2. **Edition-shared Core Traits belong under `shared/` (never duplicated per game).**
+   - Core traits shared across an edition's game lines live under `packages/content/data/rules/<edition>/shared/` with `<edition>:` slugs (e.g., 5th Edition's **9 Attributes** `5th:attribute:*` and **27 Skills** `5th:skill:*` are shared across V5, W5, and H5 — **never** `v5:attribute:*` or `v5:skill:*`).
+   - Structured `ratings[]` arrays live in frontmatter so character sheets and web/Discord popovers can display rating tiers cleanly.
+3. **Canonical directory layout:** `packages/content/data/rules/<edition>/<game>/<entity-type>/` (and `.../shared/<entity-type>/` for edition-shared core traits).
    - Use `.mdx` exclusively (no `.md`, no extensionless files).
    - Use strict lowercase `kebab-case` filenames (no `snake_case`, no typos, no spaces).
-3. **Canonical slug grammar:**
+4. **Canonical slug grammar:**
+   - Edition-shared core trait: `<edition>:<entity>:<kebab-name>` (e.g., `5th:attribute:dexterity`, `5th:skill:animal-ken`).
    - Top-level entity: `<game>:<entity>:<kebab-name>` (e.g., `v5:clan:toreador`, `v5:bane:aesthetic-fixation`, `v5:loresheet:descendant-of-helena`).
    - Parent-scoped atomic leaf: `<game>:<entity>:<parent-kebab>:<kebab-name>` (e.g., `v5:power:celerity:fleetness`, `v5:loresheet-tier:descendant-of-helena:tier-1`).
-4. **Strict File ↔ Slug Correspondence.**
+5. **Strict File ↔ Slug Correspondence.**
    - The `.mdx` filename (minus `.mdx`) MUST equal the final `:` segment of `slug`.
    - For parent-scoped leaves, the parent folder name MUST equal the third `:` segment of `slug`.
 
@@ -80,17 +85,23 @@ These rules apply to **every AI agent and contributor** working anywhere inside 
 2. **Strict Zod `z.strictObject(...)` compliance.**
    - Every frontmatter key, primitive type, integer bound, enum value, and nested object must match its canonical `@realm/common` schema exactly.
    - Zero unknown or typoed keys. Putting a string where a number is expected (e.g., `level: "two"`) MUST fail the build.
-3. **Dynamic frontmatter placeholders (DRY prose).**
+3. **Body-first mechanics & dynamic frontmatter placeholders (DRY prose, NO stat boxes or `Related Entries` grids).**
+   - Consumer pages **must not** render frontmatter stat boxes (`rod-meta-grid`), raw tag pills (`rod-tag-row`), or `Related Entries` footer card grids.
+   - Every reader-facing mechanical fact — associated clans on Disciplines, dot ratings/repeatability on Merits/Flaws/Backgrounds, cost/duration/level/discipline/amalgam/prerequisites/ingredients on Powers/Rituals/Ceremonies/Formulae, hunting pool/grants/deltas on Predator Types, classification/nicknames on Clans, structured ratings on Attributes/Skills — **MUST** appear inside the `.mdx` body using `{frontmatter.<dot.path>}` and `<RuleLink />`.
    - Never hardcode mechanical values in Markdown prose when they live in frontmatter.
    - Reference frontmatter values dynamically via `{frontmatter.<dot.path>}` and the 6 whitelisted pure tags ONLY:
      - `<Plural>`
      - `<CostDisplay>`
      - `<DicePool>`
-     - `<RuleLink>`
+     - `<RuleLink>` (supports optional `label` attribute: `<RuleLink slug="..." label="..." />`)
      - `<SourceList>`
      - `<Callout>`
    - Zero `import`/`export` statements, zero arbitrary JS expressions, zero raw HTML, and zero `eval()`.
-4. **Heading discipline.**
+4. **Smart `<RuleLink />` hyperlink contract.**
+   - **Consumer-agnostic URI emission:** `renderMdxToMarkdown` supports `linkFormat: "rule-uri"` (emits `[Label](rule:<slug>)`, used by `StaticRuleDefinitionProvider` so Codex/Web resolve `rule:` URIs to real links) and `linkFormat: "bold"` (default fallback rendering `**Label**` for plaintext/Discord consumers).
+   - **Density rule:** Link the **first mention** when a rule is repeated closely; **re-link** after a long gap or in a later section/paragraph. Never wrap `<RuleLink />` in backticks or bold markers (`**...**`), never self-link, and never link headings or `## Sources`.
+   - **No `Related Entries` footers:** Link related rules inline in prose via `<RuleLink slug="..." label="..." />` (or inline child entries directly on parent pages).
+5. **Heading discipline.**
    - Zero `# Title` H1 headings in `.mdx` bodies. Bodies begin at `##` (e.g., `## Overview`, `## System`, `## Sources`). Consumers control page `<h1>` titles and any heading-level shifting when inlining child entries.
 
 ---

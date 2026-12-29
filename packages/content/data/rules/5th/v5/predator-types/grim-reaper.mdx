@@ -47,12 +47,12 @@ Grim Reapers—nicknamed plague rats—haunt hospices, shelters, and assisted-li
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:intelligence" label="Intelligence" /> + <RuleLink slug="5th:skill:awareness" label="Awareness" /> or <RuleLink slug="5th:skill:medicine" label="Medicine" />
+- **Specialty (choose one):** <RuleLink slug="5th:skill:awareness" label="Awareness" /> (Death) or <RuleLink slug="5th:skill:larceny" label="Larceny" /> (Forgery)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Humanity:** +{frontmatter.mechanics.humanityDelta} dot
-- **Advantage (choose one):** Gain **1 dot** in <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> or <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> within the medical community.
-- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**1 dot**, healthy mortals).
+- **<RuleLink slug="v5:rule:humanity-and-remorse" label="Humanity" />:** +{frontmatter.mechanics.humanityDelta} dot
+- **Advantage (choose one):** Gain **{frontmatter.mechanics.grantsAdvantages[0].dots} dot** in <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> or <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> within the medical community.
+- **Flaw:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**{frontmatter.mechanics.grantsFlaws[0].dots} dot**, healthy mortals).
 - **Blood Note:** Grim Reapers may develop a preference for particular illnesses and recognize them readily by flavor.
 
 ## Sources

@@ -46,13 +46,14 @@ effectAttachments: []
 
 ## Overview
 
-A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that yields a stimulant tincture capable of breaking vampiric Torpor when blended into mortal blood.
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> formula that yields a stimulant tincture capable of breaking vampiric <RuleLink slug="v5:rule:bane-fire-sunlight-stakes" label="Torpor" /> when blended into mortal blood.
 
 ## System
 
 - **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
 - **Duration:** {frontmatter.mechanics.duration.label}
-- Once stirred into human blood and administered, the dose rouses a sleeping vampire whose Blood Potency does not exceed `distillation successes − 2` (for example, 5 successes wake up to Blood Potency 3).
+- **Ingredients:** Melatonin, hartshorn, and ammonium carbonate paired with adrenaline and caffeine or benzedrine, distilled into choleric or sanguine human blood and the Alchemist's Blood.
+- Once stirred into human blood and administered, the dose rouses a sleeping vampire whose <RuleLink slug="v5:rule:blood-potency" label="Blood Potency" /> does not exceed `distillation successes − 2` (for example, 5 successes wake up to Blood Potency 3).
 - **Athanor Corporis:** Draw from your own vein once per night without repeating distillation until the next feeding or Hunger 5.
 - **Calcinatio:** Surviving vessels may be tapped weekly (or fed straight to the sleeper) without re-distilling; each extraction deals 5 Aggravated Health damage to the vessel.
 

@@ -42,10 +42,11 @@ A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.disc
 
 - **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
 - **Duration:** {frontmatter.mechanics.duration.label}
+- **Detection Roll:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
 - Automatically succeed on Skill tests to climb non-metallic surfaces (soft metals like copper or bronze are Storyteller-gated).
 - Fragile glass panes may shatter under the force, while heavier architectural glass may hold.
 - The user can hang from a wall or ceiling for the duration; hanging by feet requires going barefoot.
-- Leftover fractures and impressions are noticed with Intelligence + Investigation (Difficulty 2), or automatically on glass.
+- Leftover fractures and impressions are noticed with <RuleLink slug="5th:attribute:intelligence" label="Intelligence" /> + <RuleLink slug="5th:skill:investigation" label="Investigation" /> (Difficulty 2), or automatically on glass.
 
 ## Sources
 

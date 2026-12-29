@@ -57,7 +57,8 @@ A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.disc
 
 - **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
 - **Duration:** {frontmatter.mechanics.duration.label}
-- **Unresisted Objects:** Move items or bodies under 100 kg visible within 10 meters. Velocity rarely hurts targets (though fragile objects may shatter); small blades or metal implements strike via Resolve + Thin-Blood Alchemy at −2 dice for +1 damage.
+- **Ingredients:** Alchemist's Blood; Choleric human blood; Melted nylon fibers, grated fridge magnet, or online nootropics.
+- **Unresisted Objects:** Move items or bodies under 100 kg visible within 10 meters. Velocity rarely hurts targets (though fragile objects may shatter); small blades or metal implements strike via <RuleLink slug="5th:attribute:resolve" label="Resolve" /> + <RuleLink slug="v5:discipline:thin-blood-alchemy" label="Thin-Blood Alchemy" /> at −2 dice for +1 damage.
 - **Resisting Targets:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />. Winning drags the foe into melee reach or hurls them `margin` meters away, knocking them prone and inflicting `margin` Superficial damage.
 - **Sustaining & Precision:** Keeping a weight airborne demands <DicePool pool={frontmatter.mechanics.dicePools[1]} /> every turn. Intricate tasks use <DicePool pool={frontmatter.mechanics.dicePools[2]} />.
 

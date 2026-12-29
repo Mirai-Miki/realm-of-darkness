@@ -35,14 +35,17 @@ Blood Sorcery bends vitae into unnatural formulas, poisons, wards, and investiga
 ## Characteristics
 
 - **Category:** {frontmatter.mechanics.category}
-- **Blood Resonance:** {frontmatter.mechanics.resonance[0]} (occultists, cult leaders, and hemophiles resonate strongly)
+- **Blood Resonance:** <RuleLink slug="v5:rule:resonance" label={frontmatter.mechanics.resonance[0]} /> (occultists, cult leaders, and hemophiles resonate strongly)
 - **Masquerade Threat:** {frontmatter.mechanics.masqueradeThreat} (Core Book notes a low-to-high range depending on the specific power or Ritual cast.)
+- **Associated Clans:** <RuleLink slug={frontmatter.mechanics.clans[0]} />, <RuleLink slug={frontmatter.mechanics.clans[1]} />
 
 ## System
 
 - Grants standard powers and unlocks Rituals up to the user's dot rating; starting sorcerers receive one Level 1 Ritual free.
-- Extra Rituals cost `level × 3` experience points and typically require `level²` weeks of study.
-- Ghouls and Thin-Bloods tasting Sanguine resonance borrow temporary powers only, never Rituals.
+- Extra Rituals cost `level × 3` <RuleLink slug="v5:rule:experience-and-improvement" label="experience points" /> and typically require `level²` weeks of study.
+- <RuleLink slug="v5:rule:ghouls" label="Ghouls" /> and
+  <RuleLink slug="v5:clan:thin-blood" label="Thin-Bloods" /> tasting Sanguine
+  resonance borrow temporary powers only, never Rituals.
 
 ## Sources
 

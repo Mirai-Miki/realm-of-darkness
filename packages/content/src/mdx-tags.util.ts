@@ -47,6 +47,12 @@ const ErrataListSchema = z.array(ErrataNoteSchema);
 export interface RenderMdxOptions {
   /** Resolves a canonical rule slug to its display name for `<RuleLink />`. */
   resolveRuleName?: (slug: RuleSlug) => string | undefined;
+  /**
+   * Output format for `<RuleLink />` tags:
+   * - `"bold"` (default): renders `**Label**` for plain Markdown consumers.
+   * - `"rule-uri"`: renders `[Label](rule:<slug>)` for link-aware consumers.
+   */
+  linkFormat?: "bold" | "rule-uri";
 }
 
 /**
@@ -266,7 +272,7 @@ export function validateAndRenderMdxTag(
   }
 
   if (tagName === "RuleLink") {
-    assertAllowedAttrs(attrs, ["slug"], tagName, sourceName);
+    assertAllowedAttrs(attrs, ["slug", "label"], tagName, sourceName);
     const parsed = RuleSlugSchema.safeParse(attrs.get("slug"));
     if (!parsed.success) {
       throw new RealmError(
@@ -274,10 +280,24 @@ export function validateAndRenderMdxTag(
         { fields: { file: sourceName, error: parsed.error.message } }
       );
     }
+    const labelVal = attrs.get("label");
+    if (
+      labelVal !== undefined &&
+      (typeof labelVal !== "string" || labelVal.trim().length === 0)
+    ) {
+      throw new RealmError(
+        `Invalid 'label' attribute on <RuleLink> in ${sourceName}: expected a non-empty string`,
+        { fields: { file: sourceName, tag: tagName } }
+      );
+    }
     ruleLinks.add(parsed.data);
     const label =
-      options.resolveRuleName?.(parsed.data) ?? humanizeSlug(parsed.data);
-    return `**${label}**`;
+      labelVal ??
+      options.resolveRuleName?.(parsed.data) ??
+      humanizeSlug(parsed.data);
+    return options.linkFormat === "rule-uri"
+      ? `[${label}](rule:${parsed.data})`
+      : `**${label}**`;
   }
 
   if (tagName === "SourceList") {

@@ -122,7 +122,7 @@ export class StaticRuleDefinitionProvider implements IRuleDefinitionProvider {
         parsed.rawBody,
         parsed.definition,
         parsed.filePath,
-        { resolveRuleName }
+        { resolveRuleName, linkFormat: "rule-uri" }
       );
       index.set(slug, {
         definition: parsed.definition,

@@ -1,6 +1,6 @@
 ---
 import type { RuleDefinitionEntry } from "@realm/common";
-import { formatDots, getRuleEntries, ruleSlugToPath } from "../../lib/rules";
+import { formatDots, getRuleEntries } from "../../lib/rules";
 import RuleBody from "./RuleBody.astro";
 import RuleInline from "./RuleInline.astro";
 
@@ -22,7 +22,6 @@ if (entry.definition.kind !== "v5:loresheet") {
 const { definition, bodyMarkdown } = entry;
 const { mechanics } = definition;
 
-const clans = await getRuleEntries(mechanics.clans);
 const tiers = await getRuleEntries(mechanics.tiers);
 const sortedTiers = [...tiers].sort((a, b) => {
   const levelA =
@@ -35,30 +34,6 @@ const sortedTiers = [...tiers].sort((a, b) => {
 
 <div class="rod-loresheet-view">
   <p class="rod-lead">{definition.summary}</p>
-
-  {
-    clans.length > 0 && (
-      <dl class="rod-meta-grid">
-        <div>
-          <dt>Associated Clans</dt>
-          <dd>
-            {clans.map((clan, idx) => (
-              <>
-                <a href={ruleSlugToPath(clan.definition.slug)}>
-                  {clan.definition.name}
-                </a>
-                {idx < clans.length - 1 && <span>, </span>}
-              </>
-            ))}
-          </dd>
-        </div>
-        <div>
-          <dt>Tiers</dt>
-          <dd>{sortedTiers.length} atomic levels (• to •••••)</dd>
-        </div>
-      </dl>
-    )
-  }
 
   <RuleBody markdown={bodyMarkdown} />
 
@@ -88,31 +63,6 @@ const sortedTiers = [...tiers].sort((a, b) => {
     font-size: var(--sl-text-lg);
     color: var(--sl-color-gray-2);
     margin-top: 0;
-  }
-
-  .rod-meta-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: 0.75rem 1.25rem;
-    padding: 0.9rem 1.1rem;
-    margin: 1rem 0 1.5rem;
-    border: 1px solid var(--sl-color-hairline);
-    border-radius: 0.5rem;
-    background: var(--sl-color-bg-nav);
-  }
-
-  .rod-meta-grid dt {
-    font-size: var(--sl-text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--sl-color-gray-3);
-    margin-bottom: 0.2rem;
-  }
-
-  .rod-meta-grid dd {
-    margin: 0;
-    color: var(--sl-color-white);
-    font-weight: 500;
   }
 
   .rod-tiers-section {

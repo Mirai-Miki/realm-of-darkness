@@ -47,11 +47,11 @@ Consensualists refuse coerced predation, obtaining blood solely with a donor's v
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:manipulation" label="Manipulation" /> + <RuleLink slug="5th:skill:persuasion" label="Persuasion" />
+- **Specialty (choose one):** <RuleLink slug="5th:skill:medicine" label="Medicine" /> (Phlebotomy) or <RuleLink slug="5th:skill:persuasion" label="Persuasion" /> (Victims)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Humanity:** +{frontmatter.mechanics.humanityDelta} dot
-- **Flaws:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**1 dot**, Masquerade Breacher) and <RuleLink slug={frontmatter.mechanics.grantsFlaws[1].slug} /> (**1 dot**, non-consenting prey).
+- **<RuleLink slug="v5:rule:humanity-and-remorse" label="Humanity" />:** +{frontmatter.mechanics.humanityDelta} dot
+- **Flaws:** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**{frontmatter.mechanics.grantsFlaws[0].dots} dot**, Masquerade Breacher) and <RuleLink slug={frontmatter.mechanics.grantsFlaws[1].slug} /> (**{frontmatter.mechanics.grantsFlaws[1].dots} dot**, non-consenting prey).
 
 ## Sources
 

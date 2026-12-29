@@ -608,7 +608,11 @@ _(Note: `Companion.pdf` contains **0** Loresheets. All 25 Core + 7 Players Guide
 | Loresheet Tiers          |     160 | 5 atomic leaves per Loresheet (`tier-1`..`tier-5`)                              |
 | Core V5 System Rules     |      22 | Core Book + Errata 2.0 + Companion + PG                                         |
 | Standalone Core Effects  |       4 | `blood-surge`, `blush-of-life`, `frenzy-active`, `intense-temperament`          |
-| **Grand Total**          | **686** | **686 built (687 planned minus 1 skipped stub), zero duplicates**               |
+| **Grand Total (V5)**     | **686** | **686 built (687 planned minus 1 skipped stub), zero duplicates**               |
+| Shared 5th Attributes    |       9 | `5th:attribute:*` under `data/rules/5th/shared/attributes/` (Wave B)            |
+| Shared 5th Skills        |      27 | `5th:skill:*` under `data/rules/5th/shared/skills/` (Wave B)                    |
+| Migrated Legacy Effects  |       2 | `w5:effect:crinos-form`, `wod20:effect:wound-penalty`                           |
+| **All Compiled Rules**   | **724** | **724 compiled (`5th: 723, 20th: 1`), `150` effects**                           |
 
 ---
 
@@ -673,3 +677,21 @@ _(Note: `Companion.pdf` contains **0** Loresheets. All 25 Core + 7 Players Guide
 - [x] `pnpm --filter @realm/codex build` (all V5 pages + Pagefind + website-only Dark Pack footer — 703 HTML pages, 702 Pagefind indexed)
 - [x] Independent Verifier 3 sign-off recorded.
 - [x] Mark Phase 5 `[x]` in [MASTER_PLAN.md](../MASTER_PLAN.md).
+
+---
+
+## Refinement Waves A–C (Phase 5.1 — Codex IA, Body Parity & Shared 5th Core Traits)
+
+| Wave       | Scope                                                                                                                                                                                                           | Status                                     |
+| :--------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------- |
+| **Wave A** | Removed `Related Entries` footer grids, `rod-meta-grid` stat boxes, `rod-tag-row` tag pills, and sentinel leaks; added `<RuleLink label="..." />` and `linkFormat: "rule-uri"` / `"bold"` contract.             | `[x]`                                      |
+| **Wave B** | Authored 9 shared `5th:attribute:*` and 27 shared `5th:skill:*` traits (with structured `ratings[]`); updated all 686 V5 files for body-first frontmatter parity and smart inline `<RuleLink />` links.         | `[x]`                                      |
+| **Wave C** | Set global `tableOfContents: false` / `pagination: false`; built dynamic V5 IA (`Overview`, `World`, `Characters`, `Coterie`, `Rules`), Disciplines/Backgrounds/Merits/Flaws hubs, and updated governance docs. | `[x]` _(pending final `@verifier-2` gate)_ |
+
+### Verified Post-Refinement Totals
+
+- **Compiled rules:** **`724`** (`686` V5 + `9` shared 5th Attributes + `27` shared 5th Skills + `w5:effect:crinos-form` + `wod20:effect:wound-penalty`)
+- **Effects:** **`150`**
+- **Oracle citation & originality audit:** **`1,238`** verified printed pages, **`0`** originality issues
+- **Codex internal links:** **`15,659`** internal `/5th/` links, **`0`** broken
+- **Dist hygiene (Wave B baseline; Wave C re-verified by `@verifier-2`):** `0` `@@ROD`, `0` `RODCODE`, `0` PUA sentinels, `0` `Related Entries`, `0` `rod-meta-grid`, `0` `rod-tag-row`, `0` `href="rule:"`

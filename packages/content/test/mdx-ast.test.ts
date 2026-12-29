@@ -120,6 +120,96 @@ Applies for {frontmatter.mechanics.duration.label}.
     expect(rendered).toContain("Core Errata V5 2.0");
   });
 
+  describe("<RuleLink /> label and linkFormat options", () => {
+    const linkMdx = [
+      "## Links",
+      "",
+      'Default: <RuleLink slug="v5:discipline:celerity" />',
+      'Explicit label: <RuleLink slug="v5:clan:caitiff" label="the Caitiff" />',
+      'Fallback humanized: <RuleLink slug="5th:skill:animal-ken" />',
+    ].join("\n");
+
+    const resolver = (slug: string): string | undefined =>
+      slug === "v5:discipline:celerity" ? "Celerity" : undefined;
+
+    it('renders bold labels by default and when linkFormat is "bold"', () => {
+      const defaultOut = renderMdxToMarkdown(
+        linkMdx,
+        SAMPLE_FRONTMATTER,
+        "links.mdx",
+        { resolveRuleName: resolver }
+      );
+      expect(defaultOut).toContain("Default: **Celerity**");
+      expect(defaultOut).toContain("Explicit label: **the Caitiff**");
+      expect(defaultOut).toContain("Fallback humanized: **Animal Ken**");
+
+      const explicitBoldOut = renderMdxToMarkdown(
+        linkMdx,
+        SAMPLE_FRONTMATTER,
+        "links.mdx",
+        { resolveRuleName: resolver, linkFormat: "bold" }
+      );
+      expect(explicitBoldOut).toBe(defaultOut);
+    });
+
+    it('renders rule: URI Markdown links when linkFormat is "rule-uri"', () => {
+      const uriOut = renderMdxToMarkdown(
+        linkMdx,
+        SAMPLE_FRONTMATTER,
+        "links.mdx",
+        { resolveRuleName: resolver, linkFormat: "rule-uri" }
+      );
+      expect(uriOut).toContain(
+        "Default: [Celerity](rule:v5:discipline:celerity)"
+      );
+      expect(uriOut).toContain(
+        "Explicit label: [the Caitiff](rule:v5:clan:caitiff)"
+      );
+      expect(uriOut).toContain(
+        "Fallback humanized: [Animal Ken](rule:5th:skill:animal-ken)"
+      );
+    });
+
+    it("collects slugs from <RuleLink /> with optional label attribute", () => {
+      const summary = validateMdxAst(linkMdx, SAMPLE_FRONTMATTER, "links.mdx");
+      expect(summary.ruleLinks).toEqual([
+        "v5:discipline:celerity",
+        "v5:clan:caitiff",
+        "5th:skill:animal-ken",
+      ]);
+    });
+
+    it("allows optional label bound to an omitted frontmatter property", () => {
+      const mdxWithOptional =
+        '## Links\n\n<RuleLink slug="v5:discipline:celerity" label={frontmatter.missingLabel} />\n';
+      const out = renderMdxToMarkdown(
+        mdxWithOptional,
+        SAMPLE_FRONTMATTER,
+        "optional-label.mdx",
+        { resolveRuleName: resolver, linkFormat: "rule-uri" }
+      );
+      expect(out).toBe("## Links\n\n[Celerity](rule:v5:discipline:celerity)");
+    });
+
+    it("rejects empty or non-string label attributes on <RuleLink />", () => {
+      const emptyLabel =
+        '## Links\n\n<RuleLink slug="v5:clan:caitiff" label="   " />\n';
+      expect(() =>
+        validateMdxAst(emptyLabel, SAMPLE_FRONTMATTER, "empty-label.mdx")
+      ).toThrow(/Invalid 'label' attribute on <RuleLink>/i);
+
+      const nonStringLabel =
+        '## Links\n\n<RuleLink slug="v5:clan:caitiff" label={frontmatter.mechanics.level} />\n';
+      expect(() =>
+        validateMdxAst(
+          nonStringLabel,
+          SAMPLE_FRONTMATTER,
+          "non-string-label.mdx"
+        )
+      ).toThrow(/Invalid 'label' attribute on <RuleLink>/i);
+    });
+  });
+
   it("shifts Markdown headings while leaving fenced code blocks untouched", () => {
     const input = [
       "## Overview",

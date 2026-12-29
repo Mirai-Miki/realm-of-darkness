@@ -64,15 +64,15 @@ effectAttachments:
 
 ## Overview
 
-A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that briefly concentrates the caster's vitae, pushing Blood Potency above normal Generation ceilings.
+A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.discipline} /> power that briefly concentrates the caster's vitae, pushing <RuleLink slug="v5:rule:blood-potency" label="Blood Potency" /> above normal <RuleLink slug="v5:rule:generation" label="Generation" /> ceilings.
 
 ## System
 
 - **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
 - **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
 - **Duration:** {frontmatter.mechanics.duration.label}
-- Success increases Blood Potency by 1 for the duration; a critical win increases it by 2.
-- The temporary increase may exceed the maximum Blood Potency normally allowed by the caster's Generation.
+- Success increases <RuleLink slug="v5:rule:blood-potency" label="Blood Potency" /> by 1 for the duration; a critical win increases it by 2.
+- The temporary increase may exceed the maximum Blood Potency normally allowed by the caster's <RuleLink slug="v5:rule:generation" label="Generation" />.
 
 ## Sources
 

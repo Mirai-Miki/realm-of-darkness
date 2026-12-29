@@ -172,6 +172,11 @@ function extractCrossReferences(entry: ParsedRuleFile): CrossRefExpectation[] {
         push("mechanics.relatedRules", s, null)
       );
       break;
+    case RuleKind.Wod5Attribute:
+    case RuleKind.Wod5Skill:
+      // Edition-shared core traits have no structured slug references in mechanics;
+      // body `<RuleLink>` tags are collected below.
+      break;
   }
 
   ruleLinks.forEach((s) => push("body.<RuleLink>", s, null));

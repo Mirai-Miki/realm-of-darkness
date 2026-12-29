@@ -52,11 +52,11 @@ Scene Queens leverage prestige inside an insular community—underground or elit
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]}, {frontmatter.mechanics.specialtyChoices[1]}, or {frontmatter.mechanics.specialtyChoices[2]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:manipulation" label="Manipulation" /> + <RuleLink slug="5th:skill:persuasion" label="Persuasion" />
+- **Specialty (choose one):** <RuleLink slug="5th:skill:etiquette" label="Etiquette" /> (Specific Scene), <RuleLink slug="5th:skill:leadership" label="Leadership" /> (Specific Scene), or <RuleLink slug="5th:skill:streetwise" label="Streetwise" /> (Specific Scene)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**1 dot**) and <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> (**1 dot**).
-- **Flaw (choose one):** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**1 dot**, outside your subculture) or <RuleLink slug={frontmatter.mechanics.grantsFlaws[1].slug} /> (**1 dot**, a different subculture).
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**{frontmatter.mechanics.grantsAdvantages[0].dots} dot**) and <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> (**{frontmatter.mechanics.grantsAdvantages[1].dots} dot**).
+- **Flaw (choose one):** Take <RuleLink slug={frontmatter.mechanics.grantsFlaws[0].slug} /> (**{frontmatter.mechanics.grantsFlaws[0].dots} dot**, outside your subculture) or <RuleLink slug={frontmatter.mechanics.grantsFlaws[1].slug} /> (**{frontmatter.mechanics.grantsFlaws[1].dots} dot**, a different subculture).
 
 ## Sources
 

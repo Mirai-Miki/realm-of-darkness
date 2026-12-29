@@ -45,7 +45,7 @@ A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.disc
 - **Dice Pool:** <DicePool pool={frontmatter.mechanics.dicePools[0]} />
 - **Duration:** {frontmatter.mechanics.duration.label}
 - Usable at most once per scene; no attack roll is needed to strike the ground.
-- Anyone within 5 meters rolls Dexterity + Athletics (Difficulty 3); warned allies shift their outcome one step higher:
+- Anyone within 5 meters rolls <RuleLink slug="5th:attribute:dexterity" label="Dexterity" /> + <RuleLink slug="5th:skill:athletics" label="Athletics" /> (Difficulty 3); warned allies shift their outcome one step higher:
   - **Critical Win:** No effect.
   - **Win:** Staggered and loses their current action.
   - **Failure:** Knocked prone, loses their current action, and must spend a turn standing up.

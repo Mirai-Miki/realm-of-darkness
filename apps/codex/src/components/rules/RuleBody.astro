@@ -1,6 +1,8 @@
 ---
+import type { RuleSlug } from "@realm/common";
 import { shiftMarkdownHeadings } from "@realm/content";
 import { renderMarkdownToHtml } from "../../lib/markdown";
+import { ruleSlugToPath } from "../../lib/rules";
 
 /**
  * Props for rendering pre-interpolated rule Markdown safely inside Starlight.
@@ -15,7 +17,9 @@ interface Props {
 const { markdown, headingOffset = 0 } = Astro.props;
 const shifted =
   headingOffset > 0 ? shiftMarkdownHeadings(markdown, headingOffset) : markdown;
-const html = renderMarkdownToHtml(shifted);
+const html = renderMarkdownToHtml(shifted, {
+  resolveRuleHref: (slug) => ruleSlugToPath(slug as RuleSlug),
+});
 ---
 
 <div class="rod-rule-body" set:html={html} />

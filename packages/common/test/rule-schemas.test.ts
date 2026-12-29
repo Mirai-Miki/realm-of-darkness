@@ -23,6 +23,7 @@ import {
   V5DisciplineCategory,
   V5MasqueradeThreat,
   V5ResonanceType,
+  Wod5TraitCategory,
 } from "../src";
 
 /**
@@ -47,6 +48,68 @@ describe("Rule Definition Schemas (@realm/common)", () => {
   const validUserId = "333333333333333333";
 
   describe("positive validation for every RuleKind", () => {
+    const validFiveRatings = [
+      { dots: 1, description: "Weak or untrained baseline." },
+      { dots: 2, description: "Average capability." },
+      { dots: 3, description: "Above-average proficiency." },
+      { dots: 4, description: "Exceptional mastery." },
+      { dots: 5, description: "Peak human capability." },
+    ];
+
+    it("validates edition-shared 5th:attribute and 5th:skill", () => {
+      const attribute = RuleDefinitionDataSchema.parse({
+        ...baseFields({
+          slug: "5th:attribute:stamina",
+          name: "Stamina",
+          summary: "Physical toughness, endurance, and resilience.",
+          splats: [Splat.Vampire5th, Splat.Werewolf5th, Splat.Hunter5th],
+        }),
+        kind: RuleKind.Wod5Attribute,
+        mechanics: {
+          category: Wod5TraitCategory.Physical,
+          derivedTracker: "Health",
+          ratings: validFiveRatings,
+        },
+      });
+      expect(attribute.kind).toBe(RuleKind.Wod5Attribute);
+
+      const skillWithDefaults = RuleDefinitionDataSchema.parse({
+        ...baseFields({
+          slug: "5th:skill:animal-ken",
+          name: "Animal Ken",
+          summary: "Understanding, calming, and handling beasts.",
+          splats: [Splat.Vampire5th, Splat.Werewolf5th, Splat.Hunter5th],
+        }),
+        kind: RuleKind.Wod5Skill,
+        mechanics: {
+          category: Wod5TraitCategory.Social,
+          ratings: validFiveRatings,
+        },
+      });
+      expect(skillWithDefaults.kind).toBe(RuleKind.Wod5Skill);
+      if (skillWithDefaults.kind === RuleKind.Wod5Skill) {
+        expect(skillWithDefaults.mechanics.requiresSpecialty).toBe(false);
+        expect(skillWithDefaults.mechanics.exampleSpecialties).toEqual([]);
+      }
+
+      const skillWithSpecialties = RuleDefinitionDataSchema.parse({
+        ...baseFields({
+          slug: "5th:skill:craft",
+          name: "Craft",
+          summary: "Creating, repairing, and modifying physical objects.",
+          splats: [Splat.Vampire5th, Splat.Werewolf5th, Splat.Hunter5th],
+        }),
+        kind: RuleKind.Wod5Skill,
+        mechanics: {
+          category: Wod5TraitCategory.Physical,
+          requiresSpecialty: true,
+          exampleSpecialties: ["Carpentry", "Sculpting"],
+          ratings: validFiveRatings,
+        },
+      });
+      expect(skillWithSpecialties.kind).toBe(RuleKind.Wod5Skill);
+    });
+
     it("validates v5:clan for a standard clan, Caitiff, and Thin-Blood", () => {
       const toreador = RuleDefinitionDataSchema.parse({
         ...baseFields(),
@@ -463,6 +526,98 @@ describe("Rule Definition Schemas (@realm/common)", () => {
   });
 
   describe("negative strict-type validation", () => {
+    const validFiveRatings = [
+      { dots: 1, description: "Weak or untrained baseline." },
+      { dots: 2, description: "Average capability." },
+      { dots: 3, description: "Above-average proficiency." },
+      { dots: 4, description: "Exceptional mastery." },
+      { dots: 5, description: "Peak human capability." },
+    ];
+
+    it("rejects invalid 5th:attribute and 5th:skill payloads", () => {
+      // Ratings length != 5
+      expect(
+        RuleDefinitionDataSchema.safeParse({
+          ...baseFields({ slug: "5th:attribute:strength", name: "Strength" }),
+          kind: RuleKind.Wod5Attribute,
+          mechanics: {
+            category: Wod5TraitCategory.Physical,
+            ratings: validFiveRatings.slice(0, 4),
+          },
+        }).success
+      ).toBe(false);
+
+      expect(
+        RuleDefinitionDataSchema.safeParse({
+          ...baseFields({ slug: "5th:skill:brawl", name: "Brawl" }),
+          kind: RuleKind.Wod5Skill,
+          mechanics: {
+            category: Wod5TraitCategory.Physical,
+            ratings: [
+              ...validFiveRatings,
+              { dots: 5, description: "Extra sixth entry." },
+            ],
+          },
+        }).success
+      ).toBe(false);
+
+      // Dots out of 1-5 range
+      for (const badDots of [0, 6]) {
+        expect(
+          RuleDefinitionDataSchema.safeParse({
+            ...baseFields({ slug: "5th:attribute:wits", name: "Wits" }),
+            kind: RuleKind.Wod5Attribute,
+            mechanics: {
+              category: Wod5TraitCategory.Mental,
+              ratings: [
+                { dots: badDots, description: "Out of bounds rating." },
+                ...validFiveRatings.slice(1),
+              ],
+            },
+          }).success
+        ).toBe(false);
+      }
+
+      // Unknown keys on mechanics and rating items
+      expect(
+        RuleDefinitionDataSchema.safeParse({
+          ...baseFields({ slug: "5th:attribute:resolve", name: "Resolve" }),
+          kind: RuleKind.Wod5Attribute,
+          mechanics: {
+            category: Wod5TraitCategory.Mental,
+            ratings: validFiveRatings,
+            extraField: "disallowed",
+          },
+        }).success
+      ).toBe(false);
+
+      expect(
+        RuleDefinitionDataSchema.safeParse({
+          ...baseFields({ slug: "5th:skill:stealth", name: "Stealth" }),
+          kind: RuleKind.Wod5Skill,
+          mechanics: {
+            category: Wod5TraitCategory.Physical,
+            ratings: [
+              { dots: 1, description: "Valid desc", note: "disallowed" },
+              ...validFiveRatings.slice(1),
+            ],
+          },
+        }).success
+      ).toBe(false);
+
+      // Invalid category
+      expect(
+        RuleDefinitionDataSchema.safeParse({
+          ...baseFields({ slug: "5th:skill:occult", name: "Occult" }),
+          kind: RuleKind.Wod5Skill,
+          mechanics: {
+            category: "mystical",
+            ratings: validFiveRatings,
+          },
+        }).success
+      ).toBe(false);
+    });
+
     it("rejects string level where integer is required", () => {
       const result = RuleDefinitionDataSchema.safeParse({
         ...baseFields({

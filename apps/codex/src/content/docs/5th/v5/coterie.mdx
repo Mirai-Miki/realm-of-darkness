@@ -1,0 +1,52 @@
+---
+title: V5 Coterie & Domain
+description: Coterie rules, domain traits, shared coterie merits, clan coterie merits, and coterie flaws.
+---
+
+import RuleInline from "../../../../components/rules/RuleInline.astro";
+import RuleTable from "../../../../components/rules/RuleTable.astro";
+import { getCoterieRules } from "../../../../lib/rules";
+
+export const { coreRule, coterieMerits, clanCoterieMerits, coterieFlaws } =
+  await getCoterieRules();
+
+Rules for assembling a coterie, investing in shared Domain traits (Chasse, Lien, Portillon), and selecting group-scoped Merits and Flaws.
+
+## Coterie & Domain Rules
+
+{coreRule ? (
+
+  <RuleInline entry={coreRule} headingLevel={3} headingOffset={1} />
+) : (
+  <p>Core coterie and domain rules have not been compiled yet.</p>
+)}
+
+## Coterie Merits ({coterieMerits.length})
+
+Shared advantages available to any coterie.
+
+<RuleTable
+  entries={coterieMerits}
+  metaLabel="Dots"
+  emptyMessage="No coterie merits have been compiled yet."
+/>
+
+## Clan Coterie Merits ({clanCoterieMerits.length})
+
+Specialized coterie merits associated with specific clans or lineages.
+
+<RuleTable
+  entries={clanCoterieMerits}
+  metaLabel="Dots"
+  emptyMessage="No clan coterie merits have been compiled yet."
+/>
+
+## Coterie Flaws ({coterieFlaws.length})
+
+Shared liabilities affecting the entire coterie or its domain.
+
+<RuleTable
+  entries={coterieFlaws}
+  metaLabel="Dots"
+  emptyMessage="No coterie flaws have been compiled yet."
+/>

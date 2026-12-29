@@ -94,12 +94,13 @@ There is **NO** `packages/common/src/content/` directory. Every rule schema is s
 | `EffectDefinitionDataSchema`, `EffectAttachmentDataSchema`, `EffectValueExpressionSchema` | `packages/common/src/effects/`                           | All rules with sheet/roll/tag/specialty automation       |
 | `CommandDocFrontmatterDataSchema`                                                         | `packages/common/src/command-manifest.definitions.ts`    | `data/discord/commands/*.mdx`                            |
 
-### Target Domain Additions (Scheduled for Phase 1)
+### Implemented Domain Schema Layout
 
 ```text
 packages/common/src/
 ├── character/
 │   └── 5th-edition/
+│       ├── wod5-core-traits.definitions.ts   # Edition-shared 5th:attribute & 5th:skill schemas (with structured ratings[])
 │       ├── v5.definitions.ts                 # Existing Vampire5thSheetSchema + re-exports ./v5/* (<500 lines)
 │       └── v5/
 │           ├── v5-cost.definitions.ts        # V5CostDataSchema (free, rouse, variable, special, Oblivion stain flag)
@@ -110,7 +111,7 @@ packages/common/src/
 ├── dice/
 │   └── dice-pool-spec.definitions.ts         # DicePoolSpecDataSchema (attacker, defender, difficulty, note)
 └── rules/                                    # Source-agnostic contracts (zero mention of MDX, Astro, or @realm/content)
-    ├── rule-primitives.definitions.ts        # RuleSlugSchema, RuleOriginKind ("official"|"custom"), SourceCitationSchema, ErrataNoteSchema, RuleDurationDataSchema, BaseRuleDefinitionSchema
+    ├── rule-primitives.definitions.ts        # RuleSlugSchema, RuleKind (incl. 5th:attribute, 5th:skill), RuleOriginKind, SourceCitationSchema, ErrataNoteSchema, RuleDurationDataSchema, BaseRuleDefinitionSchema
     ├── rule-definition.union.ts              # RuleDefinitionDataSchema = z.discriminatedUnion("kind", [...]) using z.strictObject(...)
     ├── rule-popover.definitions.ts           # RulePopoverPayloadSchema, RuleCatalogSummarySchema, CustomRuleRecordDataSchema
     ├── rule-provider.interface.ts            # IRuleDefinitionProvider, ICustomRuleDefinitionRepository, RuleLookupContext, RuleCatalogFilter
@@ -142,6 +143,8 @@ packages/content/
 │   └── rules/
 │       ├── 5th/
 │       │   ├── shared/
+│       │   │   ├── attributes/           # 9 edition-shared 5th Attributes (5th:attribute:*) used by V5, W5, H5
+│       │   │   ├── skills/               # 27 edition-shared 5th Skills (5th:skill:*) used by V5, W5, H5
 │       │   │   ├── effects/
 │       │   │   └── rules/
 │       │   ├── v5/
@@ -154,9 +157,9 @@ packages/content/
 │       │   │   ├── ceremonies/           # 1 atomic .mdx per Oblivion ceremony
 │       │   │   ├── formulae/             # 1 atomic .mdx per Thin-Blood Alchemy formula
 │       │   │   ├── predator-types/       # 1 atomic .mdx per predator type
-│       │   │   ├── merits/               # 1 atomic .mdx per merit
-│       │   │   ├── flaws/                # 1 atomic .mdx per flaw
-│       │   │   ├── backgrounds/          # 1 atomic .mdx per background
+│       │   │   ├── merits/               # 1 atomic .mdx per merit (incl. Background & Coterie Merits — single storage)
+│       │   │   ├── flaws/                # 1 atomic .mdx per flaw (incl. Background & Coterie Flaws — single storage)
+│       │   │   ├── backgrounds/          # 1 atomic .mdx per background (never duplicates merit/flaw files)
 │       │   │   ├── loresheets/           # 1 atomic .mdx per loresheet parent
 │       │   │   ├── loresheet-tiers/      # Sharded by loresheet: loresheet-tiers/descendant-of-helena/tier-1.mdx
 │       │   │   ├── effects/              # Standalone V5 effects (blood-surge.mdx)
@@ -182,6 +185,8 @@ Every rule entity uses a strictly lowercase, colon-separated, kebab-case slug:
 
 | Scope              | Pattern                                 | Example Slug                                    | Exact File Path                                                     |
 | :----------------- | :-------------------------------------- | :---------------------------------------------- | :------------------------------------------------------------------ |
+| Edition core trait | `<edition>:<entity>:<kebab-name>`       | `5th:attribute:dexterity`                       | `data/rules/5th/shared/attributes/dexterity.mdx`                    |
+| Edition core trait | `<edition>:<entity>:<kebab-name>`       | `5th:skill:animal-ken`                          | `data/rules/5th/shared/skills/animal-ken.mdx`                       |
 | Top-level entity   | `<game>:<entity>:<kebab-name>`          | `v5:clan:toreador`                              | `data/rules/5th/v5/clans/toreador.mdx`                              |
 | Top-level entity   | `<game>:<entity>:<kebab-name>`          | `v5:bane:aesthetic-fixation`                    | `data/rules/5th/v5/banes/aesthetic-fixation.mdx`                    |
 | Top-level entity   | `<game>:<entity>:<kebab-name>`          | `v5:discipline:celerity`                        | `data/rules/5th/v5/disciplines/celerity.mdx`                        |
@@ -189,6 +194,16 @@ Every rule entity uses a strictly lowercase, colon-separated, kebab-case slug:
 | Parent-scoped leaf | `<game>:<entity>:<parent>:<kebab-name>` | `v5:power:celerity:fleetness`                   | `data/rules/5th/v5/powers/celerity/fleetness.mdx`                   |
 | Parent-scoped leaf | `<game>:<entity>:<parent>:<kebab-name>` | `v5:loresheet-tier:descendant-of-helena:tier-1` | `data/rules/5th/v5/loresheet-tiers/descendant-of-helena/tier-1.mdx` |
 | Parent-scoped leaf | `<game>:<entity>:<parent>:<kebab-name>` | `h5:perk:arsenal:custom-ammo`                   | `data/rules/5th/h5/perks/arsenal/custom-ammo.mdx`                   |
+
+**Edition-Shared Core Traits Invariant:**
+
+- Core traits shared across all splats of an edition (e.g., 5th Edition's **9 Attributes** and **27 Skills**, routed at `/5th/shared/attributes/<name>/` and `/5th/shared/skills/<kebab-name>/`) use `<edition>:` slugs (`5th:attribute:*`, `5th:skill:*`) and live under `data/rules/<edition>/shared/` — **never** duplicated under `v5:*`, `w5:*`, or `h5:*`.
+- Each Attribute and Skill stores structured `ratings[]` (`1..5`) in frontmatter for both inline rendering and character-sheet popovers.
+
+**Background Merits & Flaws Single-Storage Invariant:**
+
+- Background Merits and Flaws are stored **once** atomically inside `merits/` and `flaws/` (zero duplicate files under `backgrounds/`).
+- Consumers surface them **both** grouped alongside their parent Background on `Backgrounds` pages **and** at the bottom of `Merits` / `Flaws` index pages and sidebar dropdowns.
 
 **Automated File ↔ Slug Invariant:**
 
@@ -217,16 +232,36 @@ Whether a parent view **inlines** its children (e.g., displaying a Clan's Bane t
 2. **Scalar frontmatter expressions:** `{frontmatter.<dot.path>}` (supports dot paths and numeric indices such as `{frontmatter.mechanics.level}` or `{frontmatter.mechanics.amalgam.level}`). Must resolve to a defined scalar value — never `undefined` or `[object Object]`.
 3. **Six whitelisted pure formatting tags:**
 
-| Tag               | Props                                           | Purpose                                                                                    |
-| :---------------- | :---------------------------------------------- | :----------------------------------------------------------------------------------------- |
-| `<Plural />`      | `count`, `one`, `many`, `zero?`                 | Grammatical pluralization without arbitrary JS ternaries.                                  |
-| `<CostDisplay />` | `cost` (`{frontmatter.mechanics.cost}`)         | Renders structured cost (e.g., Free, 1 Rouse Check, 2 Rouse Checks + Stain risk).          |
-| `<DicePool />`    | `pool` (`{frontmatter.mechanics.dicePools[0]}`) | Renders attacker vs. defender traits, difficulty, and note from frontmatter.               |
-| `<RuleLink />`    | `slug` (literal or `{frontmatter.*}`)           | Renders canonical entity name and consumer-resolved link (zero hardcoded relative paths!). |
-| `<SourceList />`  | `sources`, `errata?`                            | Renders printed book citations and errata revisions cleanly.                               |
-| `<Callout>`       | `type="note" \| "tip" \| "caution"`, `title?`   | Renders mechanical reminders as blockquotes (API/Discord) or `<Aside>` (`apps/codex`).     |
+| Tag               | Props                                           | Purpose                                                                                                                  |
+| :---------------- | :---------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
+| `<Plural />`      | `count`, `one`, `many`, `zero?`                 | Grammatical pluralization without arbitrary JS ternaries.                                                                |
+| `<CostDisplay />` | `cost` (`{frontmatter.mechanics.cost}`)         | Renders structured cost (e.g., Free, 1 Rouse Check, 2 Rouse Checks + Stain risk).                                        |
+| `<DicePool />`    | `pool` (`{frontmatter.mechanics.dicePools[0]}`) | Renders attacker vs. defender traits, difficulty, and note from frontmatter.                                             |
+| `<RuleLink />`    | `slug` (literal or `{frontmatter.*}`), `label?` | Renders canonical entity name (or optional custom `label`) as a consumer-agnostic link (zero hardcoded relative paths!). |
+| `<SourceList />`  | `sources`, `errata?`                            | Renders printed book citations and errata revisions cleanly.                                                             |
+| `<Callout>`       | `type="note" \| "tip" \| "caution"`, `title?`   | Renders mechanical reminders as blockquotes (API/Discord) or `<Aside>` (`apps/codex`).                                   |
 
 > **Important:** Consumer apps supply their own renderer/adapter for these 6 tags. The `.mdx` source file contains zero Astro, React, or Discord code.
+
+### Smart `<RuleLink />` Hyperlink Contract & Body-First Mechanics Parity
+
+1. **Consumer-Agnostic URI Emission (`linkFormat`):**
+   - `renderMdxToMarkdown(..., { resolveRuleName, linkFormat })` supports two formats:
+     - `linkFormat: "rule-uri"` — emits `[Label](rule:<slug>)`. Used by `StaticRuleDefinitionProvider` so link-aware consumers (`apps/codex`, Web UI) resolve `rule:` URIs to real canonical routes with zero hardcoded paths inside `.mdx` files.
+     - `linkFormat: "bold"` _(default fallback)_ — emits `**Label**` for plaintext or Discord consumers (or consumers may strip URIs directly).
+   - Optional `label` prop enables grammatical inflection in prose (e.g., `<RuleLink slug="5th:skill:athletics" label="athletic" />`).
+2. **Hyperlink Density & Hygiene:**
+   - Link the **first mention** when a rule appears repeatedly in close proximity; **re-link** after a long gap or in a later section/paragraph.
+   - Never self-link, never wrap `<RuleLink />` inside backticks or bold markers (`**...**`), and never link headings or `## Sources`.
+3. **No Frontmatter Stat Boxes, Tag Pills, or `Related Entries` Footer Grids:**
+   - All reader-facing mechanics **MUST** live inside the `.mdx` body via `{frontmatter.*}` and `<RuleLink />`:
+     - **Disciplines:** category, resonance, masquerade threat, and **Associated Clans** (`<RuleLink slug={frontmatter.mechanics.clans[i]} />`).
+     - **Clans:** classification, nicknames (`{frontmatter.mechanics.nicknames[i]}`), in-clan Disciplines, and XP override (if any).
+     - **Merits / Flaws / Backgrounds:** dot rating/range (using `<Plural />`), group label, repeatability, mutual exclusions, or Thin-Blood balancing note.
+     - **Powers / Rituals / Ceremonies / Formulae:** discipline, level, passive flag, `<CostDisplay />`, duration, amalgam + level, prerequisites, `<DicePool />`, and ingredients.
+     - **Predator Types:** hunting pool, discipline/specialty choices, non-zero Humanity/BP deltas, and granted Advantages/Flaws.
+     - **Attributes / Skills:** structured `ratings[]` rendered dynamically via `{frontmatter.mechanics.ratings[0..4].description}`.
+   - Cross-references belong **inline in prose** via `<RuleLink slug="..." label="..." />` (or inlined directly on parent pages) — **never** in a `Related Entries` footer card grid.
 
 ### Canonical `.mdx` Examples
 
@@ -509,20 +544,39 @@ Verify exact mechanics, bonus dice, and original wording from `Core Book.pdf` pr
 
 ## 7. Decoupled `apps/codex` Presentation Architecture
 
-`apps/codex` owns **100% of documentation structure, navigation, and styling**:
+`apps/codex` owns **100% of documentation structure, navigation, and styling**, and establishes the **mandatory UX & IA baseline for ALL future systems and editions**:
 
-1. **Curated Starlight Hub Pages (`apps/codex/src/content/docs/.../*.mdx`)**:
-   - Editorial landing pages and directory hubs (e.g., `5th/v5/clans/index.mdx`, `5th/v5/banes/index.mdx`, `5th/v5/disciplines/index.mdx`, `5th/v5/merits-and-flaws/index.mdx`).
+1. **Global Codex UX Defaults (`apps/codex/astro.config.mjs`):**
+   - `tableOfContents: false` and `pagination: false` globally (opt-in per page only for rare long reference articles).
+   - **Zero frontmatter stat boxes (`rod-meta-grid`), zero raw tag pills (`rod-tag-row`), and zero `Related Entries` footer card grids** on any Codex or rule detail page.
+   - All `[Label](rule:<slug>)` URIs resolved to real canonical links at render time (`0` leaked `href="rule:"` links or sentinel tokens in built HTML).
+2. **Standard Top-Level Game Information Architecture (Dynamic Sidebar):**
+   - `Overview` (game landing page)
+   - `World` (setting, sects, factions, lore hubs)
+   - `Characters`
+     - `Character Creation`
+     - `Clans` _(or equivalent lineage/tribe/creed; Banes & Compulsions indexes live under `Rules`)_
+     - `Attributes` _(edition-shared routes, e.g., `/5th/shared/attributes/<name>/`)_
+     - `Skills` _(edition-shared routes, e.g., `/5th/shared/skills/<kebab-name>/`)_
+     - `Predator Types` _(or system equivalent)_
+     - `Disciplines` _(index **includes** Rituals, Ceremonies, and Formulae tables alongside Disciplines)_
+     - `Advantages & Flaws` (`Merits`, `Flaws`, `Backgrounds`, `Loresheets` — Background Merits/Flaws appear **both** paired with their parent Background **and** at the bottom of `Merits` / `Flaws` indexes and dropdowns)
+   - `<Group Mechanic>` (`Coterie` for V5: domain rules + Coterie Merits/Flaws + Clan Coterie Merits)
+   - `Rules` (sub-grouped core rules + **Banes Index** & **Compulsions Index** + **Effects**)
+   - Large dropdown groups default to `collapsed: true`.
+3. **Curated Starlight Hub Pages (`apps/codex/src/content/docs/.../*.mdx`):**
+   - Editorial landing pages and directory hubs (e.g., `5th/v5/world.mdx`, `5th/v5/attributes.mdx`, `5th/v5/skills.mdx`, `5th/v5/disciplines.mdx`, `5th/v5/advantages-and-flaws.mdx`, `5th/v5/coterie.mdx`, `5th/v5/merits.mdx`, `5th/v5/flaws.mdx`, `5th/v5/backgrounds.mdx`, `5th/v5/rules.mdx`).
    - Import Astro presentation components (`<RuleInline />`, `<RuleAccordionList />`, `<RuleTable />`) to display atomic `@realm/content` entries however best suits each page.
-2. **Generated Starlight Detail Pages (`apps/codex/src/pages/` using `<StarlightPage>` or a custom Content Layer loader)**:
-   - Reads precompiled, pre-validated data from `@realm/content`.
+4. **Generated Starlight Detail Pages (`apps/codex/src/pages/` using `<StarlightPage>`):**
+   - Reads precompiled, pre-validated data from `@realm/content` (`dist/generated/*.json`).
+   - Edition-shared Core Traits route under `/<edition>/shared/attributes/<name>/` and `/<edition>/shared/skills/<kebab-name>/`.
    - Applies per-kind templates:
      - `ClanPage.astro`: displays Overview + **inlines full Markdown of primary Bane, alternate Banes, and Compulsion** + links to Disciplines.
-     - `DisciplinePage.astro`: displays Overview + expandable/tabbed **Level 1–5 Power cards**.
+     - `DisciplinePage.astro`: displays Overview + Characteristics (incl. Associated Clans) + expandable/tabbed **Level 1–5 Power cards**.
      - `LoresheetPage.astro`: displays Overview + **inlines all 5 atomic Tiers** (• through •••••).
-     - `BanePage.astro`, `PowerPage.astro`, `MeritPage.astro`: standalone atomic pages with stat blocks and cross-links.
-   - Ensures Pagefind indexes all generated pages cleanly.
-3. **Website-Only Dark Pack Attribution (`apps/codex/src/components/overrides/Footer.astro`)**:
+     - `BanePage.astro`, `PowerPage.astro`, `MeritPage.astro`, `FlawPage.astro`, etc.: clean body-first prose with resolved inline `<RuleLink />` references (no stat boxes, tag pills, or `Related Entries` footer grids).
+   - Ensures Pagefind indexes all non-404 generated pages cleanly.
+5. **Website-Only Dark Pack Attribution (`apps/codex/src/components/overrides/Footer.astro`):**
    - Displays the official Paradox Interactive Dark Pack badge and mandatory copyright / unofficial fan-project notice on every rendered site page. **Never** inside individual `.mdx` files.
 
 ---
@@ -578,3 +632,5 @@ Outputs sharded, pre-interpolated JSON bundles under `dist/generated/` (`5th.jso
 | 10  | **Cross-Edition Bleed** (e.g., V5 Clan referencing V20 Discipline or citing V20 Corebook)                                | Graph validator asserts matching `edition` on every cross-reference; `audit:originality` verifies cited books exist in that exact edition's Oracle DB.                                    |
 | 11  | **Existing Effect System Backwards Compatibility**                                                                       | Keep `parseEffectsFromMdx`, `loadAllStaticEffects`, and `StaticContentEffectProvider` passing throughout migration until cutover completes cleanly in Phase 2/4.                          |
 | 12  | **Effect Expression Path Drift** (`@sheet.disciplines.celerity.rating` vs supported `CharacterPathAdapter` paths)        | Cross-package dry-run test in `@realm/core` (Phase 4) resolves all official static effects against fixture characters for every splat to catch invalid target paths or expression errors. |
+| 13  | **Edition-Shared Core Trait Duplication** (duplicating Attributes/Skills across V5, W5, H5)                              | Author shared core traits once under `data/rules/<edition>/shared/{attributes,skills}/` using `<edition>:` slugs (`5th:attribute:*`, `5th:skill:*`) and route at `/<edition>/shared/...`. |
+| 14  | **Ordered-List Originality Overlaps** (clan nicknames, alchemy ingredients, or specialty lists in exact book order)      | Reorder/group list items alphabetically or semantically (keeping `{frontmatter.*}` references intact) so `audit:originality` stays at **0** ≥12-word verbatim hits.                       |

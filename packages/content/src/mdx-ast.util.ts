@@ -248,11 +248,12 @@ function readTagAttributes(
       attr.value !== undefined &&
       attr.value.type === "mdxJsxAttributeValueExpression"
     ) {
-      // `<SourceList errata={frontmatter.errata} />` is valid when `errata` is omitted from frontmatter.
+      // Optional tag props bound to frontmatter paths may legitimately be omitted.
       const allowUndefined =
         (tagName === "SourceList" && attr.name === "errata") ||
         (tagName === "Plural" && attr.name === "zero") ||
-        (tagName === "Callout" && attr.name === "title");
+        (tagName === "Callout" && attr.name === "title") ||
+        (tagName === "RuleLink" && attr.name === "label");
       const expr = attr.value.value.trim();
       frontmatterPaths.add(expr);
       result.set(

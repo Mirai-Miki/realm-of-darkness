@@ -91,18 +91,19 @@ Authoritative revision table compiled from all 5 pages of `Core Errata V5 2.0.pd
 
 ## 3. `@realm/common` Schema Freeze Checklist
 
-Must be complete and green before Stage 0 authoring begins (Phase 1 of [MASTER_PLAN.md](../MASTER_PLAN.md)):
+Complete and green (Phase 1 & Phase 5.1 of [MASTER_PLAN.md](../MASTER_PLAN.md)):
 
-- [ ] Reuses `GameEdition`, `Splat`, `V5ResonanceType`, `V5TemperamentType`, `Compulsion`, `ClanCompulsion`, `EffectDefinitionDataSchema`, `EffectAttachmentDataSchema`.
-- [ ] `packages/common/src/dice/dice-pool-spec.definitions.ts` (`DicePoolSpecDataSchema`).
-- [ ] `packages/common/src/character/5th-edition/v5/`:
+- [x] Reuses `GameEdition`, `Splat`, `V5ResonanceType`, `V5TemperamentType`, `Compulsion`, `ClanCompulsion`, `EffectDefinitionDataSchema`, `EffectAttachmentDataSchema`.
+- [x] `packages/common/src/dice/dice-pool-spec.definitions.ts` (`DicePoolSpecDataSchema`).
+- [x] `packages/common/src/character/5th-edition/wod5-core-traits.definitions.ts` (`5th:attribute`, `5th:skill` edition-shared schemas with structured `ratings[]`).
+- [x] `packages/common/src/character/5th-edition/v5/`:
   - `v5-cost.definitions.ts`
   - `v5-clan.definitions.ts`
   - `v5-discipline.definitions.ts`
   - `v5-character-options.definitions.ts`
   - `index.ts` (re-exported via `v5.definitions.ts`)
-- [ ] `packages/common/src/rules/` (`rule-primitives`, `rule-definition.union`, `rule-popover`, `rule-provider.interface`).
-- [ ] Positive & negative strict-type Jest tests passing in `packages/common/test/rule-schemas.test.ts`.
+- [x] `packages/common/src/rules/` (`rule-primitives`, `rule-definition.union`, `rule-popover`, `rule-provider.interface`).
+- [x] Positive & negative strict-type Jest tests passing in `packages/common/test/rule-schemas.test.ts`.
 
 ---
 
@@ -180,6 +181,18 @@ flowchart LR
 
 ---
 
-## 7. Exit Criteria
+## 7. Refinement Standards (Phase 5.1 Baseline)
 
-See Section 7 of [TEMPLATE_SUBPLAN.md](../TEMPLATE_SUBPLAN.md) and the Standard Verification Command Matrix in [MASTER_PLAN.md](../MASTER_PLAN.md). All checks must pass with zero warnings/errors and Independent Verifier sign-off for Waves 1, 2, and 3.
+All V5 entries and Codex pages adhere to the mandatory standards established in Refinement Waves A–C (see [AGENTS.md](../../AGENTS.md) and [CONTENT_ARCHITECTURE.md](../../docs/CONTENT_ARCHITECTURE.md)):
+
+- **No frontmatter stat boxes, raw tag pills, or `Related Entries` footer grids:** Every reader-facing mechanical detail lives inside `.mdx` body prose via `{frontmatter.*}` and inline `<RuleLink slug="..." label="..." />`.
+- **Smart `<RuleLink />` hyperlink contract:** `linkFormat: "rule-uri"` emits `[Label](rule:<slug>)` for link-aware consumers (Codex/Web resolve to canonical links); `linkFormat: "bold"` renders `**Label**` for plaintext/Discord. Link first mention when repeated closely; re-link after a long gap or in a later section/paragraph.
+- **Edition-shared 5th Core Traits:** The 9 Attributes (`5th:attribute:*`) and 27 Skills (`5th:skill:*`) live under `data/rules/5th/shared/` (routed at `/5th/shared/attributes/...` and `/5th/shared/skills/...`) with structured `ratings[]` for character-sheet popovers — never duplicated as `v5:*`.
+- **Background Merits & Flaws placement:** Stored once atomically under `merits/` and `flaws/` (zero duplication), surfaced **both** grouped alongside their parent Background under `Backgrounds` **and** at the bottom of `Merits` / `Flaws` index pages and dropdowns.
+- **Codex UX & IA defaults:** Global `tableOfContents: false` and `pagination: false` (opt-in only). Top-level V5 navigation: `Overview`, `World`, `Characters` (`Character Creation`, `Clans` [Banes/Compulsions indexes live under `Rules`], `Attributes`, `Skills`, `Predator Types`, `Disciplines` [index includes Rituals, Ceremonies, Formulae], `Advantages & Flaws` [`Merits`, `Flaws`, `Backgrounds`, `Loresheets`]), `Coterie` (domain + coterie merits/flaws + clan coterie merits), and `Rules` (sub-grouped + Banes/Compulsions indexes + Effects).
+
+---
+
+## 8. Exit Criteria
+
+See Section 7 of [TEMPLATE_SUBPLAN.md](../TEMPLATE_SUBPLAN.md) and the Standard Verification Command Matrix in [MASTER_PLAN.md](../MASTER_PLAN.md). All checks must pass with zero warnings/errors and Independent Verifier sign-off for Waves 1, 2, 3, and Refinement Waves A–C.

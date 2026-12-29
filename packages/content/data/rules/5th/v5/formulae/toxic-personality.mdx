@@ -59,8 +59,9 @@ A Level {frontmatter.mechanics.level} <RuleLink slug={frontmatter.mechanics.disc
 
 - **Cost:** <CostDisplay cost={frontmatter.mechanics.cost} />
 - **Duration:** {frontmatter.mechanics.duration.label}
-- Contact eats through mundane substances in seconds (stronger than Corrosive Vitae) and grants +2 damage to Brawl strikes. The user directs secretion to spare their own attire.
-- **Projectile Bile:** Spending a second Rouse Check lets the user vomit acid in melee (<DicePool pool={frontmatter.mechanics.dicePools[0]} />) or spit at range (<DicePool pool={frontmatter.mechanics.dicePools[1]} />), dealing `margin + 3` Superficial Health damage (Aggravated to mortals).
+- **Ingredients:** Alchemist's Blood, Choleric human blood, Potash or lye, Animal spleen, Cheesecloth, Iodine.
+- Contact eats through mundane substances in seconds (stronger than <RuleLink slug="v5:power:blood-sorcery:corrosive-vitae" label="Corrosive Vitae" />) and grants +2 damage to <RuleLink slug="5th:skill:brawl" label="Brawl" /> strikes. The user directs secretion to spare their own attire.
+- **Projectile Bile:** Spending a second <RuleLink slug="v5:rule:hunger-and-rouse" label="Rouse Check" /> lets the user vomit acid in melee (<DicePool pool={frontmatter.mechanics.dicePools[0]} />) or spit at range (<DicePool pool={frontmatter.mechanics.dicePools[1]} />), dealing `margin + 3` Superficial Health damage (Aggravated to mortals).
 - **Storage Hazard:** _Athanor Corporis_ or _Calcinatio_ holders appear gaunt and vein-bruised after 1 week, and an untapped _Calcinatio_ vessel dissolves after 1 month. _Fixatio_ containers disintegrate in `Thin-Blood Alchemy + 4` weeks.
 
 ## Sources

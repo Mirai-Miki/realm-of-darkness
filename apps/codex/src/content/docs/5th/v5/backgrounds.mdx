@@ -1,18 +1,62 @@
 ---
 title: V5 Backgrounds
-description: Directory of Vampire 5th Edition backgrounds.
+description: Directory of Vampire 5th Edition backgrounds paired with their associated merits and flaws.
 ---
 
-import { RuleKind } from "@realm/common";
 import RuleTable from "../../../../components/rules/RuleTable.astro";
-import { getV5Rules } from "../../../../lib/rules";
+import {
+  formatSource,
+  getBackgroundGroups,
+  ruleSlugToPath,
+} from "../../../../lib/rules";
 
-export const backgrounds = await getV5Rules(RuleKind.V5Background);
+export const groups = await getBackgroundGroups();
 
-Backgrounds represent allies, havens, resources, retainers, and influence in mortal and Kindred society.
+Backgrounds represent allies, havens, resources, retainers, and influence in mortal and Kindred society. Each Background below is paired with its associated positive **Background Merits** and negative **Background Flaws**.
+
+## Quick Directory
 
 <RuleTable
-  entries={backgrounds}
+  entries={groups.map((g) => g.background)}
   metaLabel="Dots"
-  emptyMessage="No V5 backgrounds have been compiled yet — upcoming content waves will populate this directory automatically."
+  emptyMessage="No V5 backgrounds have been compiled yet."
 />
+
+## Backgrounds with Associated Merits & Flaws
+
+{groups.map(({ background, merits, flaws }) => (
+
+  <section>
+    <h3>
+      <a href={ruleSlugToPath(background.definition.slug)}>
+        {background.definition.name}
+      </a>
+    </h3>
+    <p>
+      {background.definition.summary}{" "}
+      {background.definition.sources[0] && (
+        <em>({formatSource(background.definition.sources[0])})</em>
+      )}
+    </p>
+    {merits.length === 0 && flaws.length === 0 ? (
+      <p>
+        <em>No separate Background Merits or Flaws are attached to this entry.</em>
+      </p>
+    ) : (
+      <>
+        {merits.length > 0 && (
+          <>
+            <h4>Positive Options / Merits ({merits.length})</h4>
+            <RuleTable entries={merits} metaLabel="Dots" />
+          </>
+        )}
+        {flaws.length > 0 && (
+          <>
+            <h4>Flaws ({flaws.length})</h4>
+            <RuleTable entries={flaws} metaLabel="Dots" />
+          </>
+        )}
+      </>
+    )}
+  </section>
+))}

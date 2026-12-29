@@ -34,14 +34,15 @@ Obfuscate wraps the user in low-grade mesmerism that nudges onlookers' minds to 
 ## Characteristics
 
 - **Category:** {frontmatter.mechanics.category}
-- **Blood Resonance:** {frontmatter.mechanics.resonance[0]} (ignored, isolated, or background individuals)
+- **Blood Resonance:** <RuleLink slug="v5:rule:resonance" label={frontmatter.mechanics.resonance[0]} /> (ignored, isolated, or background individuals)
 - **Masquerade Threat:** {frontmatter.mechanics.masqueradeThreat} — remaining unnoticed is the core purpose of the Discipline.
+- **Associated Clans:** <RuleLink slug={frontmatter.mechanics.clans[0]} />, <RuleLink slug={frontmatter.mechanics.clans[1]} />, <RuleLink slug={frontmatter.mechanics.clans[2]} />, <RuleLink slug={frontmatter.mechanics.clans[3]} />, <RuleLink slug={frontmatter.mechanics.clans[4]} />
 
 ## System
 
 - Breaks if observers cannot ignore the user (such as blocking a doorway) or when taking violent or loud actions; whispering stays safe.
 - Automated cameras and sensors bypass standard Obfuscate unless a specific power interferes with machines.
-- Piercing requires <RuleLink slug="v5:power:auspex:sense-the-unseen" /> (`Wits` or `Resolve + Auspex` vs. `Wits + Obfuscate`), or awareness contests upon slipping up or ambushing.
+- Piercing requires <RuleLink slug="v5:power:auspex:sense-the-unseen" /> (<RuleLink slug="5th:attribute:wits" label="Wits" /> or <RuleLink slug="5th:attribute:resolve" label="Resolve" /> + <RuleLink slug="v5:discipline:auspex" label="Auspex" /> vs. Wits + Obfuscate), or awareness contests upon slipping up or ambushing.
 
 ## Sources
 

@@ -1,18 +1,105 @@
 ---
 title: V5 Merits
-description: Directory of Vampire 5th Edition merits.
+description: Directory of Vampire 5th Edition personal, lineage, and background merits.
 ---
 
 import { RuleKind } from "@realm/common";
 import RuleTable from "../../../../components/rules/RuleTable.astro";
-import { getV5Rules } from "../../../../lib/rules";
+import { formatRelatedGroups, getV5Rules } from "../../../../lib/rules";
 
-export const merits = await getV5Rules(RuleKind.V5Merit);
+export const allMerits = await getV5Rules(RuleKind.V5Merit);
+export const backgrounds = await getV5Rules(RuleKind.V5Background);
 
-Merits represent personal gifts, social edges, and supernatural knacks available to V5 characters.
+export const coterieGroups = new Set(["coterie", "clan-coterie"]);
+export const lineageGroups = new Set(["caitiff", "ghoul", "thin-blood"]);
+export const backgroundKeys = new Set(
+  backgrounds.map((entry) => entry.definition.slug.split(":")[2] ?? "")
+);
+
+export const nonCoterie = allMerits.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Merit &&
+    !coterieGroups.has(entry.definition.mechanics.group ?? "")
+);
+export const standardGroups = formatRelatedGroups(
+  nonCoterie.filter((entry) => {
+    const g = entry.definition.mechanics.group ?? "";
+    return !lineageGroups.has(g) && !backgroundKeys.has(g);
+  })
+);
+export const caitiffMerits = nonCoterie.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Merit &&
+    entry.definition.mechanics.group === "caitiff"
+);
+export const ghoulMerits = nonCoterie.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Merit &&
+    entry.definition.mechanics.group === "ghoul"
+);
+export const thinBloodMerits = nonCoterie.filter(
+  (entry) =>
+    entry.definition.kind === RuleKind.V5Merit &&
+    entry.definition.mechanics.group === "thin-blood"
+);
+export const backgroundGroups = formatRelatedGroups(
+  nonCoterie.filter(
+    (entry) =>
+      entry.definition.kind === RuleKind.V5Merit &&
+      backgroundKeys.has(entry.definition.mechanics.group ?? "")
+  )
+);
+export const backgroundMeritsTotal = backgroundGroups.reduce(
+  (sum, group) => sum + group.entries.length,
+  0
+);
+
+Merits represent personal gifts, social edges, and supernatural knacks available to V5 characters. **Haven** and **Mask** merits are grouped with **Background Merits** at the bottom of this page (and paired directly on [Backgrounds](/5th/v5/backgrounds/)).
+
+Looking for shared group advantages? See **[Coterie & Domain](/5th/v5/coterie/)** for all Coterie Merits and Clan Coterie Merits.
+
+## Standard & General Merits
+
+{standardGroups.map((group) => (
+
+  <section>
+    <h3>{group.label} ({group.entries.length})</h3>
+    <RuleTable entries={group.entries} metaLabel="Dots" />
+  </section>
+))}
+
+## Caitiff Merits ({caitiffMerits.length})
 
 <RuleTable
-  entries={merits}
+  entries={caitiffMerits}
   metaLabel="Dots"
-  emptyMessage="No V5 merits have been compiled yet — upcoming content waves will populate this directory automatically."
+  emptyMessage="No Caitiff merits have been compiled yet."
 />
+
+## Ghoul Merits ({ghoulMerits.length})
+
+<RuleTable
+  entries={ghoulMerits}
+  metaLabel="Dots"
+  emptyMessage="No Ghoul merits have been compiled yet."
+/>
+
+## Thin-Blood Merits ({thinBloodMerits.length})
+
+<RuleTable
+  entries={thinBloodMerits}
+  metaLabel="Dots"
+  emptyMessage="No Thin-Blood merits have been compiled yet."
+/>
+
+## Background Merits ({backgroundMeritsTotal})
+
+Merits tied directly to a parent [Background](/5th/v5/backgrounds/) (including Haven and Mask options).
+
+{backgroundGroups.map((group) => (
+
+  <section>
+    <h3>{group.label} ({group.entries.length})</h3>
+    <RuleTable entries={group.entries} metaLabel="Dots" />
+  </section>
+))}

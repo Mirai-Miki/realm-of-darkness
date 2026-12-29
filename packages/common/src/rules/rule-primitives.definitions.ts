@@ -41,6 +41,8 @@ export type RuleSlug = z.infer<typeof RuleSlugSchema>;
  * Discriminator enum identifying every supported structured rule kind.
  */
 export const RuleKind = {
+  Wod5Attribute: "5th:attribute",
+  Wod5Skill: "5th:skill",
   V5Clan: "v5:clan",
   V5Bane: "v5:bane",
   V5Compulsion: "v5:compulsion",

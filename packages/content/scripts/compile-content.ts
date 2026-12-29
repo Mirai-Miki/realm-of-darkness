@@ -46,7 +46,7 @@ function main(): void {
       parsed.rawBody,
       parsed.definition,
       parsed.filePath,
-      { resolveRuleName }
+      { resolveRuleName, linkFormat: "rule-uri" }
     );
 
     const record: CompiledRuleRecord = {

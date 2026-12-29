@@ -41,11 +41,11 @@ Echoing medieval Iberian game drives, Monteros organize loyal servants to flush 
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:intelligence" label="Intelligence" /> + <RuleLink slug="5th:skill:stealth" label="Stealth" /> — Coordinating the drive with retainers; use <RuleLink slug="5th:attribute:resolve" label="Resolve" /> + Stealth when waiting for cornered prey to arrive.
+- **Specialty (choose one):** <RuleLink slug="5th:skill:leadership" label="Leadership" /> (Hunting Pack) or <RuleLink slug="5th:skill:stealth" label="Stealth" /> (Stakeout)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Humanity:** {frontmatter.mechanics.humanityDelta} dot
-- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**2 dots**).
+- **<RuleLink slug="v5:rule:humanity-and-remorse" label="Humanity" />:** {frontmatter.mechanics.humanityDelta} dot
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**{frontmatter.mechanics.grantsAdvantages[0].dots} dots**).
 
 ## Sources
 

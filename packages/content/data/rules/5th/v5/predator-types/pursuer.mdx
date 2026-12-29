@@ -45,11 +45,11 @@ Pursuers vet potential victims' daily habits carefully, choosing people unlikely
 
 ## System
 
-- **Hunting Pool:** <DicePool pool={frontmatter.mechanics.huntingPool} />
-- **Specialty (choose one):** {frontmatter.mechanics.specialtyChoices[0]} or {frontmatter.mechanics.specialtyChoices[1]}
+- **Hunting Pool:** <RuleLink slug="5th:attribute:intelligence" label="Intelligence" /> + <RuleLink slug="5th:skill:investigation" label="Investigation" /> — Selecting targets nobody will miss; use <RuleLink slug="5th:attribute:stamina" label="Stamina" /> + <RuleLink slug="5th:skill:stealth" label="Stealth" /> for extended urban trailing.
+- **Specialty (choose one):** <RuleLink slug="5th:skill:investigation" label="Investigation" /> (Profiling) or <RuleLink slug="5th:skill:stealth" label="Stealth" /> (Shadowing)
 - **Discipline (+1 dot, choose one):** <RuleLink slug={frontmatter.mechanics.disciplineChoices[0]} /> or <RuleLink slug={frontmatter.mechanics.disciplineChoices[1]} />
-- **Humanity:** {frontmatter.mechanics.humanityDelta} dot
-- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**1 dot**) and <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> (**1 dot**) representing street-level night observers.
+- **<RuleLink slug="v5:rule:humanity-and-remorse" label="Humanity" />:** {frontmatter.mechanics.humanityDelta} dot
+- **Advantages:** Gain <RuleLink slug={frontmatter.mechanics.grantsAdvantages[0].slug} /> (**{frontmatter.mechanics.grantsAdvantages[0].dots} dot**) and <RuleLink slug={frontmatter.mechanics.grantsAdvantages[1].slug} /> (**{frontmatter.mechanics.grantsAdvantages[1].dots} dot**) representing street-level night observers.
 
 ## Sources
 
