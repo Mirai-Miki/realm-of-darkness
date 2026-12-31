@@ -31,6 +31,8 @@ interface Props {
    * Defaults to `false` so sections do not repeat their own heading name.
    */
   showDefaultKindChip?: boolean;
+  /** Optional override returning custom pill labels for each accordion entry. */
+  getChips?: (entry: RuleDefinitionEntry) => string[];
 }
 
 const {
@@ -41,20 +43,19 @@ const {
   showPageLink = true,
   showSummary = true,
   showDefaultKindChip = false,
+  getChips,
 } = Astro.props;
 
 /** Builds compact, high-signal metadata chips for each entry kind. */
 function buildMetaChips(entry: RuleDefinitionEntry): string[] {
+  if (getChips) return getChips(entry);
   const { definition } = entry;
   const chips: string[] = [];
 
   if (definition.kind === "v5:bane") {
     chips.push(formatLabel(definition.mechanics.variant));
-    if (definition.mechanics.scalesWithBaneSeverity) {
-      chips.push("Scales w/ Bane Severity");
-    }
   } else if (definition.kind === "v5:compulsion") {
-    chips.push(formatLabel(definition.mechanics.scope));
+    // Scope pills ("Clan" / "Universal") are omitted because context already states them.
   } else if (definition.kind === "v5:power") {
     chips.push(`Level ${definition.mechanics.level}`);
     chips.push(formatCost(definition.mechanics.cost));

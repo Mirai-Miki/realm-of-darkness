@@ -4,8 +4,8 @@ description: Vampire 5th Edition personal, lineage, and background merits.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
-import { formatRelatedGroups, getV5Rules } from "../../../../lib/rules";
+import RuleAccordionList from "../../../components/rules/RuleAccordionList.astro";
+import { formatRelatedGroups, getV5Rules } from "../../../lib/rules";
 
 export const allMerits = await getV5Rules(RuleKind.V5Merit);
 export const backgrounds = await getV5Rules(RuleKind.V5Background);
@@ -54,9 +54,9 @@ export const backgroundMeritsTotal = backgroundGroups.reduce(
   0
 );
 
-Merits represent personal gifts, social edges, and supernatural knacks available to V5 characters. **Haven** and **Mask** merits are grouped under **Background Merits** at the bottom of this page (and paired directly on [Backgrounds](/5th/v5/backgrounds/)).
+Merits represent personal gifts, social edges, and supernatural knacks available to V5 characters. **Haven** and **Mask** merits are grouped under **Background Merits** at the bottom of this page (and paired directly on [Backgrounds](/v5/backgrounds/)).
 
-Looking for shared group advantages? See **[Coterie & Domain](/5th/v5/coterie/)** for all Coterie Merits and Clan Coterie Merits.
+Looking for shared group advantages? See **[Coterie & Domain](/v5/coterie/)** for all Coterie Merits and Clan Coterie Merits.
 
 ## Standard & General Merits
 
@@ -94,7 +94,7 @@ Looking for shared group advantages? See **[Coterie & Domain](/5th/v5/coterie/)*
 
 ## Background Merits ({backgroundMeritsTotal})
 
-Merits tied directly to a parent [Background](/5th/v5/backgrounds/) (including Haven and Mask options).
+Merits tied directly to a parent [Background](/v5/backgrounds/) (including Haven and Mask options).
 
 {backgroundGroups.map((group) => (
 

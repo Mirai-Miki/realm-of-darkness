@@ -29,8 +29,8 @@ import { fileURLToPath } from "node:url";
 
 /** Maps canonical slug game prefixes to Codex route prefixes. */
 const GAME_ROUTE_PREFIX = Object.freeze({
-  "5th": "5th/shared",
-  v5: "5th/v5",
+  "5th": "5th",
+  v5: "v5",
 });
 
 /** Maps canonical slug entity segments to pluralized Codex route folders. */
@@ -51,8 +51,8 @@ const ENTITY_ROUTE_SEGMENT = Object.freeze({
   background: "backgrounds",
   loresheet: "loresheets",
   "loresheet-tier": "loresheet-tiers",
-  rule: "rules",
-  system: "rules",
+  rule: "",
+  system: "",
 });
 
 /** Editorial ordering for V5 Core Dice & Tests system rules. */
@@ -79,8 +79,8 @@ const BLOOD_AND_HUNGER_SLUGS = [
 const BEAST_AND_HUMANITY_ITEMS = [
   { slug: "v5:rule:frenzy" },
   { slug: "v5:rule:bane-fire-sunlight-stakes" },
-  { label: "Banes Index", link: "/5th/v5/banes/" },
-  { label: "Compulsions Index", link: "/5th/v5/compulsions/" },
+  { label: "Banes Index", link: "/v5/banes/" },
+  { label: "Compulsions Index", link: "/v5/compulsions/" },
   { slug: "v5:rule:convictions-and-touchstones" },
   { slug: "v5:rule:humanity-and-remorse" },
   { slug: "v5:rule:diablerie" },
@@ -125,16 +125,19 @@ function slugToPath(slug) {
   const game = parts[0] ?? "v5";
   const gamePrefix =
     GAME_ROUTE_PREFIX[/** @type {keyof typeof GAME_ROUTE_PREFIX} */ (game)] ??
-    `5th/${game}`;
+    game;
   if (parts.length === 2) {
     return `/${gamePrefix}/${parts[1]}/`;
   }
-  const entity = parts[1] ?? "rules";
+  const entity = parts[1] ?? "rule";
   const rest = parts.slice(2);
   const entitySegment =
     ENTITY_ROUTE_SEGMENT[
       /** @type {keyof typeof ENTITY_ROUTE_SEGMENT} */ (entity)
     ] ?? `${entity}s`;
+  if (!entitySegment) {
+    return `/${gamePrefix}/${rest.join("/")}/`;
+  }
   return `/${gamePrefix}/${entitySegment}/${rest.join("/")}/`;
 }
 
@@ -209,39 +212,39 @@ export function buildCodexSidebar() {
     {
       label: "5th Edition — Vampire (V5)",
       items: [
-        { label: "Overview", link: "/5th/v5/" },
-        { label: "World", link: "/5th/v5/world/" },
+        { label: "Overview", link: "/v5/" },
+        { label: "World", link: "/v5/world/" },
         {
           label: "Characters",
           items: [
             {
               label: "Character Creation",
-              link: "/5th/v5/rules/character-creation/",
+              link: "/v5/character-creation/",
             },
-            { label: "Clans", link: "/5th/v5/clans/" },
-            { label: "Attributes", link: "/5th/shared/attributes/" },
-            { label: "Skills", link: "/5th/shared/skills/" },
-            { label: "Predator Types", link: "/5th/v5/predator-types/" },
-            { label: "Disciplines", link: "/5th/v5/disciplines/" },
+            { label: "Clans", link: "/v5/clans/" },
+            { label: "Attributes", link: "/5th/attributes/" },
+            { label: "Skills", link: "/5th/skills/" },
+            { label: "Predator Types", link: "/v5/predator-types/" },
+            { label: "Disciplines", link: "/v5/disciplines/" },
             {
               label: "Advantages & Flaws",
               collapsed: true,
               items: [
-                { label: "Overview", link: "/5th/v5/advantages-and-flaws/" },
-                { label: "Merits", link: "/5th/v5/merits/" },
-                { label: "Flaws", link: "/5th/v5/flaws/" },
-                { label: "Backgrounds", link: "/5th/v5/backgrounds/" },
-                { label: "Loresheets", link: "/5th/v5/loresheets/" },
+                { label: "Overview", link: "/v5/advantages-and-flaws/" },
+                { label: "Merits", link: "/v5/merits/" },
+                { label: "Flaws", link: "/v5/flaws/" },
+                { label: "Backgrounds", link: "/v5/backgrounds/" },
+                { label: "Loresheets", link: "/v5/loresheets/" },
               ],
             },
           ],
         },
-        { label: "Coterie", link: "/5th/v5/coterie/" },
+        { label: "Coterie", link: "/v5/coterie/" },
         {
           label: "Rules",
           collapsed: true,
           items: [
-            { label: "All Rules", link: "/5th/v5/rules/" },
+            { label: "All Rules", link: "/v5/rules/" },
             {
               label: "Core Dice & Tests",
               collapsed: true,

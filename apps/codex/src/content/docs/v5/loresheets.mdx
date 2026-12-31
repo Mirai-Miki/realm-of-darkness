@@ -4,9 +4,9 @@ description: V5 loresheets and Hecata bloodlines with their five atomic tier lev
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleBody from "../../../../components/rules/RuleBody.astro";
-import RuleCardGrid from "../../../../components/rules/RuleCardGrid.astro";
-import { formatLabel, getRuleEntry, getV5Rules } from "../../../../lib/rules";
+import RuleBody from "../../../components/rules/RuleBody.astro";
+import RuleCardGrid from "../../../components/rules/RuleCardGrid.astro";
+import { formatLabel, getRuleEntry, getV5Rules } from "../../../lib/rules";
 
 export const overview = await getRuleEntry("v5:loresheets");
 export const loresheets = await getV5Rules(RuleKind.V5Loresheet);

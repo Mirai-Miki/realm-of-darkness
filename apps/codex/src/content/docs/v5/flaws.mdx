@@ -4,8 +4,8 @@ description: Vampire 5th Edition personal, lineage, and background flaws.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
-import { formatRelatedGroups, getV5Rules } from "../../../../lib/rules";
+import RuleAccordionList from "../../../components/rules/RuleAccordionList.astro";
+import { formatRelatedGroups, getV5Rules } from "../../../lib/rules";
 
 export const allFlaws = await getV5Rules(RuleKind.V5Flaw);
 export const backgrounds = await getV5Rules(RuleKind.V5Background);
@@ -54,9 +54,9 @@ export const backgroundFlawsTotal = backgroundGroups.reduce(
   0
 );
 
-Flaws impose mechanical or narrative drawbacks during play. **Haven**, **Mask**, and other Background-tied drawbacks are grouped under **Background Flaws** at the bottom of this page (and paired directly on [Backgrounds](/5th/v5/backgrounds/)).
+Flaws impose mechanical or narrative drawbacks during play. **Haven**, **Mask**, and other Background-tied drawbacks are grouped under **Background Flaws** at the bottom of this page (and paired directly on [Backgrounds](/v5/backgrounds/)).
 
-Looking for shared group liabilities? See **[Coterie & Domain](/5th/v5/coterie/)** for all Coterie Flaws.
+Looking for shared group liabilities? See **[Coterie & Domain](/v5/coterie/)** for all Coterie Flaws.
 
 ## Standard & General Flaws
 
@@ -94,7 +94,7 @@ Looking for shared group liabilities? See **[Coterie & Domain](/5th/v5/coterie/)
 
 ## Background Flaws ({backgroundFlawsTotal})
 
-Flaws tied directly to a parent [Background](/5th/v5/backgrounds/) (including Allies, Fame, Haven, Herd, Influence, Mask, Mawla, Resources, Retainers, and Status).
+Flaws tied directly to a parent [Background](/v5/backgrounds/) (including Allies, Fame, Haven, Herd, Influence, Mask, Mawla, Resources, Retainers, and Status).
 
 {backgroundGroups.map((group) => (
 

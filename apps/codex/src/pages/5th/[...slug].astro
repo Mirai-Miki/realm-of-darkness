@@ -1,15 +1,15 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import type { RuleDefinitionEntry } from "@realm/common";
-import AtomicRuleView from "../../../components/rules/AtomicRuleView.astro";
+import AtomicRuleView from "../../components/rules/AtomicRuleView.astro";
 import {
   extractMarkdownHeadings,
   type MarkdownHeading,
-} from "../../../lib/markdown";
+} from "../../lib/markdown";
 import {
   get5thSharedRules,
   ruleSlugTo5thSharedRouteParam,
-} from "../../../lib/rules";
+} from "../../lib/rules";
 
 export async function getStaticPaths() {
   // 2-segment category overviews are rendered by their dedicated Starlight index pages.

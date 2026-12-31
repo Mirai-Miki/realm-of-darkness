@@ -4,9 +4,9 @@ description: Shared 5th Edition Physical, Social, and Mental attributes.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
-import RuleBody from "../../../../components/rules/RuleBody.astro";
-import { get5thSharedRules, getRuleEntry } from "../../../../lib/rules";
+import RuleAccordionList from "../../../components/rules/RuleAccordionList.astro";
+import RuleBody from "../../../components/rules/RuleBody.astro";
+import { get5thSharedRules, getRuleEntry } from "../../../lib/rules";
 
 export const overview = await getRuleEntry("5th:attributes");
 export const attributes = await get5thSharedRules(RuleKind.Wod5Attribute);

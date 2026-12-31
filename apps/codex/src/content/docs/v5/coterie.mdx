@@ -3,9 +3,9 @@ title: V5 Coterie & Domain
 description: Coterie rules, domain traits, shared coterie merits, clan coterie merits, and coterie flaws.
 ---
 
-import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
-import RuleBody from "../../../../components/rules/RuleBody.astro";
-import { getCoterieRules } from "../../../../lib/rules";
+import RuleAccordionList from "../../../components/rules/RuleAccordionList.astro";
+import RuleBody from "../../../components/rules/RuleBody.astro";
+import { getCoterieRules } from "../../../lib/rules";
 
 export const { coreRule, coterieMerits, clanCoterieMerits, coterieFlaws } =
   await getCoterieRules();

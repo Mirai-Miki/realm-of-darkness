@@ -1,20 +1,67 @@
 ---
 import type { RuleDefinitionEntry } from "@realm/common";
-import { getRuleEntries, getRuleEntry, ruleSlugToPath } from "../../lib/rules";
+import { getRuleEntries, getRuleEntry } from "../../lib/rules";
+import RuleAccordionList from "./RuleAccordionList.astro";
 import RuleBody from "./RuleBody.astro";
-import RuleInline from "./RuleInline.astro";
+import RuleCardGrid from "./RuleCardGrid.astro";
 
 /**
- * Props for rendering a V5 Clan page with inlined Banes, Compulsion, and Discipline links.
+ * Props for rendering a V5 Clan page with card-button Disciplines,
+ * expandable Banes and Compulsion accordions, and Sources at the bottom.
  */
 interface Props {
   /** Validated `v5:clan` rule entry. */
   entry: RuleDefinitionEntry;
 }
 
+/** Parsed top-level H2 sections from a clan entry's `bodyMarkdown`. */
+interface ClanSections {
+  overview: string;
+  disciplinesNote: string;
+  lineageTraits: string;
+  sources: string;
+}
+
+/**
+ * Splits a clan entry's `bodyMarkdown` on `## ` headings so `ClanView` can
+ * replace plain link lists with Discipline cards and expandable Bane/Compulsion
+ * accordions while keeping `Sources` at the very bottom.
+ */
+function splitClanSections(markdown: string): ClanSections {
+  const sections: ClanSections = {
+    overview: "",
+    disciplinesNote: "",
+    lineageTraits: "",
+    sources: "",
+  };
+  const parts = markdown.split(/(?=^## )/m);
+  for (const part of parts) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    if (trimmed.startsWith("## Overview")) {
+      sections.overview = trimmed;
+    } else if (trimmed.startsWith("## In-Clan Disciplines")) {
+      // Preserve any prose note (e.g. Thin-Blood Alchemy XP) while dropping the link bullet list.
+      const lines = trimmed.split(/\r?\n/).slice(1);
+      const prose = lines
+        .filter((line) => !/^\s*[-*]\s+/.test(line))
+        .join("\n")
+        .trim();
+      sections.disciplinesNote = prose;
+    } else if (trimmed.startsWith("## Lineage Traits")) {
+      sections.lineageTraits = trimmed;
+    } else if (trimmed.startsWith("## Sources")) {
+      sections.sources = trimmed;
+    }
+  }
+  return sections;
+}
+
 const { entry } = Astro.props;
 if (entry.definition.kind !== "v5:clan") {
-  throw new Error(`ClanView expected kind "v5:clan", got ${entry.definition.kind}`);
+  throw new Error(
+    `ClanView expected kind "v5:clan", got ${entry.definition.kind}`
+  );
 }
 
 const { definition, bodyMarkdown } = entry;
@@ -24,43 +71,41 @@ const primaryBane = mechanics.primaryBane
   ? await getRuleEntry(mechanics.primaryBane)
   : null;
 const variantBanes = await getRuleEntries(mechanics.variantBanes);
+const allBanes: RuleDefinitionEntry[] = [
+  ...(primaryBane ? [primaryBane] : []),
+  ...variantBanes,
+];
 const compulsion = mechanics.compulsion
   ? await getRuleEntry(mechanics.compulsion)
   : null;
 const disciplines = await getRuleEntries(mechanics.disciplines);
+const sections = splitClanSections(bodyMarkdown);
 ---
 
 <div class="rod-clan-view">
   <p class="rod-lead">{definition.summary}</p>
 
-  <RuleBody markdown={bodyMarkdown} />
+  {sections.overview && <RuleBody markdown={sections.overview} />}
 
   {
-    primaryBane && (
+    disciplines.length > 0 && (
       <section class="rod-child-section">
-        <h2 id="clan-bane">Clan Bane</h2>
-        <RuleInline
-          entry={primaryBane}
-          badge="Primary Bane"
-          headingLevel={3}
-          headingOffset={2}
-        />
+        <h2 id="in-clan-disciplines">In-Clan Disciplines</h2>
+        <RuleCardGrid entries={disciplines} showPlaceholder={true} />
+        {sections.disciplinesNote && (
+          <RuleBody markdown={sections.disciplinesNote} />
+        )}
       </section>
     )
   }
 
+  {sections.lineageTraits && <RuleBody markdown={sections.lineageTraits} />}
+
   {
-    variantBanes.length > 0 && (
+    allBanes.length > 0 && (
       <section class="rod-child-section">
-        <h2 id="alternate-banes">Alternate Banes</h2>
-        {variantBanes.map((bane) => (
-          <RuleInline
-            entry={bane}
-            badge="Alternate Bane"
-            headingLevel={3}
-            headingOffset={2}
-          />
-        ))}
+        <h2 id="banes">Banes</h2>
+        <RuleAccordionList entries={allBanes} showPageLink={false} />
       </section>
     )
   }
@@ -69,28 +114,15 @@ const disciplines = await getRuleEntries(mechanics.disciplines);
     compulsion && (
       <section class="rod-child-section">
         <h2 id="clan-compulsion">Clan Compulsion</h2>
-        <RuleInline
-          entry={compulsion}
-          badge="Compulsion"
-          headingLevel={3}
-          headingOffset={2}
-        />
+        <RuleAccordionList entries={[compulsion]} showPageLink={false} />
       </section>
     )
   }
 
   {
-    disciplines.length > 0 && (
+    sections.sources && (
       <section class="rod-child-section">
-        <h2 id="discipline-cards">In-Clan Disciplines</h2>
-        <div class="rod-card-grid">
-          {disciplines.map((disc) => (
-            <a class="rod-link-card" href={ruleSlugToPath(disc.definition.slug)}>
-              <strong>{disc.definition.name}</strong>
-              <span>{disc.definition.summary}</span>
-            </a>
-          ))}
-        </div>
+        <RuleBody markdown={sections.sources} />
       </section>
     )
   }
@@ -105,37 +137,5 @@ const disciplines = await getRuleEntries(mechanics.disciplines);
 
   .rod-child-section {
     margin-top: 2rem;
-  }
-
-  .rod-card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: 0.85rem;
-    margin-top: 0.75rem;
-  }
-
-  .rod-link-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 0.9rem 1rem;
-    border: 1px solid var(--sl-color-hairline);
-    border-radius: 0.5rem;
-    background: var(--sl-color-bg-nav);
-    text-decoration: none;
-    color: var(--sl-color-gray-2);
-  }
-
-  .rod-link-card:hover {
-    border-color: var(--sl-color-accent);
-    color: var(--sl-color-white);
-  }
-
-  .rod-link-card strong {
-    color: var(--sl-color-white);
-  }
-
-  .rod-link-card span {
-    font-size: var(--sl-text-sm);
   }
 </style>

@@ -1,0 +1,35 @@
+---
+title: V5 Banes
+description: Expandable directory of V5 clan banes organized by clan.
+---
+
+import { RuleKind } from "@realm/common";
+import RuleAccordionList from "../../../components/rules/RuleAccordionList.astro";
+import { getV5Rules } from "../../../lib/rules";
+
+export const clans = await getV5Rules(RuleKind.V5Clan);
+export const banes = await getV5Rules(RuleKind.V5Bane);
+export const baneBySlug = new Map(
+  banes.map((entry) => [entry.definition.slug, entry])
+);
+export const clanBaneGroups = clans
+  .filter((entry) => entry.definition.kind === RuleKind.V5Clan)
+  .map((clan) => {
+    const { primaryBane, variantBanes } = clan.definition.mechanics;
+    const entries = [
+      ...(primaryBane ? [baneBySlug.get(primaryBane)] : []),
+      ...variantBanes.map((slug) => baneBySlug.get(slug)),
+    ].filter((entry) => Boolean(entry));
+    return { name: clan.definition.name, entries };
+  })
+  .filter((group) => group.entries.length > 0);
+
+Expand any Bane below to read its mechanics inline. Banes are grouped by the clan they are normally associated with, though certain effects may allow other clans to take them.
+
+{clanBaneGroups.map((group) => (
+
+  <section>
+    <h2>{group.name}</h2>
+    <RuleAccordionList entries={group.entries} showPageLink={false} />
+  </section>
+))}

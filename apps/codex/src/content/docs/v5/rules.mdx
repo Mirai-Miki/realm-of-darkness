@@ -3,8 +3,8 @@ title: V5 System Rules
 description: Core Vampire 5th Edition system rules organized into dice tests, Blood & Hunger, and Beast, Humanity & Progression.
 ---
 
-import RuleCardGrid from "../../../../components/rules/RuleCardGrid.astro";
-import { getRuleEntries } from "../../../../lib/rules";
+import RuleCardGrid from "../../../components/rules/RuleCardGrid.astro";
+import { getRuleEntries } from "../../../lib/rules";
 
 export const coreDiceRules = await getRuleEntries([
   "v5:rule:simple-tests-and-taking-half",
@@ -36,28 +36,28 @@ export const beastAndProgressionRules = await getRuleEntries([
 
 export const quickIndexCards = [
   {
-    href: "/5th/v5/rules/character-creation/",
+    href: "/v5/character-creation/",
     title: "Character Creation",
     summary: "Step-by-step guide to creating a Vampire 5th Edition character.",
   },
   {
-    href: "/5th/v5/disciplines/",
+    href: "/v5/disciplines/",
     title: "Disciplines & Blood Magic",
     summary:
       "Discipline advancement rules alongside all 12 Disciplines, Rituals, Ceremonies, and Formulae.",
   },
   {
-    href: "/5th/v5/coterie/",
+    href: "/v5/coterie/",
     title: "Coterie & Domain",
     summary: "Shared coterie building, Domain traits, merits, and flaws.",
   },
   {
-    href: "/5th/v5/banes/",
+    href: "/v5/banes/",
     title: "Banes Index",
     summary: "Primary and alternate clan banes with expandable mechanics.",
   },
   {
-    href: "/5th/v5/compulsions/",
+    href: "/v5/compulsions/",
     title: "Compulsions Index",
     summary:
       "Universal and clan-specific compulsions triggered by Bestial Failures.",

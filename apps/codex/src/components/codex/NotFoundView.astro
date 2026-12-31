@@ -1,0 +1,185 @@
+---
+/**
+ * Atmospheric, zero-JS World of Darkness 404 view for the Realm of Darkness Codex.
+ *
+ * Uses Starlight theme CSS variables so contrast adapts seamlessly between dark
+ * and light modes while matching the gothic-minimal linework used in cards and
+ * the Dark Pack footer.
+ */
+---
+
+<section class="rod-not-found not-content" aria-labelledby="rod-404-title">
+  <div class="rod-not-found__crest" aria-hidden="true">
+    <svg
+      class="rod-not-found__svg"
+      viewBox="0 0 120 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle
+        cx="60"
+        cy="60"
+        r="52"
+        stroke="currentColor"
+        stroke-width="1.25"
+        stroke-opacity="0.35"
+        stroke-dasharray="4 4"
+      />
+      <path
+        d="M60 12L102 36V76L60 108L18 76V36L60 12Z"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-opacity="0.65"
+      />
+      <path
+        d="M60 22L92 41V71L60 98L28 71V41L60 22Z"
+        stroke="currentColor"
+        stroke-width="1"
+        stroke-opacity="0.3"
+      />
+      <circle
+        cx="60"
+        cy="56"
+        r="18"
+        stroke="currentColor"
+        stroke-width="1.25"
+        stroke-opacity="0.45"
+      />
+      <path
+        d="M66 40A16 16 0 1 0 66 72A12 12 0 1 1 66 40Z"
+        fill="currentColor"
+        fill-opacity="0.22"
+      />
+      <text
+        x="60"
+        y="61"
+        text-anchor="middle"
+        fill="currentColor"
+        font-size="18"
+        font-weight="700"
+        letter-spacing="0.14em"
+        font-family="ui-serif, Georgia, serif"
+      >
+        404
+      </text>
+    </svg>
+  </div>
+
+  <p class="rod-not-found__kicker">Error 404 · Haven Not Found</p>
+  <h1 id="rod-404-title" class="rod-not-found__title">Lost in the Fog</h1>
+  <p class="rod-not-found__lead">
+    Even Auspex couldn&apos;t track this page down. It may have been purged by
+    the Second Inquisition, slipped into the Umbra, or swallowed by the Abyss.
+  </p>
+
+  <div class="rod-not-found__actions">
+    <a class="rod-not-found__btn rod-not-found__btn--primary" href="/">
+      Return Home
+    </a>
+  </div>
+</section>
+
+<style>
+  /* Hide Starlight's default page title block so only the centered 404 heading renders. */
+  :global(main:has(.rod-not-found) .content-panel:first-child) {
+    display: none;
+  }
+
+  :global(main:has(.rod-not-found) .content-panel) {
+    border-top: none;
+  }
+
+  .rod-not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 38rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 9vh, 6rem) 1.25rem clamp(2.5rem, 6vh, 4rem);
+  }
+
+  .rod-not-found__crest {
+    width: 7.5rem;
+    height: 7.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--sl-color-text-accent);
+  }
+
+  .rod-not-found__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rod-not-found__kicker {
+    margin: 0 0 0.5rem;
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sl-color-gray-3);
+  }
+
+  .rod-not-found__title {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--sl-color-white);
+  }
+
+  .rod-not-found__lead {
+    margin: 0 0 2rem;
+    font-size: var(--sl-text-base);
+    line-height: 1.65;
+    color: var(--sl-color-gray-2);
+  }
+
+  .rod-not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .rod-not-found__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 10rem;
+    padding: 0.65rem 1.35rem;
+    border-radius: 0.5rem;
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease,
+      transform 140ms ease;
+  }
+
+  .rod-not-found__btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .rod-not-found__btn:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+
+  .rod-not-found__btn--primary {
+    background-color: var(--sl-color-accent);
+    border: 1px solid var(--sl-color-accent);
+    color: var(--sl-color-black);
+  }
+
+  .rod-not-found__btn--primary:hover {
+    background-color: var(--sl-color-accent-high);
+    border-color: var(--sl-color-accent-high);
+    color: var(--sl-color-black);
+  }
+</style>

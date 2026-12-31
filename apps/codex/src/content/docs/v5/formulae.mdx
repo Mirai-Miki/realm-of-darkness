@@ -4,8 +4,8 @@ description: Directory of V5 Thin-Blood Alchemy formulae.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleTable from "../../../../components/rules/RuleTable.astro";
-import { getV5Rules } from "../../../../lib/rules";
+import RuleTable from "../../../components/rules/RuleTable.astro";
+import { getV5Rules } from "../../../lib/rules";
 
 export const formulae = await getV5Rules(RuleKind.V5Formula);
 

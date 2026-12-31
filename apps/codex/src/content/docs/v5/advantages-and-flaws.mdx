@@ -4,9 +4,9 @@ description: Hub for Vampire 5th Edition merits, flaws, backgrounds, loresheets,
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleBody from "../../../../components/rules/RuleBody.astro";
-import RuleCardGrid from "../../../../components/rules/RuleCardGrid.astro";
-import { getRuleEntry, getV5Rules } from "../../../../lib/rules";
+import RuleBody from "../../../components/rules/RuleBody.astro";
+import RuleCardGrid from "../../../components/rules/RuleCardGrid.astro";
+import { getRuleEntry, getV5Rules } from "../../../lib/rules";
 
 export const overview = await getRuleEntry("v5:advantages-and-flaws");
 export const allMerits = await getV5Rules(RuleKind.V5Merit);
@@ -44,21 +44,21 @@ export const coterieFlawsCount = allFlaws.length - personalFlaws.length;
 
 export const categoryCards = [
   {
-    href: "/5th/v5/merits/",
+    href: "/v5/merits/",
     title: "Merits",
     subtitle: `${personalMerits.length} entries`,
     summary: `Personal, Caitiff, Ghoul, Thin-Blood, and ${backgroundMeritsCount} Background Merits.`,
     monogram: "M",
   },
   {
-    href: "/5th/v5/flaws/",
+    href: "/v5/flaws/",
     title: "Flaws",
     subtitle: `${personalFlaws.length} entries`,
     summary: `Personal, Caitiff, Ghoul, Thin-Blood, and ${backgroundFlawsCount} Background Flaws.`,
     monogram: "F",
   },
   {
-    href: "/5th/v5/backgrounds/",
+    href: "/v5/backgrounds/",
     title: "Backgrounds",
     subtitle: `${backgrounds.length} entries`,
     summary:
@@ -66,7 +66,7 @@ export const categoryCards = [
     monogram: "B",
   },
   {
-    href: "/5th/v5/loresheets/",
+    href: "/v5/loresheets/",
     title: "Loresheets & Bloodlines",
     subtitle: `${loresheets.length} entries`,
     summary:
@@ -74,7 +74,7 @@ export const categoryCards = [
     monogram: "L",
   },
   {
-    href: "/5th/v5/coterie/",
+    href: "/v5/coterie/",
     title: "Coterie & Domain",
     subtitle: `${coterieMeritsCount} merits · ${coterieFlawsCount} flaws`,
     summary:

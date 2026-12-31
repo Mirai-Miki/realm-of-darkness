@@ -57,16 +57,16 @@ export interface CoterieRules {
 
 /** Maps game prefix segments (`v5`, `5th`, `w5`, `h5`, ...) to Codex URL prefixes. */
 const GAME_ROUTE_PREFIX: Readonly<Record<string, string>> = {
-  "5th": "5th/shared",
-  v5: "5th/v5",
-  w5: "5th/w5",
-  h5: "5th/h5",
-  v20: "20th/v20",
-  w20: "20th/w20",
-  m20: "20th/m20",
-  vtr: "cod/vtr",
-  wtf: "cod/wtf",
-  mta: "cod/mta",
+  "5th": "5th",
+  v5: "v5",
+  w5: "w5",
+  h5: "h5",
+  v20: "v20",
+  w20: "w20",
+  m20: "m20",
+  vtr: "vtr",
+  wtf: "wtf",
+  mta: "mta",
 };
 
 /** Maps canonical slug entity segments to pluralized Codex route directories. */
@@ -87,8 +87,8 @@ const ENTITY_ROUTE_SEGMENT: Readonly<Record<string, string>> = {
   background: "backgrounds",
   loresheet: "loresheets",
   "loresheet-tier": "loresheet-tiers",
-  rule: "rules",
-  system: "rules",
+  rule: "",
+  system: "",
 };
 
 /** Human-readable display labels for each supported `RuleKind`. */
@@ -114,23 +114,23 @@ const RULE_KIND_LABELS: Readonly<Record<RuleKind, string>> = {
 
 /** Maps each `RuleKind` to its curated V5 directory hub path. */
 const V5_CATEGORY_HUB_PATHS: Readonly<Record<RuleKind, string>> = {
-  [RuleKind.Wod5Attribute]: "/5th/shared/attributes/",
-  [RuleKind.Wod5Skill]: "/5th/shared/skills/",
-  [RuleKind.V5Clan]: "/5th/v5/clans/",
-  [RuleKind.V5Bane]: "/5th/v5/banes/",
-  [RuleKind.V5Compulsion]: "/5th/v5/compulsions/",
-  [RuleKind.V5Discipline]: "/5th/v5/disciplines/",
-  [RuleKind.V5Power]: "/5th/v5/disciplines/",
-  [RuleKind.V5Ritual]: "/5th/v5/rituals/",
-  [RuleKind.V5Ceremony]: "/5th/v5/ceremonies/",
-  [RuleKind.V5Formula]: "/5th/v5/formulae/",
-  [RuleKind.V5PredatorType]: "/5th/v5/predator-types/",
-  [RuleKind.V5Merit]: "/5th/v5/merits/",
-  [RuleKind.V5Flaw]: "/5th/v5/flaws/",
-  [RuleKind.V5Background]: "/5th/v5/backgrounds/",
-  [RuleKind.V5Loresheet]: "/5th/v5/loresheets/",
-  [RuleKind.V5LoresheetTier]: "/5th/v5/loresheets/",
-  [RuleKind.RuleSystem]: "/5th/v5/rules/",
+  [RuleKind.Wod5Attribute]: "/5th/attributes/",
+  [RuleKind.Wod5Skill]: "/5th/skills/",
+  [RuleKind.V5Clan]: "/v5/clans/",
+  [RuleKind.V5Bane]: "/v5/banes/",
+  [RuleKind.V5Compulsion]: "/v5/compulsions/",
+  [RuleKind.V5Discipline]: "/v5/disciplines/",
+  [RuleKind.V5Power]: "/v5/disciplines/",
+  [RuleKind.V5Ritual]: "/v5/rituals/",
+  [RuleKind.V5Ceremony]: "/v5/ceremonies/",
+  [RuleKind.V5Formula]: "/v5/formulae/",
+  [RuleKind.V5PredatorType]: "/v5/predator-types/",
+  [RuleKind.V5Merit]: "/v5/merits/",
+  [RuleKind.V5Flaw]: "/v5/flaws/",
+  [RuleKind.V5Background]: "/v5/backgrounds/",
+  [RuleKind.V5Loresheet]: "/v5/loresheets/",
+  [RuleKind.V5LoresheetTier]: "/v5/loresheets/",
+  [RuleKind.RuleSystem]: "/v5/rules/",
 };
 
 /**
@@ -178,39 +178,43 @@ export { shiftMarkdownHeadings };
 export function ruleSlugToPath(slug: RuleSlug): string {
   const parts = slug.split(":");
   const game = parts[0] ?? "v5";
-  const gamePrefix = GAME_ROUTE_PREFIX[game] ?? `5th/${game}`;
+  const gamePrefix = GAME_ROUTE_PREFIX[game] ?? game;
   // 2-segment category overview slugs map directly to their Starlight hub page.
   if (parts.length === 2) {
     return `/${gamePrefix}/${parts[1]}/`;
   }
-  const entity = parts[1] ?? "rules";
+  const entity = parts[1] ?? "rule";
   const rest = parts.slice(2);
   const entitySegment = ENTITY_ROUTE_SEGMENT[entity] ?? `${entity}s`;
+  // System rules omit the redundant `/rules/` segment (e.g. `v5:rule:ghouls` -> `/v5/ghouls/`).
+  if (!entitySegment) {
+    return `/${gamePrefix}/${rest.join("/")}/`;
+  }
   return `/${gamePrefix}/${entitySegment}/${rest.join("/")}/`;
 }
 
 /**
- * Maps a V5 `RuleSlug` to the catch-all param for `src/pages/5th/v5/[...slug].astro`.
+ * Maps a V5 `RuleSlug` to the catch-all param for `src/pages/v5/[...slug].astro`.
  *
  * @param slug - Canonical V5 rule slug (must start with `v5:`)
  * @returns Relative route param without leading or trailing slashes
  */
 export function ruleSlugToV5RouteParam(slug: RuleSlug): string {
   return ruleSlugToPath(slug)
-    .replace(/^\/5th\/v5\//, "")
+    .replace(/^\/v5\//, "")
     .replace(/\/$/, "");
 }
 
 /**
  * Maps a 5th-edition shared `RuleSlug` to the catch-all param for
- * `src/pages/5th/shared/[...slug].astro`.
+ * `src/pages/5th/[...slug].astro`.
  *
  * @param slug - Canonical 5th-edition shared rule slug (must start with `5th:`)
  * @returns Relative route param without leading or trailing slashes
  */
 export function ruleSlugTo5thSharedRouteParam(slug: RuleSlug): string {
   return ruleSlugToPath(slug)
-    .replace(/^\/5th\/shared\//, "")
+    .replace(/^\/5th\//, "")
     .replace(/\/$/, "");
 }
 

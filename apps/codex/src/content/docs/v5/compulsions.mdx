@@ -4,10 +4,23 @@ description: Expandable directory of universal and clan-specific V5 compulsions.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
-import { getV5Rules } from "../../../../lib/rules";
+import RuleAccordionList from "../../../components/rules/RuleAccordionList.astro";
+import { getV5Rules } from "../../../lib/rules";
 
+export const clans = await getV5Rules(RuleKind.V5Clan);
 export const compulsions = await getV5Rules(RuleKind.V5Compulsion);
+export const clanByCompulsion = new Map(
+  clans
+    .filter(
+      (entry) =>
+        entry.definition.kind === RuleKind.V5Clan &&
+        entry.definition.mechanics.compulsion
+    )
+    .map((entry) => [
+      entry.definition.mechanics.compulsion,
+      entry.definition.name,
+    ])
+);
 export const universalCompulsions = compulsions.filter(
   (entry) =>
     entry.definition.kind === RuleKind.V5Compulsion &&
@@ -18,6 +31,10 @@ export const clanCompulsions = compulsions.filter(
     entry.definition.kind === RuleKind.V5Compulsion &&
     entry.definition.mechanics.scope !== "universal"
 );
+export const getClanChip = (entry) => {
+  const clanName = clanByCompulsion.get(entry.definition.slug);
+  return clanName ? [clanName] : [];
+};
 
 Compulsions seize control of a vampire's instincts after a Bestial Failure.
 
@@ -34,5 +51,6 @@ Compulsions seize control of a vampire's instincts after a Bestial Failure.
 <RuleAccordionList
   entries={clanCompulsions}
   showPageLink={false}
+  getChips={getClanChip}
   emptyMessage="No clan V5 compulsions have been compiled yet."
 />

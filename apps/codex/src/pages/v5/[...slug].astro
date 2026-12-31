@@ -1,15 +1,15 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import type { RuleDefinitionEntry } from "@realm/common";
-import AtomicRuleView from "../../../components/rules/AtomicRuleView.astro";
-import ClanView from "../../../components/rules/ClanView.astro";
-import DisciplineView from "../../../components/rules/DisciplineView.astro";
-import LoresheetView from "../../../components/rules/LoresheetView.astro";
-import { extractMarkdownHeadings, type MarkdownHeading } from "../../../lib/markdown";
+import AtomicRuleView from "../../components/rules/AtomicRuleView.astro";
+import ClanView from "../../components/rules/ClanView.astro";
+import DisciplineView from "../../components/rules/DisciplineView.astro";
+import LoresheetView from "../../components/rules/LoresheetView.astro";
+import { extractMarkdownHeadings, type MarkdownHeading } from "../../lib/markdown";
 import {
   getV5Rules,
   ruleSlugToV5RouteParam,
-} from "../../../lib/rules";
+} from "../../lib/rules";
 
 export async function getStaticPaths() {
   // 2-segment category overviews are rendered by their dedicated Starlight index pages.
@@ -30,29 +30,39 @@ const { entry } = Astro.props;
 const { definition, bodyMarkdown } = entry;
 
 // Build TOC headings combining the rendered Markdown body and appended view sections.
-const headings: MarkdownHeading[] = [...extractMarkdownHeadings(bodyMarkdown)];
-if (definition.kind === "v5:clan") {
-  if (definition.mechanics.primaryBane) {
-    headings.push({ depth: 2, slug: "clan-bane", text: "Clan Bane" });
-  }
-  if (definition.mechanics.variantBanes.length > 0) {
-    headings.push({ depth: 2, slug: "alternate-banes", text: "Alternate Banes" });
-  }
-  if (definition.mechanics.compulsion) {
-    headings.push({ depth: 2, slug: "clan-compulsion", text: "Clan Compulsion" });
-  }
-  if (definition.mechanics.disciplines.length > 0) {
-    headings.push({
-      depth: 2,
-      slug: "discipline-cards",
-      text: "In-Clan Disciplines",
-    });
-  }
-} else if (definition.kind === "v5:discipline") {
+const headings: MarkdownHeading[] =
+  definition.kind === "v5:clan"
+    ? [
+        { depth: 2, slug: "overview", text: "Overview" },
+        ...(definition.mechanics.disciplines.length > 0
+          ? [
+              {
+                depth: 2,
+                slug: "in-clan-disciplines",
+                text: "In-Clan Disciplines",
+              },
+            ]
+          : []),
+        ...(bodyMarkdown.includes("## Lineage Traits")
+          ? [{ depth: 2, slug: "lineage-traits", text: "Lineage Traits" }]
+          : []),
+        ...(definition.mechanics.primaryBane ||
+        definition.mechanics.variantBanes.length > 0
+          ? [{ depth: 2, slug: "banes", text: "Banes" }]
+          : []),
+        ...(definition.mechanics.compulsion
+          ? [{ depth: 2, slug: "clan-compulsion", text: "Clan Compulsion" }]
+          : []),
+        ...(bodyMarkdown.includes("## Sources")
+          ? [{ depth: 2, slug: "sources", text: "Sources" }]
+          : []),
+      ]
+    : [...extractMarkdownHeadings(bodyMarkdown)];
+if (definition.kind === "v5:discipline") {
   headings.push({ depth: 2, slug: "powers", text: "Powers" });
 } else if (definition.kind === "v5:loresheet") {
   headings.push({ depth: 2, slug: "loresheet-tiers", text: "Loresheet Tiers" });
-} else {
+} else if (definition.kind !== "v5:clan") {
   if (definition.errata && definition.errata.length > 0) {
     headings.push({ depth: 2, slug: "errata", text: "Errata & Revisions" });
   }

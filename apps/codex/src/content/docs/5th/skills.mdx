@@ -4,9 +4,9 @@ description: Shared 5th Edition Physical, Social, and Mental skills.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
-import RuleBody from "../../../../components/rules/RuleBody.astro";
-import { get5thSharedRules, getRuleEntry } from "../../../../lib/rules";
+import RuleAccordionList from "../../../components/rules/RuleAccordionList.astro";
+import RuleBody from "../../../components/rules/RuleBody.astro";
+import { get5thSharedRules, getRuleEntry } from "../../../lib/rules";
 
 export const overview = await getRuleEntry("5th:skills");
 export const skills = await get5thSharedRules(RuleKind.Wod5Skill);

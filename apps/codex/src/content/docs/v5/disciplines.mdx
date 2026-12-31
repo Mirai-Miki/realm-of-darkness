@@ -4,10 +4,10 @@ description: "Vampire: The Masquerade 5th Edition disciplines, powers, rituals, 
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleAccordionList from "../../../../components/rules/RuleAccordionList.astro";
-import RuleBody from "../../../../components/rules/RuleBody.astro";
-import RuleCardGrid from "../../../../components/rules/RuleCardGrid.astro";
-import { formatLabel, getRuleEntry, getV5Rules } from "../../../../lib/rules";
+import RuleAccordionList from "../../../components/rules/RuleAccordionList.astro";
+import RuleBody from "../../../components/rules/RuleBody.astro";
+import RuleCardGrid from "../../../components/rules/RuleCardGrid.astro";
+import { formatLabel, getRuleEntry, getV5Rules } from "../../../lib/rules";
 
 export const overview = await getRuleEntry("v5:disciplines");
 export const disciplines = await getV5Rules(RuleKind.V5Discipline);
