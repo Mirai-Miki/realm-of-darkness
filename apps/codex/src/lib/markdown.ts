@@ -26,7 +26,15 @@ export interface RenderMarkdownOptions {
    * emits a literal `rule:` href.
    */
   resolveRuleHref?: (slug: string) => string | undefined;
+  /**
+   * Optional override returning HTML for a dot-rating marker (e.g. to swap
+   * Unicode dots for inline SVGs or images without editing any `.mdx` files).
+   */
+  renderDotMarker?: (dots: number) => string;
 }
+
+/** Matches a `<RatingList />` row emitted with `linkFormat: "rule-uri"`. */
+const RATING_ITEM_REGEX = /^\[([^\]]+)\]\(dots:(\d+)\)\s+([\s\S]+)$/;
 
 /** Parsed list marker metadata for a single Markdown line. */
 interface ListMarker {
@@ -292,6 +300,9 @@ function parseListBlock(
 
   const { indent: baseIndent, type: listType, start } = first;
   const items: string[] = [];
+  const rawRatingRows: Array<{ dots: number; marker: string; text: string }> =
+    [];
+  let allRatings = listType === "ul";
   let i = startIndex;
 
   while (i < lines.length) {
@@ -327,10 +338,47 @@ function parseListBlock(
         i += 1;
       } else break;
     }
+    if (allRatings && continuations.length === 0) {
+      const ratingMatch = RATING_ITEM_REGEX.exec(marker.content);
+      if (ratingMatch) {
+        rawRatingRows.push({
+          marker: ratingMatch[1],
+          dots: Number.parseInt(ratingMatch[2], 10),
+          text: ratingMatch[3],
+        });
+      } else {
+        allRatings = false;
+      }
+    } else {
+      allRatings = false;
+    }
     items.push(renderListItem(marker.content, continuations, options));
   }
 
   const startAttr = listType === "ol" && start !== 1 ? ` start="${start}"` : "";
+
+  // Render pure `<RatingList />` blocks as a bulletless right-aligned grid list.
+  if (
+    allRatings &&
+    rawRatingRows.length > 0 &&
+    rawRatingRows.length === items.length
+  ) {
+    const rowsHtml = rawRatingRows
+      .map((row) => {
+        const ariaLabel = row.dots === 1 ? "1 dot" : `${row.dots} dots`;
+        const markerHtml = options?.renderDotMarker
+          ? options.renderDotMarker(row.dots)
+          : escapeHtml(row.marker);
+        const textHtml = renderInline(row.text, options);
+        return `<li class="rod-rating-list__item"><span class="rod-rating-list__dots" data-dots="${row.dots}" aria-label="${ariaLabel}">${markerHtml}</span><span class="rod-rating-list__text">${textHtml}</span></li>`;
+      })
+      .join("");
+    return {
+      html: `<ul class="rod-rating-list not-content">${rowsHtml}</ul>`,
+      nextIndex: i,
+    };
+  }
+
   return {
     html: `<${listType}${startAttr}>${items.join("")}</${listType}>`,
     nextIndex: i,

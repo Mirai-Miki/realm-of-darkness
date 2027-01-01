@@ -575,6 +575,7 @@ Verify exact mechanics, bonus dice, and original wording from `Core Book.pdf` pr
 1. **Global Codex UX Defaults (`apps/codex/astro.config.mjs`):**
    - `tableOfContents: false` and `pagination: false` globally (opt-in per page only for rare long reference articles).
    - **Zero frontmatter stat boxes (`rod-meta-grid`), zero raw tag pills (`rod-tag-row`), and zero `Related Entries` footer card grids** on any Codex or rule detail page.
+   - **`## Sources` always last:** Every `.mdx` rule file and every Codex hub, index, or entity page must render `## Sources` as its final section/header (splitting trailing `## Sources` below `<RuleCardGrid />` or `<RuleAccordionList />` when composing index pages).
    - All `[Label](rule:<slug>)` URIs resolved to real canonical links at render time (`0` leaked `href="rule:"` links or sentinel tokens in built HTML).
 2. **Flattened Codex Sidebar & Standard Top-Level Game Information Architecture (`apps/codex/src/lib/sidebar.mjs`):**
    - **No giant dropdowns for large collections:** `Clans`, `Attributes`, `Skills`, `Predator Types`, `Disciplines`, `Merits`, `Flaws`, `Backgrounds`, `Loresheets`, and `Coterie` are **single sidebar links** rather than sprawling dropdown menus.

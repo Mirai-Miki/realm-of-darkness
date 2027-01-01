@@ -12,6 +12,7 @@ export default defineConfig({
       title: "Realm of Darkness Codex",
       description:
         "Unofficial fan-created Tabletop RPG reference codex powered by validated rules from @realm/content.",
+      customCss: ["./src/styles/custom.css"],
       tableOfContents: false,
       pagination: false,
       components: {

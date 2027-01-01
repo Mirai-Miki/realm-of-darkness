@@ -1,0 +1,78 @@
+---
+import type { RuleDefinitionEntry } from "@realm/common";
+import RuleAccordionList from "./RuleAccordionList.astro";
+
+/** A single titled column inside a multi-column accordion grid. */
+export interface CategoryAccordionColumn {
+  /** Column heading (e.g. `"Physical"`, `"Social"`, `"Mental"`). */
+  title: string;
+  /** Entries rendered as expandable dropdowns inside this column. */
+  entries: RuleDefinitionEntry[];
+  /** Fallback text when the column has no compiled entries. */
+  emptyMessage?: string;
+}
+
+/** Props for rendering side-by-side category columns of expandable rule items. */
+interface Props {
+  /** Ordered category columns to render side by side on wide screens. */
+  columns: CategoryAccordionColumn[];
+  /** Whether to show standalone page links inside each expanded item. */
+  showPageLink?: boolean;
+  /** Whether to show the one-line summary inside each collapsed header. */
+  showSummary?: boolean;
+}
+
+const {
+  columns,
+  showPageLink = false,
+  showSummary = false,
+} = Astro.props;
+---
+
+<div class="rod-category-grid not-content">
+  {
+    columns.map((column) => (
+      <section class="rod-category-grid__col">
+        <h3 class="rod-category-grid__heading">{column.title}</h3>
+        <RuleAccordionList
+          entries={column.entries}
+          showPageLink={showPageLink}
+          showSummary={showSummary}
+          emptyMessage={column.emptyMessage}
+        />
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .rod-category-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin: 0.9rem 0 1.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .rod-category-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+
+  .rod-category-grid__col {
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .rod-category-grid__heading {
+    margin: 0 0 0.65rem;
+    font-size: var(--sl-text-lg);
+    color: var(--sl-color-white);
+  }
+
+  .rod-category-grid__col :global(.rod-accordion-list) {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+</style>

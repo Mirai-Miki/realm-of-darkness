@@ -1,0 +1,35 @@
+/* Widen the main reading column on desktop without stretching full viewport width. */
+:root {
+  --sl-content-width: 68rem;
+}
+
+/* Shared right-aligned dot rating list rendered from <RatingList />. */
+.rod-rating-list {
+  list-style: none;
+  margin: 0.75rem 0 1.25rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 0.85rem;
+  row-gap: 0.55rem;
+  align-items: baseline;
+}
+
+.rod-rating-list__item {
+  display: contents;
+}
+
+.rod-rating-list__dots {
+  text-align: right;
+  white-space: nowrap;
+  font-size: 1.25em;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  color: var(--sl-color-text-accent);
+  min-width: 4.5rem;
+  user-select: none;
+}
+
+.rod-rating-list__text {
+  min-width: 0;
+}

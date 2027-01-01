@@ -4,49 +4,49 @@ description: Shared 5th Edition Physical, Social, and Mental attributes.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleAccordionList from "../../../components/rules/RuleAccordionList.astro";
+import CategoryAccordionGrid from "../../../components/rules/CategoryAccordionGrid.astro";
 import RuleBody from "../../../components/rules/RuleBody.astro";
 import { get5thSharedRules, getRuleEntry } from "../../../lib/rules";
 
 export const overview = await getRuleEntry("5th:attributes");
 export const attributes = await get5thSharedRules(RuleKind.Wod5Attribute);
-
 export const byCategory = (category) =>
   attributes.filter(
     (entry) =>
       entry.definition.kind === RuleKind.Wod5Attribute &&
       entry.definition.mechanics.category === category
   );
+export const categoryColumns = [
+  {
+    title: "Physical",
+    entries: byCategory("physical"),
+    emptyMessage: "No Physical attributes have been compiled yet.",
+  },
+  {
+    title: "Social",
+    entries: byCategory("social"),
+    emptyMessage: "No Social attributes have been compiled yet.",
+  },
+  {
+    title: "Mental",
+    entries: byCategory("mental"),
+    emptyMessage: "No Mental attributes have been compiled yet.",
+  },
+];
+export const overviewBody = overview?.bodyMarkdown ?? "";
+export const categoriesStart = overviewBody.indexOf("\n## Categories");
+export const dotScaleStart = overviewBody.indexOf("\n## Dot Scale");
+export const beforeCategories =
+  categoriesStart === -1
+    ? overviewBody
+    : overviewBody.slice(0, categoriesStart);
+export const afterCategories =
+  dotScaleStart === -1 ? "" : overviewBody.slice(dotScaleStart).trim();
 
-export const physicalAttributes = byCategory("physical");
-export const socialAttributes = byCategory("social");
-export const mentalAttributes = byCategory("mental");
+{beforeCategories && <RuleBody markdown={beforeCategories} />}
 
-{overview && <RuleBody markdown={overview.bodyMarkdown} />}
+## Categories
 
-## Physical ({physicalAttributes.length})
+<CategoryAccordionGrid columns={categoryColumns} />
 
-<RuleAccordionList
-  entries={physicalAttributes}
-  showPageLink={false}
-  showSummary={false}
-  emptyMessage="No Physical attributes have been compiled yet."
-/>
-
-## Social ({socialAttributes.length})
-
-<RuleAccordionList
-  entries={socialAttributes}
-  showPageLink={false}
-  showSummary={false}
-  emptyMessage="No Social attributes have been compiled yet."
-/>
-
-## Mental ({mentalAttributes.length})
-
-<RuleAccordionList
-  entries={mentalAttributes}
-  showPageLink={false}
-  showSummary={false}
-  emptyMessage="No Mental attributes have been compiled yet."
-/>
+{afterCategories && <RuleBody markdown={afterCategories} />}

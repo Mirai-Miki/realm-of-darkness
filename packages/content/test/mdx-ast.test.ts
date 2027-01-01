@@ -44,12 +44,13 @@ const SAMPLE_FRONTMATTER: Record<string, unknown> = {
 };
 
 describe("MDX AST Validator & Deterministic Renderer (@realm/content)", () => {
-  it("exposes exactly the 6 whitelisted pure formatting tags", () => {
+  it("exposes exactly the 7 whitelisted pure formatting tags", () => {
     expect(Array.from(ALLOWED_MDX_TAGS).sort()).toEqual([
       "Callout",
       "CostDisplay",
       "DicePool",
       "Plural",
+      "RatingList",
       "RuleLink",
       "SourceList",
     ]);
@@ -207,6 +208,101 @@ Applies for {frontmatter.mechanics.duration.label}.
           "non-string-label.mdx"
         )
       ).toThrow(/Invalid 'label' attribute on <RuleLink>/i);
+    });
+  });
+
+  describe("<RatingList /> validation and formatting", () => {
+    const ratingMdx = [
+      "## Ratings",
+      "",
+      "<RatingList ratings={frontmatter.mechanics.ratings} />",
+    ].join("\n");
+
+    const ratingFrontmatter: Record<string, unknown> = {
+      ...SAMPLE_FRONTMATTER,
+      mechanics: {
+        ratings: [
+          { dots: 0, description: "Untrained." },
+          { dots: 1, description: "Basic familiarity." },
+          { dots: 3, description: "Proficient." },
+        ],
+      },
+    };
+
+    it('renders `[•](dots:N)` rows when linkFormat is "rule-uri"', () => {
+      const summary = validateMdxAst(
+        ratingMdx,
+        ratingFrontmatter,
+        "ratings.mdx"
+      );
+      expect(summary.usedTags).toEqual(["RatingList"]);
+
+      const out = renderMdxToMarkdown(
+        ratingMdx,
+        ratingFrontmatter,
+        "ratings.mdx",
+        { linkFormat: "rule-uri" }
+      );
+      expect(out).toBe(
+        [
+          "## Ratings",
+          "",
+          "- [0](dots:0) Untrained.",
+          "- [•](dots:1) Basic familiarity.",
+          "- [•••](dots:3) Proficient.",
+        ].join("\n")
+      );
+    });
+
+    it("renders readable plain Markdown by default", () => {
+      const out = renderMdxToMarkdown(
+        ratingMdx,
+        ratingFrontmatter,
+        "ratings.mdx"
+      );
+      expect(out).toBe(
+        [
+          "## Ratings",
+          "",
+          "- **0** — Untrained.",
+          "- **•** — Basic familiarity.",
+          "- **•••** — Proficient.",
+        ].join("\n")
+      );
+    });
+
+    it("rejects empty arrays, out-of-range dots, missing descriptions, and extra attributes", () => {
+      expect(() =>
+        validateMdxAst(
+          ratingMdx,
+          { mechanics: { ratings: [] } },
+          "empty-ratings.mdx"
+        )
+      ).toThrow(/Invalid 'ratings' attribute on <RatingList>/i);
+
+      expect(() =>
+        validateMdxAst(
+          ratingMdx,
+          { mechanics: { ratings: [{ dots: -1, description: "Bad." }] } },
+          "neg-dots.mdx"
+        )
+      ).toThrow(/Invalid 'ratings' attribute on <RatingList>/i);
+
+      expect(() =>
+        validateMdxAst(
+          ratingMdx,
+          { mechanics: { ratings: [{ dots: 1, description: "" }] } },
+          "empty-desc.mdx"
+        )
+      ).toThrow(/Invalid 'ratings' attribute on <RatingList>/i);
+
+      expect(() =>
+        validateMdxAst(
+          '## Ratings\n\n<RatingList ratings={frontmatter.mechanics.ratings} extra="nope" />\n',
+          ratingFrontmatter,
+          "extra-attr.mdx"
+        )
+      ).toThrow(/Unknown attribute 'extra' on <RatingList>/i);
     });
   });
 

@@ -105,8 +105,9 @@ These rules apply to **every AI agent and contributor** working anywhere inside 
    - **Consumer-agnostic URI emission:** `renderMdxToMarkdown` supports `linkFormat: "rule-uri"` (emits `[Label](rule:<slug>)`, used by `StaticRuleDefinitionProvider` so Codex/Web resolve `rule:` URIs to real links) and `linkFormat: "bold"` (default fallback rendering `**Label**` for plaintext/Discord consumers).
    - **Density rule:** Link the **first mention** when a rule is repeated closely; **re-link** after a long gap or in a later section/paragraph. Never wrap `<RuleLink />` in backticks or bold markers (`**...**`), never self-link, and never link headings or `## Sources`.
    - **No `Related Entries` footers:** Link related rules inline in prose via `<RuleLink slug="..." label="..." />` (or inline child entries directly on parent pages).
-5. **Heading discipline.**
+5. **Heading discipline & `## Sources` always last.**
    - Zero `# Title` H1 headings in `.mdx` bodies. Bodies begin at `##` (e.g., `## Overview`, `## System`, `## Sources`). Consumers control page `<h1>` titles and any heading-level shifting when inlining child entries.
+   - **`## Sources` MUST ALWAYS be the last header/section** in every `.mdx` rule file and every consumer hub, index, or entity page (e.g., split trailing `## Sources` below rendered card grids or accordion lists so citations never appear mid-page).
 
 ---
 

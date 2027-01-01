@@ -32,6 +32,7 @@ export const ALLOWED_MDX_TAGS = new Set<string>([
   "RuleLink",
   "SourceList",
   "Callout",
+  "RatingList",
 ]);
 
 /** Allowed callout types for `<Callout>`. */
@@ -42,6 +43,18 @@ const SourcesListSchema = z.array(SourceCitationSchema).min(1);
 
 /** Schema for optional `<SourceList errata={...} />`. */
 const ErrataListSchema = z.array(ErrataNoteSchema);
+
+/** Schema for a single dot-rating row inside `<RatingList ratings={...} />`. */
+const RatingEntrySchema = z.object({
+  dots: z.number().int().min(0).max(10),
+  description: z.string().min(1),
+});
+
+/** Schema for `<RatingList ratings={...} />`. */
+const RatingListSchema = z.array(RatingEntrySchema).min(1);
+
+/** Inferred dot-rating entry shape used by `formatRatingList`. */
+type RatingEntry = z.infer<typeof RatingEntrySchema>;
 
 /** Options controlling deterministic rendering of pure MDX tags to Markdown. */
 export interface RenderMdxOptions {
@@ -168,6 +181,25 @@ function formatSourceList(
   }
 
   return lines.join("\n");
+}
+
+/**
+ * Formats a validated `ratings` array into deterministic Markdown rows.
+ * Uses `[•](dots:N)` for link-aware renderers (`linkFormat: "rule-uri"`) and
+ * readable plain Markdown (`- **•** — ...`) otherwise.
+ */
+function formatRatingList(
+  ratings: readonly RatingEntry[],
+  linkFormat: RenderMdxOptions["linkFormat"]
+): string {
+  return ratings
+    .map((entry) => {
+      const marker = entry.dots === 0 ? "0" : "•".repeat(entry.dots);
+      return linkFormat === "rule-uri"
+        ? `- [${marker}](dots:${entry.dots}) ${entry.description}`
+        : `- **${marker}** — ${entry.description}`;
+    })
+    .join("\n");
 }
 
 /**
@@ -322,6 +354,18 @@ export function validateAndRenderMdxTag(
       validatedErrata = parsedErrata.data;
     }
     return formatSourceList(parsedSources.data, validatedErrata);
+  }
+
+  if (tagName === "RatingList") {
+    assertAllowedAttrs(attrs, ["ratings"], tagName, sourceName);
+    const parsedRatings = RatingListSchema.safeParse(attrs.get("ratings"));
+    if (!parsedRatings.success) {
+      throw new RealmError(
+        `Invalid 'ratings' attribute on <RatingList> in ${sourceName}`,
+        { fields: { file: sourceName, error: parsedRatings.error.message } }
+      );
+    }
+    return formatRatingList(parsedRatings.data, options.linkFormat);
   }
 
   assertAllowedAttrs(attrs, ["type", "title"], tagName, sourceName);

@@ -10,8 +10,15 @@ import { getRuleEntry, getV5Rules } from "../../../lib/rules";
 
 export const overview = await getRuleEntry("v5:predator-types");
 export const predatorTypes = await getV5Rules(RuleKind.V5PredatorType);
+export const sourcesMarker = "\n## Sources";
+export const overviewBody = overview?.bodyMarkdown ?? "";
+export const sourcesIndex = overviewBody.indexOf(sourcesMarker);
+export const overviewMain =
+  sourcesIndex === -1 ? overviewBody : overviewBody.slice(0, sourcesIndex);
+export const overviewSources =
+  sourcesIndex === -1 ? "" : overviewBody.slice(sourcesIndex).trim();
 
-{overview && <RuleBody markdown={overview.bodyMarkdown} />}
+{overviewMain && <RuleBody markdown={overviewMain} />}
 
 ## Predator Types ({predatorTypes.length})
 
@@ -20,3 +27,5 @@ export const predatorTypes = await getV5Rules(RuleKind.V5PredatorType);
   showPageLink={false}
   emptyMessage="No V5 predator types have been compiled yet."
 />
+
+{overviewSources && <RuleBody markdown={overviewSources} />}
