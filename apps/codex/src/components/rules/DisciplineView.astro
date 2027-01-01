@@ -1,8 +1,13 @@
 ---
-import type { RuleDefinitionEntry } from "@realm/common";
-import { formatDots, getV5PowersByDiscipline } from "../../lib/rules";
+import { RuleKind, type RuleDefinitionEntry } from "@realm/common";
+import {
+  formatDots,
+  getV5PowersByDiscipline,
+  getV5Rules,
+} from "../../lib/rules";
 import RuleAccordionList from "./RuleAccordionList.astro";
 import RuleBody from "./RuleBody.astro";
+import RuleCardGrid, { type RuleCardItem } from "./RuleCardGrid.astro";
 
 /**
  * Props for rendering a V5 Discipline page with metadata and grouped Level 1–5 powers.
@@ -20,6 +25,14 @@ if (entry.definition.kind !== "v5:discipline") {
 }
 
 const { definition, bodyMarkdown } = entry;
+const sourcesIndex = bodyMarkdown.indexOf("\n## Sources");
+const bodyMain =
+  sourcesIndex >= 0
+    ? bodyMarkdown.slice(0, sourcesIndex).trimEnd()
+    : bodyMarkdown;
+const bodySources =
+  sourcesIndex >= 0 ? bodyMarkdown.slice(sourcesIndex + 1).trimStart() : "";
+
 const powers = await getV5PowersByDiscipline(definition.slug);
 
 const levels = [1, 2, 3, 4, 5].map((level) => ({
@@ -31,12 +44,60 @@ const levels = [1, 2, 3, 4, 5].map((level) => ({
   ),
 }));
 const populatedLevels = levels.filter((group) => group.powers.length > 0);
+
+interface SpecialMagicSection {
+  heading: string;
+  id: string;
+  card: RuleCardItem;
+}
+
+const specialMagicSection: SpecialMagicSection | undefined =
+  definition.slug === "v5:discipline:blood-sorcery"
+    ? {
+        heading: "Rituals",
+        id: "rituals",
+        card: {
+          href: "/v5/rituals/",
+          title: "Blood Sorcery Rituals",
+          subtitle: `${(await getV5Rules(RuleKind.V5Ritual)).length} Rituals`,
+          monogram: "RI",
+          summary:
+            "Prepared Blood Sorcery rites requiring time, ingredients, and deliberate casting.",
+        },
+      }
+    : definition.slug === "v5:discipline:oblivion"
+      ? {
+          heading: "Ceremonies",
+          id: "ceremonies",
+          card: {
+            href: "/v5/ceremonies/",
+            title: "Oblivion Ceremonies",
+            subtitle: `${(await getV5Rules(RuleKind.V5Ceremony)).length} Ceremonies`,
+            monogram: "CE",
+            summary:
+              "Structured Oblivion rites requiring prerequisite powers, Stains, and ingredients.",
+          },
+        }
+      : definition.slug === "v5:discipline:thin-blood-alchemy"
+        ? {
+            heading: "Formulae",
+            id: "formulae",
+            card: {
+              href: "/v5/formulae/",
+              title: "Thin-Blood Alchemy Formulae",
+              subtitle: `${(await getV5Rules(RuleKind.V5Formula)).length} Formulae`,
+              monogram: "FO",
+              summary:
+                "Distilled Thin-Blood mixtures producing temporary effects or counterfeited powers.",
+            },
+          }
+        : undefined;
 ---
 
 <div class="rod-discipline-view">
   <p class="rod-lead">{definition.summary}</p>
 
-  <RuleBody markdown={bodyMarkdown} />
+  <RuleBody markdown={bodyMain} />
 
   <section class="rod-powers-section">
     <h2 id="powers">Powers</h2>
@@ -61,6 +122,20 @@ const populatedLevels = levels.filter((group) => group.powers.length > 0);
       )
     }
   </section>
+
+  {
+    specialMagicSection && (
+      <section class="rod-powers-section">
+        <h2 id={specialMagicSection.id}>{specialMagicSection.heading}</h2>
+        <RuleCardGrid
+          cards={[specialMagicSection.card]}
+          showPlaceholder={true}
+        />
+      </section>
+    )
+  }
+
+  {bodySources && <RuleBody markdown={bodySources} />}
 </div>
 
 <style>

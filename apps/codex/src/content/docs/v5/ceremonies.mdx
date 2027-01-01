@@ -4,15 +4,41 @@ description: Directory of V5 Oblivion ceremonies.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleTable from "../../../components/rules/RuleTable.astro";
-import { getV5Rules } from "../../../lib/rules";
+import RuleAccordionList from "../../../components/rules/RuleAccordionList.astro";
+import { formatDots, getV5Rules } from "../../../lib/rules";
 
 export const ceremonies = await getV5Rules(RuleKind.V5Ceremony);
+export const populatedLevels = [1, 2, 3, 4, 5]
+  .map((level) => ({
+    level,
+    entries: ceremonies.filter(
+      (entry) =>
+        entry.definition.kind === RuleKind.V5Ceremony &&
+        entry.definition.mechanics.level === level
+    ),
+  }))
+  .filter((group) => group.entries.length > 0);
 
-Ceremonies channel Oblivion through structured rites requiring prerequisite powers and ingredients.
+Ceremonies channel [Oblivion](/v5/disciplines/oblivion/) through structured rites requiring prerequisite powers, Stains, and ingredients.
 
-<RuleTable
-  entries={ceremonies}
-  metaLabel="Level"
-  emptyMessage="No V5 ceremonies have been compiled yet — upcoming content waves will populate this directory automatically."
+## Ceremonies ({ceremonies.length})
+
+{
+populatedLevels.length === 0 ? (
+<p>No V5 ceremonies have been compiled yet.</p>
+) : (
+populatedLevels.map((group) => (
+<section>
+<h3 id={`level-${group.level}`}>
+Level {group.level} ({formatDots(group.level)})
+</h3>
+<RuleAccordionList
+entries={group.entries}
+showPageLink={false}
+openByDefault={populatedLevels.length <= 2}
+headingOffset={2}
 />
+</section>
+))
+)
+}

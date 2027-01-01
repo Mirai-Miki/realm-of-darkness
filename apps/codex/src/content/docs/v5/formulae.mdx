@@ -4,15 +4,41 @@ description: Directory of V5 Thin-Blood Alchemy formulae.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleTable from "../../../components/rules/RuleTable.astro";
-import { getV5Rules } from "../../../lib/rules";
+import RuleAccordionList from "../../../components/rules/RuleAccordionList.astro";
+import { formatDots, getV5Rules } from "../../../lib/rules";
 
 export const formulae = await getV5Rules(RuleKind.V5Formula);
+export const populatedLevels = [1, 2, 3, 4, 5]
+  .map((level) => ({
+    level,
+    entries: formulae.filter(
+      (entry) =>
+        entry.definition.kind === RuleKind.V5Formula &&
+        entry.definition.mechanics.level === level
+    ),
+  }))
+  .filter((group) => group.entries.length > 0);
 
-Thin-Blood Alchemy formulae distill volatile blood mixtures into temporary effects or counterfeited powers.
+[Thin-Blood Alchemy](/v5/disciplines/thin-blood-alchemy/) formulae distill volatile blood mixtures into temporary effects or counterfeited powers.
 
-<RuleTable
-  entries={formulae}
-  metaLabel="Level"
-  emptyMessage="No V5 formulae have been compiled yet — upcoming content waves will populate this directory automatically."
+## Formulae ({formulae.length})
+
+{
+populatedLevels.length === 0 ? (
+<p>No V5 formulae have been compiled yet.</p>
+) : (
+populatedLevels.map((group) => (
+<section>
+<h3 id={`level-${group.level}`}>
+Level {group.level} ({formatDots(group.level)})
+</h3>
+<RuleAccordionList
+entries={group.entries}
+showPageLink={false}
+openByDefault={populatedLevels.length <= 2}
+headingOffset={2}
 />
+</section>
+))
+)
+}

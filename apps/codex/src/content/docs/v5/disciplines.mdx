@@ -4,7 +4,6 @@ description: "Vampire: The Masquerade 5th Edition disciplines, powers, rituals, 
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleAccordionList from "../../../components/rules/RuleAccordionList.astro";
 import RuleBody from "../../../components/rules/RuleBody.astro";
 import RuleCardGrid from "../../../components/rules/RuleCardGrid.astro";
 import { formatLabel, getRuleEntry, getV5Rules } from "../../../lib/rules";
@@ -15,27 +14,50 @@ export const rituals = await getV5Rules(RuleKind.V5Ritual);
 export const ceremonies = await getV5Rules(RuleKind.V5Ceremony);
 export const formulae = await getV5Rules(RuleKind.V5Formula);
 
-export const groupByLevel = (entries) => {
-  const levels = [1, 2, 3, 4, 5].map((level) => ({
-    level,
-    entries: entries.filter((entry) => {
-      const { kind, mechanics } = entry.definition;
-      return (
-        (kind === RuleKind.V5Ritual ||
-          kind === RuleKind.V5Ceremony ||
-          kind === RuleKind.V5Formula) &&
-        mechanics.level === level
-      );
-    }),
-  }));
-  return levels.filter((group) => group.entries.length > 0);
-};
+export const rawOverview = overview?.bodyMarkdown ?? "";
+export const sourcesIndex = rawOverview.indexOf("\n## Sources");
+export const withoutSources =
+  sourcesIndex >= 0
+    ? rawOverview.slice(0, sourcesIndex).trimEnd()
+    : rawOverview;
+export const overviewSources =
+  sourcesIndex >= 0 ? rawOverview.slice(sourcesIndex + 1).trimStart() : "";
+export const systemIndex = withoutSources.indexOf("\n## System");
+export const overviewIntro =
+  systemIndex >= 0
+    ? withoutSources.slice(0, systemIndex).trimEnd()
+    : withoutSources;
+export const overviewSystem =
+  systemIndex >= 0 ? withoutSources.slice(systemIndex + 1).trimStart() : "";
 
-export const ritualLevels = groupByLevel(rituals);
-export const ceremonyLevels = groupByLevel(ceremonies);
-export const formulaLevels = groupByLevel(formulae);
+export const specialMagicCards = [
+  {
+    href: "/v5/rituals/",
+    title: "Blood Sorcery Rituals",
+    subtitle: `${rituals.length} Rituals`,
+    monogram: "RI",
+    summary:
+      "Prepared Blood Sorcery rites requiring time, ingredients, and deliberate casting.",
+  },
+  {
+    href: "/v5/ceremonies/",
+    title: "Oblivion Ceremonies",
+    subtitle: `${ceremonies.length} Ceremonies`,
+    monogram: "CE",
+    summary:
+      "Structured Oblivion rites requiring prerequisite powers, Stains, and ingredients.",
+  },
+  {
+    href: "/v5/formulae/",
+    title: "Thin-Blood Alchemy Formulae",
+    subtitle: `${formulae.length} Formulae`,
+    monogram: "FO",
+    summary:
+      "Distilled Thin-Blood mixtures producing temporary effects or counterfeited powers.",
+  },
+];
 
-{overview && <RuleBody markdown={overview.bodyMarkdown} />}
+{overviewIntro && <RuleBody markdown={overviewIntro} />}
 
 ## Disciplines ({disciplines.length})
 
@@ -50,38 +72,10 @@ export const formulaLevels = groupByLevel(formulae);
   emptyMessage="No V5 disciplines have been compiled yet."
 />
 
-## Blood Sorcery Rituals ({rituals.length})
+## Blood Magic & Alchemy
 
-Prepared Blood Sorcery rites.
+<RuleCardGrid cards={specialMagicCards} showPlaceholder={true} />
 
-{ritualLevels.map((group) => (
+{overviewSystem && <RuleBody markdown={overviewSystem} />}
 
-  <section>
-    <h3>Level {group.level}</h3>
-    <RuleAccordionList entries={group.entries} showPageLink={false} />
-  </section>
-))}
-
-## Oblivion Ceremonies ({ceremonies.length})
-
-Structured Oblivion rites requiring prerequisite powers and ingredients.
-
-{ceremonyLevels.map((group) => (
-
-  <section>
-    <h3>Level {group.level}</h3>
-    <RuleAccordionList entries={group.entries} showPageLink={false} />
-  </section>
-))}
-
-## Thin-Blood Alchemy Formulae ({formulae.length})
-
-Distilled Thin-Blood mixtures and counterfeited powers.
-
-{formulaLevels.map((group) => (
-
-  <section>
-    <h3>Level {group.level}</h3>
-    <RuleAccordionList entries={group.entries} showPageLink={false} />
-  </section>
-))}
+{overviewSources && <RuleBody markdown={overviewSources} />}

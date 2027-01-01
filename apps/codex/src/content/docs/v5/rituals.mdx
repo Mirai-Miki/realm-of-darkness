@@ -4,15 +4,41 @@ description: Directory of V5 Blood Sorcery rituals.
 ---
 
 import { RuleKind } from "@realm/common";
-import RuleTable from "../../../components/rules/RuleTable.astro";
-import { getV5Rules } from "../../../lib/rules";
+import RuleAccordionList from "../../../components/rules/RuleAccordionList.astro";
+import { formatDots, getV5Rules } from "../../../lib/rules";
 
 export const rituals = await getV5Rules(RuleKind.V5Ritual);
+export const populatedLevels = [1, 2, 3, 4, 5]
+  .map((level) => ({
+    level,
+    entries: rituals.filter(
+      (entry) =>
+        entry.definition.kind === RuleKind.V5Ritual &&
+        entry.definition.mechanics.level === level
+    ),
+  }))
+  .filter((group) => group.entries.length > 0);
 
-Rituals extend Blood Sorcery beyond immediate powers through preparation, ingredients, and deliberate casting.
+Rituals extend [Blood Sorcery](/v5/disciplines/blood-sorcery/) beyond immediate powers through preparation, ingredients, and deliberate casting.
 
-<RuleTable
-  entries={rituals}
-  metaLabel="Level"
-  emptyMessage="No V5 rituals have been compiled yet — upcoming content waves will populate this directory automatically."
+## Rituals ({rituals.length})
+
+{
+populatedLevels.length === 0 ? (
+<p>No V5 rituals have been compiled yet.</p>
+) : (
+populatedLevels.map((group) => (
+<section>
+<h3 id={`level-${group.level}`}>
+Level {group.level} ({formatDots(group.level)})
+</h3>
+<RuleAccordionList
+entries={group.entries}
+showPageLink={false}
+openByDefault={populatedLevels.length <= 2}
+headingOffset={2}
 />
+</section>
+))
+)
+}
