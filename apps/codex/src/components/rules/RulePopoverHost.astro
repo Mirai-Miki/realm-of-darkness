@@ -1,0 +1,32 @@
+---
+/**
+ * Singleton interactive popover host mounted once globally via `Footer.astro`.
+ * Populated lazily by `src/scripts/rule-popover.ts` from sharded JSON bundles.
+ */
+---
+
+<aside
+  id="rod-rule-popover"
+  class="rod-popover not-content"
+  role="tooltip"
+  hidden
+  data-pagefind-ignore
+>
+  <header class="rod-popover__header">
+    <div class="rod-popover__title-row">
+      <strong class="rod-popover__title" data-popover-title></strong>
+      <span class="rod-popover__kind" data-popover-kind></span>
+    </div>
+    <div class="rod-popover__badges" data-popover-badges hidden></div>
+  </header>
+  <dl class="rod-popover__facts" data-popover-facts hidden></dl>
+  <div class="rod-popover__body sl-markdown-content" data-popover-body></div>
+  <footer class="rod-popover__footer">
+    <span class="rod-popover__source" data-popover-source></span>
+    <a class="rod-popover__link" data-popover-link href="#">Full page →</a>
+  </footer>
+</aside>
+
+<script>
+  import "../../scripts/rule-popover";
+</script>

@@ -632,6 +632,17 @@ Outputs sharded, pre-interpolated JSON bundles under `dist/generated/` (`5th.jso
 - `CompositeRuleDefinitionProvider` (`@realm/core`) chains `DatabaseRuleDefinitionProvider` → `StaticRuleDefinitionProvider`.
 - **Mandatory Negative Tests:** Jest suites in `@realm/common`, `@realm/content`, `@realm/repositories`, and `@realm/api` explicitly assert that invalid types, out-of-range numbers, unknown keys, cross-edition refs, and disallowed MDX tags/scripts are rejected.
 
+### Unified Rule Popover Contract (`RulePopoverPreview`)
+
+To prevent every frontend from writing custom slicing hacks, `RulePopoverPayloadSchema` (`@realm/common`) embeds a strict `preview` projection computed once by `buildRulePopover()` (`@realm/content`) using shared display formatters in `packages/content/src/rule-format.util.ts`:
+
+- **`full` mode (`truncated: false`):** Atomic, concise rules (`5th:attribute`, `5th:skill`, `v5:bane`, `v5:compulsion`, `v5:merit`, `v5:flaw`, `v5:background`, `v5:power`, `v5:ritual`, `v5:ceremony`, `v5:formula`, `v5:predator-type`, `v5:loresheet-tier`) include the full body minus `## Sources` (stripping the redundant leading `## Overview` heading) plus frontmatter `badges[]` and resolved `facts[]`.
+- **`summary` mode (`truncated: true`):** Longer composite parents and system rules (`rule:system`, `v5:clan`, `v5:discipline`, `v5:loresheet`) include only the `## Overview` excerpt plus typed frontmatter `badges[]` and resolved `facts[]` (e.g., Clans, Disciplines, Primary Bane, Compulsion, Resonance).
+- **Multi-consumer reuse:**
+  - `apps/codex` emits compact static JSON shards at `/popovers/<prefix>/<bucket>.json` (fetched lazily on hover/focus via `data-rule-slug` stamped by `markdown.ts`, with nested popover tagging disabled inside cards).
+  - `apps/api` and the future dynamic web app can serve the exact same `RulePopoverPayload` for both official static rules and PostgreSQL Homebrew records.
+  - `apps/discord` can format `preview.kindLabel`, `preview.badges`, `preview.facts`, `preview.bodyMarkdown`, and `preview.sourceLabel` directly inside Components V2 lookup embeds.
+
 ---
 
 ## 9. Copyright, Dark Pack Compliance & Automated Originality Audit

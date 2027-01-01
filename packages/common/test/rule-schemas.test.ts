@@ -16,7 +16,10 @@ import {
   RuleDurationKind,
   RuleKind,
   RuleOriginKind,
+  RulePopoverFactSchema,
+  RulePopoverMode,
   RulePopoverPayloadSchema,
+  RulePopoverPreviewSchema,
   RuleSlugSchema,
   SourceCitationSchema,
   Splat,
@@ -544,13 +547,37 @@ describe("Rule Definition Schemas (@realm/common)", () => {
       });
       expect(summary.origin).toBe(RuleOriginKind.Official);
 
+      const fullPreview = RulePopoverPreviewSchema.parse({
+        mode: RulePopoverMode.Full,
+        kindLabel: "Attribute",
+        badges: ["Physical"],
+        bodyMarkdown: "Raw muscular power.",
+        sourceLabel: "Core Book, p. 155",
+        truncated: false,
+      });
+      expect(fullPreview.mode).toBe(RulePopoverMode.Full);
+      expect(fullPreview.facts).toEqual([]);
+
+      const summaryPreview = RulePopoverPreviewSchema.parse({
+        mode: RulePopoverMode.Summary,
+        kindLabel: "System Rule",
+        facts: [{ label: "Clans", value: "Brujah, Toreador" }],
+        bodyMarkdown: "Overview of Blood gifts.",
+        sourceLabel: "Core Book, p. 90–93",
+        truncated: true,
+      });
+      expect(summaryPreview.mode).toBe(RulePopoverMode.Summary);
+      expect(summaryPreview.badges).toEqual([]);
+
       const popover = RulePopoverPayloadSchema.parse({
         origin: RuleOriginKind.Official,
         definition,
         bodyMarkdown: "## System\nGain bonus dice on one roll.",
+        preview: summaryPreview,
         relatedSlugs: ["v5:rule:blood-potency"],
       });
       expect(popover.definition.slug).toBe("v5:rule:gifts-of-the-blood");
+      expect(popover.preview.truncated).toBe(true);
 
       const customRecord = CustomRuleRecordDataSchema.parse({
         id: validId,
@@ -876,6 +903,69 @@ describe("Rule Definition Schemas (@realm/common)", () => {
         data: definition,
       });
       expect(mismatched.success).toBe(false);
+    });
+
+    it("rejects invalid popover preview modes, unknown keys, and empty labels", () => {
+      const validPreview = {
+        mode: RulePopoverMode.Full,
+        kindLabel: "Attribute",
+        badges: ["Physical"],
+        facts: [{ label: "Category", value: "Physical" }],
+        bodyMarkdown: "Sample text.",
+        sourceLabel: "Core Book, p. 155",
+        truncated: false,
+      };
+
+      expect(
+        RulePopoverPreviewSchema.safeParse({
+          ...validPreview,
+          mode: "excerpt",
+        }).success
+      ).toBe(false);
+
+      expect(
+        RulePopoverPreviewSchema.safeParse({
+          ...validPreview,
+          extraKey: true,
+        }).success
+      ).toBe(false);
+
+      expect(
+        RulePopoverPreviewSchema.safeParse({
+          ...validPreview,
+          kindLabel: "",
+        }).success
+      ).toBe(false);
+
+      expect(
+        RulePopoverPreviewSchema.safeParse({
+          ...validPreview,
+          sourceLabel: "",
+        }).success
+      ).toBe(false);
+
+      expect(
+        RulePopoverFactSchema.safeParse({
+          label: "Clan",
+          value: "Brujah",
+          extra: "disallowed",
+        }).success
+      ).toBe(false);
+
+      const definition = RuleDefinitionDataSchema.parse({
+        ...baseFields({
+          slug: "v5:rule:gifts-of-the-blood",
+          name: "Gifts of the Blood",
+        }),
+        kind: RuleKind.RuleSystem,
+      });
+      expect(
+        RulePopoverPayloadSchema.safeParse({
+          origin: RuleOriginKind.Official,
+          definition,
+          bodyMarkdown: "Body.",
+        }).success
+      ).toBe(false);
     });
   });
 });

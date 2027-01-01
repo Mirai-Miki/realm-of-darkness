@@ -11,14 +11,19 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import type {
-  DicePoolSpecData,
   RuleDefinitionEntry,
+  RulePopoverPayload,
   RuleSlug,
-  SourceCitation,
-  V5CostData,
 } from "@realm/common";
-import { GameEdition, RuleKind, V5CostKind } from "@realm/common";
+import { GameEdition, RuleKind } from "@realm/common";
 import {
+  formatDicePool,
+  formatRuleDotRange as formatDotRange,
+  formatRuleDots as formatDots,
+  formatRuleLabel as formatLabel,
+  formatSourceCitation as formatSource,
+  formatV5Cost as formatCost,
+  getRuleKindLabel,
   shiftMarkdownHeadings,
   StaticRuleDefinitionProvider,
 } from "@realm/content";
@@ -91,27 +96,6 @@ const ENTITY_ROUTE_SEGMENT: Readonly<Record<string, string>> = {
   system: "",
 };
 
-/** Human-readable display labels for each supported `RuleKind`. */
-const RULE_KIND_LABELS: Readonly<Record<RuleKind, string>> = {
-  [RuleKind.Wod5Attribute]: "Attribute",
-  [RuleKind.Wod5Skill]: "Skill",
-  [RuleKind.V5Clan]: "Clan",
-  [RuleKind.V5Bane]: "Bane",
-  [RuleKind.V5Compulsion]: "Compulsion",
-  [RuleKind.V5Discipline]: "Discipline",
-  [RuleKind.V5Power]: "Power",
-  [RuleKind.V5Ritual]: "Ritual",
-  [RuleKind.V5Ceremony]: "Ceremony",
-  [RuleKind.V5Formula]: "Formula",
-  [RuleKind.V5PredatorType]: "Predator Type",
-  [RuleKind.V5Merit]: "Merit",
-  [RuleKind.V5Flaw]: "Flaw",
-  [RuleKind.V5Background]: "Background",
-  [RuleKind.V5Loresheet]: "Loresheet",
-  [RuleKind.V5LoresheetTier]: "Loresheet Tier",
-  [RuleKind.RuleSystem]: "System Rule",
-};
-
 /** Maps each `RuleKind` to its curated V5 directory hub path. */
 const V5_CATEGORY_HUB_PATHS: Readonly<Record<RuleKind, string>> = {
   [RuleKind.Wod5Attribute]: "/5th/attributes/",
@@ -167,7 +151,16 @@ const ruleProvider = new StaticRuleDefinitionProvider(
   generatedDir ? { generatedDir } : {}
 );
 
-export { shiftMarkdownHeadings };
+export {
+  formatCost,
+  formatDicePool,
+  formatDotRange,
+  formatDots,
+  formatLabel,
+  formatSource,
+  getRuleKindLabel,
+  shiftMarkdownHeadings,
+};
 
 /**
  * Maps any canonical `RuleSlug` to its full Codex URL with leading and trailing slashes.
@@ -218,14 +211,27 @@ export function ruleSlugTo5thSharedRouteParam(slug: RuleSlug): string {
     .replace(/\/$/, "");
 }
 
-/** Returns the display label for a `RuleKind`. */
-export function getRuleKindLabel(kind: RuleKind): string {
-  return RULE_KIND_LABELS[kind];
-}
-
 /** Returns the curated V5 hub page URL associated with a `RuleKind`. */
 export function getV5CategoryHubPath(kind: RuleKind): string {
   return V5_CATEGORY_HUB_PATHS[kind];
+}
+
+/** Fetches a validated atomic popover payload for a single canonical slug. */
+export async function getRulePopover(
+  slug: RuleSlug
+): Promise<RulePopoverPayload | null> {
+  return ruleProvider.getPopover(slug);
+}
+
+/** Lists validated atomic popover payloads for all compiled official rules. */
+export async function getAllRulePopovers(): Promise<RulePopoverPayload[]> {
+  const summaries = await ruleProvider.listCatalog();
+  const payloads: RulePopoverPayload[] = [];
+  for (const summary of summaries) {
+    const popover = await ruleProvider.getPopover(summary.slug);
+    if (popover) payloads.push(popover);
+  }
+  return payloads;
 }
 
 /** Fetches a single rule entry by canonical slug. */
@@ -403,83 +409,4 @@ export async function getCoterieRules(): Promise<CoterieRules> {
       return g === "coterie" || g === "clan-coterie";
     }),
   };
-}
-
-/** Formats a V5 dot rating (1–5) as solid bullet dots (`•`..`•••••`). */
-export function formatDots(count: number): string {
-  const clamped = Math.max(0, Math.min(10, Math.floor(count)));
-  return "•".repeat(clamped);
-}
-
-/**
- * Formats an array of valid dot ratings into a concise label such as
- * `"1 dot"`, `"1–3 dots"`, or `"1, 3 dots"`.
- *
- * @param dots - Dot values allowed for a merit, flaw, or background
- * @returns Compact human-readable dot range string
- */
-export function formatDotRange(dots: readonly number[]): string {
-  if (dots.length === 0) return "";
-  const sorted = [...new Set(dots)].sort((a, b) => a - b);
-  if (sorted.length === 1) {
-    return `${sorted[0]} ${sorted[0] === 1 ? "dot" : "dots"}`;
-  }
-  const isContiguous = sorted.every(
-    (value, index) => index === 0 || value === sorted[index - 1] + 1
-  );
-  if (isContiguous) {
-    return `${sorted[0]}–${sorted[sorted.length - 1]} dots`;
-  }
-  return `${sorted.join(", ")} dots`;
-}
-
-/** Formats a structured `V5CostData` payload into concise human-readable text. */
-export function formatCost(cost: V5CostData): string {
-  const parts: string[] = [];
-  if (cost.kind === V5CostKind.Free) {
-    parts.push("Free");
-  } else if (cost.kind === V5CostKind.Rouse) {
-    parts.push(
-      `${cost.rouseChecks} ${cost.rouseChecks === 1 ? "Rouse Check" : "Rouse Checks"}`
-    );
-  } else if (cost.kind === V5CostKind.Variable) {
-    parts.push(
-      cost.rouseChecks ? `Variable (${cost.rouseChecks}+ Rouse)` : "Variable"
-    );
-  } else {
-    parts.push(
-      cost.rouseChecks ? `Special (${cost.rouseChecks} Rouse)` : "Special"
-    );
-  }
-  if (cost.kind !== V5CostKind.Free) {
-    if (cost.stainOnRouseFailure) parts.push("Stain risk");
-    if (cost.willpower) parts.push(`${cost.willpower} Willpower`);
-  }
-  if (cost.note) parts.push(cost.note);
-  return parts.join(" · ");
-}
-
-/** Formats a structured `DicePoolSpecData` payload for display in stat blocks. */
-export function formatDicePool(pool: DicePoolSpecData): string {
-  let text = pool.attacker.join(" + ");
-  if (pool.defender && pool.defender.length > 0) {
-    text += ` vs. ${pool.defender.join(" + ")}`;
-  }
-  if (pool.difficulty !== undefined) text += ` (Difficulty ${pool.difficulty})`;
-  if (pool.note) text += ` — ${pool.note}`;
-  return text;
-}
-
-/** Formats a `SourceCitation` into a concise printed book reference string. */
-export function formatSource(source: SourceCitation): string {
-  const pageSpan =
-    source.pageEnd !== undefined && source.pageEnd !== source.page
-      ? `pp. ${source.page}–${source.pageEnd}`
-      : `p. ${source.page}`;
-  return `${source.book}, ${pageSpan}${source.note ? ` (${source.note})` : ""}`;
-}
-
-/** Converts a kebab-case or snake_case identifier into Title Case. */
-export function formatLabel(raw: string): string {
-  return raw.replace(/[_-]+/g, " ").replace(/\b\w/g, (ch) => ch.toUpperCase());
 }

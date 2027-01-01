@@ -40,12 +40,65 @@ export const RuleCatalogSummarySchema = z.strictObject({
 export type RuleCatalogSummary = z.infer<typeof RuleCatalogSummarySchema>;
 
 /**
+ * Display mode controlling whether a rule popover renders the full rule body
+ * (for concise atomic traits) or an overview excerpt plus structured facts
+ * (for longer composite parents and system rules).
+ */
+export const RulePopoverMode = {
+  Full: "full",
+  Summary: "summary",
+} as const;
+
+/**
+ * Zod schema validating supported rule popover display modes.
+ */
+export const RulePopoverModeSchema = z.enum(RulePopoverMode);
+
+/**
+ * Inferred TypeScript type for supported rule popover display modes.
+ */
+export type RulePopoverMode = z.infer<typeof RulePopoverModeSchema>;
+
+/**
+ * Compact key-value metadata row displayed inside rule popovers.
+ */
+export const RulePopoverFactSchema = z.strictObject({
+  label: z.string().min(1).max(80),
+  value: z.string().min(1).max(300),
+});
+
+/**
+ * Inferred TypeScript type for a rule popover key-value fact row.
+ */
+export type RulePopoverFact = z.infer<typeof RulePopoverFactSchema>;
+
+/**
+ * Consumer-agnostic preview projection embedded in every `RulePopoverPayload`
+ * so Codex, web character sheets, and Discord share identical popover content.
+ */
+export const RulePopoverPreviewSchema = z.strictObject({
+  mode: RulePopoverModeSchema,
+  kindLabel: z.string().min(1).max(80),
+  badges: z.array(z.string().min(1).max(80)).default([]),
+  facts: z.array(RulePopoverFactSchema).default([]),
+  bodyMarkdown: z.string().default(""),
+  sourceLabel: z.string().min(1).max(200),
+  truncated: z.boolean(),
+});
+
+/**
+ * Inferred TypeScript type for a consumer-agnostic rule popover preview.
+ */
+export type RulePopoverPreview = z.infer<typeof RulePopoverPreviewSchema>;
+
+/**
  * Atomic popover payload delivered to interactive clients when inspecting a rule.
  */
 export const RulePopoverPayloadSchema = z.strictObject({
   origin: RuleOriginKindSchema,
   definition: RuleDefinitionDataSchema,
   bodyMarkdown: z.string().default(""),
+  preview: RulePopoverPreviewSchema,
   canonicalPath: z.string().min(1).max(300).optional(),
   relatedSlugs: z.array(RuleSlugSchema).default([]),
 });

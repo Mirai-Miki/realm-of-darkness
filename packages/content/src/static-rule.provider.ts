@@ -268,7 +268,8 @@ export class StaticRuleDefinitionProvider implements IRuleDefinitionProvider {
     slug: RuleSlug,
     context?: RuleLookupContext
   ): Promise<RulePopoverPayload | null> {
-    const record = this.getIndex().get(slug);
+    const index = this.getIndex();
+    const record = index.get(slug);
     if (!record) {
       return Promise.resolve(null);
     }
@@ -276,7 +277,10 @@ export class StaticRuleDefinitionProvider implements IRuleDefinitionProvider {
       return Promise.resolve(null);
     }
     return Promise.resolve(
-      buildRulePopover(this.toEntry(record), record.relatedSlugs)
+      buildRulePopover(this.toEntry(record), {
+        relatedSlugs: record.relatedSlugs,
+        resolveRuleName: (target) => index.get(target)?.definition.name,
+      })
     );
   }
 }

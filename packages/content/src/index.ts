@@ -28,7 +28,17 @@ export {
   collectRelatedRuleSlugs,
 } from "./rule-loader.util";
 export type { ParsedRuleFile } from "./rule-loader.util";
+export {
+  getRuleKindLabel,
+  formatRuleDots,
+  formatRuleDotRange,
+  formatV5Cost,
+  formatDicePool,
+  formatSourceCitation,
+  formatRuleLabel,
+} from "./rule-format.util";
 export { buildRulePopover } from "./popover-builder.util";
+export type { BuildRulePopoverOptions } from "./popover-builder.util";
 export { StaticRuleDefinitionProvider } from "./static-rule.provider";
 export type {
   CompiledRuleRecord,

@@ -31,6 +31,12 @@ export interface RenderMarkdownOptions {
    * Unicode dots for inline SVGs or images without editing any `.mdx` files).
    */
   renderDotMarker?: (dots: number) => string;
+  /**
+   * Whether to stamp `data-rule-slug="<slug>"` on links resolved from
+   * `rule:<slug>` URIs so the hover/focus popover system can inspect them.
+   * Defaults to `true`; pass `false` when rendering inside a popover card.
+   */
+  tagRuleLinks?: boolean;
 }
 
 /** Matches a `<RatingList />` row emitted with `linkFormat: "rule-uri"`. */
@@ -185,16 +191,21 @@ function renderInline(raw: string, options?: RenderMarkdownOptions): string {
       const label = formatEmphasis(rawLabel);
       const href = rawHref.replaceAll("&amp;", "&").trim();
       let safeUrl: string;
+      let ruleSlugAttr = "";
       if (href.toLowerCase().startsWith("rule:")) {
-        const resolved = options?.resolveRuleHref?.(href.slice(5))?.trim();
+        const ruleSlug = href.slice(5);
+        const resolved = options?.resolveRuleHref?.(ruleSlug)?.trim();
         // Never emit a literal `rule:` URI when unresolved.
         if (!resolved || !SAFE_HREF_REGEX.test(resolved)) return label;
         safeUrl = escapeHtml(resolved);
+        if (options?.tagRuleLinks !== false) {
+          ruleSlugAttr = ` data-rule-slug="${escapeHtml(ruleSlug)}"`;
+        }
       } else {
         safeUrl = sanitizeHref(href);
       }
       const idx = links.length;
-      links.push(`<a href="${safeUrl}">${label}</a>`);
+      links.push(`<a href="${safeUrl}"${ruleSlugAttr}>${label}</a>`);
       return `${LINK_OPEN}${idx}${SENTINEL_CLOSE}`;
     }
   );
